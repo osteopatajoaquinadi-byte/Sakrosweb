@@ -149,3 +149,28 @@ Más videos de la misma tanda:
 | act-completa (nuevo) | factPC | IMG_1565 12–16 s + IMG_1569 9–12,5 s + IMG_1567 11–14,5 s |
 
 `lateral-corte.mp4` y `paso-cruzado.mp4` quedan en `media/` (se usan dentro de los clips nuevos y para volver atrás), pero ya no están en `VIDEOS`.
+
+## Cambios del 28-11-2026 (videos de IMG_1570–1592)
+
+| Clave | Ejercicios | Fuente |
+|---|---|---|
+| hip-thrust | hipthrust, khipthrust, khipthrustp | IMG_1570, 27–37 s |
+| rodillo-completo | frodPC | IMG_1571, 9–19 s |
+| banca-mancuernas | bancamanc | IMG_1575, 30–40 s |
+| sent-apoyo | fds3 | IMG_1577, 7–17 s |
+| rot-cadera-cajon | fhs1 | IMG_1578, 12–22 s |
+| elev-pausa | fhs3 | IMG_1579, 23–32 s |
+| elev-rotacion | fhs4 | IMG_1574, 13–25 s |
+| rot-tronco-arrod | fil3 | IMG_1581, 12–22 s |
+| bajada-core | faslr4 | IMG_1582, 28–38 s |
+| brazos-frente | ftspu1 | IMG_1583, 13–23 s |
+| birddog-codo | frs3 | IMG_1584, 44–56 s |
+| clamshell | kclam | IMG_1585, 20–30 s |
+| lanz-rot-pie | klanzrotp | IMG_1586, 13–23 s |
+| wallsit | wallsit | IMG_1587, 9–19 s |
+| equilibrio | equilibrio | IMG_1588, 18–28 s |
+| lanz-over | klanzover | IMG_1589, 7–17 s |
+| chop | kchop, kchopband, gmartillo | IMG_1592, 15–24,5 s |
+| pallof-pie | reemplazado: ahora de perfil | IMG_1591, 7–13,5 s |
+
+Volver atrás el Pallof de pie: `git checkout 59a2913 -- public/go/media/pallof-pie.mp4 public/go/media/pallof-pie.jpg`.
