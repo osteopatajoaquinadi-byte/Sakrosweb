@@ -204,3 +204,5 @@ Sin asignar: IMG_1600 (rally, otra toma), IMG_1601 (rollout de frente), IMG_1610
 | act-carrera | factPR (Prep carrera; pasos según el video), a 1,5× | IMG_1619, 12–49,5 s |
 
 IMG_1613: descartado (pedido de Joaquín).
+| monster-walk | kmonster (desde el segundo 18) | IMG_1616, 18–36 s |
+| caida-lateral | skater en las semanas 5–7 (caída lateral) | IMG_1610, 10–26 s |
