@@ -175,3 +175,29 @@ Más videos de la misma tanda:
 | pallof-pie | reemplazado: ahora de perfil | IMG_1591, 7–13,5 s |
 
 Volver atrás el Pallof de pie: `git checkout 59a2913 -- public/go/media/pallof-pie.mp4 public/go/media/pallof-pie.jpg`.
+
+## 29-11 (tarde): 18 videos nuevos (IMG_1598–1623)
+
+| video | ejercicios | fuente |
+|---|---|---|
+| calentamiento-activo | gcalor (pasos reescritos según el video), a 1,5× | IMG_1598, 3–61 s |
+| marcha | gcaminata, ginterv (antes fotos de stock) | IMG_1598, 6,5–13 s |
+| rally | vrally | IMG_1599, 8–24 s |
+| rollout | krollout | IMG_1602, 15–30 s |
+| jump-shrug | jumpshrug | IMG_1604, 12–27 s |
+| goblet-cajon | kgoblet | IMG_1605, 25–40 s |
+| bulgara-mancuernas | bulgaram | IMG_1606, 9–24 s |
+| lanz-vertical | klanzscoop | IMG_1607, 14–30 s |
+| push-jerk | pushjerk (antes push-press) | IMG_1608, 33–50 s |
+| rdl-barra | rdlbarra (antes pmr-mancuernas) | IMG_1609, 15–30 s |
+| rdl-una-pierna | xrdl1 | IMG_1611, 20–36 s |
+| sent-banda | fds4 | IMG_1612, 16–32 s |
+| estocada-iso-banda | fil4 | IMG_1614, 6–20 s |
+| bajada-flexion | ftspu4 | IMG_1615, 6–20 s |
+| levantar-mesa | xlevantar (9:16 completo) | IMG_1617, 11–26 s |
+| estocada-disco | estdisco | IMG_1620, 22–38 s |
+| cosaca | cossack | IMG_1621, 12–28 s |
+| caida-una-pierna | caida1 | IMG_1623, 24–40 s |
+
+También: gestira usa flexor-cadera y gcorea usa deadbug (antes fotos de stock); xtiron usa remo-banda.
+Sin asignar: IMG_1600 (rally, otra toma), IMG_1601 (rollout de frente), IMG_1610 (saltos laterales sobre la barra), IMG_1613, IMG_1616, IMG_1619, IMG_1622.
