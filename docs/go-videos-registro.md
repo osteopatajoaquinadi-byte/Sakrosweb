@@ -154,7 +154,7 @@ Más videos de la misma tanda:
 
 | Clave | Ejercicios | Fuente |
 |---|---|---|
-| hip-thrust | hipthrust, khipthrust, khipthrustp | IMG_1570, 27–37 s |
+| hip-thrust | hipthrust, khipthrust, khipthrustp | IMG_1570, 32,5–42,5 s (29-11: solo la ejecución, sin la preparación) |
 | rodillo-completo | frodPC | IMG_1571, 9–19 s |
 | banca-mancuernas | bancamanc | IMG_1575, 30–40 s |
 | sent-apoyo | fds3 | IMG_1577, 7–17 s |
