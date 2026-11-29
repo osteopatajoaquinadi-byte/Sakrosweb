@@ -4176,6 +4176,8 @@ const BETA_TXT='Sakros Go está en beta: muchos ejercicios ya tienen video de Jo
 // Prueba gratis: 3 entrenamientos terminados, en cualquier plan (Prep o Entrenamiento).
 // Una sesión cuenta al tocar «Guardar y terminar» (queda con sus minutos). Se puede volver a abrir una ya terminada.
 const PRUEBA=3;
+// Oferta de diciembre (Black Friday navideño). Se apaga sola el 1 de enero (hora de Chile).
+const OFERTA=Date.now()<Date.parse('2027-01-01T00:00:00-03:00');
 const hechasPrueba=()=>Object.values(S.sesiones).filter(v=>v&&v.min).length;
 const bloqueada=(s,d)=>ROL==='cliente'&&!(ACC&&ACC.activo&&(esPrep()||planAcc()==='entrenamiento'))&&
   (bk()>1||(hechasPrueba()>=PRUEBA&&!(d&&(S.sesiones[sesKey(s,d)]||{}).min)));
@@ -4229,7 +4231,8 @@ function cardPaywall(){
       v.activo&&pr>=1000?h('div',{class:'row'},btn,v.activo?btnA:null):null)};
   const quedan=Math.max(0,PRUEBA-hechasPrueba());
   return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
-    h('h2',{text:yaPrep?'Tu programa de entrenamiento necesita el plan Entrenamiento':quedan?'Elige tu plan':'Sigue con tu plan'}),
+    h('h2',{text:yaPrep?'Tu programa de entrenamiento necesita el plan Entrenamiento':(quedan?'Elige tu plan':'Sigue con tu plan')+(OFERTA?' Black Friday navideño':'')}),
+    OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre)'}):null,
     yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en Hoy → Tu suscripción; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
