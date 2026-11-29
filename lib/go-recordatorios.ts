@@ -72,6 +72,7 @@ export async function goRecordatorios(opts: { dry?: boolean; origin: string }) {
     const mail =
       tipo === "dia"
         ? renderBrandedEmail({
+            marca: "go",
             preheader: "Hoy toca entrenar",
             title: "Hoy toca entrenar",
             greeting: `${nombre}:`,
@@ -83,6 +84,7 @@ export async function goRecordatorios(opts: { dry?: boolean; origin: string }) {
             closing: ["Equipo Sakros"],
           })
         : renderBrandedEmail({
+            marca: "go",
             preheader: "Tu plan te espera",
             title: "Retomemos tu entrenamiento",
             greeting: `${nombre}:`,

@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
   const detalle = typeof b.detalle === "string" ? b.detalle.replace(/\s+/g, " ").trim().slice(0, 400) : "";
   const T = TIPOS[tipo];
   const { html, text } = renderBrandedEmail({
+    marca: "go",
     preheader: T.titulo,
     title: T.titulo,
     greeting: "Hola:",

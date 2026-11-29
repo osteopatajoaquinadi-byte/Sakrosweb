@@ -19,7 +19,7 @@ test.describe("Sakros Go", () => {
     const correo = page.locator("#login-email");
     await expect(correo).toBeVisible();
     await correo.fill("ana@ejemplo.cl");
-    await page.locator("main button").filter({ hasText: /enlace|Entrar|Enviar/i }).first().click();
+    await page.locator("main button").filter({ hasText: /Empezar|enlace|Entrar|Enviar/i }).first().click();
     await expect.poll(() => fake.logins).toContain("ana@ejemplo.cl");
     expect(errores).toEqual([]);
   });
