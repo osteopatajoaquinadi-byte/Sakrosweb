@@ -197,6 +197,9 @@ details.card>summary{font-weight:700}
 .tcrow input{width:22px;height:22px;flex:none;margin-top:2px}
 .precio{margin:0;font-size:1.05rem}.precio b{font-family:var(--display);font-size:2rem}
 .onb{gap:14px}
+.bienv .eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.bienv .firma{display:flex;gap:12px;align-items:center}.bienv .firma img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto}.bienv .firma p{margin:0}
+
 .onbhead{display:grid;gap:6px;justify-items:start}
 .brandline{margin:0;font-weight:600}
 .bigopt{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r);padding:12px 14px;cursor:pointer;font:inherit}
@@ -4299,6 +4302,8 @@ async function cardAcceso(id){
 }
 
 /* Inicio de sesión con enlace por correo */
+// Mientras el registro esté cerrado (solo invitados), la pantalla de entrada lo avisa. Al abrirlo, poner true.
+const REGISTRO_ABIERTO=false;
 function pantallaLogin(msg){
   setSync('');document.querySelectorAll('.tab').forEach(b=>b.hidden=true);
   $('#who').replaceChildren();$('#selectors').replaceChildren();
@@ -4312,11 +4317,17 @@ function pantallaLogin(msg){
     try{const r=await fetch('/api/go/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v})});const j=await r.json().catch(()=>({}));
       if(r.ok){card.replaceChildren(h('h2',{text:'Revisa tu correo'}),h('p',{text:'Te enviamos un enlace a '+v+'. Ábrelo en este teléfono para entrar. Si no llega en un par de minutos, revisa la carpeta de spam.'}),h('button',{class:'linkbtn',onclick:()=>pantallaLogin()},'Usar otro correo'))}
       else{st.textContent=j.error||'No se pudo enviar. Inténtalo de nuevo.';btn.disabled=false}}
-    catch(e){st.textContent='Sin conexión. Inténtalo de nuevo.';btn.disabled=false}}},'Enviarme el enlace');
+    catch(e){st.textContent='Sin conexión. Inténtalo de nuevo.';btn.disabled=false}}},'Empezar');
   em.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
-  const card=h('section',{class:'card onb'},h('h2',{text:'Entra a Sakros Go'}),
-    h('p',{class:'note',text:'Tu plan de entrenamiento, tu registro y tu Coach. Escribe tu correo y te enviamos un enlace para entrar, sin contraseña.'}),
-    h('label',{class:'f',for:'login-email'},'Correo',em),st,h('div',{class:'row'},btn),h('p',{class:'note',text:'Sakros Go está en construcción: por ahora es solo para personas invitadas por Sakros.'}));
+  const card=h('section',{class:'card onb bienv'},
+    h('p',{class:'eyebrow',text:'Te damos la bienvenida a Sakros Go'}),
+    h('h2',{text:'Vamos a preparar cómo te mueves'}),
+    h('div',{class:'firma'},h('img',{src:'/images/joaquin-adi.jpg',alt:'Joaquín Adi',width:56,height:56,loading:'lazy'}),
+      h('p',{},'Hola, soy ',h('b',{text:'Joaquín Adi'}),', kinesiólogo. Con 3 preguntas armamos tu plan y hoy mismo haces tu primera sesión, con mi video en cada ejercicio.')),
+    h('ul',{class:'medir'},['3 entrenamientos gratis, sin tarjeta.','Tu sesión se ajusta a cómo llegas cada día.','Yo reviso tu evaluación de movimiento cuando te suscribes.'].map(x=>h('li',{text:x}))),
+    h('label',{class:'f',for:'login-email'},'Tu correo',em),st,h('div',{class:'row'},btn),
+    h('p',{class:'note',text:'Sin contraseña: te llega un enlace a tu correo y entras con un toque.'}),
+    REGISTRO_ABIERTO?null:h('p',{class:'note',text:'Por ahora Sakros Go abre solo para personas invitadas por Sakros.'}));
   m.append(card);
 }
 async function salir(){try{localStorage.removeItem(CACHE_K);localStorage.removeItem(OUTBOX_K)}catch(e){}try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem('exos8-play')}catch(e){}location.href='/go'}
