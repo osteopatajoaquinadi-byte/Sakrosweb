@@ -160,7 +160,8 @@ Más videos de la misma tanda:
 | sent-apoyo | fds3 | IMG_1577, 7–17 s |
 | rot-cadera-cajon | fhs1 | IMG_1578, 12–22 s |
 | elev-pausa | fhs3 | IMG_1579, 23–32 s |
-| elev-rotacion | fhs4 | IMG_1574, 13–25 s |
+| sent-una-pierna | xsent1 (sentadilla a una pierna a cajón) | IMG_1574, 13–25 s |
+| elev-rotacion | fhs4 | IMG_1580, 9–21 s |
 | rot-tronco-arrod | fil3 | IMG_1581, 12–22 s |
 | bajada-core | faslr4 | IMG_1582, 28–38 s |
 | brazos-frente | ftspu1 | IMG_1583, 13–23 s |
