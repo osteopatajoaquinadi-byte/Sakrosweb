@@ -281,6 +281,7 @@ h2.sec{margin:18px 4px 8px;font-size:1.1rem}p.big{font-family:var(--display);fon
       <button class="tab" role="tab" id="t-sesion" data-tab="sesion">Sesión</button>
       <button class="tab" role="tab" id="t-salud" data-tab="salud">Salud</button>
       <button class="tab" role="tab" id="t-coach" data-tab="coach">Coach</button>
+      <button class="tab" role="tab" id="t-planes" data-tab="paywall" hidden>Planes</button>
     </div>
   </div>
 </header>
@@ -2448,7 +2449,8 @@ function render(){
   if(cli&&['salud','perfil','nuevo'].includes(UI.tab))UI.tab='hoy';
   if(!cli&&['hoy','onb'].includes(UI.tab))UI.tab='tests';
   if(UI.tab==='play'&&!UI.play)UI.tab=cli?'hoy':'sesion';
-  const vis=cli?['hoy','progreso','tests','coach']:[...(SB&&ROL==='coach'?['equipo']:[]),'tests','progreso','sesion','salud','coach'];
+  // «Planes» se ve como pestaña mientras la persona no tenga suscripción activa; al pagar desaparece.
+  const vis=cli?['hoy','progreso','tests','coach',...(ROL==='cliente'&&ACC&&!ACC.activo?['paywall']:[])]:[...(SB&&ROL==='coach'?['equipo']:[]),'tests','progreso','sesion','salud','coach'];
   document.querySelectorAll('.tab').forEach(b=>{b.hidden=!vis.includes(b.dataset.tab)||['onb','play','terminos'].includes(UI.tab);b.setAttribute('aria-selected',b.dataset.tab===UI.tab||(b.dataset.tab==='tests'&&UI.tab==='fms')||(b.dataset.tab==='hoy'&&UI.tab==='sesion'&&cli))});
   const ml=$('#modo-link');if(ml){ml.hidden=MODO_FIJO;ml.textContent=cli?'Vista entrenador':'Vista cliente';ml.onclick=()=>setModo(cli?'coach':'cliente')}
   if(atlListo&&!DIAS().includes(UI.dia))UI.dia=DIAS()[0];
@@ -4225,8 +4227,9 @@ function cardPaywall(){
       pr>=1000?h('p',{class:'precio'},h('b',{text:clp(pr)}),' al mes'+(v.beta&&k==='entrenamiento'?' · precio beta':'')):null,
       pa>=1000?h('p',{class:'note',text:'O '+clp(pa)+' al año (equivale a '+clp(Math.round(pa/12))+' al mes'+(ahorro>=1?'; '+ahorro+(ahorro===1?' mes gratis':' meses gratis'):'')+').'}):null,
       v.activo&&pr>=1000?h('div',{class:'row'},btn,v.activo?btnA:null):null)};
-  return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
-    h('h2',{text:yaPrep?'Tu programa de entrenamiento necesita el plan Entrenamiento':'Sigue con tu plan'}),
+  const quedan=Math.max(0,PRUEBA-hechasPrueba());
+  return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
+    h('h2',{text:yaPrep?'Tu programa de entrenamiento necesita el plan Entrenamiento':quedan?'Elige tu plan':'Sigue con tu plan'}),
     yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en Hoy → Tu suscripción; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
