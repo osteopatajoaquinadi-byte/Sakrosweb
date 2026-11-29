@@ -2449,8 +2449,9 @@ function render(){
   if(cli&&['salud','perfil','nuevo'].includes(UI.tab))UI.tab='hoy';
   if(!cli&&['hoy','onb'].includes(UI.tab))UI.tab='tests';
   if(UI.tab==='play'&&!UI.play)UI.tab=cli?'hoy':'sesion';
-  // «Planes» se ve como pestaña mientras la persona no tenga suscripción activa; al pagar desaparece.
-  const vis=cli?['hoy','progreso','tests','coach',...(ROL==='cliente'&&ACC&&!ACC.activo?['paywall']:[])]:[...(SB&&ROL==='coach'?['equipo']:[]),'tests','progreso','sesion','salud','coach'];
+  // Pestaña del plan: «Planes» mientras no haya suscripción activa; al pagar pasa a «Tu plan» (estado y cancelar renovación).
+  const vis=cli?['hoy','progreso','tests','coach',...(ROL==='cliente'&&ACC?['paywall']:[])]:[...(SB&&ROL==='coach'?['equipo']:[]),'tests','progreso','sesion','salud','coach'];
+  {const tp=$('#t-planes');if(tp)tp.textContent=ACC&&ACC.activo?'Tu plan':'Planes'}
   document.querySelectorAll('.tab').forEach(b=>{b.hidden=!vis.includes(b.dataset.tab)||['onb','play','terminos'].includes(UI.tab);b.setAttribute('aria-selected',b.dataset.tab===UI.tab||(b.dataset.tab==='tests'&&UI.tab==='fms')||(b.dataset.tab==='hoy'&&UI.tab==='sesion'&&cli))});
   const ml=$('#modo-link');if(ml){ml.hidden=MODO_FIJO;ml.textContent=cli?'Vista entrenador':'Vista cliente';ml.onclick=()=>setModo(cli?'coach':'cliente')}
   if(atlListo&&!DIAS().includes(UI.dia))UI.dia=DIAS()[0];
@@ -4231,9 +4232,9 @@ function cardPaywall(){
       v.activo&&pr>=1000?h('div',{class:'row'},btn,v.activo?btnA:null):null)};
   const quedan=Math.max(0,PRUEBA-hechasPrueba());
   return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
-    h('h2',{text:yaPrep?'Tu programa de entrenamiento necesita el plan Entrenamiento':(quedan?'Elige tu plan':'Sigue con tu plan')+(OFERTA?' Black Friday navideño':'')}),
+    h('h2',{text:yaPrep?(UI.tab==='paywall'?'¿Quieres tu programa completo? Pásate a Entrenamiento':'Tu programa de entrenamiento necesita el plan Entrenamiento'):(quedan?'Elige tu plan':'Sigue con tu plan')+(OFERTA?' Black Friday navideño':'')}),
     OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre)'}):null,
-    yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en Hoy → Tu suscripción; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
+    yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en la pestaña Tu plan; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
     h('ul',{class:'medir'},['Entrena 1, 2 o 3 veces por semana, como te acomode.','El período corre igual aunque no completes los entrenamientos.','Cancela cuando quieras desde la app.'].map(x=>h('li',{text:x}))),
@@ -4245,9 +4246,11 @@ function cardPaywall(){
     v.activo?null:h('p',{class:'dxline',text:'La suscripción abre muy pronto. Pregúntale a tu entrenador cómo continuar.'}),st,
     h('p',{class:'note'},'Al suscribirte aceptas los ',h('a',{href:'/go/terminos.html',target:'_blank',rel:'noopener'},'términos y el descargo de salud'),'.'));
 }
-function renderPaywall(m){m.append(cardPaywall());m.append(h('div',{class:'row'},h('button',{class:'linkbtn',onclick:()=>{UI.tab='hoy';UI.sem=1;render()}},'← Volver a Hoy')))}
-function cardMiSuscripcion(){
-  if(ROL!=='cliente'||!ACC)return null;
+function renderPaywall(m){
+  if(ACC&&ACC.activo){m.append(cardMiSuscripcion(true));if(planAcc()==='prep'&&ACC.origen==='mercadopago')m.append(cardPaywall());return}
+  m.append(cardPaywall());m.append(h('div',{class:'row'},h('button',{class:'linkbtn',onclick:()=>{UI.tab='hoy';UI.sem=1;render()}},'← Volver a Hoy')))}
+function cardMiSuscripcion(enTab){
+  if(ROL!=='cliente'||!ACC||(ACC.activo&&!enTab))return null;
   const st=h('p',{class:'note',role:'status'});
   if(ACC.activo){
     const renueva=ACC.origen==='mercadopago'&&ACC.estado==='authorized';
