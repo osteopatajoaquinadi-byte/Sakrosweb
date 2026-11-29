@@ -200,4 +200,7 @@ Volver atrás el Pallof de pie: `git checkout 59a2913 -- public/go/media/pallof-
 | caida-una-pierna | caida1 | IMG_1623, 24–40 s |
 
 También: gestira usa flexor-cadera y gcorea usa deadbug (antes fotos de stock); xtiron usa remo-banda.
-Sin asignar: IMG_1600 (rally, otra toma), IMG_1601 (rollout de frente), IMG_1610 (saltos laterales sobre la barra), IMG_1613, IMG_1616, IMG_1619, IMG_1621 (otra toma de la cosaca).
+Sin asignar: IMG_1600 (rally, otra toma), IMG_1601 (rollout de frente), IMG_1610 (saltos laterales sobre la barra), IMG_1616, IMG_1621 (otra toma de la cosaca).
+| act-carrera | factPR (Prep carrera; pasos según el video), a 1,5× | IMG_1619, 12–49,5 s |
+
+IMG_1613: descartado (pedido de Joaquín).
