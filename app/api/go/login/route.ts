@@ -61,6 +61,7 @@ export async function POST(request: NextRequest) {
 
   const link = `${request.nextUrl.origin}/go?th=${encodeURIComponent(tokenHash)}`;
   const { html, text } = renderBrandedEmail({
+    marca: "go",
     preheader: "Tu enlace para entrar a Sakros Go",
     title: "Entra a Sakros Go",
     greeting: "Hola:",
