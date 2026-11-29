@@ -4233,7 +4233,7 @@ function cardPaywall(){
   const quedan=Math.max(0,PRUEBA-hechasPrueba());
   return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
     h('h2',{text:yaPrep?(UI.tab==='paywall'?'¿Quieres tu programa completo? Pásate a Entrenamiento':'Tu programa de entrenamiento necesita el plan Entrenamiento'):(quedan?'Elige tu plan':'Sigue con tu plan')+(OFERTA?' Black Friday navideño':'')}),
-    OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre)'}):null,
+    OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):null,
     yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en la pestaña Tu plan; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
