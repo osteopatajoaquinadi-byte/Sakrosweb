@@ -4289,7 +4289,7 @@ async function cardVenta(){
       const n=num(pr),np=num(pp),na=num(pa),npa=num(ppa);
       if(on.checked&&!(n>=1000&&np>=1000)){st.textContent='Escribe precios mensuales de al menos $1.000.';return}
       if((na&&na<1000)||(npa&&npa<1000)){st.textContent='Los precios anuales deben ser de al menos $1.000, o quedar vacíos.';return}
-      try{await db.collection('config').doc('venta').set({precio:n,precioPrep:np,precioAnual:na,precioPrepAnual:npa,beta:beta.checked,activo:on.checked,t:Date.now()});st.textContent='Guardado.'}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar')),st);
+      try{await db.collection('config').doc('venta').set({...v,precio:n,precioPrep:np,precioAnual:na,precioPrepAnual:npa,beta:beta.checked,activo:on.checked,t:Date.now()});st.textContent='Guardado.'}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar')),st);
   return card;
 }
 async function cardAcceso(id){
@@ -4312,7 +4312,7 @@ async function cardAcceso(id){
 
 /* Inicio de sesión con enlace por correo */
 // Mientras el registro esté cerrado (solo invitados), la pantalla de entrada lo avisa. Al abrirlo, poner true.
-const REGISTRO_ABIERTO=false;
+const REGISTRO_ABIERTO=true;
 function pantallaLogin(msg){
   setSync('');document.querySelectorAll('.tab').forEach(b=>b.hidden=true);
   $('#who').replaceChildren();$('#selectors').replaceChildren();
