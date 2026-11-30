@@ -311,7 +311,7 @@ const SCHEMAS: Record<string, FieldDef[]> = {
       key: "evaluacion_funcional",
       label: "Evaluación funcional",
       type: "textarea",
-      placeholder: "FMS, test sit-to-stand, sentadilla profunda, resultados",
+      placeholder: "Cribado de movimiento, test sit-to-stand, sentadilla profunda, resultados",
       section: "Evaluación",
     },
     {

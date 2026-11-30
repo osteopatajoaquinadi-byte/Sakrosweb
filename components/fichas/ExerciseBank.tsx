@@ -90,7 +90,7 @@ export default function ExerciseBank({ onBack }: ExerciseBankProps) {
             Banco de Ejercicios
           </h1>
           <p className="text-white/60 text-[11px]">
-            {EXERCISE_BANK.length} ejercicios &middot; Functional Movement
+            {EXERCISE_BANK.length} ejercicios &middot; Movimiento funcional
             Systems
           </p>
         </div>

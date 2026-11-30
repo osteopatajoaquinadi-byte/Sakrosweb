@@ -161,13 +161,13 @@ export async function POST(request: NextRequest) {
     {
       type: "text",
       text:
-        `Eres kinesiólogo certificado en FMS (Functional Movement Screen) y revisas el video de un cliente de Sakros Go. ` +
+        `Eres kinesiólogo experto en el cribado de movimiento de 7 pruebas descrito por Cook, Burton y Hoogenboom (2006) y revisas el video de un cliente de Sakros Go. ` +
         `Recibes cuadros extraídos en orden temporal de un video casero con 3 repeticiones por lado. Prueba: ${P.n}. Sexo: ${sexo}.${medidas}\n` +
         `Criterios de puntaje:\n${P.criterios}\n` +
         `El puntaje 0 (dolor) no lo pones tú: la persona lo informa aparte. ` +
         `Puntúa cada lado con la mejor repetición que se vea. Sé conservador: si no se ve claro que cumple el criterio del 3, pon 2. ` +
         `Si los cuadros no permiten evaluar (cámara mal ubicada, cuerpo cortado, poca luz o no se hizo la prueba), pon puntaje null y explica en «regrabar» cómo volver a grabar. ` +
-        `Escribe en español latinoamericano neutro, con tuteo, frases cortas y simples, dirigidas a la persona.\n` +
+        `Escribe en español latinoamericano neutro, con tuteo, frases cortas y simples, dirigidas a la persona. Llámala «evaluación de movimiento», nunca FMS.\n` +
         `Responde solo con este JSON: {"lados":{${recibidos.map((l) => `"${l}":{"puntaje":1|2|3|null,"obs":"qué viste, en 1 o 2 frases"}`).join(",")}},"confianza":"alta"|"media"|"baja","resumen":"1 frase","regrabar":"" }`,
     },
   ];

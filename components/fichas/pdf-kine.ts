@@ -333,7 +333,7 @@ export function checkInformeMissing(
     plan.tipoDolor.length > 0 ||
     Object.values(plan.fms).some((t) => t.score !== null) ||
     Object.values(plan.sfma).some((p) => p.cls !== null);
-  if (!hasEval) missing.push("Datos de evaluación (FMS, SFMA o evaluación muscular)");
+  if (!hasEval) missing.push("Datos de evaluación (cribado de movimiento, SFMA o evaluación muscular)");
   return missing;
 }
 
@@ -446,7 +446,7 @@ export async function generateInforme(
   if (fmsScored.length > 0) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.text("FMS (Functional Movement Screen)", 14, y);
+    doc.text("Cribado de movimiento (Cook, Burton y Hoogenboom, 2006)", 14, y);
     y += 4;
 
     const fmsData = fmsScored.map((t) => {

@@ -494,7 +494,7 @@ export default function KinesiologyTab({ plan, onChange, sessions = [], isAdmin 
           <div className="rounded-xl border border-[#CEC8BE] bg-white p-4 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-[#0B3D2E]">
-                FMS &mdash; Functional Movement Screen
+                Cribado de movimiento (Cook et al., 2006)
               </h3>
               <span
                 className={`rounded-full px-3 py-0.5 text-[13px] font-bold border ${
