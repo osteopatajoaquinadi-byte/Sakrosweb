@@ -77,6 +77,8 @@ export default function BookingFlow() {
   const [notes, setNotes] = useState("");
   // Cobro propio de la reserva (Mercado Pago); si no hay, se usa el link fijo.
   const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  // Precio de miembro de la Comunidad Sakros, si se aplicó a la reserva.
+  const [precioMiembro, setPrecioMiembro] = useState<number | null>(null);
   const pagoRetorno = searchParams.get("pago");
   const [submitting, setSubmitting] = useState(false);
   // Programa de rehabilitación kinésica: misma reserva que kinesiología,
@@ -168,6 +170,7 @@ export default function BookingFlow() {
           pago: paymentMethod,
         });
         setPaymentUrl(data.payment_url ?? null);
+        setPrecioMiembro(data.booking?.comunidad ? data.booking.precio_clp ?? null : null);
         setStep("done");
       }
     } catch {
@@ -221,6 +224,11 @@ export default function BookingFlow() {
         <p className="text-emerald-700 mb-4">
           Te enviamos los detalles a <strong>{clientEmail}</strong>.
         </p>
+        {precioMiembro !== null && (
+          <p className="text-emerald-800 font-semibold mb-4">
+            Precio de miembro Comunidad Sakros: ${precioMiembro.toLocaleString("es-CL")}
+          </p>
+        )}
         {paymentMethod === "online_webpay" && isProgram && programa && (
           <a
             href={programa.cardUrl}
@@ -332,6 +340,13 @@ export default function BookingFlow() {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-sm text-slate-600">
+            ¿Eres de la{" "}
+            <a href="/comunidad" className="font-semibold text-teal-700 underline">
+              Comunidad Sakros
+            </a>
+            ? Reserva con el correo de tu cuenta de Sakros Go y se aplica tu precio de miembro.
+          </p>
         </div>
       )}
 

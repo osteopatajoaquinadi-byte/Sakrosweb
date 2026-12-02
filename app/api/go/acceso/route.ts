@@ -26,6 +26,13 @@ export async function GET(request: NextRequest) {
     }
   }
   const activo = !!a?.hasta && new Date(a.hasta) > new Date();
+  // Charlas de la Comunidad Sakros: solo para miembros activos.
+  let charlas: unknown[] = [];
+  if (activo && a?.plan === "comunidad") {
+    const { data: c } = await db.from("go_docs").select("data").eq("path", "config").eq("id", "charlas").maybeSingle();
+    const l = (c?.data as { lista?: unknown } | undefined)?.lista;
+    charlas = Array.isArray(l) ? l : [];
+  }
   return NextResponse.json({
     rol: "cliente",
     activo,
@@ -34,6 +41,7 @@ export async function GET(request: NextRequest) {
     plan: a?.plan ?? "entrenamiento",
     estado: a?.mp_estado ?? null,
     // El precio familia Sakros solo se muestra con el código (?codigo=).
+    charlas,
     venta: esCodigoFamilia(request.nextUrl.searchParams.get("codigo")) ? venta : { ...venta, familia: null },
     terminosV: TERMINOS_V,
   });

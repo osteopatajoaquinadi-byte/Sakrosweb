@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/go", destination: "/go/index.html" },
       // Landing de venta de Sakros Go (página estática).
       { source: "/sakros-go", destination: "/sakros-go/index.html" },
+      // Comunidad Sakros: membresía para pacientes (página estática).
+      { source: "/comunidad", destination: "/comunidad/index.html" },
     ];
   },
   async redirects() {

@@ -8,6 +8,7 @@ import { PAYMENT_HOLD_MINUTES, createCheckout, mercadoPagoEnabled } from "@/lib/
 import { releaseExpiredHolds } from "@/lib/payment-holds";
 import { firstNameOf, formatBookingDate } from "@/lib/booking-emails";
 import { sendProfessionalInvites } from "@/lib/calendar-invite";
+import { precioReserva } from "@/lib/comunidad";
 
 export async function POST(request: Request) {
   try {
@@ -87,6 +88,13 @@ export async function POST(request: Request) {
       .eq("id", professional_id)
       .single();
 
+    // Comunidad Sakros: precio de miembro si el correo es de un miembro activo
+    // (con tope de sesiones al mes). Los programas mantienen su precio.
+    const isProgram = typeof notes === "string" && notes.startsWith("[Programa");
+    const pr = isProgram
+      ? { precio: service.price_clp, comunidad: false }
+      : await precioReserva(db, { email: client_email, slug: service.slug, precioNormal: service.price_clp, fecha: booking_date });
+
     // Crear la reserva
     const { data: booking, error: bookingErr } = await db
       .from("bookings")
@@ -102,6 +110,8 @@ export async function POST(request: Request) {
         payment_method: payment_method || "in_clinic",
         payment_status: "pending",
         notes: notes || null,
+        precio_clp: pr.precio,
+        comunidad: pr.comunidad,
       })
       .select()
       .single();
@@ -118,13 +128,12 @@ export async function POST(request: Request) {
     // pagada sola al recibir el aviso. Si no se paga en el plazo, la hora se
     // libera. Los programas y los servicios con link de Tuu siguen con link fijo.
     let paymentUrl: string | null = null;
-    const fixedLink = paymentLinks[service.slug];
-    const isProgram = typeof notes === "string" && notes.startsWith("[Programa");
+    // Con precio de miembro, el link fijo cobraría el precio normal: siempre cobro propio.
+    const fixedLink = pr.comunidad ? undefined : paymentLinks[service.slug];
     if (
       payment_method === "online_webpay" &&
       !isProgram &&
-      fixedLink &&
-      paymentProvider(fixedLink) === "Mercado Pago" &&
+      (pr.comunidad || (fixedLink && paymentProvider(fixedLink) === "Mercado Pago")) &&
       mercadoPagoEnabled()
     ) {
       try {
@@ -132,7 +141,7 @@ export async function POST(request: Request) {
         const checkout = await createCheckout({
           bookingId: booking.id,
           title: `${service.name} — Sakros`,
-          amount: service.price_clp,
+          amount: pr.precio,
           payerEmail: client_email,
           payerName: client_name,
           siteUrl: new URL(request.url).origin,
@@ -166,10 +175,10 @@ export async function POST(request: Request) {
         dateLabel: dateFormatted,
         start: start_time,
         end: end_time,
-        priceClp: service.price_clp,
+        priceClp: pr.precio,
         program: program ? { label: program.label, price: program.price } : undefined,
       };
-      const fixedUrl = program ? program.cardUrl : paymentLinks[service.slug];
+      const fixedUrl = program ? program.cardUrl : fixedLink;
       const payUrl = paymentUrl ?? fixedUrl;
       const plan: PaymentPlan =
         payment_method === "online_webpay"
@@ -208,6 +217,7 @@ export async function POST(request: Request) {
           `Profesional: ${professional?.name ?? ""}`,
           `Fecha: ${dateFormatted}`,
           `Hora: ${start_time} - ${end_time}`,
+          `Precio: ${"$" + pr.precio.toLocaleString("es-CL")}${pr.comunidad ? " (precio de miembro, Comunidad Sakros)" : ""}`,
           `Pago: ${payment_method === "online_webpay" ? "Online con tarjeta (verificar pago)" : payment_method === "online_transfer" ? "Transferencia (pendiente comprobante)" : "En clínica"}`,
           notes ? `Notas: ${notes}` : "",
         ].join("\n"),
