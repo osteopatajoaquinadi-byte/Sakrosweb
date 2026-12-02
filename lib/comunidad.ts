@@ -48,17 +48,19 @@ export async function precioReserva(
   if (CON_TOPE.has(p.slug)) {
     const mes = p.fecha.slice(0, 7);
     const fin = new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5, 7), 1)).toISOString().slice(0, 10);
-    const { data: sv } = await db.from("services").select("id").in("slug", [...CON_TOPE]);
-    const { count } = await db
+    const { data: sv, error: errSv } = await db.from("services").select("id").in("slug", [...CON_TOPE]);
+    if (errSv || !sv?.length) return normal;
+    const { count, error } = await db
       .from("bookings")
       .select("id", { count: "exact", head: true })
       .ilike("client_email", literal(p.email))
       .eq("comunidad", true)
-      .in("service_id", (sv ?? []).map((x) => x.id))
+      .in("service_id", sv.map((x) => x.id))
       .neq("status", "cancelled")
       .gte("booking_date", `${mes}-01`)
       .lt("booking_date", fin);
-    if ((count ?? 0) >= TOPE_SESIONES_MES) return normal;
+    // Sin un conteo válido no se puede comprobar el tope: precio normal.
+    if (error || count === null || count >= TOPE_SESIONES_MES) return normal;
   }
   return { precio: miembro, comunidad: true };
 }

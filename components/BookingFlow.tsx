@@ -257,7 +257,7 @@ export default function BookingFlow() {
             </p>
           </>
         )}
-        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && paymentLinks[selectedService] && (
+        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro === null && paymentLinks[selectedService] && (
           <a
             href={paymentLinks[selectedService]}
             target="_blank"
