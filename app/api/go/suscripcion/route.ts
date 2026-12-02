@@ -7,6 +7,7 @@ import {
   TERMINOS_V,
   cancelarSuscripcion,
   crearSuscripcion,
+  esCodigoFamilia,
   esPeriodo,
   esPlan,
   leerVenta,
@@ -23,12 +24,15 @@ export async function POST(request: NextRequest) {
   if (!mercadoPagoEnabled()) {
     return NextResponse.json({ error: "Los pagos no están disponibles." }, { status: 503 });
   }
-  const body = (await request.json().catch(() => ({}))) as { plan?: unknown; periodo?: unknown };
+  const body = (await request.json().catch(() => ({}))) as { plan?: unknown; periodo?: unknown; codigo?: unknown };
   const plan = esPlan(body.plan) ? body.plan : "entrenamiento";
   const periodo = esPeriodo(body.periodo) ? body.periodo : "mes";
   const db = getServiceClient();
   const venta = await leerVenta(db);
-  const precio = precioDe(venta, plan, periodo);
+  if (body.codigo != null && body.codigo !== "" && !(esCodigoFamilia(body.codigo) && venta.familia)) {
+    return NextResponse.json({ error: "El código no es válido o ya venció." }, { status: 400 });
+  }
+  const precio = precioDe(venta, plan, periodo, esCodigoFamilia(body.codigo));
   if (!venta.activo || precio < 1000) {
     return NextResponse.json({ error: "La suscripción todavía no está disponible." }, { status: 409 });
   }
