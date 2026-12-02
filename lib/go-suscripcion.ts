@@ -51,6 +51,8 @@ export type Venta = {
   // Precio beta: la app aún muestra animaciones en algunos ejercicios mientras se graban los videos.
   beta: boolean;
   activo: boolean;
+  // Precio familia Sakros (pacientes del centro): config/venta.familia, con código y fecha de término.
+  familia: { precio: number; precioPrep: number; precioAnual: number; precioPrepAnual: number; hasta: string } | null;
 };
 
 // Precios y estado de la venta: los define el coach en la app (config/venta).
@@ -67,12 +69,39 @@ export async function leerVenta(db: Db): Promise<Venta> {
     precioPrepAnual: n(v.precioPrepAnual),
     beta: v.beta === true,
     activo: v.activo === true && precio >= 1000,
+    familia: leerFamilia(v.familia),
   };
 }
 
-export function precioDe(venta: Venta, plan: Plan, periodo: Periodo = "mes"): number {
-  if (periodo === "anual") return plan === "prep" ? venta.precioPrepAnual : venta.precioAnual;
-  return plan === "prep" ? venta.precioPrep : venta.precio;
+// Código del precio familia Sakros. No se muestra en la app: lo valida solo el servidor.
+const FAMILIA_CODIGO = "FAMILIASAKROS";
+export const esCodigoFamilia = (c: unknown) =>
+  typeof c === "string" && c.trim().toUpperCase() === FAMILIA_CODIGO;
+
+function leerFamilia(x: unknown): Venta["familia"] {
+  if (!x || typeof x !== "object") return null;
+  const f = x as Record<string, unknown>;
+  const n = (y: unknown) => Math.round(Number(y) || 0);
+  const hasta = typeof f.hasta === "string" ? f.hasta : "";
+  if (!hasta || !(Date.parse(hasta) > Date.now()) || n(f.precio) < 1000) return null;
+  return {
+    precio: n(f.precio),
+    precioPrep: n(f.precioPrep),
+    precioAnual: n(f.precioAnual),
+    precioPrepAnual: n(f.precioPrepAnual),
+    hasta,
+  };
+}
+
+export function precioDe(venta: Venta, plan: Plan, periodo: Periodo = "mes", familia = false): number {
+  const k =
+    periodo === "anual"
+      ? plan === "prep" ? "precioPrepAnual" : "precioAnual"
+      : plan === "prep" ? "precioPrep" : "precio";
+  const base = venta[k];
+  // Con el código familia vale el precio familia, salvo que el general sea más bajo.
+  const fam = familia && venta.familia ? venta.familia[k] : 0;
+  return fam >= 1000 && (base < 1000 || fam < base) ? fam : base;
 }
 
 // external_reference: "go:{atleta}" (Entrenamiento mensual, también las antiguas), con "|prep" para Prep
