@@ -1,5 +1,5 @@
 import { calendarNotificationsEnabled, emailFrom } from "@/lib/email";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { Resend } from "resend";
 import { paymentLinks, paymentProvider, programaRehab, siteConfig } from "@/lib/site-config";
@@ -9,8 +9,9 @@ import { releaseExpiredHolds } from "@/lib/payment-holds";
 import { firstNameOf, formatBookingDate } from "@/lib/booking-emails";
 import { sendProfessionalInvites } from "@/lib/calendar-invite";
 import { precioReserva } from "@/lib/comunidad";
+import { goMiembro } from "@/lib/go-auth";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const {
@@ -93,7 +94,13 @@ export async function POST(request: Request) {
     const isProgram = typeof notes === "string" && notes.startsWith("[Programa");
     const pr = isProgram
       ? { precio: service.price_clp, comunidad: false }
-      : await precioReserva(db, { email: client_email, slug: service.slug, precioNormal: service.price_clp, fecha: booking_date });
+      : await precioReserva(db, {
+          email: client_email,
+          slug: service.slug,
+          precioNormal: service.price_clp,
+          fecha: booking_date,
+          sesion: await goMiembro(request),
+        });
 
     // Crear la reserva
     const { data: booking, error: bookingErr } = await db

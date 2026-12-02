@@ -144,9 +144,14 @@ export default function BookingFlow() {
     setError("");
 
     try {
+      // Sesión de Sakros Go en este navegador: con ella se aplica el precio de miembro.
+      let goToken = "";
+      try {
+        goToken = JSON.parse(localStorage.getItem("sakros-go-auth") || "{}").access_token || "";
+      } catch {}
       const res = await fetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(goToken ? { Authorization: `Bearer ${goToken}` } : {}) },
         body: JSON.stringify({
           service_id: service.id,
           professional_id: selectedSlot.professional_id,
@@ -345,7 +350,7 @@ export default function BookingFlow() {
             <a href="/comunidad" className="font-semibold text-teal-700 underline">
               Comunidad Sakros
             </a>
-            ? Reserva con el correo de tu cuenta de Sakros Go y se aplica tu precio de miembro.
+            ? Abre Sakros Go en este teléfono antes de reservar y usa el mismo correo: así se aplica tu precio de miembro.
           </p>
         </div>
       )}
