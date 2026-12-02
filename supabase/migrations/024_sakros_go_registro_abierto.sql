@@ -46,8 +46,9 @@ begin
 
   if aid is null and go_registro_abierto() then
     aid := 'u' || substr(md5(uid::text || clock_timestamp()::text), 1, 10);
-    insert into go_docs (path, id, atleta, data)
-    values ('atletas', aid, aid, jsonb_build_object('email', em, 't', (extract(epoch from now()) * 1000)::bigint));
+    -- «atleta» es una columna generada: no se escribe.
+    insert into go_docs (path, id, data)
+    values ('atletas', aid, jsonb_build_object('email', em, 't', (extract(epoch from now()) * 1000)::bigint));
   end if;
 
   if aid is null then
