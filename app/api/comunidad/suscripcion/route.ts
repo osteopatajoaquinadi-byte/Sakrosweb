@@ -27,6 +27,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Ya eres miembro de la Comunidad." }, { status: 409 });
   }
   try {
+    // Si quedó una suscripción anterior sin terminar (pago pendiente o cobro fallido), se cancela
+    // antes de crear otra, para que no queden dos cobros mensuales activos.
+    if (m?.mp_preapproval_id && m.mp_estado !== "cancelled") {
+      await cancelarSuscripcion(m.mp_preapproval_id);
+    }
     const pre = await crearSuscripcionComunidad({
       userId: u.userId,
       email: u.email,

@@ -240,10 +240,22 @@ export async function vencerComunidad(db: Db) {
 // Consultas por WhatsApp incluidas en la membresía, por mes calendario (hora de Chile).
 export const CONSULTAS_MES = 3;
 
-function inicioMesChile(): string {
-  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
-  // Medianoche del día 1 en Chile (UTC-3 o UTC-4): se usa -04:00 para no cortar antes.
-  return new Date(`${hoy.slice(0, 7)}-01T00:00:00-04:00`).toISOString();
+// Medianoche del día 1 en Chile, con el horario que corresponda ese día (UTC-3 en verano, UTC-4 en invierno).
+export function inicioMesChile(ahora: Date = new Date()): string {
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  });
+  const mes = fmt.format(ahora).slice(0, 7);
+  for (const off of ["-03:00", "-04:00"]) {
+    const d = new Date(`${mes}-01T00:00:00${off}`);
+    if (fmt.format(d).replace(/\D/g, "").endsWith(`${mes.replace("-", "")}0100`)) return d.toISOString();
+  }
+  return new Date(`${mes}-01T00:00:00-04:00`).toISOString();
 }
 
 export async function consultasDelMes(db: Db, userId: string): Promise<number | null> {
