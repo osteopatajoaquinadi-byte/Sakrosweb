@@ -92,7 +92,7 @@ export async function PUT(request: NextRequest) {
   if (denied) return denied;
   const body = await request.json().catch(() => ({}));
   const lista = limpiarCharlas(body.charlas);
-  if (!lista) return NextResponse.json({ error: "Lista de charlas no válida." }, { status: 400 });
+  if (!lista) return NextResponse.json({ error: "Lista de videos no válida." }, { status: 400 });
   const { error } = await getServiceClient()
     .from("go_docs")
     .upsert({ path: "config", id: "charlas", data: { lista, t: Date.now() } });
@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
   if (denied) return denied;
   const body = await request.json().catch(() => ({}));
   const titulo = String(body.titulo ?? "").trim().slice(0, 150);
-  if (!titulo) return NextResponse.json({ error: "Falta el título de la charla." }, { status: 400 });
+  if (!titulo) return NextResponse.json({ error: "Falta el título del video." }, { status: 400 });
   const key = process.env.RESEND_API_KEY;
   if (!key) return NextResponse.json({ error: "El envío de correos no está configurado." }, { status: 503 });
 
@@ -116,15 +116,15 @@ export async function POST(request: NextRequest) {
   if (!correos.length) return NextResponse.json({ error: "No hay miembros activos." }, { status: 409 });
 
   const { html, text } = renderBrandedEmail({
-    preheader: `Nueva charla de la Comunidad Sakros: ${titulo}`,
+    preheader: `Nuevo video de la Comunidad Sakros: ${titulo}`,
     badge: { text: "Comunidad Sakros", tone: "info" },
-    title: `Nueva charla: ${titulo}`,
+    title: `Nuevo video: ${titulo}`,
     greeting: "Hola:",
     paragraphs: [
-      "Ya está disponible la charla de este mes de la Comunidad Sakros.",
-      "Entra a tu cuenta para verla cuando quieras.",
+      "Ya está disponible el video de este mes de la Comunidad Sakros.",
+      "Entra a tu cuenta para verlo cuando quieras.",
     ],
-    cta: { label: "Ver la charla", href: "https://www.sakros.cl/comunidad#cuenta" },
+    cta: { label: "Ver el video", href: "https://www.sakros.cl/comunidad#cuenta" },
     closing: ["Un abrazo,", "Joaquín Adi", "Sakros"],
   });
   const resend = new Resend(key);
@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
     const lote = correos.slice(i, i + 100).map((to) => ({
       from: emailFrom("Comunidad Sakros"),
       to,
-      subject: `Nueva charla de la Comunidad Sakros: ${titulo}`,
+      subject: `Nuevo video de la Comunidad Sakros: ${titulo}`,
       html,
       text,
     }));
