@@ -73,7 +73,7 @@ export function correoComunidad(first: string | null | undefined, email: string)
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#15202B">${ASUNTO}</h1>
 <img src="${siteConfig.url}/comunidad/flexor-brazos-arriba.jpg" alt="Joaquín haciendo una movilidad de flexor de cadera en Sakros" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px;margin:0 0 18px">
 ${P}${esc(hola)}</p>
-${P}Gracias por confiar en Sakros. Lo que trabajamos en consulta avanza de verdad cuando continúa en casa, entre una sesión y otra.</p>
+${P}Gracias por ser parte de la familia Sakros. Lo que aprendimos juntos en consulta, desde los cambios de hábito hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.</p>
 ${P}Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.</p>
 ${H}Hoy te acompaña en dos frentes</p>${UL}<li>${B}Si duermes mal:</strong> el Método REST, mi programa para mejorar el sueño, con su plataforma y sus checklists. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.</li><li>${B}Si quieres moverte mejor y seguir entrenando:</strong> Sakros Go Entrenamiento, con tus rutinas guiadas, a $12.500 al mes para miembros.</li></ul>
 ${H}Además</p>${UL}<li>Precio de miembro en osteopatía, kinesiología, posturología clínica y estudio biomecánico, para cuando necesites volver al centro.</li><li>Videos con Joaquín o con Anikken sobre distintos temas, de al menos 30 minutos: uno nuevo al mes.</li><li>3 consultas al mes por WhatsApp para resolver dudas sobre tus ejercicios o molestias.</li></ul>
@@ -93,7 +93,7 @@ ${P}Un abrazo,</p><p style="margin:0;font-size:15px;line-height:1.6;color:#5A667
 
 ${hola}
 
-Gracias por confiar en Sakros. Lo que trabajamos en consulta avanza de verdad cuando continúa en casa, entre una sesión y otra.
+Gracias por ser parte de la familia Sakros. Lo que aprendimos juntos en consulta, desde los cambios de hábito hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.
 
 Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.
 
