@@ -4318,12 +4318,12 @@ async function cardCharlas(){
   const ta=h('textarea',{id:'v-charlas',rows:6,placeholder:'2027-01-15 | Sueño y dolor | https://…'});
   ta.value=lista.map(c=>[c.fecha||'',c.titulo||'',c.url||''].join(' | ')).join('\n');
   const st=h('p',{class:'note',role:'status'});
-  return h('section',{class:'card'},h('h2',{text:'Charlas de la Comunidad Sakros'}),
-    h('p',{class:'note',text:'Una charla por línea: fecha | título | link del video. Deja el link vacío hasta tenerla grabada. Solo los miembros las ven, en sakros.cl/comunidad.'}),
-    h('label',{class:'f',for:'v-charlas'},'Charlas',ta),
+  return h('section',{class:'card'},h('h2',{text:'Videos de la Comunidad Sakros'}),
+    h('p',{class:'note',text:'Un video por línea: fecha | título | link del video (de al menos 30 minutos). Deja el link vacío hasta tenerlo grabado. Solo los miembros los ven, en sakros.cl/comunidad.'}),
+    h('label',{class:'f',for:'v-charlas'},'Videos',ta),
     h('div',{class:'row'},h('button',{class:'btn primary',onclick:async()=>{
       const l=ta.value.split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(x=>x[1]).map(([fecha,titulo,url])=>({fecha:fecha||'',titulo,url:/^https:\/\//.test(url||'')?url:''}));
-      try{await db.collection('config').doc('charlas').set({lista:l,t:Date.now()});st.textContent='Guardado ('+l.length+(l.length===1?' charla).':' charlas).')}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar charlas')),st);
+      try{await db.collection('config').doc('charlas').set({lista:l,t:Date.now()});st.textContent='Guardado ('+l.length+(l.length===1?' video).':' videos).')}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar videos')),st);
 }
 async function cardAcceso(id){
   const card=h('section',{class:'card'},h('h2',{text:'Acceso a Sakros Go'}),h('p',{class:'note',text:'Cargando…'}));
