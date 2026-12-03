@@ -16,7 +16,7 @@ const SEGMENTO = "60103fb3-f3f2-438b-bb4f-4610b6829ce6";
 const POR_DIA = 500;
 const FROM = "Joaquín Adi · Sakros <comunidad@sakros.cl>";
 const REPLY_TO = "sakrosvina@gmail.com";
-export const ASUNTO = "Para seguir tu tratamiento en casa: la Comunidad Sakros";
+export const ASUNTO = "Para facilitar tu progreso en casa: la Comunidad Sakros";
 
 function secreto(): string {
   const s = process.env.CRON_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -64,7 +64,7 @@ export function correoComunidad(first: string | null | undefined, email: string)
   const url = `${siteConfig.url}/comunidad`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${ASUNTO}</title></head>
 <body style="margin:0;padding:0;background:#F1F3F5;font-family:Helvetica,Arial,sans-serif">
-<span style="display:none;max-height:0;overflow:hidden;opacity:0">Una membresía para darle continuidad a tu tratamiento en casa: dormir mejor y seguir moviéndote.</span>
+<span style="display:none;max-height:0;overflow:hidden;opacity:0">Una membresía para facilitar tu progreso en casa: dormir mejor y seguir moviéndote.</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F3F5;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #D5DBE2">
 <tr><td style="padding:24px 28px 18px;text-align:center;border-bottom:4px solid #C9402A"><a href="${url}" style="text-decoration:none;color:#15202B"><img src="${siteConfig.url}/images/logo-sakros-email.png" width="80" height="34" alt="Sakros" style="display:inline-block;vertical-align:middle;border:0;height:34px;width:auto"><span style="display:inline-block;vertical-align:middle;margin-left:12px;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#C9402A">Comunidad</span></a></td></tr>
