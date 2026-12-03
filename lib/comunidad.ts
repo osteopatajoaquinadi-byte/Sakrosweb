@@ -4,7 +4,8 @@
 // - Precio de miembro en Osteopatía (hasta 2 al mes), Kinesiología (hasta 10 al mes),
 //   Posturología clínica (hasta 2 al mes) y Estudio biomecánico/plantillas.
 // - Sakros Go Entrenamiento a precio de miembro.
-// - Charlas mensuales (config/charlas, las edita el coach en Sakros Go).
+// - Charlas mensuales (config/charlas, se editan en el panel del equipo).
+// - Consultas por WhatsApp con tope mensual (CONSULTAS_MES).
 // Al reservar en sakros.cl el precio de miembro exige la sesión abierta en ese
 // navegador (no basta escribir el correo de un miembro) y que el correo de la
 // reserva sea el de la cuenta.
@@ -234,4 +235,29 @@ export async function vencerComunidad(db: Db) {
     }
   }
   return n;
+}
+
+// Consultas por WhatsApp incluidas en la membresía, por mes calendario (hora de Chile).
+export const CONSULTAS_MES = 2;
+
+function inicioMesChile(): string {
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+  // Medianoche del día 1 en Chile (UTC-3 o UTC-4): se usa -04:00 para no cortar antes.
+  return new Date(`${hoy.slice(0, 7)}-01T00:00:00-04:00`).toISOString();
+}
+
+export async function consultasDelMes(db: Db, userId: string): Promise<number | null> {
+  const { count, error } = await db
+    .from("comunidad_consultas")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("created_at", inicioMesChile());
+  return error || count === null ? null : count;
+}
+
+export async function consultasPorMiembroDelMes(db: Db): Promise<Record<string, number>> {
+  const { data } = await db.from("comunidad_consultas").select("user_id").gte("created_at", inicioMesChile());
+  const r: Record<string, number> = {};
+  for (const x of data ?? []) r[x.user_id as string] = (r[x.user_id as string] ?? 0) + 1;
+  return r;
 }

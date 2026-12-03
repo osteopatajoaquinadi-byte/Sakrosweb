@@ -9,6 +9,7 @@ type Miembro = {
   activo: boolean;
   cobros: number;
   rest: string;
+  consultas: number;
   desde: string;
 };
 type Reserva = {
@@ -27,6 +28,7 @@ type Datos = {
   resumen: { activos: number; renuevan: number; ingresoMensual: number; restPermanente: number; reservasMes: number };
   reservas: Reserva[];
   charlas: Charla[];
+  consultasMes: number;
 };
 
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none";
@@ -163,6 +165,7 @@ export default function ComunidadTab() {
                   <th className="py-2 pr-3">Hasta</th>
                   <th className="py-2 pr-3">Meses pagados</th>
                   <th className="py-2 pr-3">Método REST</th>
+                  <th className="py-2 pr-3">WhatsApp (mes)</th>
                   <th className="py-2">Desde</th>
                 </tr>
               </thead>
@@ -178,6 +181,9 @@ export default function ComunidadTab() {
                       <td className="py-2 pr-3">{dia(m.hasta)}</td>
                       <td className="py-2 pr-3">{m.cobros}</td>
                       <td className="py-2 pr-3">{REST[m.rest] ?? m.rest}</td>
+                      <td className="py-2 pr-3">
+                        {m.consultas} de {d.consultasMes}
+                      </td>
                       <td className="py-2">{dia(m.desde)}</td>
                     </tr>
                   );
@@ -188,7 +194,7 @@ export default function ComunidadTab() {
         )}
         <p className="mt-3 text-xs text-slate-500">
           En recepción: el miembro muestra su cuenta en sakros.cl/comunidad. Si reserva por WhatsApp, revisa aquí que esté
-          activo antes de cobrar el precio de miembro (al mes: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología).
+          activo antes de cobrar el precio de miembro (al mes: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología). Las consultas por WhatsApp de la Comunidad llegan con el texto «Consulta N de 2 de este mes»; la columna WhatsApp muestra cuántas usó.
         </p>
       </section>
 

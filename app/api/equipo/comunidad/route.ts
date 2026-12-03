@@ -4,7 +4,7 @@ import { getServiceClient } from "@/lib/supabase";
 import { readSession } from "@/lib/equipo-auth";
 import { emailFrom } from "@/lib/email";
 import { renderBrandedEmail } from "@/lib/email-template";
-import { PRECIO_COMUNIDAD, type Miembro } from "@/lib/comunidad";
+import { CONSULTAS_MES, PRECIO_COMUNIDAD, consultasPorMiembroDelMes, type Miembro } from "@/lib/comunidad";
 
 // Comunidad Sakros en el panel del equipo (solo administradores): miembros, reservas
 // con precio de miembro, charlas y aviso por correo de una charla nueva.
@@ -55,6 +55,7 @@ export async function GET(request: NextRequest) {
   ]);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
+  const consultas = await consultasPorMiembroDelMes(db);
   const miembros = ((m ?? []) as Miembro[]).map((x) => ({
     email: x.email,
     estado: x.mp_estado,
@@ -62,6 +63,7 @@ export async function GET(request: NextRequest) {
     activo: !!x.hasta && new Date(x.hasta) > ahora,
     cobros: x.cobros,
     rest: x.rest_estado,
+    consultas: consultas[x.user_id] ?? 0,
     desde: (x as unknown as { created_at: string }).created_at,
   }));
   const activos = miembros.filter((x) => x.activo);
@@ -80,6 +82,7 @@ export async function GET(request: NextRequest) {
       servicio: (r.services as unknown as { name?: string } | null)?.name ?? "",
     })),
     charlas: Array.isArray(lista) ? lista : [],
+    consultasMes: CONSULTAS_MES,
   });
 }
 

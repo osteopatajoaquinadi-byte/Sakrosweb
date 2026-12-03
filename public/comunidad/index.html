@@ -328,7 +328,8 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         <div class="card rv"><span class="chip">$12.500 al mes</span><h3>Sakros Go Entrenamiento</h3><p>Tu evaluación de movimiento revisada por mí y tu plan con mi video en cada ejercicio. Normal <s>$25.000</s> al mes.</p></div>
         <div class="card rv"><span class="chip">$25.000</span><h3>Posturología clínica</h3><p>Normal <s>$30.000</s>. Hasta 2 sesiones al mes con precio Comunidad.</p></div>
         <div class="card rv"><span class="chip">$35.000</span><h3>Estudio biomecánico y plantillas</h3><p>Normal <s>$40.000</s>.</p></div>
-        <div class="card rv"><span class="chip">Cada mes</span><h3>Una charla conmigo</h3><p>En vivo y grabada, para verla cuando quieras desde tu cuenta. Además, prioridad en la agenda del centro.</p></div>
+        <div class="card rv"><span class="chip">Cada mes</span><h3>Una charla conmigo</h3><p>En vivo y grabada, para verla cuando quieras desde tu cuenta.</p></div>
+        <div class="card rv"><span class="chip">2 al mes</span><h3>Consultas por WhatsApp</h3><p>¿Una molestia, una duda con un ejercicio? Escríbenos desde tu cuenta y te orientamos.</p></div>
       </div>
     </div>
   </section>
@@ -395,6 +396,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         <details><summary>¿Cómo se aplica el precio de miembro?</summary><p>Reserva en sakros.cl desde el teléfono o computador donde entraste a tu cuenta, con el mismo correo, y el precio se aplica solo. Si reservas por WhatsApp o en recepción, muestra tu cuenta de la Comunidad.</p></details>
         <details><summary>¿Cómo obtengo Sakros Go a $12.500?</summary><p>Entra a sakros.cl/go con el mismo correo de tu membresía y suscríbete a Entrenamiento: verás el precio de miembro. Si dejas la Comunidad, Sakros Go vuelve a su precio normal desde el cobro siguiente.</p></details>
         <details><summary>¿Cuántas sesiones al mes tienen precio Comunidad?</summary><p>Hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología clínica al mes. Desde ahí se paga el precio normal. El estudio biomecánico y las plantillas no tienen tope.</p></details>
+        <details><summary>¿Cómo funcionan las consultas por WhatsApp?</summary><p>Tienes 2 al mes. Desde tu cuenta tocas «Hacer una consulta» y se abre WhatsApp con el mensaje listo; te respondemos en horario de atención. Sirven para orientarte, no reemplazan una evaluación ni una sesión. Se renuevan el día 1 de cada mes.</p></details>
         <details><summary>¿Se suma a los programas o packs?</summary><p>No. El precio de miembro es para sesiones sueltas y no se acumula con otros descuentos, packs ni programas.</p></details>
         <details><summary>¿Necesito haberme atendido en Sakros?</summary><p>No es obligatorio, pero la Comunidad está pensada para quienes ya se atendieron o se atienden en el centro y quieren seguir su proceso.</p></details>
       </div>
@@ -488,7 +490,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
       try{var j=await api('/api/comunidad/suscripcion',{method:'POST',body:JSON.stringify({terminos:TERM})});location.href=j.url}catch(x){stt.textContent=x.message;b.disabled=false}}},'Pagar con Mercado Pago · '+clp(e.precio)+' al mes');
     pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{},'Último paso: ',h('span',{class:'hl',text:'tu membresía'})),
       h('p',{class:'lead',text:'Entraste como '+e.email+'. Pagas '+clp(e.precio)+' al mes con Mercado Pago y cancelas cuando quieras desde aquí.'}),
-      h('ul',{class:'checks'},['Método REST completo desde tu primer pago; tuyo para siempre después de '+e.mesesRest+' meses.','Osteopatía a $35.000, Kinesiología a $20.000 y Posturología a $25.000; estudio biomecánico y plantillas a $35.000.','Sakros Go Entrenamiento a '+clp(e.precioGo)+' al mes.','Una charla al mes y prioridad en la agenda.'].map(function(t){return h('li',{text:t})})),
+      h('ul',{class:'checks'},['Método REST completo desde tu primer pago; tuyo para siempre después de '+e.mesesRest+' meses.','Osteopatía a $35.000, Kinesiología a $20.000 y Posturología a $25.000; estudio biomecánico y plantillas a $35.000.','Sakros Go Entrenamiento a '+clp(e.precioGo)+' al mes.','Una charla al mes y '+e.consultasMes+' consultas por WhatsApp al mes.'].map(function(t){return h('li',{text:t})})),
       h('label',{class:'tc',for:'c-term'},ck,h('span',{},'Acepto los ',h('a',{href:'/comunidad/terminos.html',target:'_blank',rel:'noopener'},'términos de la Comunidad Sakros'),'.')),
       h('div',{class:'ctas'},b),stt,
       h('p',{class:'fine'},'¿No eres tú? ',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')));
@@ -509,8 +511,22 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         h('div',{class:'card'},h('h3',{text:'Método REST'}),rest,h('p',{},h('a',{href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST'),' · ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'))),
         h('div',{class:'card'},h('h3',{text:'Tus precios en Sakros'}),h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Comunidad'}))),h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000']].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},h('s',{text:r[1]})),h('td',{},h('b',{text:r[2]})))}))),h('p',{class:'fine',text:'Al mes, con precio Comunidad: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología.'}),h('p',{},h('a',{href:'/reserva'},'Reservar una hora'),' desde este navegador, con el mismo correo.')),
         h('div',{class:'card'},h('h3',{text:'Sakros Go'}),h('p',{class:'pgo'},h('s',{text:'$25.000'}),' ',h('b',{text:clp(e.precioGo)}),' precio Comunidad'),h('p',{text:'Entra a Sakros Go con este mismo correo y suscríbete a Entrenamiento: verás tu precio de miembro.'}),h('p',{},h('a',{href:'/go'},'Abrir Sakros Go'))),
+        cardWa(e),
         h('div',{class:'card'},h('h3',{text:'Charlas'}),ch.length?h('ul',{class:'checks'},ch.map(function(c){return h('li',{},h('b',{text:c.titulo}),c.fecha?' · '+new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long'}):'',c.url?h('span',{},' · ',h('a',{href:c.url,target:'_blank',rel:'noopener'},'Ver')):' · Próximamente')})):h('p',{text:'Cada mes hay una charla nueva, en vivo y grabada. Te avisamos por correo cuando esté la primera.'}))),
       h('p',{class:'fine'},'En recepción, muestra esta pantalla para tu precio de miembro. ',bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+  }
+
+  function cardWa(e){
+    var quedan=Math.max(0,e.consultasMes-e.consultasUsadas);
+    var st=h('p',{class:'fine',role:'status'});
+    var b=h('button',{class:'btn pri',type:'button',onclick:async function(){
+      b.disabled=true;st.textContent='Abriendo WhatsApp…';
+      try{var j=await api('/api/comunidad/consulta',{method:'POST'});location.href=j.url}catch(x){st.textContent=x.message;b.disabled=false}}},'Hacer una consulta');
+    if(!quedan)b.disabled=true;
+    return h('div',{class:'card'},h('h3',{text:'Consultas por WhatsApp'}),
+      h('p',{text:quedan?'Te '+(quedan===1?'queda 1 consulta':'quedan '+quedan+' consultas')+' este mes.':'Usaste tus '+e.consultasMes+' consultas de este mes. Se renuevan el día 1.'}),
+      h('p',{class:'fine',text:'Para orientarte con una molestia o un ejercicio. No reemplaza una evaluación ni una sesión.'}),
+      h('div',{class:'ctas'},b),st);
   }
 
   function esperando(e,n){

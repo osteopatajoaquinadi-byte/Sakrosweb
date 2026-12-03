@@ -3,6 +3,8 @@ import { getServiceClient } from "@/lib/supabase";
 import { errorServidor } from "@/lib/go-errores";
 import { leerSuscripcion } from "@/lib/go-suscripcion";
 import {
+  CONSULTAS_MES,
+  consultasDelMes,
   MESES_REST,
   PRECIO_COMUNIDAD,
   PRECIO_GO_MIEMBRO,
@@ -48,5 +50,7 @@ export async function GET(request: NextRequest) {
     precioGo: PRECIO_GO_MIEMBRO,
     terminosV: TERMINOS_COMUNIDAD_V,
     charlas,
+    consultasMes: CONSULTAS_MES,
+    consultasUsadas: esActivo ? ((await consultasDelMes(db, u.userId)) ?? 0) : 0,
   });
 }
