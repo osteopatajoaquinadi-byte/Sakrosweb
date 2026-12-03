@@ -308,8 +308,14 @@ function reportarError(tipo,mensaje,detalle){
 window.addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportarError('error',e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.code==='cancelled'||r.name==='AbortError'))return;reportarError('promesa',(r&&r.message)||(r&&r.code)||String(r),r&&r.stack)});
 const VIDEOS_B64={};
-const VIDEOS={'monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
+const VIDEOS={'prep-core-2':'x','remo-banda-pie':'x','monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
 function videoURL(k){return '/go/media/'+k+'.mp4'}
+/* Dosis en palabras: «3×8/lado · 3 s» → «3 series de 8 repeticiones por lado · aguanta 3 s en cada repetición». Solo para mostrar. */
+function presTxt(t){t=String(t||'');
+  t=t.replace(/(\d+)×(\d+) de (\d+) s\/lado/g,'$1 series de $2 por lado, aguantando $3 s');
+  t=t.replace(/(\d+)×\(/g,'$1 veces (');
+  t=t.replace(/(\d+)×(\d+(?:[–-]\d+)?)(?: (s|m|min|pasos)\b)?(?:\/(lado|pierna))?/g,(m,a,b,u,l)=>a+(a==='1'?' serie de ':' series de ')+b+' '+(u||'repeticiones')+(l?' por '+l:''));
+  return t.replace(/ · (\d+) s(?= ·|$)/g,' · aguanta $1 s en cada repetición')}
 /* Resumen visible del ejercicio (sin abrir «Cómo se hace»): en los ejercicios compuestos, la lista de lo que
    se hace; en los simples, la clave de ejecución. */
 const RES={
@@ -648,7 +654,7 @@ const PROGC={rend:'Rendimiento',core:'Core'};
 const COND={hernia:'Hernia lumbar',iue:'Incontinencia de esfuerzo',ambas:'Hernia lumbar e incontinencia',otra:'Otra / prevención'};
 const BR='Activación del abdomen: inhala, piso pélvico, abdomen firme al % marcado y exhala en el esfuerzo. Nunca en apnea.';
 const EXC={
- kprep:{n:'Preparación: respiración, abdomen profundo y movilidad',video:'prep-core',img:[['gato-0','Gato-camello: espalda redonda'],['gato-1','Gato-camello: espalda hacia abajo'],['puente-1','Puente glúteo con abdomen firme al 30 %']],pasos:[
+ kprep:{n:'Preparación: respiración, abdomen profundo y movilidad',video:'prep-core-2',img:[['gato-0','Gato-camello: espalda redonda'],['gato-1','Gato-camello: espalda hacia abajo'],['puente-1','Puente glúteo con abdomen firme al 30 %']],pasos:[
   'Respiración 90/90 con piso pélvico, 5 respiraciones: boca arriba con los pies en la pared y caderas y rodillas a 90°. Inhala por la nariz expandiendo las costillas hacia los lados; al exhalar, cierra y eleva el piso pélvico.',
   'Abdomen profundo de recordatorio 5×5 s: lleva suave el ombligo hacia dentro sin mover la pelvis y respira normal.',
   'Gato-camello ×6: en cuadrupedia, redondea y extiende la espalda despacio, sin forzar los extremos.',
@@ -659,7 +665,7 @@ const EXC={
   'Boca arriba, una rodilla flexionada y la otra pierna estirada. Manos bajo la zona lumbar para mantener su curva.',
   'Inhala, activa el suelo pélvico y el abdomen al 30 %. Eleva solo la cabeza y los hombros unos centímetros, como si la cabeza estuviera apoyada en una balanza. Aguanta el tiempo marcado respirando corto.',
   'La zona lumbar no se aplana contra las manos y el mentón no se pega al pecho.',
-  'Baja y cambia la pierna flexionada a mitad de las series.'],
+  'Baja y descansa unos segundos entre repeticiones. Cambia la pierna flexionada en cada serie.'],
   clave:'No es un abdominal clásico: no hay flexión de la columna lumbar.'},
  kdeadbug:{n:'Dead bug',video:'deadbug',img:[['deadbug-0','Brazos al techo, caderas y rodillas a 90°'],['deadbug-1','Extiende brazo y pierna contrarios']],pasos:[
   'Boca arriba, brazos al techo y caderas y rodillas a 90°.',
@@ -681,7 +687,7 @@ const EXC={
   'Abdomen firme al 30 %. Abre la rodilla de arriba sin separar los pies y sin que la pelvis rote hacia atrás.',
   'Baja controlado.'],
   clave:'La pelvis queda quieta: si gira, baja la resistencia de la banda.'},
- kremoband:{n:'Remo con banda de pie',video:'remo-banda',img:[['remo-0','Remo: brazos extendidos'],['remo-1','Codos atrás, escápulas juntas']],pasos:[
+ kremoband:{n:'Remo con banda de pie',video:'remo-banda-pie',img:[['remo-0','Remo: brazos extendidos'],['remo-1','Codos atrás, escápulas juntas']],pasos:[
   'Banda anclada a la altura del pecho. De pie, rodillas suaves y abdomen firme al 30 %.',
   'Tira llevando los codos atrás y las escápulas atrás y abajo. Exhala al tirar.',
   'El tronco se mantiene neutro: no te echas hacia atrás.'],
@@ -1415,7 +1421,7 @@ Object.assign(EX,{
  frs1:{n:'Plancha alta con rodilla al codo',video:'plancha-rodilla-codo',img:[['plancha-1','Plancha alta']],pasos:['En plancha alta, manos bajo los hombros.','Lleva una rodilla hacia el codo del mismo lado, lento, sin que la cadera rote ni suba. Alterna.'],clave:'La pelvis queda paralela al suelo.'},
  frs2:{n:'Elevación de cadera de lado',video:'lateral-rodillas',img:[['sidebridge-0','Apoyo en antebrazo y rodillas'],['sidebridge-1','Cadera arriba']],pasos:['De lado, apoyado en el antebrazo y con las rodillas dobladas.','Sube la cadera hasta alinear el cuerpo y aguanta 2 s. Baja lento.'],clave:'El hombro queda sobre el codo.'},
  frs3:{n:'Bird dog con codo a rodilla',video:'birddog-codo',img:[],pasos:['En cuatro apoyos, activación suave del abdomen.','Extiende brazo y pierna contrarios hasta la horizontal, aguanta 2 s y junta el codo con la rodilla bajo el cuerpo.'],clave:'Prueba con un vaso en la zona lumbar: no se debe caer.'},
- frs4:{n:'Gateo con rodillas suspendidas',video:'gateo-suspendido',img:[],pasos:['En cuatro apoyos, despega las rodillas 2–3 cm del suelo.','Avanza mano y pie contrarios a la vez, adelante y atrás, sin que la cadera se mueva.'],clave:'Pasos cortos y lentos.'},
+ frs4:{n:'Gateo con rodillas suspendidas',video:'gateo-suspendido',img:[],pasos:['En cuatro apoyos, despega las rodillas 2–3 cm del suelo.','Avanza mano y pie contrarios a la vez, adelante y atrás, sin que la cadera se mueva.','Una serie son 6–10 pasos hacia adelante y otros 6–10 hacia atrás.'],clave:'Pasos cortos y lentos.'},
  frodPI:{n:'Rodillo: piernas',video:'tejido-a',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo'],['sakrodillo-3','Rodillo']],pasos:['Rodillo en cuádriceps, aductores, pantorrillas y glúteo: 45–90 s por zona, lento.','En un punto sensible, quédate encima 2–3 respiraciones. Molestia tolerable, nunca dolor fuerte.'],clave:'Prepara el tejido de lo que vas a entrenar hoy.'},
  frodPS:{n:'Rodillo: espalda alta y hombros',video:'tejido-b',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo']],pasos:['Rodillo bajo la espalda alta: extiéndete sobre él en 3–4 alturas, con las manos detrás de la cabeza.','De lado, rodillo bajo la axila para el dorsal. Pelota contra la pared para el pectoral: 45–90 s por zona.'],clave:'Respira lento y suelta el peso sobre el rodillo.'},
  frodPC:{n:'Rodillo: cuerpo completo',video:'rodillo-completo',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo'],['sakrodillo-3','Rodillo']],pasos:['Rodillo en espalda alta, glúteo, cuádriceps y pantorrillas: 45–90 s por zona.','Quédate un poco más donde sientas más tensión.'],clave:'Rápido y amplio: es preparación, no un masaje largo.'},
@@ -1486,7 +1492,7 @@ function corrDe(zona,n){
   const resto=fmsAlguno()?FMSH.filter(id=>ZTEST[zona].includes(id)&&!fmsRes(id).dolor):ZDEF[zona];
   return [...new Set([...c,...resto])].slice(0,n).map(id=>'f'+id+nivCorr(id));
 }
-function corrPres(id){const t=corrTest(id),r=fmsRes(t);let p=CORRP[t];if(r.debil)p+=' · empieza por el lado '+LADOX[r.debil]+' y haz una serie extra de ese lado';return p}
+function corrPres(id){const t=corrTest(id),r=fmsRes(t);let p=id==='frs4'?'2×6–10 pasos adelante y atrás':CORRP[t];if(r.debil)p+=' · empieza por el lado '+LADOX[r.debil]+' y haz una serie extra de ese lado';return p}
 const prepFill=(s,v)=>Array(Math.max(8,s)).fill(v);
 function prepRows(z,s){
   if(!ZONA[z])z='PC';
@@ -2683,7 +2689,7 @@ function exCard(s,d,it,sub){
   if(sub){
     const body=h('div',{class:'sub'},
       h('div',{class:'head'},h('span',{class:'blk',text:it.b}),h('h4',{text:V.n})),
-      h('div',{class:'pres'},V.pres,rpe&&!/RPE/.test(V.pres)?h('span',{class:'rpe',text:'RPE máx. '+rpe}):null),
+      h('div',{class:'pres'},presTxt(V.pres),rpe&&!/RPE/.test(V.pres)?h('span',{class:'rpe',text:'RPE máx. '+rpe}):null),
       resumenBox(it.id,V),autoBox,
       aj?h('div',{class:'adj'},h('span',{},h('strong',{text:'Ajustado por el Coach. '}),aj.motivo||'',' Plan original: '+escalar(it.p[s-1],it.id)+'.'),h('button',{class:'btn',onclick:()=>remove('ajustes',k).then(render)},'Volver al plan')):null,
       dxBox(it.id),ctrlBox(s,d,it),
@@ -2699,7 +2705,7 @@ function exCard(s,d,it,sub){
       h('div',{class:'head'},h('span',{class:'blk',text:it.b}),h('h3',{text:V.n})),
       (()=>{if(esCore())return null;const mm=tmin(it,s),sk=supKey(it),par=sk?rows(d,s).find(x=>x.id!==it.id&&supKey(x)===sk):null,ss=!!par,seg=!!it.seg;
         return (mm||ss)?h('p',{class:'note'},mm&&!seg?'≈ '+mm+' min':'',ss?(mm&&!seg?' · ':'')+'Superserie con '+par.b+' ('+EX[par.id].n+'): alterna una serie de cada uno, pausa 90 s.':''):null})(),
-      h('div',{class:'pres'},V.pres,rpe&&!/RPE/.test(V.pres)?h('span',{class:'rpe',text:'RPE máx. '+rpe}):null),
+      h('div',{class:'pres'},presTxt(V.pres),rpe&&!/RPE/.test(V.pres)?h('span',{class:'rpe',text:'RPE máx. '+rpe}):null),
       resumenBox(it.id,V),
       tecBox(s,d,it,V),
       autoBox,
@@ -4053,7 +4059,7 @@ function renderPlay(m){
     else if(fr.length){const img=h('img',{src:IMGS[fr[0][0]],alt:fr[0][1]});const tag=h('span',{class:'tag',text:(fr.length>1?'1/'+fr.length+' · ':'')+fr[0][1]});
       media=h('button',{class:'media play'+(tall?' tall':''),'aria-label':'Siguiente foto',onclick:()=>{if(fr.length<2)return;fi=(fi+1)%fr.length;img.src=IMGS[fr[fi][0]];img.alt=fr[fi][1];tag.textContent=(fi+1)+'/'+fr.length+' · '+fr[fi][1]}},img,tag)}
     const card=h('article',{class:'playcard'},media,h('div',{class:'body'},
-      h('h2',{class:'playname',text:V.n}),h('div',{class:'pres big',text:V.pres}),resumenBox(it.id,V),
+      h('h2',{class:'playname',text:V.n}),h('div',{class:'pres big',text:presTxt(V.pres)}),resumenBox(it.id,V),
       A.changed?h('p',{class:'auto'},A.motivo):null,dxBox(it.id),
             h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:p}))),V.clave?h('p',{class:'clave',text:V.clave}):null)));
     if(esClave(it.id)){const kg=h('input',{id:'pk-'+it.id,inputmode:'decimal',placeholder:(V.pres.match(/(\d+(?:,\d+)?) kg/)||[])[1]||'kg'});kg.value=reg.kg||'';

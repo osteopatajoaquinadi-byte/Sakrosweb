@@ -438,9 +438,9 @@
   // Curl-up de McGill
   (function () {
     var b = o(sup, { lh: [0.08, 0.03, -0.14], rh: [-0.08, 0.03, -0.14], lep: [1, -0.3, 0.2], rep: [-1, -0.3, 0.2], lhw: [90, 0, 0], rhw: [90, 0, 0], lf: [0.15, F, 0.42], lfp: 0, lfy: 0, lkp: [0.1, 1, 0.3], cue: 'Boca arriba, una rodilla flexionada · manos bajo la zona lumbar' });
-    var up = o(b, { ch: [14, 0, 0], hd: [4, 0, 0], cue: 'Eleva solo cabeza y hombros unos centímetros · aguanta respirando corto' });
+    var up = o(b, { ch: [22, 0, 0], hd: [6, 0, 0], cue: 'Eleva solo cabeza y hombros unos centímetros · aguanta respirando corto' });
     var K = [[0, b], [0.8, o(b, { cue: 'Inhala, activa el suelo pélvico y el abdomen al 30 %' })], [1, up], [0.75, o(up, { rs: 0.4, cue: 'Respira corto: la zona lumbar no se aplana' })], [0.75, o(up, { rs: 0, cue: 'Respira corto: la zona lumbar no se aplana' })], [0.75, o(up, { rs: 0.4, cue: 'El mentón no se pega al pecho' })], [0.75, o(up, { rs: 0, cue: 'El mentón no se pega al pecho' })], [1, b], [0.5, b]];
-    EJ.kcurlup = { cam: 70, el: 20, ty: 0.25, rad: 5.1, k: K };
+    EJ.kcurlup = { cam: 90, el: 8, ty: 0.25, rad: 4.2, k: K };
   })();
   EJ.gcorea = M.une([EJ._deadbug, planchaAnt(true)]);
   EJ.gcoreb = M.une([birddog('', 3), lateral(true)], { cam: 40 });
