@@ -4181,6 +4181,9 @@ async function authHeaders(){const{data:{session}}=await SB.auth.getSession();re
 // Precio familia Sakros (pacientes del centro): llega con el link del correo (?c=CÓDIGO) o se escribe en Planes. Lo valida el servidor.
 const codFam=()=>{try{return localStorage.getItem('go-codigo')||''}catch(e){return ''}};
 const famV=()=>(ACC&&ACC.venta&&ACC.venta.familia)||null;
+// Código de alianza (p. ej. VOLEYAM): % de descuento en los primeros meses del pago mensual.
+const promoV=()=>(ACC&&ACC.venta&&ACC.venta.promo)||null;
+const conPromo=(pr,p)=>Math.round(pr*(100-p.descuento)/1000)*10;
 async function cargarAcceso(){if(!SB)return;try{const c=codFam();const r=await fetch('/api/go/acceso'+(c?'?codigo='+encodeURIComponent(c):''),{headers:await authHeaders()});if(r.ok)ACC=await r.json()}catch(e){}}
 const planAcc=()=>(ACC&&ACC.plan)||'entrenamiento';
 const PLANES={prep:{n:'Sakros Go Prep',d:'Unos 12 minutos de preparación antes de tu entrenamiento, según tu evaluación de movilidad y control.',k:'precioPrep',kA:'precioPrepAnual'},entrenamiento:{n:'Sakros Go Entrenamiento',d:'Tu programa completo (Fundamentos, Core, Activo o Rendimiento), el Coach, 3 análisis de técnica por semana, una consulta semanal con Joaquín en el grupo de WhatsApp y también Prep.',k:'precio',kA:'precioAnual'}};
@@ -4224,7 +4227,7 @@ function renderTerminos(m){
 }
 async function suscribirme(btn,st,plan,periodo){
   btn.disabled=true;st.textContent='Abriendo Mercado Pago…';
-  try{const r=await fetch('/api/go/suscripcion',{method:'POST',headers:await authHeaders(),body:JSON.stringify({plan,periodo:periodo||'mes',...(famV()?{codigo:codFam()}:{})})});const j=await r.json().catch(()=>({}));
+  try{const r=await fetch('/api/go/suscripcion',{method:'POST',headers:await authHeaders(),body:JSON.stringify({plan,periodo:periodo||'mes',...(famV()||promoV()?{codigo:codFam()}:{})})});const j=await r.json().catch(()=>({}));
     if(r.ok&&j.url){location.href=j.url;return}
     st.textContent=j.error||'No se pudo iniciar el pago.';}catch(e){st.textContent='Sin conexión. Inténtalo de nuevo.'}
   btn.disabled=false;
@@ -4236,11 +4239,12 @@ function cardPaywall(){
   const miembro=!!(ACC&&ACC.miembroComunidad);if(miembro&&ACC.venta.precio>=1000)v.precio=Math.min(v.precio||ACC.venta.precio,ACC.venta.precio);
   const famHasta=fam?new Date(Date.parse(fam.hasta)-1).toLocaleDateString('es-CL',{day:'numeric',month:'long',timeZone:'America/Santiago'}):'';
   const cin=h('input',{id:'v-codigo',autocomplete:'off',autocapitalize:'characters',placeholder:'Escribe tu código'}),cst=h('p',{class:'note',role:'status'});
-  const codigo=fam||yaPrepDe()?null:h('details',{class:'limdet'},h('summary',{},'¿Tienes un código?'),h('div',{class:'row'},cin,h('button',{class:'btn',onclick:async e=>{
+  const promo=promoV();
+  const codigo=fam||promo||yaPrepDe()?null:h('details',{class:'limdet'},h('summary',{},'¿Tienes un código?'),h('div',{class:'row'},cin,h('button',{class:'btn',onclick:async e=>{
     const c=cin.value.trim().toUpperCase();if(!c)return;e.target.disabled=true;
     try{localStorage.setItem('go-codigo',c)}catch(x){}
     await cargarAcceso();e.target.disabled=false;
-    if(famV()){render();return}
+    if(famV()||promoV()){render();return}
     try{localStorage.removeItem('go-codigo')}catch(x){}cst.textContent='El código no es válido o ya venció.'}},'Aplicar')),cst);const st=h('p',{class:'note',role:'status'});
   const yaPrep=yaPrepDe();
   const orden=esPrep()?['prep','entrenamiento']:['entrenamiento','prep'];
@@ -4249,12 +4253,15 @@ function cardPaywall(){
     const btnA=pa>=1000?h('button',{class:'btn',onclick:()=>suscribirme(btnA,st,k,'anual')},'Pagar 1 año · '+clp(pa)):null;
     const ahorro=pa>=1000&&pr>=1000&&pr*12>pa?Math.round((pr*12-pa)/pr):0;
     return h('div',{class:'plancard'},h('h3',{text:P.n}),h('p',{class:'note',text:P.d}),
+      pr>=1000&&promo?h('p',{class:'precio'},h('b',{text:clp(conPromo(pr,promo))}),promo.meses===1?' el primer mes':' al mes los primeros '+promo.meses+' meses'):null,
+      pr>=1000&&promo?h('p',{class:'note',text:'Después, '+clp(pr)+' al mes. El descuento es para el pago mensual.'}):
       pr>=1000?h('p',{class:'precio'},h('b',{text:clp(pr)}),' al mes'+(v.beta&&k==='entrenamiento'?' · precio beta':'')):null,
       pa>=1000?h('p',{class:'note',text:'O '+clp(pa)+' al año (equivale a '+clp(Math.round(pa/12))+' al mes'+(ahorro>=1?'; '+ahorro+(ahorro===1?' mes gratis':' meses gratis'):'')+').'}):null,
       v.activo&&pr>=1000?h('div',{class:'row'},btn,v.activo?btnA:null):null)};
   const quedan=Math.max(0,PRUEBA-hechasPrueba());
   return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
     h('h2',{text:yaPrep?(UI.tab==='paywall'?'¿Quieres tu programa completo? Pásate a Entrenamiento':'Tu programa de entrenamiento necesita el plan Entrenamiento'):(quedan?'Elige tu plan':'Sigue con tu plan')+(fam?' familia Sakros':OFERTA?' Black Friday navideño':'')}),
+    promo&&!yaPrep?h('p',{class:'note',text:'(Código '+promo.codigo+' · '+promo.nombre+': '+promo.descuento+' % de descuento '+(promo.meses===1?'en tu primer mes':'en tus primeros '+promo.meses+' meses')+(OFERTA?'. Se aplica sobre el precio Black Friday, que mantienes mientras sigas suscrito si te suscribes antes del 31 de diciembre.)':'.)')}):
     miembro&&!yaPrep?h('p',{class:'note',text:'(Precio de miembro de la Comunidad Sakros: Entrenamiento a '+clp(v.precio)+' al mes mientras sigas en la Comunidad.)'}):
     fam&&!yaPrep?h('p',{class:'note',text:'(Precio Black Friday para pacientes de Sakros, válido hasta el '+famHasta+'. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):
     OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):null,

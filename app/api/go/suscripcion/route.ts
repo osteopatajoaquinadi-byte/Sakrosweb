@@ -11,7 +11,9 @@ import {
   esPeriodo,
   esPlan,
   leerVenta,
+  precioConPromo,
   precioDe,
+  promoDe,
   sincronizarSuscripcion,
 } from "@/lib/go-suscripcion";
 import { PRECIO_GO_MIEMBRO, esMiembroActivo } from "@/lib/comunidad";
@@ -30,7 +32,8 @@ export async function POST(request: NextRequest) {
   const periodo = esPeriodo(body.periodo) ? body.periodo : "mes";
   const db = getServiceClient();
   const venta = await leerVenta(db);
-  if (body.codigo != null && body.codigo !== "" && !(esCodigoFamilia(body.codigo) && venta.familia)) {
+  const promo = promoDe(body.codigo);
+  if (body.codigo != null && body.codigo !== "" && !(esCodigoFamilia(body.codigo) && venta.familia) && !promo) {
     return NextResponse.json({ error: "El código no es válido o ya venció." }, { status: 400 });
   }
   let precio = precioDe(venta, plan, periodo, esCodigoFamilia(body.codigo));
@@ -38,6 +41,9 @@ export async function POST(request: NextRequest) {
   if (plan === "entrenamiento" && periodo === "mes" && precio >= 1000 && (await esMiembroActivo(db, m.userId))) {
     precio = Math.min(precio, PRECIO_GO_MIEMBRO);
   }
+  // Código de alianza: descuento en los primeros meses (solo el pago mensual).
+  const promoRef = promo && periodo === "mes" && precio >= 1000 ? { codigo: promo.codigo, meses: promo.meses, base: precio } : null;
+  if (promoRef && promo) precio = precioConPromo(precio, promo);
   if (!venta.activo || precio < 1000) {
     return NextResponse.json({ error: "La suscripción todavía no está disponible." }, { status: 409 });
   }
@@ -67,6 +73,7 @@ export async function POST(request: NextRequest) {
       periodo,
       precio,
       backUrl: `${request.nextUrl.origin}/go?sub=ok`,
+      promo: promoRef,
     });
     await db.from("go_accesos").upsert({
       atleta: m.atleta,
