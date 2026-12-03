@@ -76,7 +76,7 @@ ${P}${esc(hola)}</p>
 ${P}Gracias por confiar en Sakros. Lo que trabajamos en consulta avanza de verdad cuando continúa en casa, entre una sesión y otra.</p>
 ${P}Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.</p>
 ${H}Hoy te acompaña en dos frentes</p>${UL}<li>${B}Si duermes mal:</strong> el Método REST, mi programa para mejorar el sueño, con su plataforma y sus checklists. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.</li><li>${B}Si quieres moverte mejor y seguir entrenando:</strong> Sakros Go Entrenamiento, con tus rutinas guiadas, a $12.500 al mes para miembros.</li></ul>
-${H}Además</p>${UL}<li>Precio de miembro en osteopatía, kinesiología, posturología clínica y estudio biomecánico, para cuando necesites volver al centro.</li><li>Una charla al mes con Joaquín o con Anikken.</li><li>3 consultas al mes por WhatsApp para resolver dudas sobre tus ejercicios o molestias.</li></ul>
+${H}Además</p>${UL}<li>Precio de miembro en osteopatía, kinesiología, posturología clínica y estudio biomecánico, para cuando necesites volver al centro.</li><li>Videos con Joaquín o con Anikken sobre distintos temas, de al menos 30 minutos: uno nuevo al mes.</li><li>3 consultas al mes por WhatsApp para resolver dudas sobre tus ejercicios o molestias.</li></ul>
 ${P}La membresía cuesta $14.990 al mes y puedes cancelarla cuando quieras desde tu cuenta.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="border-radius:999px;background:#C9402A"><a href="${url}" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">Conocer la Comunidad Sakros</a></td></tr></table>
 ${P}Próximamente sumaremos más novedades para acompañarte en casa.</p>
@@ -103,7 +103,7 @@ Hoy te acompaña en dos frentes
 
 Además
   - Precio de miembro en osteopatía, kinesiología, posturología clínica y estudio biomecánico, para cuando necesites volver al centro.
-  - Una charla al mes con Joaquín o con Anikken.
+  - Videos con Joaquín o con Anikken sobre distintos temas, de al menos 30 minutos: uno nuevo al mes.
   - 3 consultas al mes por WhatsApp para resolver dudas sobre tus ejercicios o molestias.
 
 La membresía cuesta $14.990 al mes y puedes cancelarla cuando quieras desde tu cuenta.

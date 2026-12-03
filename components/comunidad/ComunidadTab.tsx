@@ -90,7 +90,7 @@ export default function ComunidadTab() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "No se pudo guardar.");
       setCharlas(j.charlas);
-      setMsg(`Charlas guardadas (${j.charlas.length}). Los miembros ya las ven en su cuenta.`);
+      setMsg(`Videos guardados (${j.charlas.length}). Los miembros ya los ven en su cuenta.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "No se pudo guardar.");
     }
@@ -98,7 +98,7 @@ export default function ComunidadTab() {
   }
 
   async function avisar(c: Charla) {
-    if (!confirm(`¿Enviar un correo a los ${d?.resumen.activos ?? 0} miembros activos avisando la charla «${c.titulo}»?`)) return;
+    if (!confirm(`¿Enviar un correo a los ${d?.resumen.activos ?? 0} miembros activos avisando el video «${c.titulo}»?`)) return;
     setMsg("Enviando…");
     try {
       const r = await fetch("/api/equipo/comunidad", {
@@ -236,7 +236,7 @@ export default function ComunidadTab() {
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-lg font-bold text-slate-900">Charlas</h2>
+        <h2 className="text-lg font-bold text-slate-900">Videos</h2>
         <p className="mb-4 mt-1 text-sm text-slate-600">
           Una por mes. Pega el link del video cuando esté grabada (YouTube no listado, Vimeo o Drive). Los miembros activos
           las ven en su cuenta; sin link aparece como «Próximamente».
@@ -268,14 +268,14 @@ export default function ComunidadTab() {
             onClick={() => setCharlas((l) => [...l, { fecha: "", titulo: "", url: "" }])}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
-            Agregar charla
+            Agregar video
           </button>
           <button
             onClick={guardarCharlas}
             disabled={guardando}
             className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
           >
-            {guardando ? "Guardando…" : "Guardar charlas"}
+            {guardando ? "Guardando…" : "Guardar videos"}
           </button>
         </div>
         <p className="mt-3 text-xs text-slate-500">Guarda primero y después usa «Avisar a miembros» para mandar el correo.</p>
