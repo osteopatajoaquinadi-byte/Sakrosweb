@@ -6,9 +6,10 @@ import PacientesTab from "./PacientesTab";
 import ExerciseBank from "./fichas/ExerciseBank";
 import ProtocolosTab from "./protocolos/ProtocolosTab";
 import CampanasTab from "./campanas/CampanasTab";
+import ComunidadTab from "./comunidad/ComunidadTab";
 import type { Permission, StaffUser } from "@/lib/equipo-auth";
 
-type Tab = "calendario" | "pacientes" | "ejercicios" | "protocolos" | "campanas";
+type Tab = "calendario" | "pacientes" | "ejercicios" | "protocolos" | "campanas" | "comunidad";
 
 const ROLE_LABELS: Record<string, string> = {
   admin: "Administrador",
@@ -155,6 +156,7 @@ export default function PanelEquipo() {
     ...(permissions.includes("clinico") ? [{ key: "ejercicios" as Tab, label: "Ejercicios" }] : []),
     ...(permissions.includes("clinico") ? [{ key: "protocolos" as Tab, label: "Protocolos" }] : []),
     ...(user?.role === "admin" ? [{ key: "campanas" as Tab, label: "Campañas" }] : []),
+    ...(user?.role === "admin" ? [{ key: "comunidad" as Tab, label: "Comunidad" }] : []),
   ];
 
   return (
@@ -235,6 +237,7 @@ export default function PanelEquipo() {
       {activeTab === "ejercicios" && permissions.includes("clinico") && (
         <ExerciseBank onBack={() => setActiveTab("pacientes")} />
       )}
+      {activeTab === "comunidad" && user?.role === "admin" && <ComunidadTab />}
       {activeTab === "campanas" && user?.role === "admin" && (
         <CampanasTab nombreUsuario={user.display_name} />
       )}

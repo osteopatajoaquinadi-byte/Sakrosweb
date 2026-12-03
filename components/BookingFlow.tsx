@@ -2,6 +2,7 @@
 
 import { bookingSlug, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
@@ -144,11 +145,8 @@ export default function BookingFlow() {
     setError("");
 
     try {
-      // Sesión de Sakros Go en este navegador: con ella se aplica el precio de miembro.
-      let goToken = "";
-      try {
-        goToken = JSON.parse(localStorage.getItem("sakros-go-auth") || "{}").access_token || "";
-      } catch {}
+      // Sesión de Sakros (Comunidad o Sakros Go) en este navegador: con ella se aplica el precio de miembro.
+      const goToken = await tokenSesionSakros();
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(goToken ? { Authorization: `Bearer ${goToken}` } : {}) },
@@ -361,7 +359,7 @@ export default function BookingFlow() {
             <a href="/comunidad" className="font-semibold text-teal-700 underline">
               Comunidad Sakros
             </a>
-            ? Abre Sakros Go en este teléfono antes de reservar y usa el mismo correo: así se aplica tu precio de miembro.
+            ? Entra a tu cuenta en sakros.cl/comunidad desde este teléfono o computador y reserva con el mismo correo: así se aplica tu precio de miembro.
           </p>
         </div>
       )}

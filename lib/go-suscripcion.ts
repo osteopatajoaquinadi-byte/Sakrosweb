@@ -9,7 +9,7 @@ const API = "https://api.mercadopago.com";
 
 // Versión vigente de los términos (public/go/terminos.html). Si cambian,
 // súbela: se pedirá aceptarlos de nuevo antes de pagar.
-export const TERMINOS_V = "2026-12b";
+export const TERMINOS_V = "2026-12";
 type Db = ReturnType<typeof getServiceClient>;
 
 async function mp<T>(path: string, init?: RequestInit): Promise<T> {
@@ -39,9 +39,8 @@ export type Preapproval = {
 
 // Dos planes: Prep (10 min de preparación) y Entrenamiento (programas
 // completos; incluye Prep).
-// «comunidad» es la membresía Comunidad Sakros: incluye Entrenamiento y los beneficios en el centro.
-export type Plan = "prep" | "entrenamiento" | "comunidad";
-export const esPlan = (v: unknown): v is Plan => v === "prep" || v === "entrenamiento" || v === "comunidad";
+export type Plan = "prep" | "entrenamiento";
+export const esPlan = (v: unknown): v is Plan => v === "prep" || v === "entrenamiento";
 export type Periodo = "mes" | "anual";
 export const esPeriodo = (v: unknown): v is Periodo => v === "mes" || v === "anual";
 export type Venta = {
@@ -49,8 +48,6 @@ export type Venta = {
   precioPrep: number;
   precioAnual: number;
   precioPrepAnual: number;
-  // Comunidad Sakros, mensual (0 = no se vende).
-  precioComunidad: number;
   // Precio beta: la app aún muestra animaciones en algunos ejercicios mientras se graban los videos.
   beta: boolean;
   activo: boolean;
@@ -70,7 +67,6 @@ export async function leerVenta(db: Db): Promise<Venta> {
     precioPrep: n(v.precioPrep),
     precioAnual: n(v.precioAnual),
     precioPrepAnual: n(v.precioPrepAnual),
-    precioComunidad: n(v.precioComunidad),
     beta: v.beta === true,
     activo: v.activo === true && precio >= 1000,
     familia: leerFamilia(v.familia),
@@ -98,8 +94,6 @@ function leerFamilia(x: unknown): Venta["familia"] {
 }
 
 export function precioDe(venta: Venta, plan: Plan, periodo: Periodo = "mes", familia = false): number {
-  // La Comunidad es solo mensual y no lleva otros descuentos.
-  if (plan === "comunidad") return periodo === "mes" ? venta.precioComunidad : 0;
   const k =
     periodo === "anual"
       ? plan === "prep" ? "precioPrepAnual" : "precioAnual"
@@ -111,13 +105,12 @@ export function precioDe(venta: Venta, plan: Plan, periodo: Periodo = "mes", fam
 }
 
 // external_reference: "go:{atleta}" (Entrenamiento mensual, también las antiguas), con "|prep" para Prep
-// y "|anual" para el pago anual (ej. "go:abc|prep|anual"); "|comunidad" para la Comunidad Sakros.
+// y "|anual" para el pago anual (ej. "go:abc|prep|anual").
 function leerReferencia(ref: string): { atleta: string; plan: Plan; periodo: Periodo } | null {
   if (!ref.startsWith("go:")) return null;
   const [atleta, ...resto] = ref.slice(3).split("|");
   if (!atleta) return null;
-  const plan: Plan = resto.includes("comunidad") ? "comunidad" : resto.includes("prep") ? "prep" : "entrenamiento";
-  return { atleta, plan, periodo: resto.includes("anual") ? "anual" : "mes" };
+  return { atleta, plan: resto.includes("prep") ? "prep" : "entrenamiento", periodo: resto.includes("anual") ? "anual" : "mes" };
 }
 
 export function crearSuscripcion(p: {
@@ -132,11 +125,8 @@ export function crearSuscripcion(p: {
   return mp<Preapproval>("/preapproval", {
     method: "POST",
     body: JSON.stringify({
-      reason:
-        p.plan === "comunidad"
-          ? "Comunidad Sakros · membresía mensual"
-          : `Sakros Go ${p.plan === "prep" ? "Prep" : "Entrenamiento"} · suscripción ${anual ? "anual" : "mensual"}`,
-      external_reference: `go:${p.atleta}${p.plan === "prep" ? "|prep" : p.plan === "comunidad" ? "|comunidad" : ""}${anual ? "|anual" : ""}`,
+      reason: `Sakros Go ${p.plan === "prep" ? "Prep" : "Entrenamiento"} · suscripción ${anual ? "anual" : "mensual"}`,
+      external_reference: `go:${p.atleta}${p.plan === "prep" ? "|prep" : ""}${anual ? "|anual" : ""}`,
       payer_email: p.email,
       back_url: p.backUrl,
       status: "pending",
@@ -211,4 +201,34 @@ export async function accesoActivo(db: Db, atleta: string | null): Promise<boole
   if (!atleta) return false;
   const { data } = await db.from("go_accesos").select("hasta").eq("atleta", atleta).maybeSingle();
   return !!data?.hasta && new Date(data.hasta) > new Date();
+}
+
+// Suscripción mensual de la Comunidad Sakros (sakros.cl/comunidad). Misma cuenta de
+// Mercado Pago; external_reference "comunidad:{user_id}".
+export function crearSuscripcionComunidad(p: {
+  userId: string;
+  email: string;
+  precio: number;
+  backUrl: string;
+}): Promise<Preapproval> {
+  return mp<Preapproval>("/preapproval", {
+    method: "POST",
+    body: JSON.stringify({
+      reason: "Comunidad Sakros · membresía mensual",
+      external_reference: `comunidad:${p.userId}`,
+      payer_email: p.email,
+      back_url: p.backUrl,
+      status: "pending",
+      auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: p.precio, currency_id: "CLP" },
+    }),
+  });
+}
+
+// Cambia el monto de los cobros siguientes (p. ej. Sakros Go vuelve al precio normal
+// cuando termina la membresía de la Comunidad).
+export function cambiarMontoSuscripcion(id: string, monto: number): Promise<Preapproval> {
+  return mp<Preapproval>(`/preapproval/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify({ auto_recurring: { transaction_amount: monto, currency_id: "CLP" } }),
+  });
 }

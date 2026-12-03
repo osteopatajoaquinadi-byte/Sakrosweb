@@ -1,0 +1,52 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getServiceClient } from "@/lib/supabase";
+import { errorServidor } from "@/lib/go-errores";
+import { leerSuscripcion } from "@/lib/go-suscripcion";
+import {
+  MESES_REST,
+  PRECIO_COMUNIDAD,
+  PRECIO_GO_MIEMBRO,
+  TERMINOS_COMUNIDAD_V,
+  activo,
+  leerMiembro,
+  sincronizarComunidad,
+  usuarioDeToken,
+} from "@/lib/comunidad";
+
+// Estado de la membresía de quien tiene la sesión abierta en /comunidad.
+// Si está por vencer (o recién pagó), consulta a Mercado Pago por si el aviso no llegó.
+export async function GET(request: NextRequest) {
+  const u = await usuarioDeToken(request);
+  if (!u) return NextResponse.json({ error: "Inicia sesión de nuevo." }, { status: 401 });
+  const db = getServiceClient();
+  let m = await leerMiembro(db, u.userId);
+  const pronto = !m?.hasta || new Date(m.hasta).getTime() < Date.now() + 2 * 86400000;
+  if (m?.mp_preapproval_id && pronto && m.mp_estado !== "cancelled" && process.env.MP_ACCESS_TOKEN) {
+    try {
+      await sincronizarComunidad(db, await leerSuscripcion(m.mp_preapproval_id));
+      m = await leerMiembro(db, u.userId);
+    } catch (e) {
+      await errorServidor("Comunidad: sincronizar", e, { userId: u.userId });
+    }
+  }
+  const esActivo = activo(m);
+  let charlas: unknown[] = [];
+  if (esActivo) {
+    const { data } = await db.from("go_docs").select("data").eq("path", "config").eq("id", "charlas").maybeSingle();
+    const l = (data?.data as { lista?: unknown } | undefined)?.lista;
+    charlas = Array.isArray(l) ? l : [];
+  }
+  return NextResponse.json({
+    email: u.email,
+    activo: esActivo,
+    hasta: m?.hasta ?? null,
+    estado: m?.mp_estado ?? null,
+    cobros: m?.cobros ?? 0,
+    rest: m?.rest_estado ?? "ninguno",
+    mesesRest: MESES_REST,
+    precio: PRECIO_COMUNIDAD,
+    precioGo: PRECIO_GO_MIEMBRO,
+    terminosV: TERMINOS_COMUNIDAD_V,
+    charlas,
+  });
+}

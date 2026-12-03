@@ -8,8 +8,7 @@ import { PAYMENT_HOLD_MINUTES, createCheckout, mercadoPagoEnabled } from "@/lib/
 import { releaseExpiredHolds } from "@/lib/payment-holds";
 import { firstNameOf, formatBookingDate } from "@/lib/booking-emails";
 import { sendProfessionalInvites } from "@/lib/calendar-invite";
-import { precioReserva } from "@/lib/comunidad";
-import { goMiembro } from "@/lib/go-auth";
+import { precioReserva, usuarioDeToken } from "@/lib/comunidad";
 
 export async function POST(request: NextRequest) {
   try {
@@ -99,7 +98,7 @@ export async function POST(request: NextRequest) {
           slug: service.slug,
           precioNormal: service.price_clp,
           fecha: booking_date,
-          sesion: await goMiembro(request),
+          usuario: await usuarioDeToken(request),
         });
 
     // Crear la reserva

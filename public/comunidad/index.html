@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comunidad Sakros · Tu tratamiento sigue en casa</title>
-<meta name="description" content="Membresía para pacientes de Sakros: Sakros Go incluido, Osteopatía a $35.000, Kinesiología a $20.000, plantillas a $35.000 y una charla al mes. $19.990 al mes.">
+<meta name="description" content="Membresía para pacientes de Sakros: Método REST incluido, Osteopatía a $35.000, Kinesiología a $20.000, Posturología a $25.000, plantillas a $35.000, Sakros Go a $12.500 y una charla al mes. $14.990 al mes.">
 <link rel="canonical" href="https://www.sakros.cl/comunidad">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://www.sakros.cl/comunidad">
 <meta property="og:title" content="Comunidad Sakros · Tu tratamiento sigue en casa">
-<meta property="og:description" content="Sakros Go incluido, precio de miembro en tus sesiones y una charla al mes. $19.990 al mes.">
+<meta property="og:description" content="Método REST incluido, precio de miembro en tus sesiones, Sakros Go a mitad de precio y una charla al mes. $14.990 al mes.">
 <meta property="og:image" content="https://www.sakros.cl/go/media/rot-cadera-cajon.jpg">
 <meta name="theme-color" content="#0B1116">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Comunidad Sakros","description":"Membresía mensual para pacientes de Sakros: Sakros Go Entrenamiento, precio de miembro en Osteopatía, Kinesiología y plantillas, y una charla al mes.","brand":{"@type":"Brand","name":"Sakros"},
-"offers":{"@type":"Offer","price":"19990","priceCurrency":"CLP","availability":"https://schema.org/InStock","url":"https://www.sakros.cl/comunidad"}}
+{"@context":"https://schema.org","@type":"Product","name":"Comunidad Sakros","description":"Membresía mensual para pacientes de Sakros: Método REST, precio de miembro en Osteopatía, Kinesiología, Posturología y plantillas, Sakros Go a precio de miembro y una charla al mes.","brand":{"@type":"Brand","name":"Sakros"},
+"offers":{"@type":"Offer","price":"14990","priceCurrency":"CLP","availability":"https://schema.org/InStock","url":"https://www.sakros.cl/comunidad"}}
 </script>
 <style>
 /* Una sola columna centrada, secciones a lo ancho que alternan dos fondos oscuros; tarjetas solo donde agrupan contenido */
@@ -256,6 +256,19 @@ details.progsbox .progs{margin:0 0 16px}
 .fila span:nth-child(n+2){text-align:right}
 .fila b{color:var(--accent);font-size:1.1rem}
 .card s{color:var(--muted)}
+/* Cuenta de la Comunidad */
+.cuenta{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(238,100,70,.3);border-radius:26px;padding:clamp(24px,5vw,44px);display:grid;gap:14px}
+.cuenta h2{margin:0}.cuenta .chip{justify-self:start;margin:0}.cuenta .lead{margin:0}
+.fila-form{display:flex;flex-wrap:wrap;gap:10px}
+.fila-form input{flex:1 1 220px;min-width:0;font:400 1rem var(--body);padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fila-form input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tc{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:.95rem}.tc input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.comp{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem;font-variant-numeric:tabular-nums}.comp th{color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:6px 0;font-weight:700}.comp th:first-child,.comp td:first-child{text-align:left}.comp td{padding:8px 0;border-top:1px solid var(--line);color:var(--soft);text-align:right}.comp td:first-child{padding-right:8px}.comp th+th,.comp td+td{padding-left:14px}.comp b{color:var(--accent)}
+.bene .incl{font:700 1.6rem/1.1 var(--display);color:var(--ok)!important}.incl sup{font-size:.9rem;margin-left:2px}.pgo{font-size:1rem}.pgo s{color:var(--muted)}.bene .pgo b{font:700 1.6rem var(--display);color:var(--accent)}
+.bene .card{padding:20px}.bene h3{font-size:1.3rem}.bene a{color:var(--accent);font-weight:600}
+button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -265,7 +278,7 @@ details.progsbox .progs{margin:0 0 16px}
     <div class="links">
       <a class="opt" href="#incluye">Qué incluye</a>
       <a class="opt" href="#conviene">¿Te conviene?</a>
-      <a class="acc" href="/go?plan=comunidad">Hacerme miembro</a>
+      <a class="acc" href="#cuenta" data-cta>Hacerme miembro</a>
     </div>
   </div>
 </nav>
@@ -276,12 +289,12 @@ details.progsbox .progs{margin:0 0 16px}
       <div>
         <span class="eyebrow">Para pacientes de Sakros</span>
         <h1>Tu tratamiento sigue en casa. <span class="hl">Únete a la Comunidad Sakros.</span></h1>
-        <p class="lead">Lo que avanzaste en consulta se sostiene con lo que haces después. Por <b>$19.990 al mes</b> tienes Sakros Go para entrenar en casa o en el gimnasio con la misma metodología del centro, <b>precio de miembro en tus sesiones</b> y una charla al mes.</p>
+        <p class="lead">Lo que avanzaste en consulta se sostiene con lo que haces después. Por <b>$14.990 al mes</b> tienes el <b>Método REST</b> para dormir mejor, <b>precio de miembro en tus sesiones</b>, Sakros Go a mitad de precio y una charla al mes conmigo.</p>
         <div class="ctas">
-          <a class="btn pri" href="/go?plan=comunidad">Hacerme miembro</a>
+          <a class="btn pri" href="#cuenta" data-cta>Hacerme miembro</a>
           <a class="btn sec" href="#incluye">Ver qué incluye</a>
         </div>
-        <p class="author">Creada por <a href="/quienes-somos">Joaquín Adi</a>, kinesiólogo y osteópata. Cancelas cuando quieras desde la app.</p>
+        <p class="author">Creada por <a href="/quienes-somos">Joaquín Adi</a>, kinesiólogo y osteópata. Sin permanencia: cancelas cuando quieras.</p>
       </div>
       <div class="media rv" style="aspect-ratio:4/5;max-width:420px">
         <video src="/go/media/rot-cadera-cajon.mp4" poster="/go/media/rot-cadera-cajon.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Joaquín Adi haciendo una rotación de cadera en Sakros"></video>
@@ -290,54 +303,68 @@ details.progsbox .progs{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="alt" id="incluye">
+  <section class="alt" id="cuenta">
+    <div class="wrap narrow">
+      <div class="cuenta rv" id="panel" aria-live="polite">
+        <span class="chip">Comunidad Sakros</span>
+        <h2>Hazte miembro por <span class="hl">$14.990 al mes</span></h2>
+        <p class="lead">Escribe tu correo y te mandamos un enlace para entrar. Sin contraseña.</p>
+        <noscript><p class="lead">Para hacerte miembro necesitas activar JavaScript en tu navegador, o escríbenos por <a href="https://wa.me/56945399692">WhatsApp</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="incluye">
     <div class="wrap">
       <div class="head center">
         <span class="eyebrow">Qué incluye</span>
         <h2>Una membresía, <span class="hl">todo tu proceso</span></h2>
-        <p class="lead">Entrenas en casa con la app y, cuando necesitas volver al centro, pagas menos.</p>
+        <p class="lead">Duermes mejor, entrenas en casa y, cuando necesitas volver al centro, pagas menos.</p>
       </div>
       <div class="grid g3">
-        <div class="card rv"><span class="chip">Incluido</span><h3>Sakros Go Entrenamiento</h3><p>Tu evaluación de movimiento revisada por Joaquín, tu plan con video en cada ejercicio y el Coach. Normal <s>$25.000</s> al mes.</p></div>
-        <div class="card rv"><span class="chip">$35.000</span><h3>Osteopatía</h3><p>Normal <s>$40.000</s>. Hasta 2 sesiones al mes entre Osteopatía y Kinesiología.</p></div>
-        <div class="card rv"><span class="chip">$20.000</span><h3>Kinesiología</h3><p>Normal <s>$25.000</s>. Reserva en sakros.cl desde el teléfono donde usas Sakros Go y el precio se aplica solo.</p></div>
+        <div class="card rv"><span class="chip">Incluido</span><h3>Método REST</h3><p>Mi método para dormir mejor: ebook, plan de 21 días, respiraciones guiadas y seguimiento. Después de 3 meses en la Comunidad queda tuyo para siempre. Normal <s>$40.000</s>.</p></div>
+        <div class="card rv"><span class="chip">$35.000</span><h3>Osteopatía</h3><p>Normal <s>$40.000</s>. Hasta 2 sesiones al mes con precio Comunidad.</p></div>
+        <div class="card rv"><span class="chip">$20.000</span><h3>Kinesiología</h3><p>Normal <s>$25.000</s>. Hasta 10 sesiones al mes con precio Comunidad: tu rehabilitación completa.</p></div>
+        <div class="card rv"><span class="chip">$12.500 al mes</span><h3>Sakros Go Entrenamiento</h3><p>Tu evaluación de movimiento revisada por mí y tu plan con mi video en cada ejercicio. Normal <s>$25.000</s> al mes.</p></div>
+        <div class="card rv"><span class="chip">$25.000</span><h3>Posturología clínica</h3><p>Normal <s>$30.000</s>. Hasta 2 sesiones al mes con precio Comunidad.</p></div>
         <div class="card rv"><span class="chip">$35.000</span><h3>Estudio biomecánico y plantillas</h3><p>Normal <s>$40.000</s>.</p></div>
-        <div class="card rv"><span class="chip">Cada mes</span><h3>Una charla con Joaquín</h3><p>En vivo y grabada, para verla cuando quieras desde la app.</p></div>
-        <div class="card rv"><span class="chip">Miembros</span><h3>Prioridad en la agenda</h3><p>Te ayudamos primero a encontrar hora cuando la agenda está llena.</p></div>
+        <div class="card rv"><span class="chip">Cada mes</span><h3>Una charla conmigo</h3><p>En vivo y grabada, para verla cuando quieras desde tu cuenta. Además, prioridad en la agenda del centro.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="conviene">
+  <section class="alt" id="conviene">
     <div class="wrap narrow">
       <div class="head center">
         <span class="eyebrow">¿Te conviene?</span>
         <h2>Haz la cuenta <span class="hl">con tu mes</span></h2>
+        <p class="lead">Lo que pagas al mes, ya con la membresía incluida.</p>
       </div>
       <div class="tabla rv">
         <div class="fila th"><span>Tu mes</span><span>Sin membresía</span><span>Miembro</span></div>
-        <div class="fila"><span>Sakros Go</span><span>$25.000</span><span><b>$19.990</b></span></div>
-        <div class="fila"><span>Sakros Go + 1 osteopatía</span><span>$65.000</span><span><b>$54.990</b></span></div>
-        <div class="fila"><span>Sakros Go + 2 kinesiologías</span><span>$75.000</span><span><b>$59.990</b></span></div>
+        <div class="fila"><span>Sakros Go + 1 osteopatía</span><span>$65.000</span><span><b>$62.490</b></span></div>
+        <div class="fila"><span>Sakros Go + 2 kinesiologías</span><span>$75.000</span><span><b>$67.490</b></span></div>
+        <div class="fila"><span>Sakros Go + 2 osteopatías</span><span>$105.000</span><span><b>$97.490</b></span></div>
+        <div class="fila"><span>8 kinesiologías (rehabilitación)</span><span>$200.000</span><span><b>$174.990</b></span></div>
       </div>
-      <p class="fine center" style="margin-top:14px">Precios normales de Sakros y de Sakros Go Entrenamiento. Precio de miembro hasta 2 sesiones de Osteopatía o Kinesiología al mes.</p>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap narrow center">
-      <span class="eyebrow">Por qué seguir</span>
-      <h2>El dolor se va en la camilla. <span class="hl">Que no vuelva depende de lo que haces después.</span></h2>
-      <p class="lead" style="margin-top:18px">En consulta trabajamos tu cuerpo y te enseñamos a moverte mejor. Cuando terminan las sesiones, lo que sostiene el resultado es seguir moviéndote bien, fortalecer y no perder el ritmo. La Comunidad Sakros es la forma de no hacerlo solo.</p>
+      <p class="fine center" style="margin-top:14px">Y además el Método REST, que queda tuyo después de 3 meses. Precios normales de Sakros y de Sakros Go Entrenamiento. Precio de miembro hasta 2 sesiones al mes de Osteopatía, 10 de Kinesiología y 2 de Posturología.</p>
     </div>
   </section>
 
   <section>
+    <div class="wrap narrow center">
+      <span class="eyebrow">Por qué seguir</span>
+      <h2>El dolor se va en la camilla. <span class="hl">Que no vuelva depende de lo que haces después.</span></h2>
+      <p class="lead" style="margin-top:18px">En consulta trabajamos tu cuerpo y te enseñamos a moverte mejor. Cuando terminan las sesiones, lo que sostiene el resultado es dormir bien, seguir moviéndote, fortalecer y no perder el ritmo. La Comunidad Sakros es la forma de no hacerlo solo.</p>
+    </div>
+  </section>
+
+  <section class="alt">
     <div class="wrap">
       <div class="head center">
         <span class="eyebrow">Charlas</span>
         <h2>Una charla al mes, <span class="hl">durante todo el año</span></h2>
-        <p class="lead">Temas que aparecen todos los días en consulta, explicados por Joaquín.</p>
+        <p class="lead">Temas que aparecen todos los días en consulta.</p>
       </div>
       <ul class="pruebas">
         <li>Sueño y dolor</li><li>Dolor lumbar</li><li>Escritorio y cuello</li><li>Pies y plantillas</li><li>Volver a correr</li><li>Respiración y estrés</li><li>Dolor de cabeza y mandíbula</li><li>Fuerza después de los 50</li><li>Suelo pélvico</li><li>Embarazo y posparto</li><li>Volver al deporte después de una lesión</li><li>Hombro</li>
@@ -345,66 +372,162 @@ details.progsbox .progs{margin:0 0 16px}
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="wrap">
       <div class="head center">
         <span class="eyebrow">Cómo funciona</span>
         <h2>En tres pasos</h2>
       </div>
       <div class="grid g3">
-        <div class="card rv"><div class="num">1</div><h3>Hazte miembro</h3><p>Entra a Sakros Go con tu correo y elige Comunidad Sakros. Pagas con Mercado Pago, cada mes.</p></div>
-        <div class="card rv"><div class="num">2</div><h3>Empieza tu plan</h3><p>Graba tu evaluación de movimiento desde el teléfono. Joaquín la revisa y la app arma tu plan.</p></div>
-        <div class="card rv"><div class="num">3</div><h3>Usa tus beneficios</h3><p>Reserva en sakros.cl desde el teléfono donde usas Sakros Go, con el mismo correo, y verás tu precio de miembro. En recepción, muestra la pestaña Comunidad de la app.</p></div>
+        <div class="card rv"><div class="num">1</div><h3>Hazte miembro</h3><p>Entra con tu correo aquí mismo y paga con Mercado Pago, cada mes.</p></div>
+        <div class="card rv"><div class="num">2</div><h3>Activa tus beneficios</h3><p>Te llega el acceso al Método REST a tu correo. Si quieres Sakros Go, entra con el mismo correo y verás tu precio de miembro.</p></div>
+        <div class="card rv"><div class="num">3</div><h3>Reserva con tu precio</h3><p>Reserva en sakros.cl desde el teléfono o computador donde entraste, con el mismo correo, y el precio se aplica solo.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="preguntas">
+  <section class="alt" id="preguntas">
     <div class="wrap narrow">
       <div class="head center"><span class="eyebrow">Preguntas</span><h2>Lo que más nos preguntan</h2></div>
       <div class="faq">
-        <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, desde la app, en la pestaña Tu plan. La membresía sigue activa hasta el final del mes pagado y no hay permanencia mínima.</p></details>
-        <details><summary>¿Cómo se aplica el precio de miembro?</summary><p>Reserva en sakros.cl desde el teléfono donde tienes abierta tu cuenta de Sakros Go, con el mismo correo, y el precio se aplica solo. Si reservas por WhatsApp o en recepción, muestra la pestaña Comunidad de la app.</p></details>
-        <details><summary>¿Qué pasa si necesito más de 2 sesiones en el mes?</summary><p>Desde la tercera sesión de Osteopatía o Kinesiología del mes se paga el precio normal. El estudio biomecánico y las plantillas no entran en ese tope.</p></details>
+        <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, desde tu cuenta en esta página. Los beneficios siguen hasta el final del mes pagado y no hay permanencia mínima.</p></details>
+        <details><summary>¿Cuándo queda mío el Método REST?</summary><p>Lo tienes completo desde tu primer pago. Cuando sumas 3 meses pagados, queda tuyo para siempre, aunque después dejes la Comunidad. Si cancelas antes, conservas el ebook.</p></details>
+        <details><summary>¿Cómo se aplica el precio de miembro?</summary><p>Reserva en sakros.cl desde el teléfono o computador donde entraste a tu cuenta, con el mismo correo, y el precio se aplica solo. Si reservas por WhatsApp o en recepción, muestra tu cuenta de la Comunidad.</p></details>
+        <details><summary>¿Cómo obtengo Sakros Go a $12.500?</summary><p>Entra a sakros.cl/go con el mismo correo de tu membresía y suscríbete a Entrenamiento: verás el precio de miembro. Si dejas la Comunidad, Sakros Go vuelve a su precio normal desde el cobro siguiente.</p></details>
+        <details><summary>¿Cuántas sesiones al mes tienen precio Comunidad?</summary><p>Hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología clínica al mes. Desde ahí se paga el precio normal. El estudio biomecánico y las plantillas no tienen tope.</p></details>
         <details><summary>¿Se suma a los programas o packs?</summary><p>No. El precio de miembro es para sesiones sueltas y no se acumula con otros descuentos, packs ni programas.</p></details>
-        <details><summary>¿Necesito haberme atendido en Sakros?</summary><p>No es obligatorio, pero la Comunidad está pensada para quienes ya se atendieron o se atienden en el centro y quieren seguir su proceso en casa.</p></details>
-        <details><summary>¿Sakros Go reemplaza mi tratamiento?</summary><p>No. Es un programa de entrenamiento que acompaña tu proceso; no reemplaza una evaluación ni un tratamiento. Si algo molesta, tu kinesiólogo de Sakros puede revisar tu avance.</p></details>
+        <details><summary>¿Necesito haberme atendido en Sakros?</summary><p>No es obligatorio, pero la Comunidad está pensada para quienes ya se atendieron o se atienden en el centro y quieren seguir su proceso.</p></details>
       </div>
-      <div class="ctas center" style="justify-content:center;margin-top:36px"><a class="btn pri" href="/go?plan=comunidad">Hacerme miembro por $19.990 al mes</a></div>
-      <p class="fine center" style="margin-top:12px">Al hacerte miembro aceptas los <a href="/go/terminos.html">términos y el descargo de salud</a>.</p>
+      <div class="ctas center" style="justify-content:center;margin-top:36px"><a class="btn pri" href="#cuenta" data-cta>Hacerme miembro por $14.990 al mes</a></div>
+      <p class="fine center" style="margin-top:12px">Al hacerte miembro aceptas los <a href="/comunidad/terminos.html">términos de la Comunidad Sakros</a>.</p>
     </div>
   </section>
 </main>
 
-<div class="stick" id="stick"><a class="btn pri" href="/go?plan=comunidad">Hacerme miembro · $19.990 al mes</a></div>
+<div class="stick" id="stick"><a class="btn pri" href="#cuenta" data-cta>Hacerme miembro · $14.990 al mes</a></div>
 
 <footer class="site">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Sakros"><img src="/images/logo-sakros-email.png" alt="Sakros" width="80" height="34" style="height:34px"><span>Comunidad</span></a>
     <nav aria-label="Pie">
-      <a href="/go">Entrar a Sakros Go</a>
-      <a href="/sakros-go">Sakros Go</a>
       <a href="/reserva">Reserva</a>
+      <a href="/sakros-go">Sakros Go</a>
+      <a href="https://metodorest.cl">Método REST</a>
+      <a href="/comunidad/terminos.html">Términos</a>
       <a href="/">Clínica Sakros</a>
     </nav>
     <p>Sakros · 9 Norte 555, Edificio Emporium, Of. 201, Viña del Mar</p>
   </div>
 </footer>
 
+<script src="/go/supabase.js"></script>
 <script>
 (function(){
   // Barra que se esconde al bajar y vuelve al subir.
   var nav=document.getElementById('top'),last=0;
   addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('hide',y>80&&y>last);last=y},{passive:true});
-  // Botón fijo en el teléfono: aparece al pasar el hero y se esconde en la sección de precios.
-  var st=document.getElementById('stick'),hero=document.querySelector('.hero'),pl=document.getElementById('conviene');
-  if(st&&hero&&pl)addEventListener('scroll',function(){var p=pl.getBoundingClientRect();st.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&!(p.top<innerHeight&&p.bottom>0))},{passive:true});
+  // Botón fijo en el teléfono: aparece al pasar el hero y se esconde en la sección de la cuenta.
+  var st=document.getElementById('stick'),hero=document.querySelector('.hero'),cu=document.getElementById('cuenta');
+  if(st&&hero&&cu)addEventListener('scroll',function(){var p=cu.getBoundingClientRect();st.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&!(p.top<innerHeight&&p.bottom>0))},{passive:true});
   // Aparición suave al entrar en pantalla (sin script, todo queda visible).
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.documentElement.classList.add('js');
   var els=document.querySelectorAll('.rv');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pend');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pend');io.observe(el)}});
+})();
+
+// Cuenta de la Comunidad: entrar con enlace al correo, pagar y ver los beneficios.
+// La sesión es la misma de Sakros Go (storageKey 'sakros-go-auth'): sirve para reservar con precio de miembro.
+(async function(){
+  var P=document.getElementById('panel');
+  var TERM='2026-12';
+  function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='text')e.textContent=a[k];else if(k==='html')e.innerHTML=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}(function add(c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(add);return}e.append(c.nodeType?c:document.createTextNode(String(c)))})([].slice.call(arguments,2));return e}
+  function clp(n){return '$'+Number(n||0).toLocaleString('es-CL')}
+  function fecha(d){return new Date(d).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Santiago'})}
+  function pintar(){P.replaceChildren.apply(P,arguments)}
+  function ctas(t){document.querySelectorAll('[data-cta]').forEach(function(a){a.textContent=t})}
+  var cfg=null,SB=null;
+  try{cfg=await fetch('/api/go/config').then(function(r){return r.ok?r.json():null})}catch(e){}
+  if(!cfg||!window.supabase){pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{text:'No pudimos cargar tu cuenta'}),h('p',{class:'lead'},'Recarga la página o escríbenos por ',h('a',{href:'https://wa.me/56945399692'},'WhatsApp'),'.'));return}
+  SB=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'sakros-go-auth'}});
+  var qs=new URLSearchParams(location.search),th=qs.get('th'),sub=qs.get('sub');
+  if(th||sub)history.replaceState(null,'',location.pathname+'#cuenta');
+  if(th){
+    var r=await SB.auth.verifyOtp({token_hash:th,type:'magiclink'});
+    if(r.error){var ya=(await SB.auth.getSession()).data.session;if(!ya){login('Este enlace sirve una sola vez y ya se usó o venció. Escribe tu correo y te mandamos uno nuevo.');irCuenta();return}}
+    irCuenta();
+  }
+  if(sub)irCuenta();
+  async function token(){var s=(await SB.auth.getSession()).data.session;return s?s.access_token:''}
+  async function api(path,opt){opt=opt||{};var t=await token();opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{},t?{Authorization:'Bearer '+t}:{});var r=await fetch(path,opt);var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(j.error||'No se pudo completar. Inténtalo de nuevo.');return j}
+  function irCuenta(){setTimeout(function(){document.getElementById('cuenta').scrollIntoView()},50)}
+  async function salir(){try{await SB.auth.signOut()}catch(e){}location.replace(location.pathname+'#cuenta');location.reload()}
+
+  function login(msg){
+    ctas('Hacerme miembro');
+    var em=h('input',{type:'email',id:'c-email',autocomplete:'email',inputmode:'email',placeholder:'tu@correo.cl',required:''});
+    var stt=h('p',{class:'fine',role:'status'},msg||'');
+    var b=h('button',{class:'btn pri',type:'submit'},'Recibir enlace');
+    var f=h('form',{class:'fila-form',onsubmit:async function(ev){ev.preventDefault();b.disabled=true;stt.textContent='Enviando…';
+      try{await fetch('/api/comunidad/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.value})}).then(async function(r){var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(j.error||'No se pudo enviar.')});
+        stt.textContent='Listo. Revisa tu correo (también en spam) y toca el enlace desde este mismo teléfono o computador.'}catch(e){stt.textContent=e.message}b.disabled=false}},
+      h('label',{for:'c-email',class:'sr'},'Tu correo'),em,b);
+    pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{},'Hazte miembro por ',h('span',{class:'hl',text:'$14.990 al mes'})),
+      h('p',{class:'lead',text:'Escribe tu correo y te mandamos un enlace para entrar, sin contraseña. Usa el mismo correo con que te atiendes en Sakros.'}),f,stt,
+      h('p',{class:'fine',text:'¿Ya eres miembro? Escribe tu correo y entras a tu cuenta.'}));
+  }
+
+  function unirme(e){
+    ctas('Hacerme miembro');
+    var ck=h('input',{type:'checkbox',id:'c-term'});
+    var stt=h('p',{class:'fine',role:'status'});
+    var b=h('button',{class:'btn pri',type:'button',onclick:async function(){
+      if(!ck.checked){stt.textContent='Para continuar, acepta los términos de la Comunidad.';return}
+      b.disabled=true;stt.textContent='Abriendo Mercado Pago…';
+      try{var j=await api('/api/comunidad/suscripcion',{method:'POST',body:JSON.stringify({terminos:TERM})});location.href=j.url}catch(x){stt.textContent=x.message;b.disabled=false}}},'Pagar con Mercado Pago · '+clp(e.precio)+' al mes');
+    pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{},'Último paso: ',h('span',{class:'hl',text:'tu membresía'})),
+      h('p',{class:'lead',text:'Entraste como '+e.email+'. Pagas '+clp(e.precio)+' al mes con Mercado Pago y cancelas cuando quieras desde aquí.'}),
+      h('ul',{class:'checks'},['Método REST completo desde tu primer pago; tuyo para siempre después de '+e.mesesRest+' meses.','Osteopatía a $35.000, Kinesiología a $20.000 y Posturología a $25.000; estudio biomecánico y plantillas a $35.000.','Sakros Go Entrenamiento a '+clp(e.precioGo)+' al mes.','Una charla al mes y prioridad en la agenda.'].map(function(t){return h('li',{text:t})})),
+      h('label',{class:'tc',for:'c-term'},ck,h('span',{},'Acepto los ',h('a',{href:'/comunidad/terminos.html',target:'_blank',rel:'noopener'},'términos de la Comunidad Sakros'),'.')),
+      h('div',{class:'ctas'},b),stt,
+      h('p',{class:'fine'},'¿No eres tú? ',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')));
+  }
+
+  function miembro(e){
+    ctas('Ver mi membresía');var sk=document.getElementById('stick');if(sk)sk.style.display='none';
+    var cancelada=e.estado==='cancelled';
+    var rest=e.rest==='permanente'?h('p',{text:'Tuyo para siempre.'}):e.rest==='previo'?h('p',{text:'Ya lo tenías completo.'}):e.rest==='temporal'?[h('p',{class:'incl'},'Incluido',h('sup',{text:'*'})),h('p',{class:'fine',text:'* Queda tuyo para siempre manteniendo tu suscripción mínimo '+e.mesesRest+' meses.'})]:h('p',{text:'Se activa con tu primer pago (te llega un correo).'});
+    var stt=h('p',{class:'fine',role:'status'});
+    var bc=cancelada?null:h('button',{class:'linkbtn',type:'button',onclick:async function(){
+      if(!confirm('¿Cancelar la renovación? Tus beneficios siguen hasta el '+fecha(e.hasta)+'.'))return;
+      bc.disabled=true;try{await api('/api/comunidad/suscripcion',{method:'DELETE'});cargar()}catch(x){stt.textContent=x.message;bc.disabled=false}}},'Cancelar renovación');
+    var ch=e.charlas||[];
+    pintar(h('span',{class:'chip',text:'Miembro activo'}),h('h2',{},'Tu ',h('span',{class:'hl',text:'Comunidad Sakros'})),
+      h('p',{class:'lead',text:e.email+' · '+(cancelada?'Renovación cancelada: tus beneficios siguen hasta el '+fecha(e.hasta)+'.':'Activa hasta el '+fecha(e.hasta)+'; se renueva sola.')}),
+      h('div',{class:'grid g2 bene'},
+        h('div',{class:'card'},h('h3',{text:'Método REST'}),rest,h('p',{},h('a',{href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST'),' · ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'))),
+        h('div',{class:'card'},h('h3',{text:'Tus precios en Sakros'}),h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Comunidad'}))),h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000']].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},h('s',{text:r[1]})),h('td',{},h('b',{text:r[2]})))}))),h('p',{class:'fine',text:'Al mes, con precio Comunidad: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología.'}),h('p',{},h('a',{href:'/reserva'},'Reservar una hora'),' desde este navegador, con el mismo correo.')),
+        h('div',{class:'card'},h('h3',{text:'Sakros Go'}),h('p',{class:'pgo'},h('s',{text:'$25.000'}),' ',h('b',{text:clp(e.precioGo)}),' precio Comunidad'),h('p',{text:'Entra a Sakros Go con este mismo correo y suscríbete a Entrenamiento: verás tu precio de miembro.'}),h('p',{},h('a',{href:'/go'},'Abrir Sakros Go'))),
+        h('div',{class:'card'},h('h3',{text:'Charlas'}),ch.length?h('ul',{class:'checks'},ch.map(function(c){return h('li',{},h('b',{text:c.titulo}),c.fecha?' · '+new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long'}):'',c.url?h('span',{},' · ',h('a',{href:c.url,target:'_blank',rel:'noopener'},'Ver')):' · Próximamente')})):h('p',{text:'Cada mes hay una charla nueva, en vivo y grabada. Te avisamos por correo cuando esté la primera.'}))),
+      h('p',{class:'fine'},'En recepción, muestra esta pantalla para tu precio de miembro. ',bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+  }
+
+  function esperando(e,n){
+    pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{text:'Estamos confirmando tu pago'}),h('p',{class:'lead',text:'Mercado Pago puede tardar unos minutos. Esta página se actualiza sola.'}));
+    setTimeout(function(){cargar(n+1)},5000);
+  }
+
+  async function cargar(n){
+    n=n||0;
+    var s=(await SB.auth.getSession()).data.session;
+    if(!s){login();return}
+    try{var e=await api('/api/comunidad/estado')}catch(x){if(/sesión/i.test(x.message)){login();return}pintar(h('h2',{text:'No pudimos cargar tu cuenta'}),h('p',{class:'lead',text:x.message}));return}
+    if(e.activo&&e.hasta){miembro(e);return}
+    if(sub&&n<12){esperando(e,n);return}
+    unirme(e);
+  }
+  cargar();
 })();
 </script>
 </body>
