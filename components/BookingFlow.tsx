@@ -267,7 +267,18 @@ export default function BookingFlow() {
             Pagar ahora con {paymentProvider(paymentLinks[selectedService])}
           </a>
         )}
-        {(paymentMethod === "online_transfer" || (paymentMethod === "online_webpay" && (isProgram || !paymentUrl))) && (
+        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro !== null && (
+          <a
+            href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé con precio de miembro Comunidad Sakros ($${precioMiembro.toLocaleString("es-CL")}). ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mb-4 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+          >
+            Pedir link de pago a precio de miembro por WhatsApp
+          </a>
+        )}
+        {(paymentMethod === "online_transfer" ||
+          (paymentMethod === "online_webpay" && (isProgram || (!paymentUrl && precioMiembro === null)))) && (
           <p className="text-sm text-emerald-700 mb-4">
             {paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
             comprobante a nuestra secretaria por WhatsApp al{" "}
