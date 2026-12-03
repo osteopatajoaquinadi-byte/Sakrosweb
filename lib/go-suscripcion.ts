@@ -202,3 +202,33 @@ export async function accesoActivo(db: Db, atleta: string | null): Promise<boole
   const { data } = await db.from("go_accesos").select("hasta").eq("atleta", atleta).maybeSingle();
   return !!data?.hasta && new Date(data.hasta) > new Date();
 }
+
+// Suscripción mensual de la Comunidad Sakros (sakros.cl/comunidad). Misma cuenta de
+// Mercado Pago; external_reference "comunidad:{user_id}".
+export function crearSuscripcionComunidad(p: {
+  userId: string;
+  email: string;
+  precio: number;
+  backUrl: string;
+}): Promise<Preapproval> {
+  return mp<Preapproval>("/preapproval", {
+    method: "POST",
+    body: JSON.stringify({
+      reason: "Comunidad Sakros · membresía mensual",
+      external_reference: `comunidad:${p.userId}`,
+      payer_email: p.email,
+      back_url: p.backUrl,
+      status: "pending",
+      auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: p.precio, currency_id: "CLP" },
+    }),
+  });
+}
+
+// Cambia el monto de los cobros siguientes (p. ej. Sakros Go vuelve al precio normal
+// cuando termina la membresía de la Comunidad).
+export function cambiarMontoSuscripcion(id: string, monto: number): Promise<Preapproval> {
+  return mp<Preapproval>(`/preapproval/${encodeURIComponent(id)}`, {
+    method: "PUT",
+    body: JSON.stringify({ auto_recurring: { transaction_amount: monto, currency_id: "CLP" } }),
+  });
+}

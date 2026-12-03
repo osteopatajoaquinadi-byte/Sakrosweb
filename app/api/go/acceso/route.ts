@@ -3,6 +3,7 @@ import { getServiceClient } from "@/lib/supabase";
 import { goMiembro } from "@/lib/go-auth";
 import { TERMINOS_V, esCodigoFamilia, leerVenta, sincronizarSuscripcion } from "@/lib/go-suscripcion";
 import { errorServidor } from "@/lib/go-errores";
+import { PRECIO_GO_MIEMBRO, esMiembroActivo } from "@/lib/comunidad";
 
 // Estado del acceso del cliente (suscripción o acceso dado por el coach).
 // Si la suscripción está por vencer, consulta a Mercado Pago por si ya hubo
@@ -26,7 +27,11 @@ export async function GET(request: NextRequest) {
     }
   }
   const activo = !!a?.hasta && new Date(a.hasta) > new Date();
+  // Miembros de la Comunidad Sakros: Entrenamiento mensual a precio de miembro.
+  const miembro = await esMiembroActivo(db, m.userId);
+  const v = miembro && venta.precio >= 1000 ? { ...venta, precio: Math.min(venta.precio, PRECIO_GO_MIEMBRO) } : venta;
   return NextResponse.json({
+    miembroComunidad: miembro,
     rol: "cliente",
     activo,
     hasta: a?.hasta ?? null,
@@ -34,7 +39,7 @@ export async function GET(request: NextRequest) {
     plan: a?.plan ?? "entrenamiento",
     estado: a?.mp_estado ?? null,
     // El precio familia Sakros solo se muestra con el código (?codigo=).
-    venta: esCodigoFamilia(request.nextUrl.searchParams.get("codigo")) ? venta : { ...venta, familia: null },
+    venta: esCodigoFamilia(request.nextUrl.searchParams.get("codigo")) ? v : { ...v, familia: null },
     terminosV: TERMINOS_V,
   });
 }

@@ -2540,7 +2540,7 @@ function renderPerfil(m,nuevo){
   }
   m.append(h('section',{class:'card'},err,row));
   if(!nuevo){const ce=cardEquipo();if(ce)m.append(ce);if(prog()==='rend')m.append(cardMenosKg())}
-  if(!nuevo&&SB&&ROL==='coach'){if(UI.atleta==='yo')cardVenta().then(c=>m.append(c));else cardAcceso(UI.atleta).then(c=>m.append(c))}
+  if(!nuevo&&SB&&ROL==='coach'){if(UI.atleta==='yo')cardVenta().then(c=>{m.append(c);cardCharlas().then(c2=>m.append(c2))});else cardAcceso(UI.atleta).then(c=>m.append(c))}
 }
 function renderSelectors(){
   const box=$('#selectors');box.replaceChildren();
@@ -4226,6 +4226,8 @@ async function suscribirme(btn,st,plan,periodo){
 const yaPrepDe=()=>!!(ACC&&ACC.activo&&planAcc()==='prep');
 function cardPaywall(){
   const fam=famV(),v={...((ACC&&ACC.venta)||{}),...(fam||{})};
+  // Miembro de la Comunidad Sakros: Entrenamiento mensual a precio de miembro (el servidor lo cobra igual).
+  const miembro=!!(ACC&&ACC.miembroComunidad);if(miembro&&ACC.venta.precio>=1000)v.precio=Math.min(v.precio||ACC.venta.precio,ACC.venta.precio);
   const famHasta=fam?new Date(Date.parse(fam.hasta)-1).toLocaleDateString('es-CL',{day:'numeric',month:'long',timeZone:'America/Santiago'}):'';
   const cin=h('input',{id:'v-codigo',autocomplete:'off',autocapitalize:'characters',placeholder:'Escribe tu código'}),cst=h('p',{class:'note',role:'status'});
   const codigo=fam||yaPrepDe()?null:h('details',{class:'limdet'},h('summary',{},'¿Tienes un código?'),h('div',{class:'row'},cin,h('button',{class:'btn',onclick:async e=>{
@@ -4247,11 +4249,13 @@ function cardPaywall(){
   const quedan=Math.max(0,PRUEBA-hechasPrueba());
   return h('section',{class:'card hero'},h('span',{class:'chip',text:yaPrep?'Tu plan es Prep':quedan?'Te '+(quedan===1?'queda 1 entrenamiento gratis':'quedan '+quedan+' entrenamientos gratis'):'Terminaste tus '+PRUEBA+' entrenamientos de prueba'}),
     h('h2',{text:yaPrep?(UI.tab==='paywall'?'¿Quieres tu programa completo? Pásate a Entrenamiento':'Tu programa de entrenamiento necesita el plan Entrenamiento'):(quedan?'Elige tu plan':'Sigue con tu plan')+(fam?' familia Sakros':OFERTA?' Black Friday navideño':'')}),
+    miembro&&!yaPrep?h('p',{class:'note',text:'(Precio de miembro de la Comunidad Sakros: Entrenamiento a '+clp(v.precio)+' al mes mientras sigas en la Comunidad.)'}):
     fam&&!yaPrep?h('p',{class:'note',text:'(Precio Black Friday para pacientes de Sakros, válido hasta el '+famHasta+'. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):
     OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):null,
     yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en la pestaña Tu plan; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
+    miembro||yaPrep?null:h('p',{class:'note'},'¿Eres paciente de Sakros? En la ',h('a',{href:'/comunidad',target:'_blank',rel:'noopener'},'Comunidad Sakros'),' tienes Entrenamiento a $12.500 al mes, el Método REST y precio de miembro en el centro.'),
     h('ul',{class:'medir'},['Entrena 1, 2 o 3 veces por semana, como te acomode.','El período corre igual aunque no completes los entrenamientos.','Cancela cuando quieras desde la app.'].map(x=>h('li',{text:x}))),
     h('details',{class:'limdet'},h('summary',{},'Límites de uso de cada plan'),h('ul',{class:'medir'},[
       'Entrenamiento: Coach Osteojuaco IA hasta 40 mensajes al día, 3 análisis de técnica por video a la semana y 1 consulta semanal con Joaquín en el grupo de WhatsApp.',
@@ -4306,6 +4310,20 @@ async function cardVenta(){
       if((na&&na<1000)||(npa&&npa<1000)){st.textContent='Los precios anuales deben ser de al menos $1.000, o quedar vacíos.';return}
       try{await db.collection('config').doc('venta').set({...v,precio:n,precioPrep:np,precioAnual:na,precioPrepAnual:npa,beta:beta.checked,activo:on.checked,t:Date.now()});st.textContent='Guardado.'}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar')),st);
   return card;
+}
+// Charlas de la Comunidad Sakros: una por línea, «fecha | título | link del video» (el link puede quedar vacío hasta que esté grabada).
+async function cardCharlas(){
+  const{data}=await SB.from('go_docs').select('data').eq('path','config').eq('id','charlas').maybeSingle();
+  const lista=((data&&data.data&&data.data.lista)||[]);
+  const ta=h('textarea',{id:'v-charlas',rows:6,placeholder:'2027-01-15 | Sueño y dolor | https://…'});
+  ta.value=lista.map(c=>[c.fecha||'',c.titulo||'',c.url||''].join(' | ')).join('\n');
+  const st=h('p',{class:'note',role:'status'});
+  return h('section',{class:'card'},h('h2',{text:'Charlas de la Comunidad Sakros'}),
+    h('p',{class:'note',text:'Una charla por línea: fecha | título | link del video. Deja el link vacío hasta tenerla grabada. Solo los miembros las ven, en sakros.cl/comunidad.'}),
+    h('label',{class:'f',for:'v-charlas'},'Charlas',ta),
+    h('div',{class:'row'},h('button',{class:'btn primary',onclick:async()=>{
+      const l=ta.value.split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(x=>x[1]).map(([fecha,titulo,url])=>({fecha:fecha||'',titulo,url:/^https:\/\//.test(url||'')?url:''}));
+      try{await db.collection('config').doc('charlas').set({lista:l,t:Date.now()});st.textContent='Guardado ('+l.length+(l.length===1?' charla).':' charlas).')}catch(e){st.textContent='No se pudo guardar.'}}},'Guardar charlas')),st);
 }
 async function cardAcceso(id){
   const card=h('section',{class:'card'},h('h2',{text:'Acceso a Sakros Go'}),h('p',{class:'note',text:'Cargando…'}));

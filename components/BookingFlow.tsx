@@ -2,6 +2,7 @@
 
 import { bookingSlug, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
@@ -77,6 +78,8 @@ export default function BookingFlow() {
   const [notes, setNotes] = useState("");
   // Cobro propio de la reserva (Mercado Pago); si no hay, se usa el link fijo.
   const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  // Precio de miembro de la Comunidad Sakros, si se aplicó a la reserva.
+  const [precioMiembro, setPrecioMiembro] = useState<number | null>(null);
   const pagoRetorno = searchParams.get("pago");
   const [submitting, setSubmitting] = useState(false);
   // Programa de rehabilitación kinésica: misma reserva que kinesiología,
@@ -142,9 +145,11 @@ export default function BookingFlow() {
     setError("");
 
     try {
+      // Sesión de Sakros (Comunidad o Sakros Go) en este navegador: con ella se aplica el precio de miembro.
+      const goToken = await tokenSesionSakros();
       const res = await fetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(goToken ? { Authorization: `Bearer ${goToken}` } : {}) },
         body: JSON.stringify({
           service_id: service.id,
           professional_id: selectedSlot.professional_id,
@@ -168,6 +173,7 @@ export default function BookingFlow() {
           pago: paymentMethod,
         });
         setPaymentUrl(data.payment_url ?? null);
+        setPrecioMiembro(data.booking?.comunidad ? data.booking.precio_clp ?? null : null);
         setStep("done");
       }
     } catch {
@@ -221,6 +227,11 @@ export default function BookingFlow() {
         <p className="text-emerald-700 mb-4">
           Te enviamos los detalles a <strong>{clientEmail}</strong>.
         </p>
+        {precioMiembro !== null && (
+          <p className="text-emerald-800 font-semibold mb-4">
+            Precio de miembro Comunidad Sakros: ${precioMiembro.toLocaleString("es-CL")}
+          </p>
+        )}
         {paymentMethod === "online_webpay" && isProgram && programa && (
           <a
             href={programa.cardUrl}
@@ -244,7 +255,7 @@ export default function BookingFlow() {
             </p>
           </>
         )}
-        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && paymentLinks[selectedService] && (
+        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro === null && paymentLinks[selectedService] && (
           <a
             href={paymentLinks[selectedService]}
             target="_blank"
@@ -254,7 +265,18 @@ export default function BookingFlow() {
             Pagar ahora con {paymentProvider(paymentLinks[selectedService])}
           </a>
         )}
-        {(paymentMethod === "online_transfer" || (paymentMethod === "online_webpay" && (isProgram || !paymentUrl))) && (
+        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro !== null && (
+          <a
+            href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé con precio de miembro Comunidad Sakros ($${precioMiembro.toLocaleString("es-CL")}). ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mb-4 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+          >
+            Pedir link de pago a precio de miembro por WhatsApp
+          </a>
+        )}
+        {(paymentMethod === "online_transfer" ||
+          (paymentMethod === "online_webpay" && (isProgram || (!paymentUrl && precioMiembro === null)))) && (
           <p className="text-sm text-emerald-700 mb-4">
             {paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
             comprobante a nuestra secretaria por WhatsApp al{" "}
@@ -332,6 +354,13 @@ export default function BookingFlow() {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-sm text-slate-600">
+            ¿Eres de la{" "}
+            <a href="/comunidad" className="font-semibold text-teal-700 underline">
+              Comunidad Sakros
+            </a>
+            ? Entra a tu cuenta en sakros.cl/comunidad desde este teléfono o computador y reserva con el mismo correo: así se aplica tu precio de miembro.
+          </p>
         </div>
       )}
 

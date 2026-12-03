@@ -14,6 +14,7 @@ import {
   precioDe,
   sincronizarSuscripcion,
 } from "@/lib/go-suscripcion";
+import { PRECIO_GO_MIEMBRO, esMiembroActivo } from "@/lib/comunidad";
 
 // POST: crea la suscripción mensual en Mercado Pago y devuelve el enlace de pago.
 export async function POST(request: NextRequest) {
@@ -32,7 +33,11 @@ export async function POST(request: NextRequest) {
   if (body.codigo != null && body.codigo !== "" && !(esCodigoFamilia(body.codigo) && venta.familia)) {
     return NextResponse.json({ error: "El código no es válido o ya venció." }, { status: 400 });
   }
-  const precio = precioDe(venta, plan, periodo, esCodigoFamilia(body.codigo));
+  let precio = precioDe(venta, plan, periodo, esCodigoFamilia(body.codigo));
+  // Miembros de la Comunidad Sakros: Entrenamiento mensual a precio de miembro.
+  if (plan === "entrenamiento" && periodo === "mes" && precio >= 1000 && (await esMiembroActivo(db, m.userId))) {
+    precio = Math.min(precio, PRECIO_GO_MIEMBRO);
+  }
   if (!venta.activo || precio < 1000) {
     return NextResponse.json({ error: "La suscripción todavía no está disponible." }, { status: 409 });
   }
