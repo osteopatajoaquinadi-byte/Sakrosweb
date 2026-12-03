@@ -632,6 +632,35 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("pago: el código de una alianza (VOLEYAM) muestra el descuento del primer mes y viaja al pagar", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const pedidos: unknown[] = [];
+    await page.route("**/api/go/suscripcion", (r) => {
+      pedidos.push(JSON.parse(r.request().postData() || "{}"));
+      return r.fulfill({ status: 409, json: { error: "prueba" } });
+    });
+    await montarGo(page, {
+      docs: [atleta("u1", { programa: "rend", frecuencia: 3 })],
+      acceso: {
+        rol: "cliente", activo: false, plan: "entrenamiento", terminosV: "2026-11",
+        venta: { activo: true, precio: 20990, precioPrep: 9990, precioAnual: 209990, precioPrepAnual: 99990, promo: { codigo: "VOLEYAM", descuento: 10, meses: 1, nombre: "Voley AM" } },
+      },
+    });
+    await page.route("**/api/go/acceso?*", (r) => r.fallback({ url: r.request().url().split("?")[0] }));
+    await page.goto("/go?c=voleyam");
+    await expect(page.getByText(/Hoy toca/).first()).toBeVisible();
+    await page.evaluate("UI.tab='paywall';render()");
+    const main = page.locator("main");
+    await expect(main).toContainText("Código VOLEYAM · Voley AM: 10 % de descuento en tu primer mes");
+    await expect(main).toContainText("$18.890 el primer mes");
+    await expect(main).toContainText("Después, $20.990 al mes");
+    await expect(main).toContainText("$8.990 el primer mes");
+    await page.getByRole("button", { name: /Suscribirme a Entrenamiento/ }).click();
+    await expect.poll(() => pedidos.length).toBe(1);
+    expect(pedidos[0]).toEqual({ plan: "entrenamiento", periodo: "mes", codigo: "VOLEYAM" });
+    expect(errores).toEqual([]);
+  });
+
   test("prueba gratis: sin evaluación de movilidad y control, preparación de movilidad general", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, {

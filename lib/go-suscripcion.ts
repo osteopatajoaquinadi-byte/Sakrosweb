@@ -78,6 +78,23 @@ const FAMILIA_CODIGO = "FAMILIASAKROS";
 export const esCodigoFamilia = (c: unknown) =>
   typeof c === "string" && c.trim().toUpperCase() === FAMILIA_CODIGO;
 
+// Códigos de alianzas (por ejemplo, un torneo): descuento en % sobre el precio mensual durante
+// los primeros `meses` cobros. Después, la suscripción vuelve sola al precio sin descuento
+// (sincronizarSuscripcion). `hasta`: último momento para suscribirse con el código.
+const PROMOS: Record<string, { descuento: number; meses: number; hasta: string; nombre: string }> = {
+  VOLEYAM: { descuento: 10, meses: 1, hasta: "2027-01-01T00:00:00-03:00", nombre: "Voley AM" },
+};
+export type Promo = { codigo: string; descuento: number; meses: number; nombre: string };
+export function promoDe(c: unknown): Promo | null {
+  if (typeof c !== "string") return null;
+  const codigo = c.trim().toUpperCase();
+  const p = PROMOS[codigo];
+  if (!p || !(Date.parse(p.hasta) > Date.now())) return null;
+  return { codigo, descuento: p.descuento, meses: p.meses, nombre: p.nombre };
+}
+// Redondeado a la decena: $20.990 con 10 % → $18.890.
+export const precioConPromo = (precio: number, p: Promo) => Math.round((precio * (100 - p.descuento)) / 1000) * 10;
+
 function leerFamilia(x: unknown): Venta["familia"] {
   if (!x || typeof x !== "object") return null;
   const f = x as Record<string, unknown>;
@@ -105,12 +122,16 @@ export function precioDe(venta: Venta, plan: Plan, periodo: Periodo = "mes", fam
 }
 
 // external_reference: "go:{atleta}" (Entrenamiento mensual, también las antiguas), con "|prep" para Prep
-// y "|anual" para el pago anual (ej. "go:abc|prep|anual").
-function leerReferencia(ref: string): { atleta: string; plan: Plan; periodo: Periodo } | null {
+// y "|anual" para el pago anual (ej. "go:abc|prep|anual"). Con un código de alianza se agrega
+// "|promo:CÓDIGO:meses:precioSinDescuento" (ej. "go:abc|promo:VOLEYAM:1:20990").
+type PromoRef = { codigo: string; meses: number; base: number };
+function leerReferencia(ref: string): { atleta: string; plan: Plan; periodo: Periodo; promo: PromoRef | null } | null {
   if (!ref.startsWith("go:")) return null;
   const [atleta, ...resto] = ref.slice(3).split("|");
   if (!atleta) return null;
-  return { atleta, plan: resto.includes("prep") ? "prep" : "entrenamiento", periodo: resto.includes("anual") ? "anual" : "mes" };
+  const pr = resto.find((x) => x.startsWith("promo:"))?.split(":");
+  const promo = pr && pr.length === 4 && +pr[2] > 0 && +pr[3] >= 1000 ? { codigo: pr[1], meses: +pr[2], base: Math.round(+pr[3]) } : null;
+  return { atleta, plan: resto.includes("prep") ? "prep" : "entrenamiento", periodo: resto.includes("anual") ? "anual" : "mes", promo };
 }
 
 export function crearSuscripcion(p: {
@@ -120,13 +141,15 @@ export function crearSuscripcion(p: {
   periodo?: Periodo;
   precio: number;
   backUrl: string;
+  promo?: PromoRef | null;
 }): Promise<Preapproval> {
   const anual = p.periodo === "anual";
+  const promo = p.promo ? `|promo:${p.promo.codigo}:${p.promo.meses}:${p.promo.base}` : "";
   return mp<Preapproval>("/preapproval", {
     method: "POST",
     body: JSON.stringify({
       reason: `Sakros Go ${p.plan === "prep" ? "Prep" : "Entrenamiento"} · suscripción ${anual ? "anual" : "mensual"}`,
-      external_reference: `go:${p.atleta}${p.plan === "prep" ? "|prep" : ""}${anual ? "|anual" : ""}`,
+      external_reference: `go:${p.atleta}${p.plan === "prep" ? "|prep" : ""}${anual ? "|anual" : ""}${promo}`,
       payer_email: p.email,
       back_url: p.backUrl,
       status: "pending",
@@ -170,6 +193,13 @@ export async function sincronizarSuscripcion(db: Db, preapprovalId: string) {
   if (!r) return null;
   const { atleta, plan, periodo } = r;
 
+  // Código de alianza: después de los cobros con descuento, vuelve al precio sin descuento.
+  let monto = pre.auto_recurring?.transaction_amount ? Math.round(pre.auto_recurring.transaction_amount) : null;
+  if (r.promo && pre.status === "authorized" && (pre.summarized?.charged_quantity ?? 0) >= r.promo.meses && monto !== null && monto < r.promo.base) {
+    await cambiarMontoSuscripcion(pre.id, r.promo.base);
+    monto = r.promo.base;
+  }
+
   const { data: actual } = await db.from("go_accesos").select("hasta, origen").eq("atleta", atleta).maybeSingle();
   let hasta = actual?.hasta ? new Date(actual.hasta) : null;
 
@@ -191,7 +221,7 @@ export async function sincronizarSuscripcion(db: Db, preapprovalId: string) {
     mp_preapproval_id: pre.id,
     mp_estado: pre.status,
     plan,
-    precio: pre.auto_recurring?.transaction_amount ? Math.round(pre.auto_recurring.transaction_amount) : null,
+    precio: monto,
     updated_at: new Date().toISOString(),
   });
   return { atleta, hasta, estado: pre.status, plan };

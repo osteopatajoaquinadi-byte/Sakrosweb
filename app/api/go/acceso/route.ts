@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { goMiembro } from "@/lib/go-auth";
-import { TERMINOS_V, esCodigoFamilia, leerVenta, sincronizarSuscripcion } from "@/lib/go-suscripcion";
+import { TERMINOS_V, esCodigoFamilia, leerVenta, promoDe, sincronizarSuscripcion } from "@/lib/go-suscripcion";
 import { errorServidor } from "@/lib/go-errores";
 import { PRECIO_GO_MIEMBRO, esMiembroActivo } from "@/lib/comunidad";
 
@@ -39,7 +39,11 @@ export async function GET(request: NextRequest) {
     plan: a?.plan ?? "entrenamiento",
     estado: a?.mp_estado ?? null,
     // El precio familia Sakros solo se muestra con el código (?codigo=).
-    venta: esCodigoFamilia(request.nextUrl.searchParams.get("codigo")) ? v : { ...v, familia: null },
+    // Código de alianza (?codigo=VOLEYAM): descuento en los primeros meses.
+    venta: {
+      ...(esCodigoFamilia(request.nextUrl.searchParams.get("codigo")) ? v : { ...v, familia: null }),
+      promo: promoDe(request.nextUrl.searchParams.get("codigo")),
+    },
     terminosV: TERMINOS_V,
   });
 }
