@@ -194,7 +194,7 @@ export default function ComunidadTab() {
         )}
         <p className="mt-3 text-xs text-slate-500">
           En recepción: el miembro muestra su cuenta en sakros.cl/comunidad. Si reserva por WhatsApp, revisa aquí que esté
-          activo antes de cobrar el precio de miembro (al mes: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología). Las consultas por WhatsApp de la Comunidad llegan con el texto «Consulta N de 2 de este mes»; la columna WhatsApp muestra cuántas usó.
+          activo antes de cobrar el precio de miembro (al mes: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología). Las consultas por WhatsApp de la Comunidad llegan con el texto «Consulta N de 3 de este mes»; la columna WhatsApp muestra cuántas usó.
         </p>
       </section>
 

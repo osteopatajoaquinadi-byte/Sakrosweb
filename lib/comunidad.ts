@@ -238,7 +238,7 @@ export async function vencerComunidad(db: Db) {
 }
 
 // Consultas por WhatsApp incluidas en la membresía, por mes calendario (hora de Chile).
-export const CONSULTAS_MES = 2;
+export const CONSULTAS_MES = 3;
 
 function inicioMesChile(): string {
   const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
