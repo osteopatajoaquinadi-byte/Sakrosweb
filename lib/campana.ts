@@ -71,7 +71,7 @@ export function correoComunidad(first: string | null | undefined, email: string)
 <tr><td style="padding:28px 28px 8px">
 <div style="margin:0 0 14px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px;background:#F8E3DE;color:#9E3020;border:1px solid #F0C4B8">Para la familia Sakros</span></div>
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#15202B">${ASUNTO}</h1>
-<img src="${siteConfig.url}/go/media/rot-cadera-cajon.jpg" alt="Joaquín haciendo una rotación de cadera en Sakros" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px;margin:0 0 18px">
+<img src="${siteConfig.url}/go/media/flexor-cadera.jpg" alt="Joaquín haciendo una movilidad de flexor de cadera en Sakros" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px;margin:0 0 18px">
 ${P}${esc(hola)}</p>
 ${P}Gracias por confiar en Sakros. Lo que trabajamos en consulta avanza de verdad cuando continúa en casa, entre una sesión y otra.</p>
 ${P}Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.</p>
