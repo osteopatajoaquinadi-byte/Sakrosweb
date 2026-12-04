@@ -158,6 +158,20 @@ async function leerTodo(db: Db, tabla: "correo_bajas" | "campana_envios"): Promi
   return s;
 }
 
+// Pacientes atendidos (o con ficha creada) en los últimos 3 meses: van primero en las tandas.
+async function pacientesRecientes(db: Db): Promise<Set<string>> {
+  const desde = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10);
+  const hoy = new Date().toISOString().slice(0, 10);
+  const [b, f] = await Promise.all([
+    db.from("bookings").select("client_email").in("status", ["confirmed", "completed", "no_show"]).gte("booking_date", desde).lte("booking_date", hoy).range(0, 4999),
+    db.from("fichas_patients").select("email").gte("created_at", desde).range(0, 4999),
+  ]);
+  const s = new Set<string>();
+  for (const x of b.data ?? []) if (x.client_email) s.add(normalizarEmail(x.client_email as string));
+  for (const x of f.data ?? []) if (x.email) s.add(normalizarEmail(x.email as string));
+  return s;
+}
+
 // Envía la siguiente tanda (hasta POR_DIA). Solo corre si config/campana.activa es true.
 export async function enviarTandaCampana(db: Db) {
   const { data: cfg } = await db.from("go_docs").select("data").eq("path", "config").eq("id", "campana").maybeSingle();
@@ -167,10 +181,11 @@ export async function enviarTandaCampana(db: Db) {
   if (!key) return { skipped: "sin RESEND_API_KEY" };
   const resend = new Resend(key);
 
-  const [contactos, bajas, enviados] = await Promise.all([
+  const [contactos, bajas, enviados, recientes] = await Promise.all([
     contactosDelSegmento(resend),
     leerTodo(db, "correo_bajas"),
     leerTodo(db, "campana_envios"),
+    pacientesRecientes(db).catch(() => new Set<string>()),
   ]);
   const vistos = new Set<string>();
   const pendientes = contactos.filter((x) => {
@@ -179,6 +194,8 @@ export async function enviarTandaCampana(db: Db) {
     vistos.add(e);
     return true;
   });
+  // Primero los pacientes de los últimos 3 meses; después el resto, en el orden del segmento.
+  pendientes.sort((a, b) => Number(recientes.has(normalizarEmail(b.email))) - Number(recientes.has(normalizarEmail(a.email))));
   const tanda = pendientes.slice(0, Math.min(Math.max(1, c.porDia ?? POR_DIA), 1000));
   let enviadosHoy = 0;
   for (let i = 0; i < tanda.length; i += 100) {
