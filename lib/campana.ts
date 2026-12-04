@@ -59,7 +59,7 @@ const B = '<strong style="color:#15202B">';
 
 export function correoComunidad(first: string | null | undefined, email: string): { html: string; text: string } {
   const nombre = nombreDe(first);
-  const hola = nombre ? `Hola ${nombre}:` : "Hola de nuevo:";
+  const hola = nombre ? `Hola, ${nombre}:` : "Hola:";
   const baja = urlBaja(email);
   const url = `${siteConfig.url}/comunidad`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${ASUNTO}</title></head>
@@ -69,12 +69,13 @@ export function correoComunidad(first: string | null | undefined, email: string)
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #D5DBE2">
 <tr><td style="padding:24px 28px 18px;text-align:center;border-bottom:4px solid #C9402A"><a href="${url}" style="text-decoration:none;color:#15202B"><img src="${siteConfig.url}/images/logo-sakros-email.png" width="80" height="34" alt="Sakros" style="display:inline-block;vertical-align:middle;border:0;height:34px;width:auto"><span style="display:inline-block;vertical-align:middle;margin-left:12px;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#C9402A">Comunidad</span></a></td></tr>
 <tr><td style="padding:28px 28px 8px">
-<div style="margin:0 0 14px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px;background:#F8E3DE;color:#9E3020;border:1px solid #F0C4B8">Para la familia Sakros</span></div>
+<div style="margin:0 0 14px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px;background:#F8E3DE;color:#9E3020;border:1px solid #F0C4B8">Comunidad Sakros</span></div>
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#15202B">${ASUNTO}</h1>
 <img src="${siteConfig.url}/comunidad/flexor-brazos-arriba.jpg" alt="Joaquín haciendo una movilidad de flexor de cadera en Sakros" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px;margin:0 0 18px">
 ${P}${esc(hola)}</p>
-${P}Gracias por ser parte de la familia Sakros. Lo que aprendimos juntos en consulta, desde los cambios de hábitos y la gestión del estrés hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.</p>
-${P}Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.</p>
+${P}Muchas gracias por haber confiado en Sakros para tu rehabilitación.</p>
+${P}Probablemente en la consulta aprendiste a cambiar algunos hábitos, a gestionar el estrés o a hacer ejercicios de movilidad que te recomendamos. Sabemos que cuesta ponerlo en práctica cuando no tienes una guía.</p>
+${P}Por eso creamos la Comunidad Sakros, una membresía para acompañarte en casa con la misma metodología que usamos en el centro.</p>
 ${H}Hoy te acompaña en dos frentes</p>${UL}<li>${B}Si duermes mal:</strong> el Método REST, mi programa para mejorar el sueño, con su plataforma y sus checklists. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.</li><li>${B}Si quieres moverte mejor y seguir entrenando:</strong> Sakros Go Entrenamiento, con tus rutinas guiadas, a $12.500 al mes para miembros.</li></ul>
 ${H}Además</p>${UL}<li>Precio de miembro en osteopatía, kinesiología, posturología clínica y estudio biomecánico, para cuando necesites volver al centro.</li><li>Videos con Joaquín o con Anikken sobre distintos temas, de al menos 30 minutos: uno nuevo al mes.</li><li>3 consultas al mes por WhatsApp para resolver dudas sobre tus ejercicios o molestias.</li></ul>
 ${P}La membresía cuesta $14.990 al mes y puedes cancelarla cuando quieras desde tu cuenta.</p>
@@ -93,9 +94,11 @@ ${P}Un abrazo,</p><p style="margin:0;font-size:15px;line-height:1.6;color:#5A667
 
 ${hola}
 
-Gracias por ser parte de la familia Sakros. Lo que aprendimos juntos en consulta, desde los cambios de hábitos y la gestión del estrés hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.
+Muchas gracias por haber confiado en Sakros para tu rehabilitación.
 
-Por eso creé la Comunidad Sakros: una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro.
+Probablemente en la consulta aprendiste a cambiar algunos hábitos, a gestionar el estrés o a hacer ejercicios de movilidad que te recomendamos. Sabemos que cuesta ponerlo en práctica cuando no tienes una guía.
+
+Por eso creamos la Comunidad Sakros, una membresía para acompañarte en casa con la misma metodología que usamos en el centro.
 
 Hoy te acompaña en dos frentes
   - Si duermes mal: el Método REST, mi programa para mejorar el sueño, con su plataforma y sus checklists. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.
