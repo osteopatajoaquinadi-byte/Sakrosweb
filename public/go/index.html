@@ -2231,17 +2231,17 @@ const menosRend=(r,s)=>!esRend()?r:r.map(it=>{if(/^1/.test(String(it.b))||it.id=
   const baja=t=>String(t).replace(/^(\D*?)(\d+)×/,(m,a,n)=>+n>=4?a+(n-1)+'×':m);
   if(!Array.isArray(it.p))return it;const p=it.p.map(baja),pM=it.pM?it.pM.map(baja):it.pM;return {...it,p,pM}});
 // Semana de competencia (plan.afina = n): la semana anterior mantiene la carga con una serie menos;
-// la de la competencia es descarga y el día C queda solo con la preparación (activación previa al partido).
+// la de la competencia es descarga y el día C es el día previo a competir (potencia y reacción con poco volumen).
 const afinaSem=()=>{const n=parseInt((atl().plan||{}).afina,10);return esRend()&&n>=2&&n<=8?n:0};
 const menosSerie=t=>String(t).replace(/^(\D*?)(\d+)×/,(m,a,n)=>+n>=3?a+(n-1)+'×':m);
 function afinar(r,d,s){const n=afinaSem();if(!n)return r;
   const prep=it=>/^1/.test(it.b)||it.id==='regen';
   if(s===n-1)return r.map(it=>{if(prep(it))return it;const p=[...PP(it)];p[s-1]=menosSerie(p[s-1]);return {...it,p,pM:undefined}});
-  if(s===n&&d==='C')return r.filter(prep);
+  if(s===n&&d==='C')return compRows('CP'); // mismo día previo que «Compito mañana»: potencia y reacción, sin fatiga
   return r}
 function afinaTxt(s,d){const n=afinaSem();if(!n)return '';
   if(s===n-1)return 'Semana previa a la competencia: mismo peso que la semana anterior, una serie menos en cada ejercicio. Llegas fuerte y descansado.';
-  if(s===n)return d==='C'?'Activación previa a la competencia: solo la preparación (≈ 12 min), el día antes o la mañana del partido. Sin fuerza ni saltos al máximo.':'Semana de competencia: poco volumen y todo rápido. Si te sientes cargado, haz solo la preparación y los saltos.';
+  if(s===n)return d==='C'?'Día previo a la competencia: activación del sistema nervioso con poco volumen (clean, saltos y respuesta a una señal). Termina sintiéndote rápido, no cansado.':'Semana de competencia: poco volumen y todo rápido. Si te sientes cargado, haz solo la preparación y los saltos.';
   if(s===n+1)return 'Después de la competencia empieza la fase de intensidad: menos repeticiones y más carga.';
   return ''}
 function allRows(){const out=[],seen=new Set();const P0=esBase()?{A:rowsBase('A'),B:rowsBase('B')}:esCore()?PLANC:esGlob()?PLANG:PLAN;Object.keys(P0).forEach(d=>P0[d].forEach(it=>{if(!seen.has(it.id)){seen.add(it.id);out.push([d,it])}}));return out}

@@ -486,7 +486,9 @@ test.describe("Sakros Go", () => {
     expect(p.c4).not.toContain("sentadilla");
     expect(p.c4).not.toContain("hipthrust");
     expect(p.c4[p.c4.length - 1]).toBe("regen");
-    expect(p.afina).toContain("Activación previa a la competencia");
+    expect(p.c4).toContain("cargada"); // día previo: clean y reacción, igual que «Compito mañana»
+    expect(p.c4).toContain("xreact");
+    expect(p.afina).toContain("Día previo a la competencia");
     expect(errores).toEqual([]);
   });
 
