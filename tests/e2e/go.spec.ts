@@ -843,4 +843,41 @@ test.describe("Sakros Go", () => {
     await expect(page.locator("#card-equipo .conseguir")).not.toContainText("Barra olímpica");
     expect(errores).toEqual([]);
   });
+  test("competencia: «Compito mañana» cambia la sesión de hoy por la del día previo, con clean", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const fake = await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3 })] });
+    await page.goto("/go");
+    await page.getByRole("button", { name: "Compito mañana" }).click();
+    await page.getByRole("button", { name: "Antes de las 13:00" }).click();
+    await expect(page.getByRole("heading", { name: "Hoy toca: Día previo a competir" })).toBeVisible();
+    const hoy = page.locator("section.hero");
+    // Metodología de la app: rodillo, movilidad, pilar y activación primero; luego reacción, potencia y regeneración.
+    await expect(hoy.locator("ol li").first()).toContainText("Tejido blando");
+    await expect(hoy).toContainText("Clean (levantamiento desde colgado)");
+    await expect(hoy).toContainText("Respuesta a una señal");
+    await expect(hoy).not.toContainText(/Sprint|Salidas/);
+    const comp = fake.doc("atletas", "u1")?.comp as { fecha: string; tarde: boolean } | undefined;
+    const m = new Date(); m.setDate(m.getDate() + 1);
+    expect(comp?.fecha).toBe(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`);
+    expect(comp?.tarde).toBe(false);
+    await hoy.getByRole("button", { name: "Empezar: Día previo a competir" }).click();
+    await expect(page.getByText("Ejercicio 1 de", { exact: false }).or(page.getByRole("heading", { name: /antes de empezar|cómo llegas/i })).first()).toBeVisible();
+    expect(errores).toEqual([]);
+  });
+
+  test("competencia: el día del partido de tarde muestra la activación de la mañana y el calentamiento", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const d = new Date(), f = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3, comp: { fecha: f, tarde: true }, equipo: { barra: false, kettlebell: true } })] });
+    await page.goto("/go");
+    await expect(page.getByRole("heading", { name: "¡Éxito hoy!" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Activación de la mañana/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Calentamiento antes de competir/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Empezar: Activación de la mañana" })).toBeVisible();
+    // Sin barra no aparece el jump shrug.
+    await expect(page.locator("section.hero")).not.toContainText("Jump shrug");
+    await page.getByRole("button", { name: "Ya no compito hoy" }).click();
+    await expect(page.getByText(/Hoy toca: Día/).first()).toBeVisible();
+    expect(errores).toEqual([]);
+  });
 });
