@@ -14,6 +14,7 @@ const navLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/packs-tratamiento", label: "Packs" },
   { href: "/sakros-go", label: "Sakros Go" },
+  { href: "/comunidad", label: "Comunidad" },
   { href: "/contacto", label: "Contacto" },
 ];
 

@@ -2185,7 +2185,36 @@ function variar(r,d,s){
     const p=['','','','','3×3 · 52,5 kg','3×3 · 55 kg','3×2 · 57,5 kg',''];
     return [{id:'jumpshrug',b:it.b,p,kgId:'cargada'},it]});
 }
-function rows(d,s){if(esPrep())return prepRows(d,s);return conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(rows0(d,s)),d,s),d),d),d,s),s),d,s)))}
+/* Competencia («Compito mañana»): el atleta marca que compite al día siguiente y la hora.
+   Día previo: sesión corta con potencia (clean) y reacción, sin fatiga. Día de competencia: si compite
+   desde las 13:00, activación en la mañana (≈ 4–8 h antes); siempre, calentamiento antes de competir.
+   Siguen la metodología de la app: rodillo, movilidad, pilar y activación; luego potencia y regeneración.
+   No cuentan en el avance del programa. Claves de día: CP/CA/CW + MMDD de la competencia. */
+const fechaISO=(o=0)=>{const x=new Date();x.setDate(x.getDate()+o);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const esComp=d=>/^(CP|CA|CW)\d{4}$/.test(String(d));
+const COMP_NOM={CP:'Día previo a competir',CA:'Activación de la mañana',CW:'Calentamiento antes de competir'};
+// Lo que toca hoy por la competencia: null, {tipo:'previo',d} o {tipo:'dia',tarde,ds:[...]}.
+function compHoy(){if(esPrep())return null;const c=atl().comp;if(!c||!c.fecha)return null;const mmdd=c.fecha.slice(5,7)+c.fecha.slice(8,10);
+  if(c.fecha===fechaISO(1))return {tipo:'previo',d:'CP'+mmdd,c};
+  if(c.fecha===fechaISO(0))return {tipo:'dia',tarde:!!c.tarde,ds:(c.tarde?['CA','CW']:['CW']).map(t=>t+mmdd),c};
+  return null}
+function compRows(d){const t=String(d).slice(0,2),v=esVoley(),e=equipo(),barra=e.barra!==false;
+  if(!EX.bandalateral&&typeof ALT!=='undefined'&&ALT.bandalateral)EX.bandalateral={...ALT.bandalateral};
+  const f=(id,b,p,tm)=>EX[id]?{id,b,p:fill(p),tm,comp:1}:null;
+  const salto=(b,p,tm)=>v?f('vsalto',b,p,tm):f('cajon',b,'Salto al cajón '+p,tm);
+  if(t==='CP')return [f('tejidoA','1a','Rodillo · 3 min',3),f('movA','1b','4 min',4),f('pilarA','1c','1 vuelta',3),f('actA','1d','1 serie',2),
+    f('xreact','2','3×4 · máxima velocidad de reacción · pausa completa',4),
+    barra?f('cargada','3A','4×2 · ≈ 70 % de tu clean, máxima velocidad · 2 min de pausa',8):(e.kettlebell!==false?f('kswing','3A','4×5 · explosivo, sin llegar a cansarte · 90 s de pausa',6):null),
+    salto('3B','3×3 · máxima altura, bajada suave · pausa completa',4),
+    f('regen','4','5 min',5)].filter(Boolean);
+  if(t==='CA')return [f('tejidoA','1a','Rodillo · 2 min',2),f('movA','1b','3 min',3),f('pilarA','1c','1 vuelta',3),f('actA','1d','1 serie',2),
+    f('xreact','2','2×3 · máxima velocidad de reacción · pausa completa',3),
+    barra?f('jumpshrug','3A','3×3 · liviano (≈ 40 % de tu clean), máxima velocidad · 2 min de pausa',5):null,
+    salto('3B','2×3 · máxima altura · pausa completa',3)].filter(Boolean);
+  return [f('tejidoA','1a','Rodillo · 2 min, si tienes uno a mano',2),f('movA','1b','3 min',3),f('pilarA','1c','1 vuelta',3),f('actA','1d','1 serie',2),
+    f('xreact','2','2×3 · progresivo hasta la máxima velocidad de reacción',3),
+    salto('3','2×3 · progresivo hasta el máximo',3)].filter(Boolean)}
+function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(rows0(d,s)),d,s),d),d),d,s),s),d,s)))}
 // Sin polea: el chop se hace con elástico.
 EX.kchopband={n:'Chop o lift con elástico (diagonal)',video:'chop',img:[['chop-0','Inicio: arriba y al lado'],['chop-1','Final: diagonal abajo']],pasos:[
   'Ancla el elástico arriba, por ejemplo en lo alto del rack (chop), o abajo, cerca del suelo (lift).',
@@ -2202,17 +2231,17 @@ const menosRend=(r,s)=>!esRend()?r:r.map(it=>{if(/^1/.test(String(it.b))||it.id=
   const baja=t=>String(t).replace(/^(\D*?)(\d+)×/,(m,a,n)=>+n>=4?a+(n-1)+'×':m);
   if(!Array.isArray(it.p))return it;const p=it.p.map(baja),pM=it.pM?it.pM.map(baja):it.pM;return {...it,p,pM}});
 // Semana de competencia (plan.afina = n): la semana anterior mantiene la carga con una serie menos;
-// la de la competencia es descarga y el día C queda solo con la preparación (activación previa al partido).
+// la de la competencia es descarga y el día C es el día previo a competir (potencia y reacción con poco volumen).
 const afinaSem=()=>{const n=parseInt((atl().plan||{}).afina,10);return esRend()&&n>=2&&n<=8?n:0};
 const menosSerie=t=>String(t).replace(/^(\D*?)(\d+)×/,(m,a,n)=>+n>=3?a+(n-1)+'×':m);
 function afinar(r,d,s){const n=afinaSem();if(!n)return r;
   const prep=it=>/^1/.test(it.b)||it.id==='regen';
   if(s===n-1)return r.map(it=>{if(prep(it))return it;const p=[...PP(it)];p[s-1]=menosSerie(p[s-1]);return {...it,p,pM:undefined}});
-  if(s===n&&d==='C')return r.filter(prep);
+  if(s===n&&d==='C')return compRows('CP'); // mismo día previo que «Compito mañana»: potencia y reacción, sin fatiga
   return r}
 function afinaTxt(s,d){const n=afinaSem();if(!n)return '';
   if(s===n-1)return 'Semana previa a la competencia: mismo peso que la semana anterior, una serie menos en cada ejercicio. Llegas fuerte y descansado.';
-  if(s===n)return d==='C'?'Activación previa a la competencia: solo la preparación (≈ 12 min), el día antes o la mañana del partido. Sin fuerza ni saltos al máximo.':'Semana de competencia: poco volumen y todo rápido. Si te sientes cargado, haz solo la preparación y los saltos.';
+  if(s===n)return d==='C'?'Día previo a la competencia: activación del sistema nervioso con poco volumen (clean, saltos y respuesta a una señal). Termina sintiéndote rápido, no cansado.':'Semana de competencia: poco volumen y todo rápido. Si te sientes cargado, haz solo la preparación y los saltos.';
   if(s===n+1)return 'Después de la competencia empieza la fase de intensidad: menos repeticiones y más carga.';
   return ''}
 function allRows(){const out=[],seen=new Set();const P0=esBase()?{A:rowsBase('A'),B:rowsBase('B')}:esCore()?PLANC:esGlob()?PLANG:PLAN;Object.keys(P0).forEach(d=>P0[d].forEach(it=>{if(!seen.has(it.id)){seen.add(it.id);out.push([d,it])}}));return out}
@@ -2339,10 +2368,10 @@ function tmin(it,s){
   if(/Test|máximo de reps/.test(p))m+=2;
   return m;
 }
-const dur=(d,s)=>esCore()&&bk()===1?DURC[srcDia(d,s)][s-1]:rows(d,s).reduce((q,it)=>q+tmin(it,s),0);
+const dur=(d,s)=>esComp(d)?compRows(d).reduce((q,it)=>q+it.tm,0):esCore()&&bk()===1?DURC[srcDia(d,s)][s-1]:rows(d,s).reduce((q,it)=>q+tmin(it,s),0);
 const freq=()=>{const f=parseInt(atl().frecuencia,10);return f>=1&&f<=3?f:2};
 const DIAS=()=>({1:['U'],2:['A','B'],3:['A','B','C']})[freq()];
-const dayName=d=>ZONA[d]?'Prep · '+ZONA[d]:d==='U'?'Sesión':'Día '+d;
+const dayName=d=>esComp(d)?COMP_NOM[String(d).slice(0,2)]:ZONA[d]?'Prep · '+ZONA[d]:d==='U'?'Sesión':'Día '+d;
 
 /* ---------- Utilidades ---------- */
 function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v===true&&!k.startsWith('aria-')?'':String(v))}for(const x of c.flat()){if(x==null||x===false)continue;e.append(x.nodeType?x:document.createTextNode(String(x)))}return e}
@@ -3993,6 +4022,7 @@ function renderHoy(m){
   // Al entrar, lo primero es la sesión de hoy; el resto de las tarjetas va debajo.
   const extras=()=>[cardAlerta(),cardPartida(),cardDudaTecnica(),cardInstalar()].filter(Boolean).forEach(c=>m.append(c));
   const a=atl(),N=nextSes(),{s,d}=N,r=rows(d,s);
+  {const ch=compHoy();if(ch&&!bloqueada(N.s,ch.d||ch.ds[0])){m.append(cardCompHoy(ch,N.fin?8:N.s));extras();const cs=cardMiSuscripcion();if(cs)m.append(cs);return}}
   if(N.fin&&!esBase()){m.append(cardFinBloque());const cf=cardMiSuscripcion();if(cf)m.append(cf);extras();return}
   const pt=progTotal();
   if(!N.fin&&bloqueada(s,d)){m.append(cardPaywall());extras();return}
@@ -4009,6 +4039,7 @@ function renderHoy(m){
     N.fin?null:h('div',{class:'row'},h('button',{class:'linkbtn',onclick:()=>{UI.sem=s;UI.dia=d;UI.tab='sesion';saveUI();render()}},'Ver la sesión completa'),
       DIAS().length>1?h('span',{class:'note'},'Otro día: ',...DIAS().filter(x=>x!==d).map(x=>h('button',{class:'linkbtn',style:'margin-left:8px',onclick:()=>iniciarSesion(s,x)},dayName(x)))):null)));
   if(esBase()&&!N.fin){const sb=cardSaltoBase();if(sb)m.append(sb)}
+  if(!N.fin)m.append(cardCompito());
   extras();
   const cs=cardMiSuscripcion();if(cs)m.append(cs);
   {const cv=cardComplVoley(s);if(cv)m.append(cv)}
@@ -4017,6 +4048,35 @@ function renderHoy(m){
   m.append(h('section',{class:'card'},h('h2',{text:'Coach Osteojuaco IA'}),h('p',{class:'note',text:'¿Dudas, molestias o poco tiempo hoy? Escríbele: ve tu plan y tus registros, y lo ajusta.'}),
     h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{UI.tab='coach';render()}},'Escribir al Coach'),h('button',{class:'linkbtn',onclick:()=>{UI.onb={paso:1,obj:prog(),dias:freq(),les:[]};UI.tab='onb';render()}},'Cambiar mis respuestas'))));
   {const cj=!esPrep()&&cardJoaquin();if(cj)m.append(cj)}
+}
+
+// «Compito mañana»: pregunta la hora y cambia la sesión de hoy por la del día previo.
+async function guardarComp(c){await saveAtleta(UI.atleta,{...atl(),comp:c,t:Date.now()});render();scrollTo(0,0)}
+function cardCompito(){
+  const box=h('div',{class:'row',hidden:true},h('span',{class:'note',text:'¿A qué hora compites?'}),
+    h('button',{class:'btn',onclick:()=>guardarComp({fecha:fechaISO(1),tarde:false})},'Antes de las 13:00'),
+    h('button',{class:'btn',onclick:()=>guardarComp({fecha:fechaISO(1),tarde:true})},'Desde las 13:00'));
+  return h('section',{class:'card'},h('h2',{text:'¿Compites mañana?'}),
+    h('p',{class:'note',text:'Cambiamos tu sesión de hoy por una del día previo: poco volumen, rápida y sin fatiga. Mañana te damos la activación y el calentamiento.'}),
+    h('div',{class:'row'},h('button',{class:'btn',onclick:e=>{box.hidden=false;e.target.hidden=true}},'Compito mañana')),box);
+}
+function cardCompHoy(ch,s){
+  const lista=d=>h('ol',{},rows(d,s).map(it=>{const A=autoEj(s,d,it);return h('li',{},A.n+' · ',h('span',{class:'note',text:A.pres}))}));
+  const boton=(d,prim)=>{const [n,t]=done(s,d);return n>=t?h('p',{class:'chip ok',text:dayName(d)+': lista'}):h('button',{class:'btn'+(prim?' primary big':''),onclick:()=>iniciarSesion(s,d)},(n?'Seguir: ':'Empezar: ')+dayName(d))};
+  const cancelar=h('button',{class:'linkbtn',onclick:()=>guardarComp(null)},ch.tipo==='previo'?'Ya no compito mañana':'Ya no compito hoy');
+  if(ch.tipo==='previo')return h('section',{class:'card hero'},h('span',{class:'wholbl',text:'Mañana compites'}),
+    h('h2',{text:'Hoy toca: '+dayName(ch.d)}),
+    h('p',{class:'hoytit',text:'Activación del sistema nervioso: potencia y reacción con poco volumen. Termina sintiéndote rápido, no cansado.'}),
+    h('p',{class:'meta',text:'≈ '+dur(ch.d,s)+' min · '+rows(ch.d,s).length+' ejercicios'}),
+    boton(ch.d,true),h('details',{open:true},h('summary',{},'Qué vas a hacer hoy'),lista(ch.d)),
+    h('p',{class:'note',text:'Duerme temprano: el sueño de esta noche pesa más que cualquier activación. Tu programa sigue donde quedó después de competir.'}),
+    h('div',{class:'row'},cancelar));
+  return h('section',{class:'card hero'},h('span',{class:'wholbl',text:'Hoy compites'}),
+    h('h2',{text:'¡Éxito hoy!'}),
+    h('p',{class:'hoytit',text:ch.tarde?'En la mañana, entre 4 y 8 horas antes de competir, haz la activación. Antes de competir, el calentamiento.':'Antes de competir, haz el calentamiento: termínalo 5 a 10 minutos antes de empezar.'}),
+    ...ch.ds.map((d,i)=>h('div',{},h('h3',{text:dayName(d)+' · ≈ '+dur(d,s)+' min'}),boton(d,i===0),h('details',{open:i===0},h('summary',{},'Qué vas a hacer'),lista(d)))),
+    h('p',{class:'note',text:'Entre partidos, mantente abrigado y en movimiento. Antes del siguiente, repite 2×2 saltos y 2 reacciones a la señal.'}),
+    h('div',{class:'row'},cancelar));
 }
 
 /* Modo sesión */
