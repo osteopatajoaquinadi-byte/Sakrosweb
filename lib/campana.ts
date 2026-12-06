@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { promises as dns } from "dns";
 import { Resend } from "resend";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { siteConfig } from "@/lib/site-config";
@@ -128,6 +129,65 @@ Recibes este correo porque te atendiste en Sakros. Darte de baja: ${baja}
   return { html, text };
 }
 
+
+// ── Limpieza de la lista ────────────────────────────────────────────────────
+// La lista viene de un import antiguo: hay direcciones mal escritas o que ya no existen.
+// Cada rebote daña la reputación del dominio y, sobre ~4 %, Resend puede pausar la cuenta
+// (también los recordatorios de citas). Antes de enviar se omiten las que no pueden llegar.
+
+const DOMINIOS_MAL_ESCRITOS = new Set([
+  "gmial.com", "gmal.com", "gmai.com", "gamil.com", "gnail.com", "gmail.co", "gmail.con", "gmail.cl", "gmail.om", "gmail.cm", "gmaill.com", "gmail.comm", "gmail.es", "gmali.com", "gmeil.com",
+  "hotmial.com", "hotmal.com", "hotmai.com", "hotamil.com", "hotmail.con", "hotmail.co", "hotmail.om", "hotmil.com", "homail.com", "htmail.com",
+  "yahoo.con", "yaho.com", "yahooo.com", "yahoo.co", "outlok.com", "outlook.con", "outloo.com", "iclod.com", "icloud.con",
+]);
+
+// Motivo para omitir una dirección, o null si se puede enviar. Sin consultas de red.
+export function motivoInvalido(email: string): string | null {
+  const e = normalizarEmail(email);
+  const m = /^([a-z0-9._%+'-]+)@([a-z0-9-]+(\.[a-z0-9-]+)+)$/.exec(e);
+  if (!m) return "formato";
+  const [, local, dominio] = m;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return "formato";
+  if (DOMINIOS_MAL_ESCRITOS.has(dominio)) return "dominio mal escrito";
+  if (dominio === "gmail.com" || dominio === "googlemail.com") {
+    // Gmail: solo letras, números y puntos; entre 6 y 30 caracteres sin contar puntos.
+    const u = local.split("+")[0];
+    const n = u.replace(/\./g, "").length;
+    if (!/^[a-z0-9.]+$/.test(u) || n < 6 || n > 30) return "usuario de gmail imposible";
+  }
+  return null;
+}
+
+const DOMINIOS_CONOCIDOS = new Set(["gmail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es", "live.cl", "live.com", "yahoo.com", "yahoo.es", "icloud.com", "me.com"]);
+
+// Dominios sin servidor de correo (sin MX): todo lo que se les envía rebota.
+async function dominiosSinCorreo(dominios: string[]): Promise<Set<string>> {
+  const sin = new Set<string>();
+  // Si el DNS del servidor no responde bien (ni gmail.com resuelve), no se descarta nada.
+  const control = await dns.resolveMx("gmail.com").catch(() => []);
+  if (!control.length) return sin;
+  const pendientes = dominios.filter((d) => !DOMINIOS_CONOCIDOS.has(d));
+  for (let i = 0; i < pendientes.length; i += 20) {
+    await Promise.all(
+      pendientes.slice(i, i + 20).map(async (d) => {
+        try {
+          const mx = await Promise.race([
+            dns.resolveMx(d),
+            new Promise<null>((ok) => setTimeout(() => ok(null), 4000)),
+          ]);
+          if (Array.isArray(mx) && !mx.some((x) => x.exchange && x.exchange !== ".")) sin.add(d);
+        } catch (err) {
+          const code = (err as { code?: string }).code;
+          if (code === "ENOTFOUND" || code === "ENODATA") sin.add(d); // timeout u otros errores: se envía igual
+        }
+      }),
+    );
+  }
+  // Salvaguarda: si fallan demasiados dominios, el problema es la consulta y no la lista.
+  if (pendientes.length && sin.size > pendientes.length * 0.3) return new Set<string>();
+  return sin;
+}
+
 type Contacto = { email: string; first_name: string | null; unsubscribed: boolean };
 
 async function contactosDelSegmento(resend: Resend): Promise<Contacto[]> {
@@ -194,6 +254,26 @@ export async function enviarTandaCampana(db: Db) {
     vistos.add(e);
     return true;
   });
+  // Limpieza: las direcciones que no pueden llegar se registran como omitidas y no se reintentan.
+  const omitir = new Map<string, string>();
+  for (const x of pendientes) {
+    const m = motivoInvalido(x.email);
+    if (m) omitir.set(normalizarEmail(x.email), m);
+  }
+  const dominios = [...new Set(pendientes.filter((x) => !omitir.has(normalizarEmail(x.email))).map((x) => normalizarEmail(x.email).split("@")[1]))];
+  const sinCorreo = await dominiosSinCorreo(dominios).catch(() => new Set<string>());
+  for (const x of pendientes) {
+    const e = normalizarEmail(x.email);
+    if (!omitir.has(e) && sinCorreo.has(e.split("@")[1])) omitir.set(e, "dominio sin correo");
+  }
+  if (omitir.size) {
+    const filas = [...omitir].map(([email, motivo]) => ({ campana: CAMPANA_ID, email, resend_id: `omitido: ${motivo}` }));
+    for (let i = 0; i < filas.length; i += 500) {
+      const { error } = await db.from("campana_envios").upsert(filas.slice(i, i + 500));
+      if (error) return { error: error.message, enviadosHoy: 0 };
+    }
+    for (let i = pendientes.length - 1; i >= 0; i--) if (omitir.has(normalizarEmail(pendientes[i].email))) pendientes.splice(i, 1);
+  }
   // Primero los pacientes de los últimos 3 meses; después el resto, en el orden del segmento.
   pendientes.sort((a, b) => Number(recientes.has(normalizarEmail(b.email))) - Number(recientes.has(normalizarEmail(a.email))));
   const tanda = pendientes.slice(0, Math.min(Math.max(1, c.porDia ?? POR_DIA), 1000));
@@ -224,5 +304,5 @@ export async function enviarTandaCampana(db: Db) {
     enviadosHoy += lote.length;
     await new Promise((ok) => setTimeout(ok, 300));
   }
-  return { enviadosHoy, quedan: pendientes.length - enviadosHoy, bajas: bajas.size };
+  return { enviadosHoy, quedan: pendientes.length - enviadosHoy, bajas: bajas.size, omitidos: omitir.size };
 }
