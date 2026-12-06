@@ -258,7 +258,7 @@ details.card>summary{font-weight:700}
   .ssmedia .media,.ssmedia .media.tall{aspect-ratio:4/5;height:auto;min-height:0;min-width:0}
 }
 @media (prefers-reduced-motion:no-preference){.check,.lane,.cell{transition:background .15s,border-color .15s}}
-.fmsstrip{display:flex;gap:4px;overflow-x:auto;margin:8px 0}.fmsstrip img,.fmsstrip .ph{width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--sunk);flex:0 0 auto}
+.fmsstrip{display:flex;gap:4px;overflow-x:auto;margin:8px 0}.fmsstrip .cuadro{position:relative;padding:0;border:0;background:none;flex:0 0 auto;cursor:pointer;border-radius:6px}.fmsstrip .cuadro.fuera img{opacity:.28}.fmsstrip .cuadro.fuera::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--accent)}.fmscorte{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}.fmscorte video{display:block;width:100%;max-height:52vh;border-radius:8px;background:#000;margin:6px 0}.fmscorte input[type=range]{width:100%}.fmsstrip img,.fmsstrip .ph{width:64px;height:84px;object-fit:cover;border-radius:6px;background:var(--sunk);flex:0 0 auto}
 .fmslado{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.fmslado h3{margin:0 0 6px;font-size:1rem}
 .fmsclear{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 details.card.fms{grid-template-columns:minmax(0,1fr)}.fmslado{min-width:0}
@@ -1556,7 +1556,7 @@ const FMSBUSY={};
 function b64De(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)})}
 /* Saca n cuadros del video en el teléfono. En iPhone (Safari) el video tiene que estar en la página y
    haberse reproducido un instante para entregar cuadros: por eso se agrega oculto, se reproduce y se pausa. */
-async function framesDe(file,n=10,maxW=640){
+async function framesDe(file,n=10,maxW=640,o={}){
   const url=URL.createObjectURL(file),v=document.createElement('video');
   v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');v.preload='auto';
   v.style.cssText='position:fixed;left:0;top:0;width:4px;height:4px;opacity:0.01;pointer-events:none;z-index:-1';
@@ -1573,26 +1573,102 @@ async function framesDe(file,n=10,maxW=640){
     if(v.readyState<2||!v.videoWidth)await espera('loadeddata',10000).catch(()=>{});
     const dur=v.duration;if(!isFinite(dur)||dur<=0)throw new Error('formato:duracion');if(dur>90)throw new Error('largo');
     if(!v.videoWidth)throw new Error('formato:sin-imagen');
+    // Modo movimiento: cuadros chicos en gris, 2 por segundo, para ubicar dónde se hace el ejercicio.
+    if(o.movimiento){maxW=48;n=Math.min(70,Math.max(12,Math.round(dur*2)))}
     const w=Math.min(maxW,v.videoWidth),hh=Math.round(w*v.videoHeight/v.videoWidth);
-    const c=document.createElement('canvas');c.width=w;c.height=hh;const g=c.getContext('2d');const out=[];
+    const c=document.createElement('canvas');c.width=w;c.height=hh;const g=c.getContext('2d',o.movimiento?{willReadFrequently:true}:undefined);const out=[];
+    const [a0,b0]=o.tramo&&o.tramo[1]-o.tramo[0]>=1?[Math.max(0,o.tramo[0]),Math.min(dur,o.tramo[1])]:[null,null];
+    let prev=null;
     for(let i=0;i<n;i++){
-      const t=Math.min(dur-0.05,dur*(0.04+0.92*i/(n-1)));
+      const t=o.movimiento?Math.min(dur-0.05,dur*i/(n-1)):a0!=null?Math.min(dur-0.05,a0+(b0-a0)*i/(n-1)):Math.min(dur-0.05,dur*(0.04+0.92*i/(n-1)));
       await new Promise(res=>{let fin=false;const done=()=>{if(fin)return;fin=true;v.removeEventListener('seeked',done);res()};v.addEventListener('seeked',done);v.currentTime=t;setTimeout(done,4000)});
       // espera a que el cuadro esté pintado (en Safari, justo después de "seeked" a veces llega en negro)
       await new Promise(res=>{let fin=false;const ok=()=>{if(!fin){fin=true;res()}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(ok);setTimeout(ok,120)});
       g.drawImage(v,0,0,w,hh);
+      if(o.movimiento){const d=g.getImageData(0,0,w,hh).data,gr=new Float32Array(w*hh);for(let j=0;j<gr.length;j++)gr[j]=(d[j*4]+d[j*4+1]+d[j*4+2])/3;
+        let m=0;if(prev){for(let j=0;j<gr.length;j++)m+=Math.abs(gr[j]-prev[j]);m/=gr.length}prev=gr;out.push({t,m});continue}
       out.push(await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('formato:cuadro')),'image/jpeg',0.72)));
     }
+    if(o.movimiento){if(out.length>1)out[0].m=out[1].m;return {dur,pts:out}}
     return out;
   }finally{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.remove();URL.revokeObjectURL(url)}
+}
+// Tramo sugerido: las repeticiones se ven como ráfagas cortas de movimiento separadas por pausas; la
+// preparación (entrar, acomodarse, caminar al teléfono) es movimiento sostenido. Se elige la secuencia con
+// más ráfagas seguidas; en las pruebas de dos lados, las dos mejores (derecho e izquierdo).
+function tramoSugerido(pts,dur,dosL){
+  if(!pts||pts.length<6)return [0,dur];
+  const ms=pts.map(p=>p.m).sort((a,b)=>a-b),q=f=>ms[Math.floor(f*(ms.length-1))];
+  const base=q(0.1),hi=q(0.9);if(!(hi-base>1.5))return [0,dur];
+  const th=base+0.25*(hi-base),paso=pts[1].t-pts[0].t,runs=[];let cur=null;
+  pts.forEach(p=>{if(p.m>=th){if(cur&&p.t-cur[1]<=paso*2+0.01)cur[1]=p.t;else{cur=[p.t,p.t];runs.push(cur)}}});
+  const seqs=[];let sq=null;
+  runs.forEach(r=>{if(r[1]-r[0]>4){sq=null;return}if(sq&&r[0]-sq.b<=2.6){sq.b=r[1];sq.n++}else{sq={a:r[0],b:r[1],n:1};seqs.push(sq)}});
+  const buenas=seqs.filter(x=>x.n>=2).sort((x,y)=>y.n-x.n||(y.b-y.a)-(x.b-x.a));
+  let a,b;
+  if(buenas.length){a=buenas[0].a;b=buenas[0].b;if(dosL&&buenas[1]){a=Math.min(a,buenas[1].a);b=Math.max(b,buenas[1].b)}}
+  else{const r=runs.slice().sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]))[0];if(!r)return [0,dur];[a,b]=r}
+  a=Math.max(0,a-paso-0.3);b=Math.min(dur,b+0.4);
+  return b-a>=2?[a,b]:[0,dur];
+}
+/* Antes de sacar los cuadros, la persona ve el tramo que propone la app y lo ajusta: así los cuadros
+   muestran las repeticiones y no la preparación. */
+const FMSCORTE={};
+function cerrarCorte(k){const C=FMSCORTE[k];if(!C)return;try{URL.revokeObjectURL(C.url)}catch(e){}delete FMSCORTE[k]}
+async function elegirTramo(id,l,file){
+  const k=id+'-'+l;cerrarCorte(k);
+  const C=FMSCORTE[k]={id,l,file,url:URL.createObjectURL(file),dur:0,desde:0,hasta:0,buscando:true,tocado:false};render();
+  try{
+    const M=await framesDe(file,0,48,{movimiento:true});if(FMSCORTE[k]!==C)return;
+    C.dur=M.dur;if(!C.tocado){const [a,b]=tramoSugerido(M.pts,M.dur,l==='a');C.desde=a;C.hasta=b}
+    C.buscando=false;C.upd&&C.upd();if(C.v&&!C.tocado)try{C.v.currentTime=C.desde}catch(e){}
+  }catch(e){if(FMSCORTE[k]!==C)return;cerrarCorte(k);subirVideo(id,l,file)}
+}
+function panelCorte(k){
+  const C=FMSCORTE[k];if(C.el)return C.el;
+  const fmt=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',')+' s';
+  const v=h('video',{src:C.url,muted:true,playsinline:true,'webkit-playsinline':true,controls:true,preload:'auto','aria-label':'Tu video'});
+  const ini=h('input',{type:'range',min:0,step:0.1,'aria-label':'Inicio del ejercicio'}),fin=h('input',{type:'range',min:0,step:0.1,'aria-label':'Final del ejercicio'});
+  const est=h('p',{class:'note',role:'status'});
+  const ok=h('button',{class:'btn primary',type:'button'},'Usar este tramo');
+  const upd=()=>{ini.max=fin.max=String(C.dur||0);ini.value=String(C.desde);fin.value=String(C.hasta);
+    ok.disabled=!(C.dur>0&&C.hasta-C.desde>=1);
+    est.textContent=C.buscando&&!C.tocado?'Buscando dónde está el ejercicio…':C.dur?'Tramo elegido: de '+fmt(C.desde)+' a '+fmt(C.hasta)+' ('+fmt(C.hasta-C.desde)+').':''};
+  C.upd=upd;C.v=v;
+  v.addEventListener('loadedmetadata',()=>{if(!C.dur&&isFinite(v.duration)){C.dur=v.duration;if(!C.hasta)C.hasta=v.duration}if(!C.buscando&&C.desde)try{v.currentTime=C.desde}catch(e){}upd()});
+  v.addEventListener('timeupdate',()=>{if(C.viendo&&v.currentTime>=C.hasta){v.pause();C.viendo=false}});
+  const toca=()=>{C.tocado=true;C.buscando=false};
+  ini.addEventListener('input',()=>{toca();C.desde=Math.max(0,Math.min(+ini.value,C.hasta-1));try{v.currentTime=C.desde}catch(e){}upd()});
+  fin.addEventListener('input',()=>{toca();C.hasta=Math.min(C.dur,Math.max(+fin.value,C.desde+1));try{v.currentTime=C.hasta}catch(e){}upd()});
+  const aqui=q=>h('button',{class:'opt',type:'button',onclick:()=>{toca();const t=v.currentTime||0;if(q)C.desde=Math.max(0,Math.min(t,C.hasta-1));else C.hasta=Math.min(C.dur,Math.max(t,C.desde+1));upd()}},q?'Empieza aquí':'Termina aquí');
+  const ver=h('button',{class:'opt',type:'button',onclick:()=>{try{v.currentTime=C.desde;C.viendo=true;v.play().catch(()=>{})}catch(e){}}},'▶ Ver el tramo');
+  const usar=tr=>{const {id,l,file}=C;cerrarCorte(k);subirVideo(id,l,file,tr)};
+  ok.addEventListener('click',()=>usar([C.desde,C.hasta]));
+  C.el=h('div',{class:'fmscorte'},
+    h('p',{class:'note'},h('strong',{text:'Elige el tramo del ejercicio. '}),'La app marcó dónde se ve el movimiento. Revisa que empiece en la primera repetición y termine en la última, sin la preparación. Puedes pausar el video y tocar «Empieza aquí» o «Termina aquí».'),
+    v,h('label',{class:'f'},'Empieza',ini),h('label',{class:'f'},'Termina',fin),
+    h('div',{class:'row'},aqui(true),aqui(false),ver),est,
+    h('div',{class:'row'},ok,h('button',{class:'linkbtn',type:'button',onclick:()=>usar(null)},'Usar el video completo'),h('button',{class:'linkbtn',type:'button',onclick:()=>{cerrarCorte(k);render()}},'Cancelar')));
+  upd();return C.el;
+}
+// Cuadros de la tira: tocar uno lo deja fuera del análisis (por ejemplo, si muestra la preparación).
+function tiraCuadros(id,l,paths,r){
+  const strip=h('div',{class:'fmsstrip'}),fu=new Set(((r.fuera||{})[l])||[]);
+  const pinta=()=>strip.replaceChildren(...paths.map((p,i)=>h('button',{type:'button',class:'cuadro'+(fu.has(i)?' fuera':''),'aria-pressed':fu.has(i),'aria-label':'Cuadro '+(i+1)+(fu.has(i)?', fuera del análisis':', dentro del análisis'),
+    onclick:()=>{const nu=new Set(fu);if(nu.has(i))nu.delete(i);else{if(paths.length-nu.size<=3){UI.fmsErr={...(UI.fmsErr||{}),[id+'-'+l]:'Deja al menos 3 cuadros con el ejercicio.'};render();return}nu.add(i)}
+      UI.fmsOpen=id;UI.fmsErr={...(UI.fmsErr||{}),[id+'-'+l]:null};patchR(id,x=>{x.fuera={...(x.fuera||{}),[l]:[...nu].sort((a,b)=>a-b)}}).then(()=>render())}},
+    FMSURL[p]?h('img',{src:FMSURL[p],alt:'',loading:'lazy'}):h('span',{class:'ph'}))));
+  pinta();if(paths.some(p=>!FMSURL[p]))urlsFms(paths).then(pinta);
+  const n=fu.size;
+  return [strip,h('p',{class:'note',text:n?n+(n===1?' cuadro queda fuera':' cuadros quedan fuera')+' del análisis. Toca «Volver a analizar» para que el Coach los ignore.':'Si algún cuadro muestra la preparación y no el ejercicio, tócalo para dejarlo fuera del análisis.'})];
 }
 // Deja registro de por qué no se pudo leer un video (tipo, tamaño y etapa), sin datos personales.
 function registrarVideo(donde,e,file){if(e&&e.message==='largo')return;reportarError('error',donde+': '+String(e&&e.message||e),'archivo '+(file&&file.type||'?')+' · '+Math.round((file&&file.size||0)/1e6)+' MB')}
 const dosLados=t=>t.lados.length===2;// pruebas con lado derecho e izquierdo: un solo video («a», ambos lados)
-async function subirVideo(id,l,file){
+async function subirVideo(id,l,file,tramo){
   const k=id+'-'+l;FMSBUSY[k]='Sacando los cuadros del video…';render();
   try{
-    const blobs=l==='a'?await framesDe(file,20,512):await framesDe(file);
+    const blobs=l==='a'?await framesDe(file,20,512,{tramo}):await framesDe(file,10,640,{tramo});
     FMSMEM[k]=await Promise.all(blobs.map(b64De));
     let paths=[];
     if(SB){
@@ -1601,7 +1677,7 @@ async function subirVideo(id,l,file){
       for(let i=0;i<blobs.length;i++){const p=base+'-'+i+'.jpg';const{error}=await SB.storage.from('go-fms').upload(p,blobs[i],{contentType:'image/jpeg',upsert:true});if(error)throw new Error('subida');paths.push(p);FMSURL[p]=URL.createObjectURL(blobs[i])}
     }else{paths=blobs.map((b,i)=>{const p='local/'+k+'-'+i;FMSURL[p]=URL.createObjectURL(b);return p})}
     const t=fmsT(id),quita=l==='a'?t.lados:[l];
-    await patchR(id,r=>{r.frames={...(r.frames||{}),[l]:paths};if(l==='a')quita.forEach(x=>delete r.frames[x]);const ia=r.ia;if(ia&&ia.lados){r.ia={...ia,lados:{...ia.lados}};quita.forEach(x=>delete r.ia.lados[x])}});
+    await patchR(id,r=>{r.frames={...(r.frames||{}),[l]:paths};if(l==='a')quita.forEach(x=>delete r.frames[x]);if(r.fuera){r.fuera={...r.fuera};delete r.fuera[l];quita.forEach(x=>delete r.fuera[x])}if(tramo)r.tramo={...(r.tramo||{}),[l]:tramo.map(x=>Math.round(x*10)/10)};const ia=r.ia;if(ia&&ia.lados){r.ia={...ia,lados:{...ia.lados}};quita.forEach(x=>delete r.ia.lados[x])}});
     quita.forEach(x=>delete FMSMEM[id+'-'+x]);
     delete FMSBUSY[k];
     const r=(FF().r||{})[id]||{};
@@ -1661,10 +1737,11 @@ function tecBox(s,d,it,V){
   return det;
 }
 async function cuadrosB64(id,l){
-  const k=id+'-'+l;if(FMSMEM[k])return FMSMEM[k];
+  const fu=new Set(((((FF().r||{})[id]||{}).fuera||{})[l])||[]),sin=a=>a.filter((_,i)=>!fu.has(i));
+  const k=id+'-'+l;if(FMSMEM[k])return sin(FMSMEM[k]);
   const paths=(((FF().r||{})[id]||{}).frames||{})[l]||[];if(!paths.length||!SB)return [];
   const out=[];for(const p of paths){const{data,error}=await SB.storage.from('go-fms').download(p);if(error||!data)throw new Error('descarga');out.push(await b64De(data))}
-  FMSMEM[k]=out;return out;
+  FMSMEM[k]=out;return sin(out);
 }
 async function analizarFms(id){
   const t=fmsT(id),r=(FF().r||{})[id]||{};
@@ -1788,13 +1865,12 @@ function cardPrueba(t,coach){
     if(dol==='si')box.append(h('p',{class:'note',text:'Con dolor la prueba vale 0. No hace falta el video: coméntalo con tu kinesiólogo.'}));
     else if(dosLados(t)&&!paths.length){}
     else{
-      const inp=h('input',{type:'file',accept:'video/*',id:'fv-'+k,class:'vh'});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f){UI.fmsOpen=t.id;UI.fmsErr={...(UI.fmsErr||{}),[k]:null};subirVideo(t.id,l,f)}});
+      const inp=h('input',{type:'file',accept:'video/*',id:'fv-'+k,class:'vh'});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f){UI.fmsOpen=t.id;UI.fmsErr={...(UI.fmsErr||{}),[k]:null};elegirTramo(t.id,l,f)}inp.value=''});
       box.append(h('div',{class:'row'},h('label',{class:'btn'+(paths.length?'':' primary'),for:'fv-'+k},paths.length?'Cambiar video':'Grabar o subir video'),inp));
+      if(FMSCORTE[k])box.append(panelCorte(k));
       if(FMSBUSY[k])box.append(h('p',{class:'note',role:'status',text:FMSBUSY[k]}));
       if(err[k])box.append(h('p',{class:'note err',role:'alert',text:err[k]}));
-      if(paths.length){const strip=h('div',{class:'fmsstrip'});box.append(strip);
-        const pinta=()=>strip.replaceChildren(...paths.map((p,i)=>FMSURL[p]?h('img',{src:FMSURL[p],alt:'Cuadro '+(i+1),loading:'lazy'}):h('span',{class:'ph'})));
-        pinta();if(paths.some(p=>!FMSURL[p]))urlsFms(paths).then(pinta)}
+      if(paths.length&&!FMSCORTE[k])box.append(...tiraCuadros(t.id,l,paths,r));
     }
     if(ia&&dol!=='si')box.append(h('p',{},h('strong',{text:'Coach: '+(ia.puntaje?ia.puntaje+' de 3':'no se pudo evaluar')+'. '}),ia.obs||''));
     if(coach){const sel=h('select',{'aria-label':'Puntaje revisado '+t.lt[l]},[['','Revisión: usar el del Coach'],['3','3'],['2','2'],['1','1'],['0','0 (dolor)']].map(([v,tx])=>{const o=h('option',{value:v},tx);if(String((r.rev||{})[l]??'')===v)o.selected=true;return o}));
@@ -1807,13 +1883,12 @@ function cardPrueba(t,coach){
     if(sin.length){
       const box=h('div',{class:'fmslado'},h('h3',{text:'Tu video'}),
         h('p',{class:'note',text:sin.length===2?'Un solo video, sin cortar: primero el lado derecho (3 repeticiones) y después el izquierdo (3 repeticiones).':'Graba solo el lado sin dolor ('+(sin[0]==='d'?'el derecho':'el izquierdo')+'), 3 repeticiones.'}));
-      const inp=h('input',{type:'file',accept:'video/*',id:'fv-'+k,class:'vh'});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f){UI.fmsOpen=t.id;UI.fmsErr={...(UI.fmsErr||{}),[k]:null};subirVideo(t.id,'a',f)}});
+      const inp=h('input',{type:'file',accept:'video/*',id:'fv-'+k,class:'vh'});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f){UI.fmsOpen=t.id;UI.fmsErr={...(UI.fmsErr||{}),[k]:null};elegirTramo(t.id,'a',f)}inp.value=''});
       box.append(h('div',{class:'row'},h('label',{class:'btn'+(paths.length?'':' primary'),for:'fv-'+k},paths.length?'Cambiar video':'Grabar o subir video'),inp));
+      if(FMSCORTE[k])box.append(panelCorte(k));
       if(FMSBUSY[k])box.append(h('p',{class:'note',role:'status',text:FMSBUSY[k]}));
       if(err[k])box.append(h('p',{class:'note err',role:'alert',text:err[k]}));
-      if(paths.length){const strip=h('div',{class:'fmsstrip'});box.append(strip);
-        const pinta=()=>strip.replaceChildren(...paths.map((p,i)=>FMSURL[p]?h('img',{src:FMSURL[p],alt:'Cuadro '+(i+1),loading:'lazy'}):h('span',{class:'ph'})));
-        pinta();if(paths.some(p=>!FMSURL[p]))urlsFms(paths).then(pinta)}
+      if(paths.length&&!FMSCORTE[k])box.append(...tiraCuadros(t.id,'a',paths,r));
       card.append(box);
     }
   }

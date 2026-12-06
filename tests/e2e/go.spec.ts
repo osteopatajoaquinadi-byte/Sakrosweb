@@ -301,9 +301,38 @@ test.describe("Sakros Go", () => {
     await page.getByRole("button", { name: /Hacer mi evaluación/ }).first().click();
     await page.locator("details:has(.fmsejv) > summary").first().click();
     await page.locator("#fv-ds-u").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await page.getByRole("button", { name: "Usar el video completo" }).click();
     await expect.poll(() => fake.subidas.length, { timeout: 30_000 }).toBe(10);
     await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
     await expect(page.getByText("Prueba simulada.")).toBeVisible();
+    expect(fake.errores).toEqual([]);
+    expect(errores).toEqual([]);
+  });
+
+  test("antes de sacar los cuadros la app propone el tramo del ejercicio, sin la preparación, y se puede ajustar", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const fake = await montarGo(page, { docs: [atleta("u1", { programa: "rend" })] });
+    await page.goto("/go");
+    await page.getByRole("tab", { name: "Tests" }).click();
+    await page.getByRole("button", { name: /Hacer mi evaluación/ }).first().click();
+    await page.locator("details:has(.fmsejv) > summary").first().click();
+    // 20 s: 3 s sin nadie, entra, se acomoda y desde el segundo ~10 hace 3 remos.
+    await page.locator("#fv-ds-u").setInputFiles("tests/e2e/fixtures/remo-con-preparacion.webm");
+    await expect(page.getByText(/Tramo elegido: de/)).toBeVisible({ timeout: 30_000 });
+    const [desde, hasta] = await page.evaluate(() => { const c = Object.values(FMSCORTE)[0] as { desde: number; hasta: number }; return [c.desde, c.hasta] });
+    console.log("tramo sugerido", desde, hasta);
+    expect(desde).toBeGreaterThan(8);
+    expect(hasta - desde).toBeGreaterThanOrEqual(2);
+    await page.getByRole("button", { name: "Usar este tramo" }).click();
+    await expect.poll(() => fake.subidas.length, { timeout: 30_000 }).toBe(10);
+    await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
+    await expect.poll(() => ((fake.doc("a/u1/tests", "fms") as { r?: { ds?: { tramo?: { u?: number[] } } } } | undefined)?.r?.ds?.tramo?.u?.[0] ?? 0)).toBeGreaterThan(3);
+    // Un cuadro de preparación se deja fuera y el nuevo análisis no lo manda.
+    await page.locator(".fmsstrip .cuadro").first().click();
+    await expect(page.getByText("1 cuadro queda fuera del análisis.", { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: "Volver a analizar" }).click();
+    await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(2);
+    expect((fake.fms[1] as { lados: Record<string, string[]> }).lados.u).toHaveLength(9);
     expect(fake.errores).toEqual([]);
     expect(errores).toEqual([]);
   });
@@ -317,6 +346,7 @@ test.describe("Sakros Go", () => {
     await page.locator("details:has(.fmsejv) > summary", { hasText: "Paso de valla" }).click();
     await expect(page.locator("#fv-hs-d")).toHaveCount(0);
     await page.locator("#fv-hs-a").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await page.getByRole("button", { name: "Usar el video completo" }).click();
     await expect.poll(() => fake.subidas.length, { timeout: 40_000 }).toBe(20);
     await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
     const body = fake.fms[0] as { test: string; lados: Record<string, string[]>; solo: string[] };
