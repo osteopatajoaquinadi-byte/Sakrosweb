@@ -10,11 +10,17 @@ import { siteConfig } from "@/lib/site-config";
 // Avisos al entrenador por correo:
 // - «fms»: un cliente completó su evaluación de movimiento y espera la revisión (de 48 horas a 7 días).
 // - «alerta»: un cliente marcó señales de alarma al entrar (plan suave).
+// - «nuevo»: alguien creó su cuenta y empezó la prueba gratis.
 const TIPOS = {
   fms: {
     asunto: "Sakros Go: evaluación lista para revisar",
     titulo: "Evaluación de movimiento lista",
     texto: "completó su evaluación de movimiento por video. Prometimos revisarla en un plazo de 48 horas a 7 días: entra a Sakros Go, elige al atleta, abre su evaluación y marca «Revisado».",
+  },
+  nuevo: {
+    asunto: "Sakros Go: nueva cuenta en prueba gratis",
+    titulo: "Nueva cuenta en Sakros Go",
+    texto: "creó su cuenta en Sakros Go y empezó la prueba gratis de 3 entrenamientos. Todavía no ha pagado.",
   },
   alerta: {
     asunto: "Sakros Go: cliente con señales de alarma",
@@ -32,7 +38,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
-  const tipo = b.tipo === "fms" || b.tipo === "alerta" ? b.tipo : null;
+  const tipo = b.tipo === "fms" || b.tipo === "alerta" || b.tipo === "nuevo" ? b.tipo : null;
   if (!tipo) return NextResponse.json({ ok: false }, { status: 400 });
 
   const db = getServiceClient();
