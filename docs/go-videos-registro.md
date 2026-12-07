@@ -119,7 +119,7 @@ por coincidencia de histograma (60 %), h264 CRF 24, sin audio, etiquetas bt709.
 
 | Clave | Ejercicios | Fuente |
 |---|---|---|
-| remo-mancuerna (nuevo) | kremomanc, gremom (antes maniquí) | IMG_1537, 9–19 s |
+| remo-mancuerna (nuevo) | kremomanc, gremom (antes maniquí) | IMG_1537, 3 repeticiones: 14,7–17 + 17,4–19,3 + 20,4–22,4 s (sin preparación) |
 | plancha-rodilla-codo (nuevo) | frs1 (antes maniquí) | IMG_1539, 11,5–21,5 s |
 | estocada-despegue (nuevo) | fil2 (antes maniquí) | IMG_1540, 6–16 s |
 | toque-sentadilla (nuevo) | fds2 (antes sin imagen) | IMG_1543, 11,5–21 s |
@@ -127,7 +127,7 @@ por coincidencia de histograma (60 %), h264 CRF 24, sin audio, etiquetas bt709.
 | step-up (nuevo) | kstepup, gstep, xstepup (antes maniquí) | IMG_1555, 5–15 s |
 | lanz-frontal (nuevo) | klanzfront (antes mostraba el rotacional) | IMG_1549, 8,5–21,5 s |
 | lanz-rotacional | ahora también klanzrot (antes sin video) | sin cambio |
-| flexion-cajon (nuevo) | ftspu3 | IMG_1566, 11–21 s |
+| flexion-cajon (nuevo) | ftspu3 | IMG_1566, 19–28 s (después de acomodar la banca) |
 | tejido-b (nuevo) | tejidoB, frodPS | IMG_1563 14–19,5 s + IMG_1564 26–31 s |
 | prep-core (nuevo) | kprep | IMG_1556 8–12 s + IMG_1557 8–14 s |
 | rodillo-pies (nuevo) | frodPR | IMG_1531 9–14 s + IMG_1532 6–11 s |

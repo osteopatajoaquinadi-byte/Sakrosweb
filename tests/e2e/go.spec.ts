@@ -5,6 +5,11 @@ import { atleta, montarGo } from "./go-fake";
 // go-fake.ts: se prueba la app completa (entrar, entrenar, guardar, Coach,
 // errores) sin tocar datos reales.
 
+/** Fecha de hoy (AAAA-MM-DD) en Chile, como la ve la app. */
+function fechaChile() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+}
+
 function vigilarErrores(page: Page) {
   const errores: string[] = [];
   page.on("pageerror", (e) => errores.push(e.message));
@@ -301,9 +306,38 @@ test.describe("Sakros Go", () => {
     await page.getByRole("button", { name: /Hacer mi evaluación/ }).first().click();
     await page.locator("details:has(.fmsejv) > summary").first().click();
     await page.locator("#fv-ds-u").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await page.getByRole("button", { name: "Usar el video completo" }).click();
     await expect.poll(() => fake.subidas.length, { timeout: 30_000 }).toBe(10);
     await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
     await expect(page.getByText("Prueba simulada.")).toBeVisible();
+    expect(fake.errores).toEqual([]);
+    expect(errores).toEqual([]);
+  });
+
+  test("antes de sacar los cuadros la app propone el tramo del ejercicio, sin la preparación, y se puede ajustar", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const fake = await montarGo(page, { docs: [atleta("u1", { programa: "rend" })] });
+    await page.goto("/go");
+    await page.getByRole("tab", { name: "Tests" }).click();
+    await page.getByRole("button", { name: /Hacer mi evaluación/ }).first().click();
+    await page.locator("details:has(.fmsejv) > summary").first().click();
+    // 20 s: 3 s sin nadie, entra, se acomoda y desde el segundo ~10 hace 3 remos.
+    await page.locator("#fv-ds-u").setInputFiles("tests/e2e/fixtures/remo-con-preparacion.webm");
+    await expect(page.getByText(/Tramo elegido: de/)).toBeVisible({ timeout: 30_000 });
+    const [desde, hasta] = (await page.evaluate("(() => { const c = Object.values(FMSCORTE)[0]; return [c.desde, c.hasta] })()")) as number[];
+    console.log("tramo sugerido", desde, hasta);
+    expect(desde).toBeGreaterThan(8);
+    expect(hasta - desde).toBeGreaterThanOrEqual(2);
+    await page.getByRole("button", { name: "Usar este tramo" }).click();
+    await expect.poll(() => fake.subidas.length, { timeout: 30_000 }).toBe(10);
+    await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
+    await expect.poll(() => ((fake.doc("a/u1/tests", "fms") as { r?: { ds?: { tramo?: { u?: number[] } } } } | undefined)?.r?.ds?.tramo?.u?.[0] ?? 0)).toBeGreaterThan(3);
+    // Un cuadro de preparación se deja fuera y el nuevo análisis no lo manda.
+    await page.locator(".fmsstrip .cuadro").first().click();
+    await expect(page.getByText("1 cuadro queda fuera del análisis.", { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: "Volver a analizar" }).click();
+    await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(2);
+    expect((fake.fms[1] as { lados: Record<string, string[]> }).lados.u).toHaveLength(9);
     expect(fake.errores).toEqual([]);
     expect(errores).toEqual([]);
   });
@@ -317,6 +351,7 @@ test.describe("Sakros Go", () => {
     await page.locator("details:has(.fmsejv) > summary", { hasText: "Paso de valla" }).click();
     await expect(page.locator("#fv-hs-d")).toHaveCount(0);
     await page.locator("#fv-hs-a").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await page.getByRole("button", { name: "Usar el video completo" }).click();
     await expect.poll(() => fake.subidas.length, { timeout: 40_000 }).toBe(20);
     await expect.poll(() => fake.fms.length, { timeout: 15_000 }).toBe(1);
     const body = fake.fms[0] as { test: string; lados: Record<string, string[]>; solo: string[] };
@@ -859,8 +894,9 @@ test.describe("Sakros Go", () => {
     await expect(hoy).toContainText("Respuesta a una señal");
     await expect(hoy).not.toContainText(/Sprint|Salidas/);
     const comp = fake.doc("atletas", "u1")?.comp as { fecha: string; tarde: boolean } | undefined;
-    const m = new Date(); m.setDate(m.getDate() + 1);
-    expect(comp?.fecha).toBe(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`);
+    // La app (y el navegador de las pruebas) usa la hora de Chile, no la del servidor de CI.
+    const m = new Date(`${fechaChile()}T12:00:00Z`); m.setUTCDate(m.getUTCDate() + 1);
+    expect(comp?.fecha).toBe(m.toISOString().slice(0, 10));
     expect(comp?.tarde).toBe(false);
     await hoy.getByRole("button", { name: "Empezar: Día previo a competir" }).click();
     await expect(page.getByText("Ejercicio 1 de", { exact: false }).or(page.getByRole("heading", { name: /antes de empezar|cómo llegas/i })).first()).toBeVisible();
@@ -869,7 +905,7 @@ test.describe("Sakros Go", () => {
 
   test("competencia: el día del partido de tarde muestra la activación de la mañana y el calentamiento", async ({ page }) => {
     const errores = vigilarErrores(page);
-    const d = new Date(), f = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const f = fechaChile();
     await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3, comp: { fecha: f, tarde: true }, equipo: { barra: false, kettlebell: true } })] });
     await page.goto("/go");
     await expect(page.getByRole("heading", { name: "¡Éxito hoy!" })).toBeVisible();
