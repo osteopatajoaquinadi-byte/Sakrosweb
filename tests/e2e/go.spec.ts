@@ -319,7 +319,7 @@ test.describe("Sakros Go", () => {
     // 20 s: 3 s sin nadie, entra, se acomoda y desde el segundo ~10 hace 3 remos.
     await page.locator("#fv-ds-u").setInputFiles("tests/e2e/fixtures/remo-con-preparacion.webm");
     await expect(page.getByText(/Tramo elegido: de/)).toBeVisible({ timeout: 30_000 });
-    const [desde, hasta] = await page.evaluate(() => { const c = Object.values(FMSCORTE)[0] as { desde: number; hasta: number }; return [c.desde, c.hasta] });
+    const [desde, hasta] = (await page.evaluate("(() => { const c = Object.values(FMSCORTE)[0]; return [c.desde, c.hasta] })()")) as number[];
     console.log("tramo sugerido", desde, hasta);
     expect(desde).toBeGreaterThan(8);
     expect(hasta - desde).toBeGreaterThanOrEqual(2);
