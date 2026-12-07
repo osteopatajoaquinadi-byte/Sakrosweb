@@ -411,7 +411,9 @@ test.describe("Sakros Go", () => {
     expect(a.equipo).toEqual({ tiene: ["bandas", "mancuernas"], polea: false });
     expect(a.alerta?.motivos).toEqual(["lesión de menos de 6 semanas", "dolor de 8 de 10"]);
     expect(a.nivel).toBe(1);
-    await expect.poll(() => fake.avisos.map((x) => x.tipo)).toEqual(["alerta"]);
+    // Además del aviso de alarma, llega el de cuenta nueva (prueba gratis).
+    await expect.poll(() => fake.avisos.map((x) => x.tipo)).toEqual(["alerta", "nuevo"]);
+    expect(fake.avisos[1].detalle).toContain("Programa Rendimiento");
     await page.getByRole("button", { name: "Ya me evaluó un profesional" }).click();
     await expect(page.getByRole("heading", { name: "Antes de cargar, evalúate con un profesional" })).toBeHidden();
     expect(errores).toEqual([]);

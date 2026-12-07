@@ -4,6 +4,8 @@
 // entrenamientos. Usa la misma cuenta que los pagos de reservas
 // (MP_ACCESS_TOKEN).
 import { getServiceClient } from "@/lib/supabase";
+import { avisarDueno, pesos } from "@/lib/aviso-dueno";
+import { errorServidor } from "@/lib/go-errores";
 
 const API = "https://api.mercadopago.com";
 
@@ -200,7 +202,7 @@ export async function sincronizarSuscripcion(db: Db, preapprovalId: string) {
     monto = r.promo.base;
   }
 
-  const { data: actual } = await db.from("go_accesos").select("hasta, origen").eq("atleta", atleta).maybeSingle();
+  const { data: actual } = await db.from("go_accesos").select("hasta, origen, mp_estado, mp_preapproval_id").eq("atleta", atleta).maybeSingle();
   let hasta = actual?.hasta ? new Date(actual.hasta) : null;
 
   const ultimo = pre.summarized?.last_charged_date ? new Date(pre.summarized.last_charged_date) : null;
@@ -224,6 +226,27 @@ export async function sincronizarSuscripcion(db: Db, preapprovalId: string) {
     precio: monto,
     updated_at: new Date().toISOString(),
   });
+
+  // Aviso a Joaquín: suscripción nueva o cancelada (solo al cambiar de estado).
+  const antes = actual?.mp_preapproval_id === pre.id ? actual?.mp_estado : null;
+  const nueva = pre.status === "authorized" && antes !== "authorized";
+  const cancelada = pre.status === "cancelled" && antes === "authorized";
+  if (nueva || cancelada) {
+    const { data: doc } = await db.from("go_docs").select("data").eq("path", "atletas").eq("id", atleta).maybeSingle();
+    const d = (doc?.data ?? {}) as { nombre?: unknown; email?: unknown };
+    const nombre = String(d.nombre || "Un cliente").slice(0, 80);
+    const email = String(d.email || pre.payer_email || "sin correo");
+    const nomPlan = `${plan === "prep" ? "Prep" : "Entrenamiento"} ${periodo === "anual" ? "anual" : "mensual"}`;
+    await avisarDueno(db, {
+      clave: `go:${pre.id}:${pre.status}`,
+      marca: "go",
+      asunto: nueva ? `Sakros Go: nueva suscripción · ${nombre}` : `Sakros Go: canceló la suscripción · ${nombre}`,
+      titulo: nueva ? "Nueva suscripción a Sakros Go" : "Cancelación en Sakros Go",
+      parrafos: nueva
+        ? [`${nombre} (${email}) se suscribió a Sakros Go ${nomPlan} por ${pesos(monto)}${r.promo ? ` con un código de descuento` : ""}.`, "Lo ves en Sakros Go, en tu lista de atletas."]
+        : [`${nombre} (${email}) canceló su suscripción a Sakros Go ${nomPlan}.`, hasta ? `Mantiene el acceso hasta el ${hasta.toLocaleDateString("es-CL", { timeZone: "America/Santiago" })}.` : ""],
+    }).catch((e) => errorServidor("Aviso de suscripción Sakros Go", e));
+  }
   return { atleta, hasta, estado: pre.status, plan };
 }
 

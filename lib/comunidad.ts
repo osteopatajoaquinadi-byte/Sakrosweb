@@ -15,6 +15,7 @@ import { getServiceClient } from "@/lib/supabase";
 import { emailFrom } from "@/lib/email";
 import { renderBrandedEmail } from "@/lib/email-template";
 import { errorServidor } from "@/lib/go-errores";
+import { avisarDueno, pesos } from "@/lib/aviso-dueno";
 import { cambiarMontoSuscripcion, leerVenta, type Preapproval } from "@/lib/go-suscripcion";
 
 type Db = ReturnType<typeof getServiceClient>;
@@ -152,6 +153,23 @@ export async function sincronizarComunidad(db: Db, pre: Preapproval) {
       updated_at: new Date().toISOString(),
     })
     .eq("user_id", userId);
+
+  // Aviso a Joaquín: membresía nueva o cancelada (solo al cambiar de estado).
+  const antes = otra ? null : actual.mp_estado;
+  const nueva = pre.status === "authorized" && antes !== "authorized";
+  const cancelada = pre.status === "cancelled" && antes === "authorized";
+  if (nueva || cancelada) {
+    const monto = pre.auto_recurring?.transaction_amount ? Math.round(pre.auto_recurring.transaction_amount) : null;
+    await avisarDueno(db, {
+      clave: `comunidad:${pre.id}:${pre.status}`,
+      marca: "sakros",
+      asunto: nueva ? `Comunidad Sakros: nuevo miembro · ${actual.email}` : `Comunidad Sakros: canceló · ${actual.email}`,
+      titulo: nueva ? "Nuevo miembro de la Comunidad" : "Cancelación en la Comunidad",
+      parrafos: nueva
+        ? [`${actual.email} se suscribió a la Comunidad Sakros por ${pesos(monto)} al mes.`, cobros > 1 ? `Vuelve: ya llevaba ${cobros - 1} mes(es) pagados antes.` : ""]
+        : [`${actual.email} canceló su membresía de la Comunidad Sakros después de ${cobros} cobro(s).`, hasta ? `Mantiene el acceso hasta el ${hasta.toLocaleDateString("es-CL", { timeZone: "America/Santiago" })}.` : ""],
+    }).catch((e) => errorServidor("Aviso de membresía Comunidad", e));
+  }
 
   if (resultadoRest === "nuevo" || resultadoRest === "ebook") {
     await correoRest(actual.email, resultadoRest === "nuevo").catch((e) => errorServidor("Correo Método REST (Comunidad)", e));

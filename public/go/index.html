@@ -4012,6 +4012,7 @@ function renderOnb(m){
         e.target.disabled=true;const ok=await saveAtleta(UI.atleta,data);e.target.disabled=false;
         if(!ok){err.textContent='No se pudo guardar. Revisa la conexión y vuelve a intentarlo.';return}
         if(ala)avisarCoach('alerta',ala.join(', ')+' · zonas: '+les.join(', ')+' · dolor hoy '+O.tri.dolor+'/10');
+        if(!a.onb&&modoCli())avisarCoach('nuevo','Programa '+({base:'Base',global:'Global',rend:'Rendimiento',core:'Core'}[prog]||prog)+(data.objetivo?' · objetivo: '+data.objetivo:'')+(data.edad?' · '+data.edad+' años':''));
         const dxm={rodilla:'rodilla',hombro:'hombro',tobillo:'tobillo'};if(prog!=='core')dxm.espalda='lumbar';
         const patch={};les.forEach(k=>{const id=dxm[k];if(id&&DX[id]&&!(S.salud||{})[id]?.on)patch[id]={on:true,fase:DX[id].fases[0][0]}});
         const irFms=false;
