@@ -45,54 +45,86 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-12 md:pt-24 md:pb-28">
-        <div className="grid gap-6 md:gap-10 md:grid-cols-2 items-center">
-          <div>
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-wide text-teal-700 mb-2 md:mb-4">
-              Osteopatía · Kinesiología · Posturología en Viña del Mar
-            </p>
-            <h1 className="text-[1.6rem] leading-tight md:text-5xl md:leading-none font-bold tracking-tight text-slate-900 mb-4 md:mb-6">
-              Vuelve a moverte y a entrenar con seguridad. No se trata de no volver a sentir nada, sino de que el dolor no vuelva a decidir por ti.
-            </h1>
-            <p className="text-base md:text-lg text-slate-600 mb-3 md:mb-4">
-              Ayudamos a deportistas, exdeportistas, y a todos quienes quieran
-              recuperar la confianza en su cuerpo, superar lesiones viejas y
-              volver a su deporte sin que las horas de oficina les pasen factura.
-            </p>
-            <p className="text-xs md:text-sm text-slate-500 mb-6 md:mb-8">
-              {siteConfig.address.street} · {siteConfig.address.city},{" "}
-              {siteConfig.address.region}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/reserva"
-                className="rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
-              >
-                Reserva tu evaluación
-              </Link>
-              <Link
-                href="/evidencia-metodologia"
-                className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-700"
-              >
-                Cómo trabajamos
-              </Link>
+      <section className="relative overflow-hidden bg-gradient-to-b from-teal-50 to-white">
+        {/* Halo de color detrás del video, solo decorativo. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-32 top-10 hidden h-[520px] w-[520px] rounded-full bg-teal-100/60 blur-3xl md:block"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-12 md:pt-16 md:pb-20">
+          <div className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-12">
+            <div>
+              <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal-700 ring-1 ring-teal-100 md:mb-5 md:text-sm">
+                Osteopatía · Kinesiología · Posturología
+              </p>
+              <h1 className="mb-4 text-[2rem] font-bold leading-[1.1] tracking-tight text-slate-900 md:mb-5 md:text-[3.25rem]">
+                Vuelve a moverte y a entrenar{" "}
+                <span className="text-teal-700">con seguridad</span>.
+              </h1>
+              <p className="mb-4 border-l-4 border-teal-600 pl-4 text-lg font-medium text-slate-800 md:mb-5 md:text-xl">
+                No se trata de no volver a sentir nada, sino de que el dolor no vuelva
+                a decidir por ti.
+              </p>
+              <p className="mb-6 max-w-xl text-base text-slate-600 md:mb-8 md:text-lg">
+                Ayudamos a deportistas, exdeportistas y a todos quienes quieran
+                recuperar la confianza en su cuerpo, superar lesiones viejas y volver a
+                su deporte sin que las horas de oficina les pasen factura.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 md:gap-4">
+                <Link
+                  href="/reserva"
+                  className="rounded-full bg-teal-700 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-teal-700/20 transition hover:bg-teal-800 md:text-base"
+                >
+                  Reserva tu evaluación
+                </Link>
+                <Link
+                  href="/evidencia-metodologia"
+                  className="rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-teal-700 hover:text-teal-700 md:text-base"
+                >
+                  Cómo trabajamos
+                </Link>
+              </div>
+              <p className="mt-6 flex items-start gap-2 text-sm text-slate-500">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-teal-700"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+                <span>
+                  {siteConfig.address.street} · {siteConfig.address.city}
+                </span>
+              </p>
             </div>
-          </div>
-          {/* En el celular el video va primero, para que se reconozca Sakros. */}
-          <div className="order-first md:order-none">
-            <video
-              poster="/images/sakros-hero-portada.jpg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="rounded-2xl w-full max-h-[300px] md:max-h-[420px] object-contain"
-            >
-              {/* Versión liviana (8 MB) para celular; la original en pantallas grandes. */}
-              <source src="/images/sakros-hero-movil.mp4" type="video/mp4" media="(max-width: 767px)" />
-              <source src="/images/sakros-hero.mp4" type="video/mp4" />
-              Video de presentación de Sakros
-            </video>
+            {/* En el celular el video va primero, para que se reconozca Sakros. */}
+            <div className="order-first flex justify-center md:order-none">
+              <div className="relative w-[165px] sm:w-[220px] md:w-[300px]">
+                <div
+                  aria-hidden
+                  className="absolute -inset-3 -z-0 rotate-3 rounded-[2rem] bg-teal-700/90 md:-inset-4"
+                />
+                <video
+                  poster="/images/sakros-hero-portada.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="relative aspect-[9/16] w-full rounded-[1.75rem] bg-slate-200 object-cover shadow-2xl ring-4 ring-white"
+                >
+                  {/* Versión liviana (8 MB) para celular; la original en pantallas grandes. */}
+                  <source src="/images/sakros-hero-movil.mp4" type="video/mp4" media="(max-width: 767px)" />
+                  <source src="/images/sakros-hero.mp4" type="video/mp4" />
+                  Video de presentación de Sakros
+                </video>
+              </div>
+            </div>
           </div>
         </div>
       </section>
