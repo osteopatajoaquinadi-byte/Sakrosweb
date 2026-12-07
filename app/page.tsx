@@ -287,32 +287,58 @@ export default function HomePage() {
       </section>
 
       {/* Áreas de tratamiento */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-2xl font-bold text-slate-900 mb-2">
-          Nuestras áreas de tratamiento
-        </h2>
-        <p className="text-slate-600 mb-10 max-w-2xl">
-          Cada área se apoya en las demás cuando el caso lo requiere — el objetivo no
-          es una sesión aislada, es un plan.
-        </p>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-teal-700">
+              Servicios
+            </p>
+            <h2 className="mb-3 text-2xl font-bold text-slate-900 md:text-3xl">
+              Nuestras áreas de tratamiento
+            </h2>
+            <p className="text-slate-600">
+              Cada área se apoya en las demás cuando el caso lo requiere. El objetivo no
+              es una sesión aislada, es un plan.
+            </p>
+          </div>
+          <Link
+            href="/servicios"
+            className="shrink-0 text-sm font-semibold text-teal-700 hover:text-teal-800"
+          >
+            Ver todos los servicios →
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <Link
               key={service.slug}
               href={`/servicios/${service.slug}`}
-              className="block rounded-2xl border border-slate-200 overflow-hidden hover:border-teal-700 hover:shadow-sm transition"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-teal-600 hover:shadow-lg"
             >
-              <Image
-                src={service.image}
-                alt={service.shortName}
-                width={800}
-                height={600}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="w-full"
-              />
-              <div className="p-5">
-                <h3 className="font-semibold text-slate-900 mb-1">{service.shortName}</h3>
-                <p className="text-sm text-slate-600">{service.tagline}</p>
+              {/* La imagen trae el nombre escrito; se recorta el margen vacío de abajo. */}
+              <div className="aspect-[16/9] overflow-hidden bg-teal-900">
+                <Image
+                  src={service.image}
+                  alt={service.shortName}
+                  width={800}
+                  height={600}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full object-cover object-[center_30%] transition duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 items-center justify-between gap-4 p-5">
+                <div>
+                  <h3 className="font-semibold text-slate-900 group-hover:text-teal-700">
+                    {service.shortName}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">{service.tagline}</p>
+                </div>
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700 transition group-hover:bg-teal-700 group-hover:text-white"
+                >
+                  →
+                </span>
               </div>
             </Link>
           ))}
