@@ -142,7 +142,7 @@ test.describe("Sakros Go", () => {
       docs: [
         atleta("u1", { programa: "rend", nombre: "Ana", frecuencia: 3 }),
         atleta("u2", { programa: "rend", nombre: "Beto", frecuencia: 3 }),
-        atleta("u3", { programa: "base", nombre: "Caro", frecuencia: 2 }),
+        atleta("u3", { programa: "base", nombre: "Caro", frecuencia: 2, onb: ahora - 2 * dia }),
         reg("u1", "2A-cargada", 2, "A", "cargada", ahora - 3600000),
         reg("u1", "1A-cargada", 1, "A", "cargada", ahora - 4 * dia),
         reg("u2", "1A-cargada", 1, "A", "cargada", ahora - 8 * dia),
@@ -160,7 +160,11 @@ test.describe("Sakros Go", () => {
     await expect(filas.nth(0)).toHaveClass(/rojo/);
     await expect(filas.nth(0)).toContainText("Semana 1 · 2 de 3");
     await expect(filas.nth(0)).toContainText("hace 7 días");
-    await expect(page.getByRole("button", { name: /^Caro:/ })).toContainText("Nunca ha marcado un ejercicio");
+    await expect(page.getByRole("button", { name: /^Caro/ })).toContainText("Nunca ha marcado un ejercicio");
+    // Quien creó su cuenta hace menos de 7 días aparece marcado como nuevo.
+    await expect(page.getByRole("button", { name: /^Caro \(nuevo\):/ })).toContainText("(nuevo)");
+    await expect(page.getByText("1 atleta nuevo")).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Beto:/ })).not.toContainText("(nuevo)");
     await expect(page.getByRole("group", { name: "Semana" })).toHaveCount(0);
     // Comentarios de las sesiones: solo las que tienen RPE o comentario.
     const fb = page.locator(".fbitem");
