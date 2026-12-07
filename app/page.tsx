@@ -45,10 +45,15 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-12 md:pt-24 md:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-teal-50/60 via-white to-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-32 -right-24 h-[420px] w-[420px] rounded-full bg-teal-200/40 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-12 md:pt-24 md:pb-28">
         <div className="grid gap-6 md:gap-10 md:grid-cols-2 items-center">
           <div>
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-wide text-teal-700 mb-2 md:mb-4">
+            <p className="inline-block rounded-full bg-white px-3 py-1 ring-1 ring-teal-200 text-[11px] md:text-xs font-semibold uppercase tracking-wider text-teal-700 mb-3 md:mb-5">
               Osteopatía · Kinesiología · Posturología en Viña del Mar
             </p>
             <h1 className="text-[1.6rem] leading-tight md:text-5xl md:leading-none font-bold tracking-tight text-slate-900 mb-4 md:mb-6">
@@ -86,7 +91,7 @@ export default function HomePage() {
               loop
               muted
               playsInline
-              className="rounded-2xl w-full max-h-[300px] md:max-h-[420px] object-contain"
+              className="rounded-2xl w-full max-h-[300px] md:max-h-[420px] object-contain shadow-2xl shadow-teal-900/15 ring-1 ring-slate-200"
             >
               {/* Versión liviana (8 MB) para celular; la original en pantallas grandes. */}
               <source src="/images/sakros-hero-movil.mp4" type="video/mp4" media="(max-width: 767px)" />
@@ -94,6 +99,7 @@ export default function HomePage() {
               Video de presentación de Sakros
             </video>
           </div>
+        </div>
         </div>
       </section>
 
@@ -108,9 +114,9 @@ export default function HomePage() {
           ].map((cred) => (
             <div
               key={cred.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 text-center flex flex-col items-center gap-3"
+              className="rounded-2xl border border-slate-200 bg-white p-6 text-center flex flex-col items-center gap-3 transition duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg hover:shadow-teal-900/5"
             >
-              <div className="w-14 h-14 rounded-xl bg-teal-50 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100 ring-1 ring-teal-100 flex items-center justify-center">
                 <span className="text-teal-700 text-lg font-bold">{cred.abbr}</span>
               </div>
               <div>
@@ -268,7 +274,7 @@ export default function HomePage() {
             <Link
               key={service.slug}
               href={`/servicios/${service.slug}`}
-              className="block rounded-2xl border border-slate-200 overflow-hidden hover:border-teal-700 hover:shadow-sm transition"
+              className="block rounded-2xl border border-slate-200 overflow-hidden bg-white transition duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10"
             >
               <Image
                 src={service.image}
@@ -288,7 +294,7 @@ export default function HomePage() {
       </section>
 
       {/* Nuestro método: 3 pilares */}
-      <section className="bg-slate-50 border-y border-slate-200">
+      <section className="bg-gradient-to-b from-slate-50 to-white border-y border-slate-200">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-2xl font-bold text-slate-900 mb-3">
             Nuestro método: kinesiología basada en el movimiento
@@ -305,7 +311,7 @@ export default function HomePage() {
           </p>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl bg-white border border-slate-200 p-6">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700 text-xl font-bold mb-4">1</div>
+              <div className="w-12 h-12 rounded-xl bg-teal-700 flex items-center justify-center text-white text-xl font-bold mb-4 shadow-md shadow-teal-900/20">1</div>
               <h3 className="font-semibold text-slate-900 mb-2">Evaluación manual y funcional</h3>
               <p className="text-sm text-slate-600">
                 Analizamos cómo te mueves y dónde están las compensaciones que te
@@ -313,7 +319,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="rounded-2xl bg-white border border-slate-200 p-6">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700 text-xl font-bold mb-4">2</div>
+              <div className="w-12 h-12 rounded-xl bg-teal-700 flex items-center justify-center text-white text-xl font-bold mb-4 shadow-md shadow-teal-900/20">2</div>
               <h3 className="font-semibold text-slate-900 mb-2">Modulación del dolor</h3>
               <p className="text-sm text-slate-600">
                 Terapia manual avanzada (osteopatía, movilización neural,
@@ -321,7 +327,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="rounded-2xl bg-white border border-slate-200 p-6">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700 text-xl font-bold mb-4">3</div>
+              <div className="w-12 h-12 rounded-xl bg-teal-700 flex items-center justify-center text-white text-xl font-bold mb-4 shadow-md shadow-teal-900/20">3</div>
               <h3 className="font-semibold text-slate-900 mb-2">Control motor</h3>
               <p className="text-sm text-slate-600">
                 Reentrenamos los patrones de movimiento que tu cuerpo perdió o
@@ -329,7 +335,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="rounded-2xl bg-white border border-slate-200 p-6">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700 text-xl font-bold mb-4">4</div>
+              <div className="w-12 h-12 rounded-xl bg-teal-700 flex items-center justify-center text-white text-xl font-bold mb-4 shadow-md shadow-teal-900/20">4</div>
               <h3 className="font-semibold text-slate-900 mb-2">Cargas progresivas</h3>
               <p className="text-sm text-slate-600">
                 Fortalecemos tu cuerpo con progresión controlada, simulando los gestos
