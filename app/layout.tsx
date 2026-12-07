@@ -41,6 +41,18 @@ export const metadata: Metadata = {
     : {}),
 };
 
+/** Barra superior: corta y sin «Reserva» (ya tiene su propio botón). */
+const headerLinks = [
+  { href: "/servicios", label: "Servicios" },
+  { href: "/evidencia-metodologia", label: "Evidencia" },
+  { href: "/quienes-somos", label: "Quiénes Somos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/packs-tratamiento", label: "Packs" },
+  { href: "/sakros-go", label: "Sakros Go" },
+  { href: "/comunidad", label: "Comunidad" },
+  { href: "/contacto", label: "Contacto" },
+];
+
 const navLinks = [
   { href: "/servicios", label: "Servicios" },
   { href: "/reserva", label: "Reserva" },
@@ -105,36 +117,40 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <header className="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-40">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <Link href="/" className="flex items-center gap-2">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3">
+            <Link href="/" className="flex shrink-0 items-center">
               <Image
                 src="/images/logo-sakros.png"
                 alt="Sakros"
                 width={120}
                 height={40}
-                className="h-11 md:h-8 w-auto"
+                className="h-11 xl:h-9 w-auto"
                 priority
               />
             </Link>
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-              {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="hover:text-teal-700">
+            <nav className="hidden xl:flex flex-1 items-center justify-center gap-x-6 text-sm font-medium text-slate-700">
+              {headerLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="whitespace-nowrap py-2 transition-colors hover:text-teal-700"
+                >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-3">
               <Link
                 href="/equipo"
-                className="hidden md:inline-block rounded-full border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+                className="hidden xl:inline-block whitespace-nowrap rounded-full border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50"
               >
                 Acceso Profesional
               </Link>
               <Link
                 href="/reserva"
-                className="hidden md:inline-block rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+                className="hidden xl:inline-block whitespace-nowrap rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800"
               >
-                Reserva
+                Reserva tu hora
               </Link>
               <MobileNav />
             </div>

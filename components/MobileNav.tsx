@@ -141,7 +141,7 @@ export default function MobileNav() {
   useEffect(() => { setMounted(true); }, []);
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         onClick={() => setOpen(!open)}
         aria-label="Abrir menú"
