@@ -179,6 +179,7 @@ details.card>summary{font-weight:700}
 .eqlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
 .eqrow{width:100%;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--sunk);border:0;border-left:4px solid transparent;border-radius:8px;padding:10px 12px;cursor:pointer}
 .eqrow.rojo{border-left-color:var(--accent)}.eqrow.amb{border-left-color:var(--warn)}.eqrow.ok{border-left-color:var(--ok)}
+.eqnuevo{color:var(--accent);font-weight:700;margin-left:6px}
 .eqdot{width:10px;height:10px;border-radius:50%;background:var(--muted)}.eqrow.rojo .eqdot{background:var(--accent)}.eqrow.amb .eqdot{background:var(--warn)}.eqrow.ok .eqdot{background:var(--ok)}
 .eqmain,.eqdato{display:grid;min-width:0}.eqdato{text-align:right;font-size:.88rem}
 @media (max-width:480px){.eqrow{grid-template-columns:10px minmax(0,1fr)}.eqdato{grid-column:2;text-align:left}}
@@ -3795,7 +3796,9 @@ function resumenEquipo(regs){
     const sem=sems.length?Math.max(...sems):0,enSem=Object.keys(dias).filter(k=>parseInt(k,10)===sem).length;
     const sin=ult?Math.floor((hoy-ult)/86400000):null;
     const est=!ult?'nuevo':sin>=5?'rojo':sin>=3?'amb':'ok';
-    return {id,nombre:id==='yo'?((a.nombre&&a.nombre!=='Mi perfil')?a.nombre+' (tú)':'Mi perfil'):(a.nombre||a.email||'Sin nombre'),pg,fr,sem,enSem,total:Object.keys(dias).length,ult,sin,est};
+    // Cuenta creada por el propio cliente en los últimos 7 días (prueba gratis o recién suscrito).
+    const reciente=id!=='yo'&&+a.onb>0&&hoy-a.onb<7*86400000;
+    return {id,reciente,nombre:id==='yo'?((a.nombre&&a.nombre!=='Mi perfil')?a.nombre+' (tú)':'Mi perfil'):(a.nombre||a.email||'Sin nombre'),pg,fr,sem,enSem,total:Object.keys(dias).length,ult,sin,est};
   });
 }
 function renderEquipo(m){
@@ -3807,12 +3810,14 @@ function renderEquipo(m){
     L.sort((x,y)=>ord[x.est]-ord[y.est]||(y.sin||0)-(x.sin||0)||x.nombre.localeCompare(y.nombre));
     const n=k=>L.filter(x=>x.est===k).length;
     const fecha=t=>new Date(t).toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'});
+    const nuevos=L.filter(x=>x.reciente).length;
     const txt={rojo:'5+ días sin entrenar',amb:'3–4 días sin entrenar',ok:'Al día',nuevo:'Sin empezar'};
     box.replaceChildren(
+      nuevos?h('p',{class:'note eqaviso'},h('strong',{text:nuevos===1?'1 atleta nuevo':nuevos+' atletas nuevos'}),' esta semana: crearon su cuenta en los últimos 7 días.'):null,
       h('p',{class:'eqres'},[['rojo','sin entrenar 5+ días'],['amb','3–4 días'],['ok','al día'],['nuevo','sin empezar']].filter(([k])=>n(k)).map(([k,t])=>h('span',{class:'eqchip '+k,text:n(k)+' '+t}))),
-      h('ul',{class:'eqlist'},L.map(x=>h('li',{},h('button',{class:'eqrow '+x.est,'aria-label':x.nombre+': '+txt[x.est],onclick:()=>{UI.tab='progreso';switchAtleta(x.id);scrollTo(0,0)}},
+      h('ul',{class:'eqlist'},L.map(x=>h('li',{},h('button',{class:'eqrow '+x.est,'aria-label':x.nombre+(x.reciente?' (nuevo)':'')+': '+txt[x.est],onclick:()=>{UI.tab='progreso';switchAtleta(x.id);scrollTo(0,0)}},
         h('span',{class:'eqdot','aria-hidden':'true'}),
-        h('span',{class:'eqmain'},h('strong',{text:x.nombre}),h('span',{class:'note',text:PROGC[x.pg]+' · '+x.fr+'×/sem'})),
+        h('span',{class:'eqmain'},h('strong',{},x.nombre,x.reciente?h('span',{class:'eqnuevo',text:'(nuevo)'}):null),h('span',{class:'note',text:PROGC[x.pg]+' · '+x.fr+'×/sem'})),
         h('span',{class:'eqdato'},
           h('span',{text:x.sem?'Semana '+x.sem+' · '+x.enSem+' de '+x.fr:'Sin sesiones'}),
           h('span',{class:'note',text:x.ult?('Último: '+fecha(x.ult)+(x.sin===0?' (hoy)':x.sin===1?' (ayer)':' (hace '+x.sin+' días)')):'Nunca ha marcado un ejercicio'})))))),
