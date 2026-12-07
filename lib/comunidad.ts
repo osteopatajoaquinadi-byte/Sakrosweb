@@ -23,6 +23,8 @@ const literal = (s: string) => s.trim().toLowerCase().replace(/[\\%_]/g, "\\$&")
 
 export const PRECIO_COMUNIDAD = 14990;
 export const PRECIO_GO_MIEMBRO = 12500;
+// Precio normal de Sakros Go Entrenamiento (sin promociones como Black Friday), para mostrar el ahorro.
+export const PRECIO_GO_NORMAL = 25000;
 export const MESES_REST = 3;
 export const TERMINOS_COMUNIDAD_V = "2026-12";
 export const PRECIO_MIEMBRO: Record<string, number> = {
