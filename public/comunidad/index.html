@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Comunidad Sakros · Para facilitar tu progreso en casa</title>
-<meta name="description" content="Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el Método REST y seguir moviéndote con Sakros Go. Precio de miembro en tus sesiones, videos y consultas por WhatsApp.">
+<title>Comunidad Sakros · Tu kine, también después del alta</title>
+<meta name="description" content="Tu kine, también después del alta: 3 consultas por WhatsApp al mes, $5.000 menos en cada sesión en Sakros y el Método REST para dormir mejor. $14.990 al mes, sin permanencia.">
 <link rel="canonical" href="https://www.sakros.cl/comunidad">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://www.sakros.cl/comunidad">
-<meta property="og:title" content="Comunidad Sakros · Para facilitar tu progreso en casa">
-<meta property="og:description" content="Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el Método REST y seguir moviéndote con Sakros Go.">
+<meta property="og:title" content="Comunidad Sakros · Tu kine, también después del alta">
+<meta property="og:description" content="Tu kine, también después del alta: 3 consultas por WhatsApp al mes, $5.000 menos en cada sesión en Sakros y el Método REST para dormir mejor. $14.990 al mes, sin permanencia.">
 <meta property="og:image" content="https://www.sakros.cl/comunidad/flexor-brazos-arriba.jpg">
 <meta name="theme-color" content="#0B1116">
 <link rel="icon" href="/favicon.ico">
@@ -150,6 +150,12 @@ blockquote footer{color:var(--muted);font-size:.85rem;margin-top:10px}
 .list li{position:relative;padding-left:28px;color:var(--soft);font-size:.98rem}
 .list li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
 .list.si li::before{background:var(--accent)}
+.precios{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.precios li{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:.98rem}
+.precios s{color:var(--muted);margin-right:8px}.precios b{color:var(--ink)}
+.card.go{border-style:dashed}
+.ahorro{display:grid;gap:14px;margin-top:22px}
+.ahorro .card h3{margin:0}.ahorro .card p b{color:var(--ok)}
 .card.si{border-color:rgba(238,100,70,.32)}
 .card h3.no{color:var(--soft)}.card h3.si{color:var(--accent)}
 
@@ -288,8 +294,8 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
     <div class="wrap">
       <div>
         <span class="eyebrow">Para pacientes de Sakros</span>
-        <h1>Para facilitar tu progreso en casa. <span class="hl">Comunidad Sakros.</span></h1>
-        <p class="lead">Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el <b>Método REST</b> y seguir moviéndote con <b>Sakros Go</b>. <b>$14.990 al mes</b>.</p>
+        <h1>Tu kine, también después del alta. <span class="hl">Comunidad Sakros.</span></h1>
+        <p class="lead">Por <b>$14.990 al mes</b>: <b>3 consultas por WhatsApp</b> con nuestro equipo, <b>$5.000 menos en cada sesión</b> cuando vuelvas al centro y el <b>Método REST</b> para dormir mejor.</p>
         <div class="ctas">
           <a class="btn pri" href="#cuenta" data-cta>Hacerme miembro</a>
           <a class="btn sec" href="#incluye">Ver qué incluye</a>
@@ -303,35 +309,49 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
     </div>
   </section>
 
+  <section id="incluye">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">Qué incluye</span>
+        <h2>Lo que tienes <span class="hl">desde el primer mes</span></h2>
+        <p class="lead">Lo que trabajamos juntos en consulta sigue avanzando en casa, y si algo vuelve a molestar, no partes de cero.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card rv"><span class="chip">3 al mes</span><h3>Consultas por WhatsApp</h3><p>¿Volvió la molestia? ¿Una duda con un ejercicio? Escríbenos desde tu cuenta y te orientamos, sin pedir hora.</p></div>
+        <div class="card rv"><span class="chip">Precio de miembro</span><h3>$5.000 menos en cada sesión</h3>
+          <ul class="precios">
+            <li><span>Osteopatía</span><span><s>$40.000</s><b>$35.000</b></span></li>
+            <li><span>Kinesiología</span><span><s>$25.000</s><b>$20.000</b></span></li>
+            <li><span>Posturología clínica</span><span><s>$30.000</s><b>$25.000</b></span></li>
+            <li><span>Estudio biomecánico</span><span><s>$40.000</s><b>$35.000</b></span></li>
+          </ul></div>
+        <div class="card rv"><span class="chip">Incluido</span><h3>Método REST para dormir mejor</h3><p>Mi programa de sueño: ebook, plan de 21 días, respiraciones guiadas y seguimiento. Dormir mal hace que el dolor se recupere peor. Lo tienes desde el primer pago y queda tuyo al tercer mes.</p></div>
+        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Un video nuevo al mes, de al menos 30 minutos, sobre lo que más vemos en consulta. Lo ves cuando quieras desde tu cuenta.</p></div>
+      </div>
+      <div class="card go rv" style="margin-top:18px"><span class="chip">Opcional · precio de miembro</span><h3>Sakros Go: tu entrenamiento en el teléfono</h3><p>Evaluación de movimiento por video revisada por un kinesiólogo y un plan con video en cada ejercicio. <b>No viene incluido en la membresía</b>: si lo quieres, como miembro pagas $12.500 al mes en vez de $20.990. Puedes probarlo gratis antes de decidir.</p></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap narrow center">
+      <span class="eyebrow">Haz la cuenta</span>
+      <h2>La membresía <span class="hl">se paga sola</span></h2>
+      <p class="lead" style="margin-top:14px">Con $5.000 menos por sesión, si vuelves al centro unas pocas veces al mes ya recuperas los $14.990.</p>
+      <div class="ahorro">
+        <div class="card"><h3>3 sesiones de kinesiología al mes</h3><p>Ahorras <b>$15.000</b>: más de lo que cuesta la membresía.</p></div>
+        <div class="card"><h3>1 osteopatía y 2 kinesiologías al mes</h3><p>Ahorras <b>$15.000</b>, y además tienes WhatsApp, el Método REST y los videos.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt" id="cuenta">
     <div class="wrap narrow">
       <div class="cuenta rv" id="panel" aria-live="polite">
         <span class="chip">Comunidad Sakros</span>
         <h2>Hazte miembro por <span class="hl">$14.990 al mes</span></h2>
-        <p class="lead">Escribe tu correo y te mandamos un enlace para entrar. Sin contraseña.</p>
+        <p class="lead">Escribe el correo con que te atiendes en Sakros. Te llega un enlace para entrar y ahí pagas con Mercado Pago. Sin contraseña y sin permanencia.</p>
         <noscript><p class="lead">Para hacerte miembro necesitas activar JavaScript en tu navegador, o escríbenos por <a href="https://wa.me/56945399692">WhatsApp</a>.</p></noscript>
       </div>
-    </div>
-  </section>
-
-  <section id="incluye">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow">Qué incluye</span>
-        <h2>Te acompaña <span class="hl">en dos frentes</span></h2>
-        <p class="lead">Lo que aprendimos juntos en consulta, desde los cambios de hábitos y la gestión del estrés hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.</p>
-      </div>
-      <div class="grid g2">
-        <div class="card rv"><span class="chip">Si duermes mal</span><h3>Método REST</h3><p>Mi programa para mejorar el sueño: ebook, plan de 21 días, respiraciones guiadas, checklists y seguimiento. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.</p></div>
-        <div class="card rv"><span class="chip">Si quieres moverte mejor</span><h3>Sakros Go Entrenamiento</h3><p>Tu evaluación de movimiento y tu plan de entrenamiento con video en cada ejercicio, para seguir entrenando en casa. $12.500 al mes para miembros.</p></div>
-      </div>
-      <div class="head center" style="margin-top:40px"><h3>Además</h3></div>
-      <div class="grid g3">
-        <div class="card rv"><span class="chip">Precio de miembro</span><h3>Cuando vuelvas al centro</h3><p>Osteopatía $35.000, Kinesiología $20.000, Posturología clínica $25.000 y Estudio biomecánico con plantillas $35.000.</p></div>
-        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Un video nuevo al mes, de al menos 30 minutos, para verlo cuando quieras desde tu cuenta.</p></div>
-        <div class="card rv"><span class="chip">3 al mes</span><h3>Consultas por WhatsApp</h3><p>¿Una molestia, una duda con un ejercicio? Escríbenos desde tu cuenta y te orientamos.</p></div>
-      </div>
-      <p class="lead" style="margin:28px auto 0;text-align:center">Próximamente sumaremos más novedades para acompañarte en casa.</p>
     </div>
   </section>
 
@@ -364,7 +384,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
       </div>
       <div class="grid g3">
         <div class="card rv"><div class="num">1</div><h3>Hazte miembro</h3><p>Entra con tu correo aquí mismo y paga con Mercado Pago, cada mes.</p></div>
-        <div class="card rv"><div class="num">2</div><h3>Activa tus beneficios</h3><p>Te llega el acceso al Método REST a tu correo. Si quieres Sakros Go, entra con el mismo correo y verás tu precio de miembro.</p></div>
+        <div class="card rv"><div class="num">2</div><h3>Activa tus beneficios</h3><p>Te llega el acceso al Método REST a tu correo y desde tu cuenta haces tus consultas por WhatsApp. Si además quieres Sakros Go, entra con el mismo correo y verás el precio de miembro.</p></div>
         <div class="card rv"><div class="num">3</div><h3>Reserva con tu precio</h3><p>Reserva en sakros.cl desde el teléfono o computador donde entraste, con el mismo correo, y el precio se aplica solo.</p></div>
       </div>
     </div>
@@ -377,6 +397,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, desde tu cuenta en esta página. Los beneficios siguen hasta el final del mes pagado y no hay permanencia mínima.</p></details>
         <details><summary>¿Cuándo queda mío el Método REST?</summary><p>Lo tienes completo desde tu primer pago. Cuando sumas 3 meses pagados, queda tuyo para siempre, aunque después dejes la Comunidad. Si cancelas antes, conservas el ebook.</p></details>
         <details><summary>¿Cómo se aplica el precio de miembro?</summary><p>Reserva en sakros.cl desde el teléfono o computador donde entraste a tu cuenta, con el mismo correo, y el precio se aplica solo. Si reservas por WhatsApp o en recepción, muestra tu cuenta de la Comunidad.</p></details>
+        <details><summary>¿Sakros Go viene incluido?</summary><p>No. Sakros Go es aparte y opcional: como miembro lo pagas $12.500 al mes en vez de $20.990. Si no lo usas, no pagas nada más que la membresía.</p></details>
         <details><summary>¿Cómo obtengo Sakros Go a $12.500?</summary><p>Entra a sakros.cl/go con el mismo correo de tu membresía y suscríbete a Entrenamiento: verás el precio de miembro. Si dejas la Comunidad, Sakros Go vuelve a su precio normal desde el cobro siguiente.</p></details>
         <details><summary>¿Cuántas sesiones al mes tienen precio Comunidad?</summary><p>Hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología clínica al mes. Desde ahí se paga el precio normal. El estudio biomecánico y las plantillas no tienen tope.</p></details>
         <details><summary>¿Cómo funcionan las consultas por WhatsApp?</summary><p>Tienes 3 al mes. Desde tu cuenta tocas «Hacer una consulta» y se abre WhatsApp con el mensaje listo; te respondemos en horario de atención. Sirven para orientarte, no reemplazan una evaluación ni una sesión. Se renuevan el día 1 de cada mes.</p></details>
@@ -459,7 +480,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         stt.textContent='Listo. Revisa tu correo (también en spam) y toca el enlace desde este mismo teléfono o computador.'}catch(e){stt.textContent=e.message}b.disabled=false}},
       h('label',{for:'c-email',class:'sr'},'Tu correo'),em,b);
     pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{},'Hazte miembro por ',h('span',{class:'hl',text:'$14.990 al mes'})),
-      h('p',{class:'lead',text:'Escribe tu correo y te mandamos un enlace para entrar, sin contraseña. Usa el mismo correo con que te atiendes en Sakros.'}),f,stt,
+      h('p',{class:'lead',text:'Escribe el correo con que te atiendes en Sakros. Te llega un enlace para entrar y ahí pagas con Mercado Pago. Sin contraseña y sin permanencia.'}),f,stt,
       h('p',{class:'fine',text:'¿Ya eres miembro? Escribe tu correo y entras a tu cuenta.'}));
   }
 
