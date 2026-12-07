@@ -2,12 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { errorServidor } from "@/lib/go-errores";
 import { leerSuscripcion } from "@/lib/go-suscripcion";
+import { siteConfig } from "@/lib/site-config";
 import {
   CONSULTAS_MES,
   consultasDelMes,
   MESES_REST,
   PRECIO_COMUNIDAD,
   PRECIO_GO_MIEMBRO,
+  PRECIO_GO_NORMAL,
   TERMINOS_COMUNIDAD_V,
   activo,
   leerMiembro,
@@ -40,6 +42,9 @@ export async function GET(request: NextRequest) {
   }
   return NextResponse.json({
     email: u.email,
+    precioGoNormal: PRECIO_GO_NORMAL,
+    // Sin el enlace directo de reseñas, la búsqueda de Google muestra la ficha con «Escribir una reseña».
+    resenaUrl: siteConfig.googleReviewUrl || "https://www.google.com/search?q=Sakros+Vi%C3%B1a+del+Mar+rese%C3%B1as",
     activo: esActivo,
     hasta: m?.hasta ?? null,
     estado: m?.mp_estado ?? null,

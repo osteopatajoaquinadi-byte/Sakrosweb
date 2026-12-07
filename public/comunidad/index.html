@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Comunidad Sakros · Para facilitar tu progreso en casa</title>
-<meta name="description" content="Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el Método REST y seguir moviéndote con Sakros Go. Precio de miembro en tus sesiones, videos y consultas por WhatsApp.">
+<title>Comunidad Sakros · Tu kine, también después del alta</title>
+<meta name="description" content="Tu kine, también después del alta: 3 consultas por WhatsApp al mes, $5.000 menos en cada sesión en Sakros y el Método REST para dormir mejor. $14.990 al mes, sin permanencia.">
 <link rel="canonical" href="https://www.sakros.cl/comunidad">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://www.sakros.cl/comunidad">
-<meta property="og:title" content="Comunidad Sakros · Para facilitar tu progreso en casa">
-<meta property="og:description" content="Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el Método REST y seguir moviéndote con Sakros Go.">
+<meta property="og:title" content="Comunidad Sakros · Tu kine, también después del alta">
+<meta property="og:description" content="Tu kine, también después del alta: 3 consultas por WhatsApp al mes, $5.000 menos en cada sesión en Sakros y el Método REST para dormir mejor. $14.990 al mes, sin permanencia.">
 <meta property="og:image" content="https://www.sakros.cl/comunidad/flexor-brazos-arriba.jpg">
 <meta name="theme-color" content="#0B1116">
 <link rel="icon" href="/favicon.ico">
@@ -150,6 +150,12 @@ blockquote footer{color:var(--muted);font-size:.85rem;margin-top:10px}
 .list li{position:relative;padding-left:28px;color:var(--soft);font-size:.98rem}
 .list li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
 .list.si li::before{background:var(--accent)}
+.precios{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.precios li{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:.98rem}
+.precios s{color:var(--muted);margin-right:8px}.precios b{color:var(--ink)}
+.card.go{border-style:dashed}
+.ahorro{display:grid;gap:14px;margin-top:22px}
+.ahorro .card h3{margin:0}.ahorro .card p b{color:var(--ok)}
 .card.si{border-color:rgba(238,100,70,.32)}
 .card h3.no{color:var(--soft)}.card h3.si{color:var(--accent)}
 
@@ -247,6 +253,45 @@ details.progsbox .progs{margin:0 0 16px}
 /* Aparición suave: el contenido es visible aunque no corra el script */
 .rv{transition:opacity .6s ease,transform .6s ease}
 .js .rv.pend{opacity:0;transform:translateY(14px)}
+
+/* Espacio del miembro */
+body.modo-miembro .links a.opt,body.modo-miembro main>section:not(#cuenta),body.modo-miembro .stick{display:none!important}
+body.modo-miembro #cuenta{padding-top:clamp(84px,10vw,120px)}
+body.modo-miembro #cuenta .wrap{max-width:1120px}
+body.modo-miembro .cuenta{background:none;border:0;padding:0;gap:18px}
+.esp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.esp-head h2{margin:8px 0 6px}
+.esp-recep{max-width:22em}
+.esp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.esp .card{display:flex;flex-direction:column;gap:8px;padding:22px}
+.esp .card h3{font-size:1.4rem;margin:0}
+.esp .card .ctas{margin-top:auto;padding-top:6px}
+.esp .ancho{grid-column:1/-1}
+.esp a:not(.btn){color:var(--accent);font-weight:600}
+.esp .card .big{font:700 1.8rem/1.1 var(--display);margin:0}.esp .card .big.ok{color:var(--ok)}
+.esp .card .pgo{font-size:1rem;margin:0}.pgo s{color:var(--muted)}.pgo b{font:700 1.9rem var(--display);color:var(--accent)}
+.wa-card{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px!important;align-items:start}
+.wa-intro{display:grid;gap:10px}
+.tip{background:var(--accent-soft);border-radius:12px;padding:12px 14px;color:var(--ink)!important}
+.qform{display:grid;gap:6px}
+.qform label{font-weight:700;font-size:.92rem;color:var(--ink);margin-top:6px}
+.qform input,.qform select,.qform textarea{width:100%;font:400 1rem var(--body);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.qform :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fila2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}.fila2>div{display:grid;gap:6px}
+.btn.wa{width:100%;margin-top:8px}
+.contador{display:flex;align-items:center;gap:10px;margin:4px 0 0;color:var(--soft);font-size:.92rem}
+.puntos{display:inline-flex;gap:5px;flex:none}.puntos i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ok)}.puntos i.on{background:var(--ok)}
+.charlas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.charlas li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.charlas li>div{display:grid}
+.btn.small{padding:8px 16px;font-size:.92rem}
+.scroll{overflow-x:auto}
+.desc{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px!important;align-items:start}.desc .lado{display:grid;gap:10px}
+.opinion{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px!important;align-items:start}
+.google{background:var(--accent-soft);border-radius:16px;padding:18px;display:grid;gap:8px}
+.estrellas{display:flex;gap:4px}.estrellas button{background:none;border:0;font-size:1.7rem;line-height:1;color:var(--line);cursor:pointer;padding:4px}.estrellas button.on{color:#F5B23D}
+.esp-pie{margin-top:6px}
+@media (max-width:760px){.wa-card,.desc,.opinion{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 .tabla{display:grid;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
@@ -288,8 +333,8 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
     <div class="wrap">
       <div>
         <span class="eyebrow">Para pacientes de Sakros</span>
-        <h1>Para facilitar tu progreso en casa. <span class="hl">Comunidad Sakros.</span></h1>
-        <p class="lead">Una membresía para facilitarte la vida en casa con la misma metodología que usamos en el centro: dormir mejor con el <b>Método REST</b> y seguir moviéndote con <b>Sakros Go</b>. <b>$14.990 al mes</b>.</p>
+        <h1>Tu kine, también después del alta. <span class="hl">Comunidad Sakros.</span></h1>
+        <p class="lead">Por <b>$14.990 al mes</b>: <b>3 consultas por WhatsApp</b> con nuestro equipo, <b>$5.000 menos en cada sesión</b> cuando vuelvas al centro y el <b>Método REST</b> para dormir mejor.</p>
         <div class="ctas">
           <a class="btn pri" href="#cuenta" data-cta>Hacerme miembro</a>
           <a class="btn sec" href="#incluye">Ver qué incluye</a>
@@ -303,35 +348,49 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
     </div>
   </section>
 
+  <section id="incluye">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">Qué incluye</span>
+        <h2>Lo que tienes <span class="hl">desde el primer mes</span></h2>
+        <p class="lead">Lo que trabajamos juntos en consulta sigue avanzando en casa, y si algo vuelve a molestar, no partes de cero.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card rv"><span class="chip">3 al mes</span><h3>Consultas por WhatsApp</h3><p>¿Volvió la molestia? ¿Una duda con un ejercicio? Escríbenos desde tu cuenta y te orientamos, sin pedir hora.</p></div>
+        <div class="card rv"><span class="chip">Precio de miembro</span><h3>$5.000 menos en cada sesión</h3>
+          <ul class="precios">
+            <li><span>Osteopatía</span><span><s>$40.000</s><b>$35.000</b></span></li>
+            <li><span>Kinesiología</span><span><s>$25.000</s><b>$20.000</b></span></li>
+            <li><span>Posturología clínica</span><span><s>$30.000</s><b>$25.000</b></span></li>
+            <li><span>Estudio biomecánico</span><span><s>$40.000</s><b>$35.000</b></span></li>
+          </ul></div>
+        <div class="card rv"><span class="chip">Incluido</span><h3>Método REST para dormir mejor</h3><p>Mi programa de sueño: ebook, plan de 21 días, respiraciones guiadas y seguimiento. Dormir mal hace que el dolor se recupere peor. Lo tienes desde el primer pago y queda tuyo al tercer mes.</p></div>
+        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Un video nuevo al mes, de al menos 30 minutos, sobre lo que más vemos en consulta. Lo ves cuando quieras desde tu cuenta.</p></div>
+      </div>
+      <div class="card go rv" style="margin-top:18px"><span class="chip">Opcional · precio de miembro</span><h3>Sakros Go: tu entrenamiento en el teléfono</h3><p>Evaluación de movimiento por video revisada por un kinesiólogo y un plan con video en cada ejercicio. <b>No viene incluido en la membresía</b>: si lo quieres, como miembro pagas $12.500 al mes en vez de $25.000. Puedes probarlo gratis antes de decidir.</p></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap narrow center">
+      <span class="eyebrow">Haz la cuenta</span>
+      <h2>La membresía <span class="hl">se paga sola</span></h2>
+      <p class="lead" style="margin-top:14px">Con $5.000 menos por sesión, si vuelves al centro unas pocas veces al mes ya recuperas los $14.990.</p>
+      <div class="ahorro">
+        <div class="card"><h3>3 sesiones de kinesiología al mes</h3><p>Ahorras <b>$15.000</b>: más de lo que cuesta la membresía.</p></div>
+        <div class="card"><h3>1 osteopatía y 2 kinesiologías al mes</h3><p>Ahorras <b>$15.000</b>, y además tienes WhatsApp, el Método REST y los videos.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt" id="cuenta">
     <div class="wrap narrow">
       <div class="cuenta rv" id="panel" aria-live="polite">
         <span class="chip">Comunidad Sakros</span>
         <h2>Hazte miembro por <span class="hl">$14.990 al mes</span></h2>
-        <p class="lead">Escribe tu correo y te mandamos un enlace para entrar. Sin contraseña.</p>
+        <p class="lead">Escribe el correo con que te atiendes en Sakros. Te llega un enlace para entrar y ahí pagas con Mercado Pago. Sin contraseña y sin permanencia.</p>
         <noscript><p class="lead">Para hacerte miembro necesitas activar JavaScript en tu navegador, o escríbenos por <a href="https://wa.me/56945399692">WhatsApp</a>.</p></noscript>
       </div>
-    </div>
-  </section>
-
-  <section id="incluye">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow">Qué incluye</span>
-        <h2>Te acompaña <span class="hl">en dos frentes</span></h2>
-        <p class="lead">Lo que aprendimos juntos en consulta, desde los cambios de hábitos y la gestión del estrés hasta los ejercicios de movilidad, avanza mucho mejor cuando continúa en casa.</p>
-      </div>
-      <div class="grid g2">
-        <div class="card rv"><span class="chip">Si duermes mal</span><h3>Método REST</h3><p>Mi programa para mejorar el sueño: ebook, plan de 21 días, respiraciones guiadas, checklists y seguimiento. Viene incluido y queda tuyo si mantienes la membresía al menos 3 meses.</p></div>
-        <div class="card rv"><span class="chip">Si quieres moverte mejor</span><h3>Sakros Go Entrenamiento</h3><p>Tu evaluación de movimiento y tu plan de entrenamiento con video en cada ejercicio, para seguir entrenando en casa. $12.500 al mes para miembros.</p></div>
-      </div>
-      <div class="head center" style="margin-top:40px"><h3>Además</h3></div>
-      <div class="grid g3">
-        <div class="card rv"><span class="chip">Precio de miembro</span><h3>Cuando vuelvas al centro</h3><p>Osteopatía $35.000, Kinesiología $20.000, Posturología clínica $25.000 y Estudio biomecánico con plantillas $35.000.</p></div>
-        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Un video nuevo al mes, de al menos 30 minutos, para verlo cuando quieras desde tu cuenta.</p></div>
-        <div class="card rv"><span class="chip">3 al mes</span><h3>Consultas por WhatsApp</h3><p>¿Una molestia, una duda con un ejercicio? Escríbenos desde tu cuenta y te orientamos.</p></div>
-      </div>
-      <p class="lead" style="margin:28px auto 0;text-align:center">Próximamente sumaremos más novedades para acompañarte en casa.</p>
     </div>
   </section>
 
@@ -364,7 +423,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
       </div>
       <div class="grid g3">
         <div class="card rv"><div class="num">1</div><h3>Hazte miembro</h3><p>Entra con tu correo aquí mismo y paga con Mercado Pago, cada mes.</p></div>
-        <div class="card rv"><div class="num">2</div><h3>Activa tus beneficios</h3><p>Te llega el acceso al Método REST a tu correo. Si quieres Sakros Go, entra con el mismo correo y verás tu precio de miembro.</p></div>
+        <div class="card rv"><div class="num">2</div><h3>Activa tus beneficios</h3><p>Te llega el acceso al Método REST a tu correo y desde tu cuenta haces tus consultas por WhatsApp. Si además quieres Sakros Go, entra con el mismo correo y verás el precio de miembro.</p></div>
         <div class="card rv"><div class="num">3</div><h3>Reserva con tu precio</h3><p>Reserva en sakros.cl desde el teléfono o computador donde entraste, con el mismo correo, y el precio se aplica solo.</p></div>
       </div>
     </div>
@@ -377,6 +436,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, desde tu cuenta en esta página. Los beneficios siguen hasta el final del mes pagado y no hay permanencia mínima.</p></details>
         <details><summary>¿Cuándo queda mío el Método REST?</summary><p>Lo tienes completo desde tu primer pago. Cuando sumas 3 meses pagados, queda tuyo para siempre, aunque después dejes la Comunidad. Si cancelas antes, conservas el ebook.</p></details>
         <details><summary>¿Cómo se aplica el precio de miembro?</summary><p>Reserva en sakros.cl desde el teléfono o computador donde entraste a tu cuenta, con el mismo correo, y el precio se aplica solo. Si reservas por WhatsApp o en recepción, muestra tu cuenta de la Comunidad.</p></details>
+        <details><summary>¿Sakros Go viene incluido?</summary><p>No. Sakros Go es aparte y opcional: como miembro lo pagas $12.500 al mes en vez de $25.000. Si no lo usas, no pagas nada más que la membresía.</p></details>
         <details><summary>¿Cómo obtengo Sakros Go a $12.500?</summary><p>Entra a sakros.cl/go con el mismo correo de tu membresía y suscríbete a Entrenamiento: verás el precio de miembro. Si dejas la Comunidad, Sakros Go vuelve a su precio normal desde el cobro siguiente.</p></details>
         <details><summary>¿Cuántas sesiones al mes tienen precio Comunidad?</summary><p>Hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología clínica al mes. Desde ahí se paga el precio normal. El estudio biomecánico y las plantillas no tienen tope.</p></details>
         <details><summary>¿Cómo funcionan las consultas por WhatsApp?</summary><p>Tienes 3 al mes. Desde tu cuenta tocas «Hacer una consulta» y se abre WhatsApp con el mensaje listo; te respondemos en horario de atención. Sirven para orientarte, no reemplazan una evaluación ni una sesión. Se renuevan el día 1 de cada mes.</p></details>
@@ -459,7 +519,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
         stt.textContent='Listo. Revisa tu correo (también en spam) y toca el enlace desde este mismo teléfono o computador.'}catch(e){stt.textContent=e.message}b.disabled=false}},
       h('label',{for:'c-email',class:'sr'},'Tu correo'),em,b);
     pintar(h('span',{class:'chip',text:'Comunidad Sakros'}),h('h2',{},'Hazte miembro por ',h('span',{class:'hl',text:'$14.990 al mes'})),
-      h('p',{class:'lead',text:'Escribe tu correo y te mandamos un enlace para entrar, sin contraseña. Usa el mismo correo con que te atiendes en Sakros.'}),f,stt,
+      h('p',{class:'lead',text:'Escribe el correo con que te atiendes en Sakros. Te llega un enlace para entrar y ahí pagas con Mercado Pago. Sin contraseña y sin permanencia.'}),f,stt,
       h('p',{class:'fine',text:'¿Ya eres miembro? Escribe tu correo y entras a tu cuenta.'}));
   }
 
@@ -480,36 +540,104 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
   }
 
   function miembro(e){
-    ctas('Ver mi membresía');var sk=document.getElementById('stick');if(sk)sk.style.display='none';
+    ctas('Mi espacio');document.body.classList.add('modo-miembro');
     var cancelada=e.estado==='cancelled';
-    var rest=e.rest==='permanente'?h('p',{text:'Tuyo para siempre.'}):e.rest==='previo'?h('p',{text:'Ya lo tenías completo.'}):e.rest==='temporal'?[h('p',{class:'incl'},'Incluido',h('sup',{text:'*'})),h('p',{class:'fine',text:'* Queda tuyo para siempre manteniendo tu suscripción mínimo '+e.mesesRest+' meses.'})]:h('p',{text:'Se activa con tu primer pago (te llega un correo).'});
     var stt=h('p',{class:'fine',role:'status'});
     var bc=cancelada?null:h('button',{class:'linkbtn',type:'button',onclick:async function(){
       if(!confirm('¿Cancelar la renovación? Tus beneficios siguen hasta el '+fecha(e.hasta)+'.'))return;
       bc.disabled=true;try{await api('/api/comunidad/suscripcion',{method:'DELETE'});cargar()}catch(x){stt.textContent=x.message;bc.disabled=false}}},'Cancelar renovación');
-    var ch=e.charlas||[];
-    pintar(h('span',{class:'chip',text:'Miembro activo'}),h('h2',{},'Tu ',h('span',{class:'hl',text:'Comunidad Sakros'})),
-      h('p',{class:'lead',text:e.email+' · '+(cancelada?'Renovación cancelada: tus beneficios siguen hasta el '+fecha(e.hasta)+'.':'Activa hasta el '+fecha(e.hasta)+'; se renueva sola.')}),
-      h('div',{class:'grid g2 bene'},
-        h('div',{class:'card'},h('h3',{text:'Método REST'}),rest,h('p',{},h('a',{href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST'),' · ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'))),
-        h('div',{class:'card'},h('h3',{text:'Tus precios en Sakros'}),h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Comunidad'}))),h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000']].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},h('s',{text:r[1]})),h('td',{},h('b',{text:r[2]})))}))),h('p',{class:'fine',text:'Al mes, con precio Comunidad: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología.'}),h('p',{},h('a',{href:'/reserva'},'Reservar una hora'),' desde este navegador, con el mismo correo.')),
-        h('div',{class:'card'},h('h3',{text:'Sakros Go'}),h('p',{class:'pgo'},h('s',{text:'$25.000'}),' ',h('b',{text:clp(e.precioGo)}),' precio Comunidad'),h('p',{text:'Entra a Sakros Go con este mismo correo y suscríbete a Entrenamiento: verás tu precio de miembro.'}),h('p',{},h('a',{href:'/go'},'Abrir Sakros Go'))),
+    pintar(
+      h('div',{class:'esp-head'},
+        h('div',{},h('span',{class:'chip',text:cancelada?'Renovación cancelada':'Miembro activo'}),
+          h('h2',{},'Tu espacio en la ',h('span',{class:'hl',text:'Comunidad Sakros'})),
+          h('p',{class:'lead',text:e.email+' · '+(cancelada?'tus beneficios siguen hasta el '+fecha(e.hasta)+'.':'activa hasta el '+fecha(e.hasta)+', se renueva sola.')})),
+        h('p',{class:'fine esp-recep',text:'En recepción, muestra esta pantalla para tu precio de miembro.'})),
+      h('div',{class:'esp'},
         cardWa(e),
-        h('div',{class:'card'},h('h3',{text:'Videos'}),ch.length?h('ul',{class:'checks'},ch.map(function(c){return h('li',{},h('b',{text:c.titulo}),c.fecha?' · '+new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long'}):'',c.url?h('span',{},' · ',h('a',{href:c.url,target:'_blank',rel:'noopener'},'Ver')):' · Próximamente')})):h('p',{text:'Cada mes hay un video nuevo, de al menos 30 minutos. Te avisamos por correo cuando esté el primero.'}))),
-      h('p',{class:'fine'},'En recepción, muestra esta pantalla para tu precio de miembro. ',bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+        cardCharlas(e),
+        h('div',{class:'card'},h('h3',{text:'Método REST'}),
+          e.rest==='permanente'?h('p',{class:'big ok',text:'Tuyo para siempre'}):e.rest==='previo'?h('p',{class:'big ok',text:'Ya lo tenías completo'}):e.rest==='temporal'?h('p',{class:'big ok',text:'Incluido'}):h('p',{text:'Se activa con tu primer pago.'}),
+          h('p',{text:e.rest==='temporal'?'Ebook, plan de 21 días, respiraciones guiadas y seguimiento. Queda tuyo al cumplir '+e.mesesRest+' meses de membresía.':'Ebook, plan de 21 días, respiraciones guiadas y seguimiento.'}),
+          h('div',{class:'ctas'},h('a',{class:'btn pri',href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST')),
+          h('p',{class:'fine'},'Entras con tu correo y tu contraseña. ¿No la tienes o la olvidaste? ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'),'.')),
+        h('div',{class:'card'},h('h3',{text:'Sakros Go'}),
+          h('p',{class:'pgo'},e.precioGoNormal?h('s',{text:clp(e.precioGoNormal)}):null,' ',h('b',{text:clp(e.precioGo)}),' al mes'),
+          h('p',{text:'Tu precio preferente de miembro para Sakros Go Entrenamiento: evaluación de movimiento por video y tu plan con video en cada ejercicio.'}),
+          h('div',{class:'ctas'},h('a',{class:'btn pri',href:'/go'},'Abrir Sakros Go')),
+          h('p',{class:'fine',text:'Entra con este mismo correo y suscríbete a Entrenamiento: el precio de miembro aparece solo.'})),
+        cardDescuentos(e),
+        cardOpinion(e)),
+      h('p',{class:'fine esp-pie'},bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+    scrollTo(0,0);
   }
+
+  function puntos(quedan,total){var d=h('span',{class:'puntos','aria-hidden':'true'});for(var i=0;i<total;i++)d.appendChild(h('i',{class:i<quedan?'on':''}));return d}
 
   function cardWa(e){
     var quedan=Math.max(0,e.consultasMes-e.consultasUsadas);
+    var hoy=new Date(),renueva=new Date(hoy.getFullYear(),hoy.getMonth()+1,1).toLocaleDateString('es-CL',{day:'numeric',month:'long'});
     var st=h('p',{class:'fine',role:'status'});
-    var b=h('button',{class:'btn pri',type:'button',onclick:async function(){
+    var mot=h('select',{id:'q-motivo'},['Una molestia nueva','Una molestia que volvió','Duda con un ejercicio','Sueño o Método REST','Sakros Go','Otra consulta'].map(function(t){return h('option',{text:t})}));
+    var det=h('textarea',{id:'q-detalle',rows:'3',maxlength:'400',placeholder:'Ej.: me duele la rodilla derecha al bajar escaleras'});
+    var des=h('input',{id:'q-desde',maxlength:'80',placeholder:'Ej.: hace 4 días'});
+    var dol=h('input',{id:'q-dolor',type:'number',min:'0',max:'10',inputmode:'numeric',placeholder:'0 a 10'});
+    var obj=h('textarea',{id:'q-objetivo',rows:'2',maxlength:'400',placeholder:'Ej.: saber si puedo seguir corriendo esta semana'});
+    var b=h('button',{class:'btn pri wa',type:'submit'},'Enviar consulta por WhatsApp');
+    var cont=h('p',{class:'contador'},puntos(quedan,e.consultasMes),h('span',{text:quedan?'Te '+(quedan===1?'queda 1 consulta':'quedan '+quedan+' consultas')+' de '+e.consultasMes+' este mes · se renuevan el '+renueva+'.':'Usaste tus '+e.consultasMes+' consultas de este mes. Se renuevan el '+renueva+'.'}));
+    var f=h('form',{class:'qform',onsubmit:async function(ev){ev.preventDefault();
+      if(!det.value.trim()||!obj.value.trim()){st.textContent='Cuéntanos qué te pasa y qué quieres resolver: así te respondemos mejor y más rápido.';return}
       b.disabled=true;st.textContent='Abriendo WhatsApp…';
-      try{var j=await api('/api/comunidad/consulta',{method:'POST'});location.href=j.url}catch(x){st.textContent=x.message;b.disabled=false}}},'Hacer una consulta');
-    if(!quedan)b.disabled=true;
-    return h('div',{class:'card'},h('h3',{text:'Consultas por WhatsApp'}),
-      h('p',{text:quedan?'Te '+(quedan===1?'queda 1 consulta':'quedan '+quedan+' consultas')+' este mes.':'Usaste tus '+e.consultasMes+' consultas de este mes. Se renuevan el día 1.'}),
-      h('p',{class:'fine',text:'Para orientarte con una molestia o un ejercicio. No reemplaza una evaluación ni una sesión.'}),
-      h('div',{class:'ctas'},b),st);
+      try{var j=await api('/api/comunidad/consulta',{method:'POST',body:JSON.stringify({motivo:mot.value,detalle:det.value,desde:des.value,dolor:dol.value===''?null:Number(dol.value),objetivo:obj.value})});location.href=j.url}
+      catch(x){st.textContent=x.message;b.disabled=false}}},
+      h('label',{for:'q-motivo'},'Motivo'),mot,
+      h('label',{for:'q-detalle'},'¿Qué te pasa?'),det,
+      h('div',{class:'fila2'},h('div',{},h('label',{for:'q-desde'},'¿Desde cuándo?'),des),h('div',{},h('label',{for:'q-dolor'},'Dolor (opcional)'),dol)),
+      h('label',{for:'q-objetivo'},'¿Qué quieres resolver con esta consulta?'),obj,
+      h('p',{class:'fine',text:'Si es sobre un ejercicio, al abrir WhatsApp envía también un video corto o una foto.'}),
+      b,cont,st);
+    if(!quedan){b.disabled=true;[mot,det,des,dol,obj].forEach(function(x){x.disabled=true})}
+    return h('div',{class:'card ancho wa-card'},
+      h('div',{class:'wa-intro'},h('h3',{text:'Consultas por WhatsApp'}),
+        h('p',{text:'Escríbenos directamente: te responde nuestro equipo en horario de atención.'}),
+        h('p',{class:'tip'},h('b',{text:'Para que cada consulta rinda: '}),'una consulta por tema, con el motivo, desde cuándo pasa y qué quieres resolver. Con eso te damos una respuesta concreta en el primer mensaje.'),
+        h('p',{class:'fine',text:'Sirven para orientarte, no reemplazan una evaluación ni una sesión. Si tienes un dolor fuerte y repentino, fiebre, adormecimiento o pérdida de fuerza, no esperes: consulta en un servicio de urgencia.'})),
+      f);
+  }
+
+  function cardCharlas(e){
+    var ch=(e.charlas||[]).slice().reverse();
+    return h('div',{class:'card'},h('h3',{text:'Charlas del mes'}),
+      ch.length?h('ul',{class:'charlas'},ch.map(function(c){var url=typeof c.url==='string'&&/^https:\/\//.test(c.url)?c.url:'';
+        return h('li',{},h('div',{},h('b',{text:String(c.titulo||'Charla')}),c.fecha?h('span',{class:'fine',text:new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})}):null),
+          url?h('a',{class:'btn sec small',href:url,target:'_blank',rel:'noopener'},'Ver'):h('span',{class:'fine',text:'Próximamente'}))})):
+      h('p',{text:'Cada mes sube una charla nueva de al menos 30 minutos con Joaquín o Anikken. Te avisamos por correo cuando esté la primera.'}));
+  }
+
+  function cardDescuentos(e){
+    return h('div',{class:'card ancho desc'},h('div',{},h('h3',{text:'Tus descuentos'}),
+      h('div',{class:'scroll'},h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Tú pagas'}))),
+        h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000'],['Sakros Go Entrenamiento (mes)',e.precioGoNormal?clp(e.precioGoNormal):'',clp(e.precioGo)]].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},r[1]?h('s',{text:r[1]}):null),h('td',{},h('b',{text:r[2]})))}))))),
+      h('div',{class:'lado'},h('p',{class:'fine',text:'Precio de miembro al mes: hasta 2 osteopatías, 10 kinesiologías y 2 posturologías; el estudio biomecánico no tiene tope. No se suma a packs ni programas.'}),
+      h('div',{class:'ctas'},h('a',{class:'btn sec',href:'/reserva'},'Reservar una hora')),
+      h('p',{class:'fine',text:'Reserva desde este mismo teléfono o computador, con tu correo de miembro, y el precio se aplica solo.'})));
+  }
+
+  function cardOpinion(e){
+    var nota=0,st=h('p',{class:'fine',role:'status'});
+    var est=h('div',{class:'estrellas',role:'group','aria-label':'Nota de 1 a 5'});
+    function pintarEst(){Array.prototype.forEach.call(est.children,function(b,i){b.classList.toggle('on',i<nota);b.setAttribute('aria-pressed',i<nota?'true':'false')})}
+    for(var i=1;i<=5;i++)(function(n){est.appendChild(h('button',{type:'button','aria-label':n+' de 5',onclick:function(){nota=nota===n?0:n;pintarEst()}},'★'))})(i);
+    var tx=h('textarea',{id:'op-texto',rows:'3',maxlength:'2000',placeholder:'¿Qué te ha servido? ¿Qué te gustaría que sumáramos?'});
+    var b=h('button',{class:'btn sec',type:'submit'},'Enviar mi opinión');
+    var f=h('form',{class:'qform',onsubmit:async function(ev){ev.preventDefault();if(!tx.value.trim()){st.textContent='Escribe tu opinión antes de enviarla.';return}
+      b.disabled=true;st.textContent='Enviando…';
+      try{await api('/api/comunidad/opinion',{method:'POST',body:JSON.stringify({texto:tx.value,nota:nota||null})});tx.value='';nota=0;pintarEst();st.textContent='¡Gracias! La leemos personalmente.'}catch(x){st.textContent=x.message}b.disabled=false}},
+      h('label',{for:'op-texto'},'Tu opinión sobre la Comunidad'),est,tx,b,st);
+    var resena=typeof e.resenaUrl==='string'&&/^https:\/\//.test(e.resenaUrl)?e.resenaUrl:'';
+    return h('div',{class:'card ancho opinion'},
+      h('div',{},h('h3',{text:'Tu opinión'}),h('p',{text:'Nos ayuda a mejorar la Comunidad mes a mes. Solo la lee nuestro equipo.'}),f),
+      resena?h('div',{class:'google'},h('h3',{text:'¿Te hemos ayudado?'}),h('p',{text:'Una reseña en Google ayuda a que otras personas con dolor nos encuentren. Toma un minuto.'}),
+        h('div',{class:'ctas'},h('a',{class:'btn pri',href:resena,target:'_blank',rel:'noopener'},'Dejar una reseña en Google'))):null);
   }
 
   function esperando(e,n){
