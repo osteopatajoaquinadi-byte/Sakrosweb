@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { errorServidor } from "@/lib/go-errores";
-import { leerSuscripcion } from "@/lib/go-suscripcion";
+import { leerSuscripcion, leerVenta } from "@/lib/go-suscripcion";
+import { siteConfig } from "@/lib/site-config";
 import {
   CONSULTAS_MES,
   consultasDelMes,
@@ -38,8 +39,13 @@ export async function GET(request: NextRequest) {
     const l = (data?.data as { lista?: unknown } | undefined)?.lista;
     charlas = Array.isArray(l) ? l : [];
   }
+  // Precio normal de Sakros Go (el de la venta), para mostrar el ahorro del miembro.
+  const precioGoNormal = esActivo ? (await leerVenta(db).catch(() => null))?.precio || null : null;
   return NextResponse.json({
     email: u.email,
+    precioGoNormal,
+    // Sin el enlace directo de reseñas, la búsqueda de Google muestra la ficha con «Escribir una reseña».
+    resenaUrl: siteConfig.googleReviewUrl || "https://www.google.com/search?q=Sakros+Vi%C3%B1a+del+Mar+rese%C3%B1as",
     activo: esActivo,
     hasta: m?.hasta ?? null,
     estado: m?.mp_estado ?? null,

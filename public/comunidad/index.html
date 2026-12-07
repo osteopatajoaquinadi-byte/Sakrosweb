@@ -253,6 +253,45 @@ details.progsbox .progs{margin:0 0 16px}
 /* Aparición suave: el contenido es visible aunque no corra el script */
 .rv{transition:opacity .6s ease,transform .6s ease}
 .js .rv.pend{opacity:0;transform:translateY(14px)}
+
+/* Espacio del miembro */
+body.modo-miembro .links a.opt,body.modo-miembro main>section:not(#cuenta),body.modo-miembro .stick{display:none!important}
+body.modo-miembro #cuenta{padding-top:clamp(84px,10vw,120px)}
+body.modo-miembro #cuenta .wrap{max-width:1120px}
+body.modo-miembro .cuenta{background:none;border:0;padding:0;gap:18px}
+.esp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.esp-head h2{margin:8px 0 6px}
+.esp-recep{max-width:22em}
+.esp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.esp .card{display:flex;flex-direction:column;gap:8px;padding:22px}
+.esp .card h3{font-size:1.4rem;margin:0}
+.esp .card .ctas{margin-top:auto;padding-top:6px}
+.esp .ancho{grid-column:1/-1}
+.esp a:not(.btn){color:var(--accent);font-weight:600}
+.esp .card .big{font:700 1.8rem/1.1 var(--display);margin:0}.esp .card .big.ok{color:var(--ok)}
+.esp .card .pgo{font-size:1rem;margin:0}.pgo s{color:var(--muted)}.pgo b{font:700 1.9rem var(--display);color:var(--accent)}
+.wa-card{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px!important;align-items:start}
+.wa-intro{display:grid;gap:10px}
+.tip{background:var(--accent-soft);border-radius:12px;padding:12px 14px;color:var(--ink)!important}
+.qform{display:grid;gap:6px}
+.qform label{font-weight:700;font-size:.92rem;color:var(--ink);margin-top:6px}
+.qform input,.qform select,.qform textarea{width:100%;font:400 1rem var(--body);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.qform :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fila2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}.fila2>div{display:grid;gap:6px}
+.btn.wa{width:100%;margin-top:8px}
+.contador{display:flex;align-items:center;gap:10px;margin:4px 0 0;color:var(--soft);font-size:.92rem}
+.puntos{display:inline-flex;gap:5px;flex:none}.puntos i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ok)}.puntos i.on{background:var(--ok)}
+.charlas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.charlas li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.charlas li>div{display:grid}
+.btn.small{padding:8px 16px;font-size:.92rem}
+.scroll{overflow-x:auto}
+.desc{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px!important;align-items:start}.desc .lado{display:grid;gap:10px}
+.opinion{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px!important;align-items:start}
+.google{background:var(--accent-soft);border-radius:16px;padding:18px;display:grid;gap:8px}
+.estrellas{display:flex;gap:4px}.estrellas button{background:none;border:0;font-size:1.7rem;line-height:1;color:var(--line);cursor:pointer;padding:4px}.estrellas button.on{color:#F5B23D}
+.esp-pie{margin-top:6px}
+@media (max-width:760px){.wa-card,.desc,.opinion{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 .tabla{display:grid;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
@@ -501,36 +540,104 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
   }
 
   function miembro(e){
-    ctas('Ver mi membresía');var sk=document.getElementById('stick');if(sk)sk.style.display='none';
+    ctas('Mi espacio');document.body.classList.add('modo-miembro');
     var cancelada=e.estado==='cancelled';
-    var rest=e.rest==='permanente'?h('p',{text:'Tuyo para siempre.'}):e.rest==='previo'?h('p',{text:'Ya lo tenías completo.'}):e.rest==='temporal'?[h('p',{class:'incl'},'Incluido',h('sup',{text:'*'})),h('p',{class:'fine',text:'* Queda tuyo para siempre manteniendo tu suscripción mínimo '+e.mesesRest+' meses.'})]:h('p',{text:'Se activa con tu primer pago (te llega un correo).'});
     var stt=h('p',{class:'fine',role:'status'});
     var bc=cancelada?null:h('button',{class:'linkbtn',type:'button',onclick:async function(){
       if(!confirm('¿Cancelar la renovación? Tus beneficios siguen hasta el '+fecha(e.hasta)+'.'))return;
       bc.disabled=true;try{await api('/api/comunidad/suscripcion',{method:'DELETE'});cargar()}catch(x){stt.textContent=x.message;bc.disabled=false}}},'Cancelar renovación');
-    var ch=e.charlas||[];
-    pintar(h('span',{class:'chip',text:'Miembro activo'}),h('h2',{},'Tu ',h('span',{class:'hl',text:'Comunidad Sakros'})),
-      h('p',{class:'lead',text:e.email+' · '+(cancelada?'Renovación cancelada: tus beneficios siguen hasta el '+fecha(e.hasta)+'.':'Activa hasta el '+fecha(e.hasta)+'; se renueva sola.')}),
-      h('div',{class:'grid g2 bene'},
-        h('div',{class:'card'},h('h3',{text:'Método REST'}),rest,h('p',{},h('a',{href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST'),' · ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'))),
-        h('div',{class:'card'},h('h3',{text:'Tus precios en Sakros'}),h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Comunidad'}))),h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000']].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},h('s',{text:r[1]})),h('td',{},h('b',{text:r[2]})))}))),h('p',{class:'fine',text:'Al mes, con precio Comunidad: hasta 2 de Osteopatía, 10 de Kinesiología y 2 de Posturología.'}),h('p',{},h('a',{href:'/reserva'},'Reservar una hora'),' desde este navegador, con el mismo correo.')),
-        h('div',{class:'card'},h('h3',{text:'Sakros Go'}),h('p',{class:'pgo'},h('s',{text:'$25.000'}),' ',h('b',{text:clp(e.precioGo)}),' precio Comunidad'),h('p',{text:'Entra a Sakros Go con este mismo correo y suscríbete a Entrenamiento: verás tu precio de miembro.'}),h('p',{},h('a',{href:'/go'},'Abrir Sakros Go'))),
+    pintar(
+      h('div',{class:'esp-head'},
+        h('div',{},h('span',{class:'chip',text:cancelada?'Renovación cancelada':'Miembro activo'}),
+          h('h2',{},'Tu espacio en la ',h('span',{class:'hl',text:'Comunidad Sakros'})),
+          h('p',{class:'lead',text:e.email+' · '+(cancelada?'tus beneficios siguen hasta el '+fecha(e.hasta)+'.':'activa hasta el '+fecha(e.hasta)+', se renueva sola.')})),
+        h('p',{class:'fine esp-recep',text:'En recepción, muestra esta pantalla para tu precio de miembro.'})),
+      h('div',{class:'esp'},
         cardWa(e),
-        h('div',{class:'card'},h('h3',{text:'Videos'}),ch.length?h('ul',{class:'checks'},ch.map(function(c){return h('li',{},h('b',{text:c.titulo}),c.fecha?' · '+new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long'}):'',c.url?h('span',{},' · ',h('a',{href:c.url,target:'_blank',rel:'noopener'},'Ver')):' · Próximamente')})):h('p',{text:'Cada mes hay un video nuevo, de al menos 30 minutos. Te avisamos por correo cuando esté el primero.'}))),
-      h('p',{class:'fine'},'En recepción, muestra esta pantalla para tu precio de miembro. ',bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+        cardCharlas(e),
+        h('div',{class:'card'},h('h3',{text:'Método REST'}),
+          e.rest==='permanente'?h('p',{class:'big ok',text:'Tuyo para siempre'}):e.rest==='previo'?h('p',{class:'big ok',text:'Ya lo tenías completo'}):e.rest==='temporal'?h('p',{class:'big ok',text:'Incluido'}):h('p',{text:'Se activa con tu primer pago.'}),
+          h('p',{text:e.rest==='temporal'?'Ebook, plan de 21 días, respiraciones guiadas y seguimiento. Queda tuyo al cumplir '+e.mesesRest+' meses de membresía.':'Ebook, plan de 21 días, respiraciones guiadas y seguimiento.'}),
+          h('div',{class:'ctas'},h('a',{class:'btn pri',href:'https://metodorest.cl/login',target:'_blank',rel:'noopener'},'Entrar al Método REST')),
+          h('p',{class:'fine'},'Entras con tu correo y tu contraseña. ¿No la tienes o la olvidaste? ',h('a',{href:'https://metodorest.cl/recuperar',target:'_blank',rel:'noopener'},'Crear o cambiar contraseña'),'.')),
+        h('div',{class:'card'},h('h3',{text:'Sakros Go'}),
+          h('p',{class:'pgo'},e.precioGoNormal?h('s',{text:clp(e.precioGoNormal)}):null,' ',h('b',{text:clp(e.precioGo)}),' al mes'),
+          h('p',{text:'Tu precio preferente de miembro para Sakros Go Entrenamiento: evaluación de movimiento por video y tu plan con video en cada ejercicio.'}),
+          h('div',{class:'ctas'},h('a',{class:'btn pri',href:'/go'},'Abrir Sakros Go')),
+          h('p',{class:'fine',text:'Entra con este mismo correo y suscríbete a Entrenamiento: el precio de miembro aparece solo.'})),
+        cardDescuentos(e),
+        cardOpinion(e)),
+      h('p',{class:'fine esp-pie'},bc,bc?' · ':'',h('button',{class:'linkbtn',type:'button',onclick:salir},'Cerrar sesión')),stt);
+    scrollTo(0,0);
   }
+
+  function puntos(quedan,total){var d=h('span',{class:'puntos','aria-hidden':'true'});for(var i=0;i<total;i++)d.appendChild(h('i',{class:i<quedan?'on':''}));return d}
 
   function cardWa(e){
     var quedan=Math.max(0,e.consultasMes-e.consultasUsadas);
+    var hoy=new Date(),renueva=new Date(hoy.getFullYear(),hoy.getMonth()+1,1).toLocaleDateString('es-CL',{day:'numeric',month:'long'});
     var st=h('p',{class:'fine',role:'status'});
-    var b=h('button',{class:'btn pri',type:'button',onclick:async function(){
+    var mot=h('select',{id:'q-motivo'},['Una molestia nueva','Una molestia que volvió','Duda con un ejercicio','Sueño o Método REST','Sakros Go','Otra consulta'].map(function(t){return h('option',{text:t})}));
+    var det=h('textarea',{id:'q-detalle',rows:'3',maxlength:'400',placeholder:'Ej.: me duele la rodilla derecha al bajar escaleras'});
+    var des=h('input',{id:'q-desde',maxlength:'80',placeholder:'Ej.: hace 4 días'});
+    var dol=h('input',{id:'q-dolor',type:'number',min:'0',max:'10',inputmode:'numeric',placeholder:'0 a 10'});
+    var obj=h('textarea',{id:'q-objetivo',rows:'2',maxlength:'400',placeholder:'Ej.: saber si puedo seguir corriendo esta semana'});
+    var b=h('button',{class:'btn pri wa',type:'submit'},'Enviar consulta por WhatsApp');
+    var cont=h('p',{class:'contador'},puntos(quedan,e.consultasMes),h('span',{text:quedan?'Te '+(quedan===1?'queda 1 consulta':'quedan '+quedan+' consultas')+' de '+e.consultasMes+' este mes · se renuevan el '+renueva+'.':'Usaste tus '+e.consultasMes+' consultas de este mes. Se renuevan el '+renueva+'.'}));
+    var f=h('form',{class:'qform',onsubmit:async function(ev){ev.preventDefault();
+      if(!det.value.trim()||!obj.value.trim()){st.textContent='Cuéntanos qué te pasa y qué quieres resolver: así te respondemos mejor y más rápido.';return}
       b.disabled=true;st.textContent='Abriendo WhatsApp…';
-      try{var j=await api('/api/comunidad/consulta',{method:'POST'});location.href=j.url}catch(x){st.textContent=x.message;b.disabled=false}}},'Hacer una consulta');
-    if(!quedan)b.disabled=true;
-    return h('div',{class:'card'},h('h3',{text:'Consultas por WhatsApp'}),
-      h('p',{text:quedan?'Te '+(quedan===1?'queda 1 consulta':'quedan '+quedan+' consultas')+' este mes.':'Usaste tus '+e.consultasMes+' consultas de este mes. Se renuevan el día 1.'}),
-      h('p',{class:'fine',text:'Para orientarte con una molestia o un ejercicio. No reemplaza una evaluación ni una sesión.'}),
-      h('div',{class:'ctas'},b),st);
+      try{var j=await api('/api/comunidad/consulta',{method:'POST',body:JSON.stringify({motivo:mot.value,detalle:det.value,desde:des.value,dolor:dol.value===''?null:Number(dol.value),objetivo:obj.value})});location.href=j.url}
+      catch(x){st.textContent=x.message;b.disabled=false}}},
+      h('label',{for:'q-motivo'},'Motivo'),mot,
+      h('label',{for:'q-detalle'},'¿Qué te pasa?'),det,
+      h('div',{class:'fila2'},h('div',{},h('label',{for:'q-desde'},'¿Desde cuándo?'),des),h('div',{},h('label',{for:'q-dolor'},'Dolor (opcional)'),dol)),
+      h('label',{for:'q-objetivo'},'¿Qué quieres resolver con esta consulta?'),obj,
+      h('p',{class:'fine',text:'Si es sobre un ejercicio, al abrir WhatsApp envía también un video corto o una foto.'}),
+      b,cont,st);
+    if(!quedan){b.disabled=true;[mot,det,des,dol,obj].forEach(function(x){x.disabled=true})}
+    return h('div',{class:'card ancho wa-card'},
+      h('div',{class:'wa-intro'},h('h3',{text:'Consultas por WhatsApp'}),
+        h('p',{text:'Escríbenos directamente: te responde nuestro equipo en horario de atención.'}),
+        h('p',{class:'tip'},h('b',{text:'Para que cada consulta rinda: '}),'una consulta por tema, con el motivo, desde cuándo pasa y qué quieres resolver. Con eso te damos una respuesta concreta en el primer mensaje.'),
+        h('p',{class:'fine',text:'Sirven para orientarte, no reemplazan una evaluación ni una sesión. Si tienes un dolor fuerte y repentino, fiebre, adormecimiento o pérdida de fuerza, no esperes: consulta en un servicio de urgencia.'})),
+      f);
+  }
+
+  function cardCharlas(e){
+    var ch=(e.charlas||[]).slice().reverse();
+    return h('div',{class:'card'},h('h3',{text:'Charlas del mes'}),
+      ch.length?h('ul',{class:'charlas'},ch.map(function(c){var url=typeof c.url==='string'&&/^https:\/\//.test(c.url)?c.url:'';
+        return h('li',{},h('div',{},h('b',{text:String(c.titulo||'Charla')}),c.fecha?h('span',{class:'fine',text:new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})}):null),
+          url?h('a',{class:'btn sec small',href:url,target:'_blank',rel:'noopener'},'Ver'):h('span',{class:'fine',text:'Próximamente'}))})):
+      h('p',{text:'Cada mes sube una charla nueva de al menos 30 minutos con Joaquín o Anikken. Te avisamos por correo cuando esté la primera.'}));
+  }
+
+  function cardDescuentos(e){
+    return h('div',{class:'card ancho desc'},h('div',{},h('h3',{text:'Tus descuentos'}),
+      h('div',{class:'scroll'},h('table',{class:'comp'},h('thead',{},h('tr',{},h('th',{text:'Servicio'}),h('th',{text:'Normal'}),h('th',{text:'Tú pagas'}))),
+        h('tbody',{},[['Osteopatía','$40.000','$35.000'],['Kinesiología','$25.000','$20.000'],['Posturología clínica','$30.000','$25.000'],['Estudio biomecánico y plantillas','$40.000','$35.000'],['Sakros Go Entrenamiento (mes)',e.precioGoNormal?clp(e.precioGoNormal):'',clp(e.precioGo)]].map(function(r){return h('tr',{},h('td',{text:r[0]}),h('td',{},r[1]?h('s',{text:r[1]}):null),h('td',{},h('b',{text:r[2]})))}))))),
+      h('div',{class:'lado'},h('p',{class:'fine',text:'Precio de miembro al mes: hasta 2 osteopatías, 10 kinesiologías y 2 posturologías; el estudio biomecánico no tiene tope. No se suma a packs ni programas.'}),
+      h('div',{class:'ctas'},h('a',{class:'btn sec',href:'/reserva'},'Reservar una hora')),
+      h('p',{class:'fine',text:'Reserva desde este mismo teléfono o computador, con tu correo de miembro, y el precio se aplica solo.'})));
+  }
+
+  function cardOpinion(e){
+    var nota=0,st=h('p',{class:'fine',role:'status'});
+    var est=h('div',{class:'estrellas',role:'group','aria-label':'Nota de 1 a 5'});
+    function pintarEst(){Array.prototype.forEach.call(est.children,function(b,i){b.classList.toggle('on',i<nota);b.setAttribute('aria-pressed',i<nota?'true':'false')})}
+    for(var i=1;i<=5;i++)(function(n){est.appendChild(h('button',{type:'button','aria-label':n+' de 5',onclick:function(){nota=nota===n?0:n;pintarEst()}},'★'))})(i);
+    var tx=h('textarea',{id:'op-texto',rows:'3',maxlength:'2000',placeholder:'¿Qué te ha servido? ¿Qué te gustaría que sumáramos?'});
+    var b=h('button',{class:'btn sec',type:'submit'},'Enviar mi opinión');
+    var f=h('form',{class:'qform',onsubmit:async function(ev){ev.preventDefault();if(!tx.value.trim()){st.textContent='Escribe tu opinión antes de enviarla.';return}
+      b.disabled=true;st.textContent='Enviando…';
+      try{await api('/api/comunidad/opinion',{method:'POST',body:JSON.stringify({texto:tx.value,nota:nota||null})});tx.value='';nota=0;pintarEst();st.textContent='¡Gracias! La leemos personalmente.'}catch(x){st.textContent=x.message}b.disabled=false}},
+      h('label',{for:'op-texto'},'Tu opinión sobre la Comunidad'),est,tx,b,st);
+    var resena=typeof e.resenaUrl==='string'&&/^https:\/\//.test(e.resenaUrl)?e.resenaUrl:'';
+    return h('div',{class:'card ancho opinion'},
+      h('div',{},h('h3',{text:'Tu opinión'}),h('p',{text:'Nos ayuda a mejorar la Comunidad mes a mes. Solo la lee nuestro equipo.'}),f),
+      resena?h('div',{class:'google'},h('h3',{text:'¿Te hemos ayudado?'}),h('p',{text:'Una reseña en Google ayuda a que otras personas con dolor nos encuentren. Toma un minuto.'}),
+        h('div',{class:'ctas'},h('a',{class:'btn pri',href:resena,target:'_blank',rel:'noopener'},'Dejar una reseña en Google'))):null);
   }
 
   function esperando(e,n){
