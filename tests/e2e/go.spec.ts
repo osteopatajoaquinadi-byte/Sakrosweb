@@ -5,6 +5,11 @@ import { atleta, montarGo } from "./go-fake";
 // go-fake.ts: se prueba la app completa (entrar, entrenar, guardar, Coach,
 // errores) sin tocar datos reales.
 
+/** Fecha de hoy (AAAA-MM-DD) en Chile, como la ve la app. */
+function fechaChile() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+}
+
 function vigilarErrores(page: Page) {
   const errores: string[] = [];
   page.on("pageerror", (e) => errores.push(e.message));
@@ -889,8 +894,9 @@ test.describe("Sakros Go", () => {
     await expect(hoy).toContainText("Respuesta a una señal");
     await expect(hoy).not.toContainText(/Sprint|Salidas/);
     const comp = fake.doc("atletas", "u1")?.comp as { fecha: string; tarde: boolean } | undefined;
-    const m = new Date(); m.setDate(m.getDate() + 1);
-    expect(comp?.fecha).toBe(`${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`);
+    // La app (y el navegador de las pruebas) usa la hora de Chile, no la del servidor de CI.
+    const m = new Date(`${fechaChile()}T12:00:00Z`); m.setUTCDate(m.getUTCDate() + 1);
+    expect(comp?.fecha).toBe(m.toISOString().slice(0, 10));
     expect(comp?.tarde).toBe(false);
     await hoy.getByRole("button", { name: "Empezar: Día previo a competir" }).click();
     await expect(page.getByText("Ejercicio 1 de", { exact: false }).or(page.getByRole("heading", { name: /antes de empezar|cómo llegas/i })).first()).toBeVisible();
@@ -899,7 +905,7 @@ test.describe("Sakros Go", () => {
 
   test("competencia: el día del partido de tarde muestra la activación de la mañana y el calentamiento", async ({ page }) => {
     const errores = vigilarErrores(page);
-    const d = new Date(), f = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const f = fechaChile();
     await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3, comp: { fecha: f, tarde: true }, equipo: { barra: false, kettlebell: true } })] });
     await page.goto("/go");
     await expect(page.getByRole("heading", { name: "¡Éxito hoy!" })).toBeVisible();
