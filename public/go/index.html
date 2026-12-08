@@ -339,7 +339,7 @@ const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suel
 const RES_NO=/^(Tiempo|Vueltas|Series|Circuito|Puntos de control|Test|Semanas|Desde la semana|Intensidad|Si tienes|Variante|Ritmo|Pregúntate|Progresión|Orden|Trabajo|Cada repetición|Mantén|Reacciona|Lanzado|Con trineo|Extiende|Arriba|Palo apoyado|Maleta|Knack|La misma vuelta)/i;
 /* «Cómo se hace» por etapa: si el ejercicio trae pasosW ([desde, hasta, pasos, clave?] por tramo de semanas),
    se muestra solo el tramo de la semana s (y su clave, si la trae); si no, los pasos y la clave de siempre. */
-function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW)return null;s=+s||1;
+function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW||(x.etapasEn&&!x.etapasEn.includes(prog())))return null;s=+s||1;
   return x.pasosW.find(e=>s>=e[0]&&s<=e[1])||(s<x.pasosW[0][0]?x.pasosW[0]:x.pasosW[x.pasosW.length-1])}
 function pasosEj(id,s){const e=etapaEj(id,s);return e?e[2]:EX[id].pasos}
 function claveEj(id,s){const e=etapaEj(id,s);return e&&e.length>3?e[3]:EX[id].clave}
@@ -1101,11 +1101,25 @@ Object.assign(EX,{
   pasos:['De pie delante de una silla, pies a la anchura de la cadera. Lleva la cadera atrás y baja hasta rozar la silla, sin dejarte caer.',
    'Sube empujando el suelo con todo el pie.',
    'Exhala al subir. Las rodillas siguen la dirección de los pies.'],clave:'Si duele la rodilla, usa una silla más alta y baja menos.'},
- gflex:{n:'Flexiones de brazos (progresión)',video:'flex-pared',img:[['flexinc-0','Inclinada: manos en un apoyo alto'],['flexinc-1','Cuerpo recto de los talones a la cabeza'],['flexsuelo-0','En el suelo (semanas 7–8)'],['flexsuelo-1','Pecho cerca del suelo']],pasos:[
-  'Elige la altura según la semana: pared (1–2), mesa o encimera (3–4), banco o silla firme (5–6), rodillas o suelo (7–8).',
-  'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
-  'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.'],
-  clave:'Si no completas las repeticiones con buena técnica, sube la altura del apoyo.'},
+ gflex:{n:'Flexiones de brazos (progresión)',etapasEn:['global'],video:'flex-pared',img:[['flexinc-0','Inclinada: manos en un apoyo alto'],['flexinc-1','Cuerpo recto de los talones a la cabeza'],['flexsuelo-0','En el suelo (semanas 7–8)'],['flexsuelo-1','Pecho cerca del suelo']],pasosW:[[1,2,
+   ['En la pared: de pie a un paso largo de la pared, manos apoyadas a la altura del pecho.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [3,4,
+   ['En una mesa o encimera firme: manos en el borde, cuerpo inclinado.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [5,6,
+   ['En un banco o una silla firme apoyada contra la pared: manos en el borde.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [7,8,
+   ['En el suelo: con las rodillas apoyadas o completa, según puedas mantener el cuerpo recto.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']]],
+  pasos:['Manos en el suelo o en el apoyo que indica tu sesión.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.'],clave:'Si no completas las repeticiones con buena técnica, sube la altura del apoyo.'},
  gremob:{n:'Remo con banda',video:'remo-banda',img:[['remo-0','Brazos extendidos'],['remo-1','Codos atrás, escápulas juntas']],pasos:[
   'Banda anclada a la altura del pecho (en una puerta o una columna). De pie, rodillas un poco flexionadas.',
   'Tira llevando los codos atrás, cerca del cuerpo, y junta las escápulas. Exhala al tirar.',
@@ -1364,10 +1378,17 @@ Object.assign(EX,{
   pasos:['En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Activa suave el abdomen profundo antes de moverte.',
    'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
    'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).'],clave:CTRL},
- xplancha:{n:'Plancha (variante del día)',video:'plancha',niv:['con rodillas apoyadas','completa','completa con desafío'],img:[['plancha-0','Rodillas apoyadas'],['plancha-1','Plancha completa'],['sidebridge-1','Plancha lateral']],pasos:[
-  'Antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
-  'Variante del día: frontal, lateral o con toque de hombro según la semana.',
-  'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.'],clave:CTRL},
+ xplancha:{n:'Plancha (variante del día)',video:'plancha',niv:['con rodillas apoyadas','completa','completa con desafío'],img:[['plancha-0','Rodillas apoyadas'],['plancha-1','Plancha completa'],['sidebridge-1','Plancha lateral']],pasosW:[[3,4,
+   ['Plancha frontal: antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']],
+  [5,6,
+   ['Plancha lateral: de costado, antebrazo bajo el hombro; sube la cadera hasta alinear el cuerpo. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']],
+  [7,8,
+   ['Plancha alta con toque de hombro: manos bajo los hombros y pies algo separados. Toca el hombro contrario con una mano, alternando, sin que la pelvis rote.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']]],
+  pasos:['Plancha frontal: antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.'],clave:CTRL},
  xpallof:{n:'Pallof press',video:'pallof-pie',niv:['de pie, banda suave','en estocada','de pie, banda dura'],img:[['pallof-0','Manos en el esternón'],['pallof-1','Brazos extendidos']],pasos:[
   'De lado al anclaje de la banda. Exhala mientras extiendes los brazos al frente y aguanta 2 s.',
   'Puntos de control: el tronco no gira, la pelvis no se mueve.'],clave:CTRL},
@@ -1383,10 +1404,17 @@ Object.assign(EX,{
   'Maleta: una carga en una mano. Granjero: una en cada mano.',
   'Camina erguido con pasos cortos y abdomen activo, respirando.',
   'Puntos de control: el tronco no se inclina hacia la carga, hombros nivelados.'],clave:CTRL},
- xlanz:{n:'Lanzamiento con balón medicinal',video:'pase-pecho',niv:['balón de 1–2 kg','balón de 3 kg','balón de 4 kg'],img:[['lanzpecho-0','Balón en el pecho'],['lanzpecho-1','Empuje explosivo']],pasos:[
-  'Pase de pecho o lanzamiento rotacional contra la pared, según la semana.',
-  'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
-  'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.'],clave:CTRL},
+ xlanz:{n:'Lanzamiento con balón medicinal',video:'pase-pecho',niv:['balón de 1–2 kg','balón de 3 kg','balón de 4 kg'],img:[['lanzpecho-0','Balón en el pecho'],['lanzpecho-1','Empuje explosivo']],pasosW:[[7,7,
+   ['Pase de pecho contra la pared: balón en el pecho, empújalo explosivo con las dos manos.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.']],
+  [8,8,
+   ['Lanzamiento rotacional contra la pared: de lado a la pared, gira desde la cadera y lanza el balón.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.']]],
+  pasos:['Pase de pecho contra la pared: balón en el pecho, empújalo explosivo con las dos manos.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.'],clave:CTRL},
  xcalma:{n:'Cierre y autoevaluación',video:'respiracion-diafragmatica',img:[['flexor-0','Estiramiento del flexor de cadera']],pasos:[
   'Respiración diafragmática: boca arriba con las rodillas dobladas y una mano en el abdomen. Inhala por la nariz llevando el aire al abdomen y a los costados, y exhala lento y largo, 6–8 s. 5 respiraciones.',
   'Pregúntate: ¿qué ejercicio me costó controlar? Anótalo en «Cómo te sentiste»; es lo que tu entrenador y el Coach van a revisar.'],clave:'Aprender a darte cuenta de cómo te mueves es parte del entrenamiento.'},

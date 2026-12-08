@@ -222,6 +222,11 @@ test.describe("Sakros Go", () => {
           const ps = w.pasosEj(id, s);
           if (!ps.length || [...ps, w.claveEj(id, s) || ""].some((x) => /semanas? \d|desde la semana/i.test(x))) out.push(`${id} s${s}`);
         }
+      // Los que no tienen etapas tampoco deben mezclar semanas en su texto.
+      for (const id of Object.keys(EX).filter((k) => !EX[k].pasosW)) {
+        const x = EX[id] as { pasos?: string[] };
+        if ((x.pasos || []).some((p) => /según la semana|semanas? \d/i.test(p))) out.push(id);
+      }
       return out;
     });
     expect(malos).toEqual([]);
