@@ -309,7 +309,7 @@ function reportarError(tipo,mensaje,detalle){
 window.addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportarError('error',e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.code==='cancelled'||r.name==='AbortError'))return;reportarError('promesa',(r&&r.message)||(r&&r.code)||String(r),r&&r.stack)});
 const VIDEOS_B64={};
-const VIDEOS={'prep-core-2':'x','remo-banda-pie':'x','monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
+const VIDEOS={'prep-core-2':'x','remo-banda-pie':'x','monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','puente-abrazo':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
 function videoURL(k){return '/go/media/'+k+'.mp4'}
 /* Dosis en palabras: «3×8/lado · 3 s» → «3 series de 8 repeticiones por lado · aguanta 3 s en cada repetición». Solo para mostrar. */
 function presTxt(t){t=String(t||'');
@@ -323,8 +323,8 @@ const RES={
   tejidoA:['Rodillo en gemelos','isquiotibiales','cuádriceps','pelotita en glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
   tejidoB:['Rack en trapecio','dorsal ancho','rotadores del hombro','pelotita en gemelos y glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
   movA:['Aductores en cuatro apoyos','psoas en caballero','rotación','extensión de piernas','rotación de tronco en caballero · 3 por lado'],
-  pilarA:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente glúteo (bilateral → a una pierna)','Pallof ×8/lado · sin pausa'],
-  pilarB:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente glúteo (bilateral → a una pierna)','Pallof ×8/lado','pared: marching y switches'],
+  pilarA:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado · sin pausa'],
+  pilarB:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado','pared: marching y switches'],
   actA:['Mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
   actB:['Snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
   xmsuelo:['Activa el suelo pélvico antes de cada esfuerzo','exhala al empujar','progresa de acostado a de pie'],
@@ -337,6 +337,12 @@ const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suel
   gflex:'cuerpo recto de la cabeza a los talones; baja el pecho entre las manos.',
   vsalto:'3 pasos, el penúltimo largo; despegue a dos pies y caída silenciosa.',vbloqueo:'paso lateral, salto vertical con las manos adelante y caída estable.'};
 const RES_NO=/^(Tiempo|Vueltas|Series|Circuito|Puntos de control|Test|Semanas|Desde la semana|Intensidad|Si tienes|Variante|Ritmo|Pregúntate|Progresión|Orden|Trabajo|Cada repetición|Mantén|Reacciona|Lanzado|Con trineo|Extiende|Arriba|Palo apoyado|Maleta|Knack|La misma vuelta)/i;
+/* «Cómo se hace» por etapa: si el ejercicio trae pasosW ([desde, hasta, pasos, clave?] por tramo de semanas),
+   se muestra solo el tramo de la semana s (y su clave, si la trae); si no, los pasos y la clave de siempre. */
+function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW||(x.etapasEn&&!x.etapasEn.includes(prog())))return null;s=+s||1;
+  return x.pasosW.find(e=>s>=e[0]&&s<=e[1])||(s<x.pasosW[0][0]?x.pasosW[0]:x.pasosW[x.pasosW.length-1])}
+function pasosEj(id,s){const e=etapaEj(id,s);return e?e[2]:EX[id].pasos}
+function claveEj(id,s){const e=etapaEj(id,s);return e&&e.length>3?e[3]:EX[id].clave}
 function resumenEj(id,V){
   const pasos=V.pasos||[];
   if(RES[id]&&V.n===EX[id].n)return {lista:RES[id]};
@@ -389,7 +395,8 @@ function mediaAnim(a,alt,cls){
 const VID_REND={gflex:'flexiones'};
 // Fundamentos: la flexión de los niveles 1 y 2 es en la pared; el nivel 3, en el suelo.
 // Skater: en las semanas 5–7 el plan pide la caída lateral, que tiene su propio video.
-const vidNivel=id=>id==='xempuje'&&nivelDe(id)<=2?'flex-pared':id==='skater'&&UI.sem>=5&&UI.sem<=7?'caida-lateral':null;
+const vidNivel=id=>id==='xempuje'&&nivelDe(id)<=2?'flex-pared':id==='skater'&&UI.sem>=5&&UI.sem<=7?'caida-lateral'
+  :id==='xplancha'&&UI.sem>=5?(UI.sem<=6?'plancha-lateral':'toque-hombro'):id==='pallof'?(UI.sem<=4?'plancha-lateral':'deadbug'):null;
 const vidDe=(id,V)=>{const k=EX[id]&&(vidNivel(id)||(esRend()&&VID_REND[id])||EX[id].video);return k&&VIDEOS[k]&&V.n===EX[id].n?k:null};
 const IMGS={"boxsquat-0":"/go/img/boxsquat-0.jpg","boxsquat-1":"/go/img/boxsquat-1.jpg","bulgara-0":"/go/img/bulgara-0.jpg","bulgara-1":"/go/img/bulgara-1.jpg","caida-0":"/go/img/caida-0.jpg","caida-1":"/go/img/caida-1.jpg","chop-0":"/go/img/chop-0.jpg","chop-1":"/go/img/chop-1.jpg","cinta-0":"/go/img/cinta-0.jpg","cinta-1":"/go/img/cinta-1.jpg","curl-0":"/go/img/curl-0.jpg","curl-1":"/go/img/curl-1.jpg","deadbug-0":"/go/img/deadbug-0.jpg","deadbug-1":"/go/img/deadbug-1.jpg","dominadas-0":"/go/img/dominadas-0.jpg","dominadas-1":"/go/img/dominadas-1.jpg","drop-0":"/go/img/drop-0.jpg","drop-1":"/go/img/drop-1.jpg","extension-0":"/go/img/extension-0.jpg","facepull-0":"/go/img/facepull-0.jpg","facepull-1":"/go/img/facepull-1.jpg","flexinc-0":"/go/img/flexinc-0.jpg","flexinc-1":"/go/img/flexinc-1.jpg","flexor-0":"/go/img/flexor-0.jpg","flexor-1":"/go/img/flexor-1.jpg","flexsuelo-0":"/go/img/flexsuelo-0.jpg","flexsuelo-1":"/go/img/flexsuelo-1.jpg","gato-0":"/go/img/gato-0.jpg","gato-1":"/go/img/gato-1.jpg","goblet-0":"/go/img/goblet-0.jpg","goblet-1":"/go/img/goblet-1.jpg","granjero-1":"/go/img/granjero-1.jpg","hipthrust-0":"/go/img/hipthrust-0.jpg","hipthrust-1":"/go/img/hipthrust-1.jpg","jalon-0":"/go/img/jalon-0.jpg","jalon-1":"/go/img/jalon-1.jpg","jammer-0":"/go/img/jammer-0.jpg","jammer-1":"/go/img/jammer-1.jpg","landmine-0":"/go/img/landmine-0.jpg","landmine-1":"/go/img/landmine-1.jpg","lanzatras-0":"/go/img/lanzatras-0.jpg","lanzatras-1":"/go/img/lanzatras-1.jpg","lanzover-0":"/go/img/lanzover-0.jpg","lanzover-1":"/go/img/lanzover-1.jpg","lanzpecho-0":"/go/img/lanzpecho-0.jpg","lanzpecho-1":"/go/img/lanzpecho-1.jpg","lanzscoop-0":"/go/img/lanzscoop-0.jpg","lanzscoop-1":"/go/img/lanzscoop-1.jpg","lanzsup-0":"/go/img/lanzsup-0.jpg","lanzsup-1":"/go/img/lanzsup-1.jpg","martillo-0":"/go/img/martillo-0.jpg","martillo-1":"/go/img/martillo-1.jpg","monster-0":"/go/img/monster-0.jpg","monster-1":"/go/img/monster-1.jpg","muerto-1":"/go/img/muerto-1.jpg","nordic-0":"/go/img/nordic-0.jpg","nordic-1":"/go/img/nordic-1.jpg","pallof-0":"/go/img/pallof-0.jpg","pallof-1":"/go/img/pallof-1.jpg","pared-0":"/go/img/pared-0.jpg","pared-1":"/go/img/pared-1.jpg","patada-0":"/go/img/patada-0.jpg","patada-1":"/go/img/patada-1.jpg","plancha-0":"/go/img/plancha-0.jpg","plancha-1":"/go/img/plancha-1.jpg","pressh-0":"/go/img/pressh-0.jpg","pressh-1":"/go/img/pressh-1.jpg","puente-0":"/go/img/puente-0.jpg","puente-1":"/go/img/puente-1.jpg","puentepierna-0":"/go/img/puentepierna-0.jpg","puentepierna-1":"/go/img/puentepierna-1.jpg","pushpress-0":"/go/img/pushpress-0.jpg","pushpress-1":"/go/img/pushpress-1.jpg","rdl-0":"/go/img/rdl-0.jpg","remo-0":"/go/img/remo-0.jpg","remo-1":"/go/img/remo-1.jpg","remobarra-0":"/go/img/remobarra-0.jpg","remobarra-1":"/go/img/remobarra-1.jpg","remobis-1":"/go/img/remobis-1.jpg","remoinv-0":"/go/img/remoinv-0.jpg","remoinv-1":"/go/img/remoinv-1.jpg","remomanc-0":"/go/img/remomanc-0.jpg","remomanc-1":"/go/img/remomanc-1.jpg","rollout-0":"/go/img/rollout-0.jpg","rollout-1":"/go/img/rollout-1.jpg","sakbisagra-1":"/go/img/sakbisagra-1.jpg","sakbisagra-2":"/go/img/sakbisagra-2.jpg","sakbisagra-3":"/go/img/sakbisagra-3.jpg","sakcajon-1":"/go/img/sakcajon-1.jpg","sakcajon-2":"/go/img/sakcajon-2.jpg","sakcajon-3":"/go/img/sakcajon-3.jpg","sakcolgado-1":"/go/img/sakcolgado-1.jpg","sakcolgado-2":"/go/img/sakcolgado-2.jpg","sakfrontal-1":"/go/img/sakfrontal-1.jpg","sakfrontal-2":"/go/img/sakfrontal-2.jpg","sakfrontal-3":"/go/img/sakfrontal-3.jpg","sakfrontal-4":"/go/img/sakfrontal-4.jpg","sakmuerto-1":"/go/img/sakmuerto-1.jpg","sakmuerto-2":"/go/img/sakmuerto-2.jpg","sakplancha-1":"/go/img/sakplancha-1.jpg","sakplancha-2":"/go/img/sakplancha-2.jpg","sakpuentex-1":"/go/img/sakpuentex-1.jpg","sakpuentex-2":"/go/img/sakpuentex-2.jpg","sakrodillo-1":"/go/img/sakrodillo-1.jpg","sakrodillo-2":"/go/img/sakrodillo-2.jpg","sakrodillo-3":"/go/img/sakrodillo-3.jpg","saksentadilla-1":"/go/img/saksentadilla-1.jpg","saksentadilla-2":"/go/img/saksentadilla-2.jpg","saktiron-1":"/go/img/saktiron-1.jpg","salida-0":"/go/img/salida-0.jpg","salida-1":"/go/img/salida-1.jpg","salto-0":"/go/img/salto-0.jpg","salto-1":"/go/img/salto-1.jpg","shrug-0":"/go/img/shrug-0.jpg","shrug-1":"/go/img/shrug-1.jpg","sidebridge-0":"/go/img/sidebridge-0.jpg","sidebridge-1":"/go/img/sidebridge-1.jpg","skater-0":"/go/img/skater-0.jpg","skater-1":"/go/img/skater-1.jpg","skip-0":"/go/img/skip-0.jpg","skip-1":"/go/img/skip-1.jpg","sledpush-0":"/go/img/sledpush-0.jpg","sledpush-1":"/go/img/sledpush-1.jpg","split-0":"/go/img/split-0.jpg","split-1":"/go/img/split-1.jpg","stepup-0":"/go/img/stepup-0.jpg","stepup-1":"/go/img/stepup-1.jpg","swing-0":"/go/img/swing-0.jpg","swing-1":"/go/img/swing-1.jpg","talones-0":"/go/img/talones-0.jpg","talones-1":"/go/img/talones-1.jpg","tobillo-0":"/go/img/tobillo-0.jpg","trapbar-0":"/go/img/trapbar-0.jpg","trapbar-1":"/go/img/trapbar-1.jpg","tricep-0":"/go/img/tricep-0.jpg","tricep-1":"/go/img/tricep-1.jpg","trineo-0":"/go/img/trineo-0.jpg","trineo-1":"/go/img/trineo-1.jpg","trote-0":"/go/img/trote-0.jpg","wgs-0":"/go/img/wgs-0.jpg","wgs-1":"/go/img/wgs-1.jpg"};
 /* ---------- Plan ---------- */
@@ -425,21 +432,40 @@ const EX={
   'Rotación de tronco en caballero: rodilla de atrás en el suelo con los dedos del pie extendidos (mecanismo de Windlass), glúteo activo, espalda recta y todo a 90°. Las dos manos adelante; una se abre hacia atrás rotando el tronco al máximo mientras la otra se mantiene activa adelante. 5 por lado.',
   'Variantes para los mismos patrones (cambia una por sesión): 90/90 de cadera con cambio de lado ×5/lado; estocada «Spiderman» con alcance hacia arriba ×5/lado; libro abierto de costado ×5/lado; tobillo en la pared ×10/lado; gato-camello segmentario ×6.'],
   clave:'Contención abdominal y columna neutra en todo el bloque. Es movilidad activa: si se pierde el glúteo o la posición, acorta el rango.'},
- pilarA:{n:'Preparación del pilar',video:'pilar',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos, tronco quieto']],pasos:[
-  'Tiempo: 3 min por vuelta.',
-  'Circuito sin pausa entre ejercicios: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. 2 vueltas (1 en las semanas de descarga).',
-  'Un solo puente de glúteo, según la semana: semanas 1–4, bilateral ×10 (2 s arriba); semanas 5–8, a una pierna ×6 por lado. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
-  'Plancha frontal: antebrazos bajo los hombros, glúteos y abdomen apretados, sin hundir la zona lumbar.',
-  'Plancha lateral: antebrazo bajo el hombro. Hazla con las rodillas apoyadas si cuesta mantener la cadera alta.',
-  'Puente de glúteo: empuja con el talón hasta alinear rodilla, cadera y hombro, con las costillas abajo. A una pierna, la pelvis no cae hacia el lado libre.',
-  'Pallof press: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.'],
-  clave:'Calidad antes que tiempo: si se pierde la posición, corta la serie.'},
- pilarB:{n:'Preparación del pilar + pared',video:'pilar-pared',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos'],['pared-1','Pared: marching']],pasos:[
-  'Tiempo: 3 min por vuelta, con la pared incluida.',
-  'Circuito sin pausa: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. 2 vueltas (1 en las semanas de descarga).',
-  'Un solo puente de glúteo, según la semana: semanas 1–4, bilateral ×10 (2 s arriba); semanas 5–8, a una pierna ×6 por lado. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
-  'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.'],
-  clave:'La pared enseña la inclinación de las salidas: cadera adelantada, sin quebrarse.'},
+ pilarA:{n:'Preparación del pilar',video:'pilar',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos, tronco quieto']],pasosW:[[1,4,
+   ['Tiempo: 3 min por vuelta.',
+   'Circuito sin pausa entre ejercicios: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Plancha frontal: antebrazos bajo los hombros, glúteos y abdomen apretados, sin hundir la zona lumbar.',
+   'Plancha lateral: antebrazo bajo el hombro. Hazla con las rodillas apoyadas si cuesta mantener la cadera alta.',
+   'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pallof press: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.']],
+  [5,8,
+   ['Tiempo: 3 min por vuelta.',
+   'Circuito sin pausa entre ejercicios: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Plancha frontal: antebrazos bajo los hombros, glúteos y abdomen apretados, sin hundir la zona lumbar.',
+   'Plancha lateral: antebrazo bajo el hombro. Hazla con las rodillas apoyadas si cuesta mantener la cadera alta.',
+   'Puente de glúteo a una pierna ×6 por lado: empuja con el talón hasta alinear rodilla, cadera y hombro; la pelvis no cae hacia el lado libre. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pallof press: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.']]],
+  pasos:['Tiempo: 3 min por vuelta.',
+   'Circuito sin pausa entre ejercicios: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Plancha frontal: antebrazos bajo los hombros, glúteos y abdomen apretados, sin hundir la zona lumbar.',
+   'Plancha lateral: antebrazo bajo el hombro. Hazla con las rodillas apoyadas si cuesta mantener la cadera alta.',
+   'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pallof press: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.'],clave:'Calidad antes que tiempo: si se pierde la posición, corta la serie.'},
+ pilarB:{n:'Preparación del pilar + pared',video:'pilar-pared',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos'],['pared-1','Pared: marching']],pasosW:[[1,4,
+   ['Tiempo: 3 min por vuelta, con la pared incluida.',
+   'Circuito sin pausa: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.']],
+  [5,8,
+   ['Tiempo: 3 min por vuelta, con la pared incluida.',
+   'Circuito sin pausa: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Puente de glúteo a una pierna ×6 por lado: empuja con el talón hasta alinear rodilla, cadera y hombro; la pelvis no cae hacia el lado libre. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.']]],
+  pasos:['Tiempo: 3 min por vuelta, con la pared incluida.',
+   'Circuito sin pausa: plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado. Haz las vueltas que indica tu sesión.',
+   'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+   'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.'],clave:'La pared enseña la inclinación de las salidas: cadera adelantada, sin quebrarse.'},
  actA:{n:'Activación: aterrizajes y frenadas',video:'activacion-a',img:[['sakcajon-1','Snap-down, inicio: de puntillas y brazos arriba (triple extensión)'],['sakcajon-2','Snap-down: baja de golpe a la posición de aterrizaje y congela 2 s'],['drop-1','Aterrizaje a dos pies: rodillas sobre los pies'],['caida-1','Aterrizaje a una pierna: frena 2 s']],pasos:[
   'Mini band lateral ×10 pasos por lado y skips A 2×15 m.',
   'Snap-down: de puntillas con los brazos arriba, baja de golpe a la posición de aterrizaje (cadera atrás, rodillas sobre los pies, brazos atrás) y congela 2 s. ×5.',
@@ -469,15 +495,23 @@ const EX={
   'Marching 2×5/pierna: sube una rodilla con la punta del pie arriba y mantén 2 s.',
   'Switches 3×3: desde esa posición, cambia de pierna de forma explosiva.'],
   clave:'La pared enseña la inclinación de las salidas: cadera adelantada, nada de quebrarse.'},
- cajon:{n:'Salto al cajón / drop jump',video:'drop-jump',img:[['sakcajon-1','Preparación: brazos arriba, de puntillas'],['sakcajon-2','Contramovimiento: cadera y brazos atrás'],['sakcajon-3','Caída suave sobre el cajón'],['drop-0','Drop jump: arriba del cajón'],['drop-1','Drop jump: contacto corto y rebote'],['salto-1','Test CMJ: salto máximo']],pasos:[
-  'Usa un cajón al que llegues cayendo en un cuarto de sentadilla (50–75 cm).',
-  'Contramovimiento rápido, con cadera y brazos atrás. Lanza los brazos arriba y salta.',
-  'Cae con los dos pies a la vez, en silencio, con las rodillas alineadas con los pies.',
-  'Ponte de pie y baja caminando. Descansa unos 20 s entre saltos.',
-  'Drop jump (semanas 5–7): de pie sobre un cajón de 30–40 cm, da un paso al frente sin saltar. Cae con los dos pies y rebota hacia arriba lo más rápido posible, como si el suelo quemara.',
-  'En el drop jump el contacto con el suelo es corto: si te hundes o los talones golpean el suelo, baja el cajón.',
-  'Test (semana 8): CMJ con manos en la cintura y salto horizontal, 3 intentos de cada uno. Anota el mejor en Progreso y tests.'],
-  clave:'Si caes en sentadilla profunda, el cajón está alto. Descansa 60 s entre series de drop jump.'},
+ cajon:{n:'Salto al cajón / drop jump',video:'drop-jump',img:[['sakcajon-1','Preparación: brazos arriba, de puntillas'],['sakcajon-2','Contramovimiento: cadera y brazos atrás'],['sakcajon-3','Caída suave sobre el cajón'],['drop-0','Drop jump: arriba del cajón'],['drop-1','Drop jump: contacto corto y rebote'],['salto-1','Test CMJ: salto máximo']],pasosW:[[1,4,
+   ['Usa un cajón al que llegues cayendo en un cuarto de sentadilla (50–75 cm).',
+   'Contramovimiento rápido, con cadera y brazos atrás. Lanza los brazos arriba y salta.',
+   'Cae con los dos pies a la vez, en silencio, con las rodillas alineadas con los pies.',
+   'Ponte de pie y baja caminando. Descansa unos 20 s entre saltos.'],'Si caes en sentadilla profunda, el cajón está alto.'],
+  [5,7,
+   ['Drop jump: de pie sobre un cajón de 30–40 cm, da un paso al frente sin saltar.',
+   'Cae con los dos pies a la vez y rebota hacia arriba lo más rápido posible, como si el suelo quemara.',
+   'El contacto con el suelo es corto: si te hundes o los talones golpean el suelo, baja el cajón.'],'Descansa 60 s entre series.'],
+  [8,8,
+   ['Test de salto con contramovimiento (CMJ): manos en la cintura, baja rápido y salta lo más alto que puedas. 3 intentos.',
+   'Test de salto horizontal: desde parado, salta lo más lejos que puedas y cae estable con los dos pies. 3 intentos.',
+   'Anota el mejor intento de cada uno en Progreso y tests.'],'Calienta bien antes y descansa 1 min entre intentos.']],
+  pasos:['Usa un cajón al que llegues cayendo en un cuarto de sentadilla (50–75 cm).',
+   'Contramovimiento rápido, con cadera y brazos atrás. Lanza los brazos arriba y salta.',
+   'Cae con los dos pies a la vez, en silencio, con las rodillas alineadas con los pies.',
+   'Ponte de pie y baja caminando. Descansa unos 20 s entre saltos.'],clave:'Si caes en sentadilla profunda, el cajón está alto. Descansa 60 s entre series de drop jump.'},
  cargada:{n:'Clean (levantamiento desde colgado)',video:'clean',img:[['sakcolgado-1','Posición colgado (frente): barra sobre las rodillas'],['sakcolgado-2','Posición colgado (perfil): hombros delante de la barra'],['saktiron-1','Tirón: extensión completa y codos altos'],['sakfrontal-1','Final: barra sobre los hombros, codos altos']],pasos:[
   'De pie con la barra en la cadera, agarre algo más ancho que los hombros y brazos largos.',
   'Flexiona la cadera hasta que la barra quede sobre las rodillas: hombros un poco por delante, espalda neutra.',
@@ -485,24 +519,49 @@ const EX={
   'Métete debajo girando los codos rápido hacia delante. Recibe la barra sobre los deltoides en un cuarto de sentadilla.',
   'Ponte de pie y reajusta antes de la siguiente repetición.'],
   clave:'Si la barra se frena, baja peso. Primero cadera, después brazos.'},
- sentadilla:{n:'Sentadilla posterior',video:'sentadilla-posterior',img:[['saksentadilla-1','Inicio: barra en los trapecios'],['saksentadilla-2','Abajo: cadera bajo la rodilla, rodillas hacia fuera'],['salto-0','+C: contramovimiento'],['salto-1','+C: salto vertical máximo']],pasos:[
-  'Barra sobre los trapecios, escápulas juntas. Pies a la anchura de los hombros, puntas abiertas 15–30°.',
-  'Toma aire y tensa el abdomen. Mantén esa tensión toda la repetición.',
-  'Baja llevando la cadera atrás y abajo a la vez, rodillas en la dirección de los pies, hasta pasar el paralelo sin redondear la zona lumbar.',
-  'Sube rápido empujando el suelo. Ritmo: 2 s abajo, subida explosiva. Pausa de 2 min.',
-  '+C (semanas 5–7): 90 s después de cada serie, 2 saltos verticales máximos.'],
-  clave:'Errores típicos: rodillas hacia dentro y cadera que sube antes que el pecho.'},
- pallof:{n:'Core: plancha lateral / bicho muerto',img:[['sakplancha-1','Plancha lateral: antebrazo y rodillas apoyados'],['sakplancha-2','Plancha lateral: cadera arriba, cuerpo alineado'],['deadbug-0','Bicho muerto: brazos y rodillas arriba'],['deadbug-1','Bicho muerto: brazo y pierna contrarios se estiran']],pasos:[
-  'Plancha lateral sobre rodillas (semanas 1–4): de costado, antebrazo bajo el hombro y rodillas flexionadas. Sube la cadera hasta alinear rodillas, cadera y hombros, aguanta 1 s y baja. 8 por lado.',
-  'Bicho muerto (semanas 5–8): boca arriba, brazos hacia el techo y cadera y rodillas a 90°. Pega la zona lumbar al suelo y estira a la vez un brazo atrás y la pierna contraria sin despegarla. 8 por lado; puedes sostener un disco de 5 kg en cada mano.',
-  'Hazlo en las pausas de la sentadilla.'],
-  clave:'Plancha lateral: la cadera no cae hacia atrás. Bicho muerto: si se arquea la zona lumbar, acorta el recorrido.'},
- puenteexp:{n:'Puentes explosivos',video:'puente',img:[['sakpuentex-1','Suelo: barra sobre la cadera, rodillas flexionadas'],['sakpuentex-2','Suelo: extensión explosiva, la barra sale hacia arriba']],pasos:[
-  'Puente explosivo en el suelo: boca arriba, rodillas flexionadas y pies apoyados, con la barra vacía sobre la cadera, sujeta con las manos.',
-  'Extiende la cadera de forma explosiva para proyectar la barra hacia arriba. Acompáñala con los brazos estirados y recíbela otra vez sobre la cadera, amortiguando.',
-  'Semanas 5–7: el mismo puente con algo de carga en la barra (discos livianos), sin perder velocidad de subida.',
-  'Cada repetición, a la máxima velocidad de subida; la bajada, controlada.'],
-  clave:'Es potencia de cadera: si la velocidad baja, termina la serie. Con carga, usa una que te deje subir rápido (RPE 6–7).'},
+ sentadilla:{n:'Sentadilla posterior',video:'sentadilla-posterior',img:[['saksentadilla-1','Inicio: barra en los trapecios'],['saksentadilla-2','Abajo: cadera bajo la rodilla, rodillas hacia fuera'],['salto-0','+C: contramovimiento'],['salto-1','+C: salto vertical máximo']],pasosW:[[1,4,
+   ['Barra sobre los trapecios, escápulas juntas. Pies a la anchura de los hombros, puntas abiertas 15–30°.',
+   'Toma aire y tensa el abdomen. Mantén esa tensión toda la repetición.',
+   'Baja llevando la cadera atrás y abajo a la vez, rodillas en la dirección de los pies, hasta pasar el paralelo sin redondear la zona lumbar.',
+   'Sube rápido empujando el suelo. Ritmo: 2 s abajo, subida explosiva. Pausa de 2 min.']],
+  [5,7,
+   ['Barra sobre los trapecios, escápulas juntas. Pies a la anchura de los hombros, puntas abiertas 15–30°.',
+   'Toma aire y tensa el abdomen. Mantén esa tensión toda la repetición.',
+   'Baja llevando la cadera atrás y abajo a la vez, rodillas en la dirección de los pies, hasta pasar el paralelo sin redondear la zona lumbar.',
+   'Sube rápido empujando el suelo. Ritmo: 2 s abajo, subida explosiva. Pausa de 2 min.',
+   '+C: 90 s después de cada serie, 2 saltos verticales máximos.']],
+  [8,8,
+   ['Barra sobre los trapecios, escápulas juntas. Pies a la anchura de los hombros, puntas abiertas 15–30°.',
+   'Toma aire y tensa el abdomen. Mantén esa tensión toda la repetición.',
+   'Baja llevando la cadera atrás y abajo a la vez, rodillas en la dirección de los pies, hasta pasar el paralelo sin redondear la zona lumbar.',
+   'Sube rápido empujando el suelo. Ritmo: 2 s abajo, subida explosiva. Pausa de 2 min.']]],
+  pasos:['Barra sobre los trapecios, escápulas juntas. Pies a la anchura de los hombros, puntas abiertas 15–30°.',
+   'Toma aire y tensa el abdomen. Mantén esa tensión toda la repetición.',
+   'Baja llevando la cadera atrás y abajo a la vez, rodillas en la dirección de los pies, hasta pasar el paralelo sin redondear la zona lumbar.',
+   'Sube rápido empujando el suelo. Ritmo: 2 s abajo, subida explosiva. Pausa de 2 min.'],clave:'Errores típicos: rodillas hacia dentro y cadera que sube antes que el pecho.'},
+ pallof:{n:'Core: plancha lateral / bicho muerto',img:[['sakplancha-1','Plancha lateral: antebrazo y rodillas apoyados'],['sakplancha-2','Plancha lateral: cadera arriba, cuerpo alineado'],['deadbug-0','Bicho muerto: brazos y rodillas arriba'],['deadbug-1','Bicho muerto: brazo y pierna contrarios se estiran']],pasosW:[[1,4,
+   ['Plancha lateral sobre rodillas: de costado, antebrazo bajo el hombro y rodillas flexionadas. Sube la cadera hasta alinear rodillas, cadera y hombros, aguanta 1 s y baja. 8 por lado.',
+   'Hazlo en las pausas de la sentadilla.'],'La cadera no cae hacia atrás.'],
+  [5,8,
+   ['Bicho muerto: boca arriba, brazos hacia el techo y cadera y rodillas a 90°. Pega la zona lumbar al suelo y estira a la vez un brazo atrás y la pierna contraria sin despegarla. 8 por lado; puedes sostener un disco de 5 kg en cada mano.',
+   'Hazlo en las pausas de la sentadilla.'],'Si se arquea la zona lumbar, acorta el recorrido.']],
+  pasos:['Plancha lateral sobre rodillas: de costado, antebrazo bajo el hombro y rodillas flexionadas. Sube la cadera hasta alinear rodillas, cadera y hombros, aguanta 1 s y baja. 8 por lado.',
+   'Hazlo en las pausas de la sentadilla.'],clave:'Plancha lateral: la cadera no cae hacia atrás. Bicho muerto: si se arquea la zona lumbar, acorta el recorrido.'},
+ puenteexp:{n:'Puentes explosivos',video:'puente',img:[['sakpuentex-1','Suelo: barra sobre la cadera, rodillas flexionadas'],['sakpuentex-2','Suelo: extensión explosiva, la barra sale hacia arriba']],pasosW:[[1,4,
+   ['Puente explosivo en el suelo: boca arriba, rodillas flexionadas y pies apoyados, con la barra vacía sobre la cadera, sujeta con las manos.',
+   'Extiende la cadera de forma explosiva para proyectar la barra hacia arriba. Acompáñala con los brazos estirados y recíbela otra vez sobre la cadera, amortiguando.',
+   'Cada repetición, a la máxima velocidad de subida; la bajada, controlada.'],'Es potencia de cadera: si la velocidad baja, termina la serie.'],
+  [5,7,
+   ['Puente explosivo en el suelo: boca arriba, rodillas flexionadas y pies apoyados, con la barra cargada con discos livianos sobre la cadera, sujeta con las manos.',
+   'Extiende la cadera de forma explosiva para proyectar la barra hacia arriba. Acompáñala con los brazos estirados y recíbela otra vez sobre la cadera, amortiguando.',
+   'Cada repetición, a la máxima velocidad de subida; la bajada, controlada.'],'Es potencia de cadera: si la velocidad baja, termina la serie. Usa una carga que te deje subir rápido (RPE 6–7).'],
+  [8,8,
+   ['Puente explosivo en el suelo: boca arriba, rodillas flexionadas y pies apoyados, con la barra vacía sobre la cadera, sujeta con las manos.',
+   'Extiende la cadera de forma explosiva para proyectar la barra hacia arriba. Acompáñala con los brazos estirados y recíbela otra vez sobre la cadera, amortiguando.',
+   'Cada repetición, a la máxima velocidad de subida; la bajada, controlada.'],'Es potencia de cadera: si la velocidad baja, termina la serie.']],
+  pasos:['Puente explosivo en el suelo: boca arriba, rodillas flexionadas y pies apoyados, con la barra vacía sobre la cadera, sujeta con las manos.',
+   'Extiende la cadera de forma explosiva para proyectar la barra hacia arriba. Acompáñala con los brazos estirados y recíbela otra vez sobre la cadera, amortiguando.',
+   'Cada repetición, a la máxima velocidad de subida; la bajada, controlada.'],clave:'Es potencia de cadera: si la velocidad baja, termina la serie. Con carga, usa una que te deje subir rápido (RPE 6–7).'},
  bulgara:{n:'Sentadilla búlgara + Nordic',img:[['bulgara-0','Búlgara: arriba, pie trasero en el banco'],['bulgara-1','Búlgara: rodilla trasera cerca del suelo'],['nordic-0','Nordic: rodillas fijas, cuerpo recto'],['nordic-1','Nordic: bajada lenta hasta las manos']],pasos:[
   'Búlgara ×6/pierna: empeine del pie trasero sobre un banco y pie delantero a una zancada larga, con mancuernas de 16–24 kg.',
   'Baja en vertical hasta que la rodilla trasera casi toque el suelo. Sube empujando con todo el pie delantero.',
@@ -518,33 +577,61 @@ const EX={
  regen:{n:'Regeneración',video:'flexor-cadera',img:[['flexor-0','Flexor de cadera: rodilla en el suelo']],pasos:[
   'Respiración 90/90: 1 min boca arriba con los pies en la pared y cadera y rodillas a 90°. Inhala 4 s por la nariz y exhala 6–8 s.',
   'Flexor de cadera: 30 s por lado con una rodilla en el suelo, apretando el glúteo de la pierna de atrás.']},
- salidas:{n:'Salidas desde 3 apoyos',img:[['salida-0','Posición de 3 apoyos'],['salida-1','Salida: empuje y brazos'],['pared-1','Inclinación de la aceleración']],pasos:[
-  'Pie adelantado justo detrás de la línea. Pie trasero a la altura de la mitad de la pantorrilla del delantero.',
-  'Mano contraria al pie adelantado en el suelo, cadera un poco más alta que los hombros.',
-  'Empuja con las dos piernas y sal con el tronco inclinado unos 45°.',
-  'Primeros pasos cortos y potentes, brazos fuertes desde el hombro. Endereza poco a poco.',
-  'Camina de vuelta y descansa al menos 60 s. Cada salida al 100 %.'],
-  clave:'Test (semana 8): 2 intentos de 10 m.'},
- sprint:{n:'Sprint lanzado',img:[['salida-1','Aceleración: empuje y abdomen activo'],['pared-1','Postura de aceleración']],pasos:[
-  'Lanzado: acelera progresivamente 15–20 m y corre el tramo marcado a máxima velocidad.',
-  'Postura alta, el pie cae bajo la cadera, brazos activos.',
-  'Variante: en una cuesta suave (3–5 %) para acelerar contra resistencia, con el cuerpo inclinado como en la salida.',
-  'Recupera 90 s entre repeticiones.'],
-  clave:'Test (semana 8): 2 intentos de 20 m.'},
+ salidas:{n:'Salidas desde 3 apoyos',img:[['salida-0','Posición de 3 apoyos'],['salida-1','Salida: empuje y brazos'],['pared-1','Inclinación de la aceleración']],pasosW:[[1,7,
+   ['Pie adelantado justo detrás de la línea. Pie trasero a la altura de la mitad de la pantorrilla del delantero.',
+   'Mano contraria al pie adelantado en el suelo, cadera un poco más alta que los hombros.',
+   'Empuja con las dos piernas y sal con el tronco inclinado unos 45°.',
+   'Primeros pasos cortos y potentes, brazos fuertes desde el hombro. Endereza poco a poco.',
+   'Camina de vuelta y descansa al menos 60 s. Cada salida al 100 %.'],null],
+  [8,8,
+   ['Pie adelantado justo detrás de la línea. Pie trasero a la altura de la mitad de la pantorrilla del delantero.',
+   'Mano contraria al pie adelantado en el suelo, cadera un poco más alta que los hombros.',
+   'Empuja con las dos piernas y sal con el tronco inclinado unos 45°.',
+   'Primeros pasos cortos y potentes, brazos fuertes desde el hombro. Endereza poco a poco.',
+   'Camina de vuelta y descansa al menos 60 s. Cada salida al 100 %.'],'Test: 2 intentos de 10 m. Anota el mejor en Progreso y tests.']],
+  pasos:['Pie adelantado justo detrás de la línea. Pie trasero a la altura de la mitad de la pantorrilla del delantero.',
+   'Mano contraria al pie adelantado en el suelo, cadera un poco más alta que los hombros.',
+   'Empuja con las dos piernas y sal con el tronco inclinado unos 45°.',
+   'Primeros pasos cortos y potentes, brazos fuertes desde el hombro. Endereza poco a poco.',
+   'Camina de vuelta y descansa al menos 60 s. Cada salida al 100 %.'],clave:null},
+ sprint:{n:'Sprint lanzado',img:[['salida-1','Aceleración: empuje y abdomen activo'],['pared-1','Postura de aceleración']],pasosW:[[1,7,
+   ['Lanzado: acelera progresivamente 15–20 m y corre el tramo marcado a máxima velocidad.',
+   'Postura alta, el pie cae bajo la cadera, brazos activos.',
+   'Variante: en una cuesta suave (3–5 %) para acelerar contra resistencia, con el cuerpo inclinado como en la salida.',
+   'Recupera 90 s entre repeticiones.'],null],
+  [8,8,
+   ['Lanzado: acelera progresivamente 15–20 m y corre el tramo marcado a máxima velocidad.',
+   'Postura alta, el pie cae bajo la cadera, brazos activos.',
+   'Variante: en una cuesta suave (3–5 %) para acelerar contra resistencia, con el cuerpo inclinado como en la salida.',
+   'Recupera 90 s entre repeticiones.'],'Test: 2 intentos de 20 m. Anota el mejor en Progreso y tests.']],
+  pasos:['Lanzado: acelera progresivamente 15–20 m y corre el tramo marcado a máxima velocidad.',
+   'Postura alta, el pie cae bajo la cadera, brazos activos.',
+   'Variante: en una cuesta suave (3–5 %) para acelerar contra resistencia, con el cuerpo inclinado como en la salida.',
+   'Recupera 90 s entre repeticiones.'],clave:null},
  pushpress:{n:'Push press',video:'push-press',img:[['pushpress-1','Impulso: flexión corta de rodillas'],['pushpress-0','Empuje hasta bloquear arriba']],pasos:[
   'Barra sobre los deltoides, agarre justo por fuera de los hombros, codos un poco adelantados.',
   'Flexiona las rodillas 10–15 cm en vertical, con el tronco recto y sin llevar la cadera atrás.',
   'Sin pausa, extiende las piernas y aprovecha el impulso para bloquear los codos arriba.',
   'Mete la cabeza «a través» de los brazos: la barra queda sobre el medio del pie.',
   'Baja la barra a los hombros amortiguando con las rodillas.']},
- skater:{n:'Skater / caída lateral',video:'skater',img:[['skater-0','Skater: impulso lateral'],['skater-1','Skater: caída estable'],['caida-0','Caída lateral: sobre una pierna junto al cono'],['caida-1','Caída lateral: aterriza y frena 2 s']],pasos:[
-  'Desde un pie, salta de lado al otro lo más lejos que puedas.',
-  'Cae sobre el antepié con la cadera atrás y la rodilla alineada con el pie.',
-  'Aguanta 2 s estable antes del siguiente salto.',
-  'Caída lateral (semanas 5–7): de pie sobre una pierna al lado de un cono. Salta de lado por encima del cono y cae sobre la misma pierna.',
-  'Frena en 2 s con la cadera atrás, la rodilla alineada con el pie y el tronco quieto. 4 por lado.',
-  'Hazlo en las pausas del push press.'],
-  clave:'Si la rodilla se va hacia dentro al caer, acorta la distancia.'},
+ skater:{n:'Skater / caída lateral',video:'skater',img:[['skater-0','Skater: impulso lateral'],['skater-1','Skater: caída estable'],['caida-0','Caída lateral: sobre una pierna junto a la barra'],['caida-1','Caída lateral: aterriza y frena 2 s']],pasosW:[[1,4,
+   ['Desde un pie, salta de lado al otro lo más lejos que puedas.',
+   'Cae sobre el antepié con la cadera atrás y la rodilla alineada con el pie.',
+   'Aguanta 2 s estable antes del siguiente salto.',
+   'Hazlo en las pausas del push press.']],
+  [5,7,
+   ['Caída lateral: de pie sobre una pierna al lado de una barra en el suelo (o un cono). Salta de lado por encima y cae sobre la misma pierna.',
+   'Frena en 2 s con la cadera atrás, la rodilla alineada con el pie y el tronco quieto. 4 por lado.',
+   'Hazlo en las pausas del push press.']],
+  [8,8,
+   ['Desde un pie, salta de lado al otro lo más lejos que puedas.',
+   'Cae sobre el antepié con la cadera atrás y la rodilla alineada con el pie.',
+   'Aguanta 2 s estable antes del siguiente salto.',
+   'Hazlo en las pausas del push press.']]],
+  pasos:['Desde un pie, salta de lado al otro lo más lejos que puedas.',
+   'Cae sobre el antepié con la cadera atrás y la rodilla alineada con el pie.',
+   'Aguanta 2 s estable antes del siguiente salto.',
+   'Hazlo en las pausas del push press.'],clave:'Si la rodilla se va hacia dentro al caer, acorta la distancia.'},
  frontal:{n:'Sentadilla frontal',video:'sent-frontal',img:[['sakfrontal-3','Barra apoyada en los hombros, brazos al frente'],['sakfrontal-1','Inicio (perfil): codos altos'],['sakfrontal-2','Abajo (perfil): tronco vertical'],['sakfrontal-4','Abajo, de cerca: codos altos y barra pegada al cuello']],pasos:[
   'Barra sobre los deltoides anteriores, pegada al cuello: agarre de cargada o brazos cruzados.',
   'Codos altos y tronco lo más vertical posible durante todo el recorrido.',
@@ -699,7 +786,7 @@ const EXC={
   'Suelo pélvico y abdomen firme al 50 %. Sube la cadera hasta alinear rodillas, cadera y cabeza.',
   'Aguanta el tiempo marcado respirando y baja. Repite y cambia de lado.'],
   clave:'La cadera no cae ni se va hacia atrás.'},
- kbirddog:{n:'Bird dog',video:'birddog',img:[],pasos:[
+ kbirddog:{n:'Bird dog',video:'birddog-rodillas',img:[],pasos:[
   'En cuadrupedia, manos bajo los hombros y rodillas bajo las caderas. Abdomen firme al 30 %.',
   'Extiende un brazo al frente y la pierna contraria atrás, hasta la horizontal. Aguanta el tiempo marcado.',
   'La pelvis no rota: puedes apoyar un vaso de plástico en la zona lumbar como control.',
@@ -837,7 +924,7 @@ const EXC={
   'Inhala al bajar en vertical. Activa el suelo pélvico y exhala al subir. Abdomen firme al 50–70 %.',
   'La rodilla delantera sigue al pie.'],
   clave:'Tronco erguido.'},
- kextension:{n:'Bird dog con pausa (extensores)',video:'birddog',img:[],pasos:[
+ kextension:{n:'Bird dog con pausa (extensores)',video:'birddog-rodillas',img:[],pasos:[
   'Sin banco: en cuatro apoyos, manos bajo los hombros y rodillas bajo la cadera. Abdomen firme al 50 %.',
   'Extiende un brazo al frente y la pierna contraria atrás hasta alinearlos con el tronco y aguanta 5 s, con la espalda neutra.',
   'Vuelve sin apoyar y alterna. Las repeticiones son por lado.',
@@ -929,7 +1016,7 @@ Object.assign(EX,{
   clave:'La potencia viaja de los pies a la mano con el tronco firme.'},
  kswing:{n:'Kettlebell swing',video:'swing',img:[['swing-0','Arriba: cadera extendida'],['swing-1','Bisagra: kettlebell entre las piernas']],pasos:[
   'Kettlebell delante, pies algo más anchos que la cadera. Bisagra y lleva la kettlebell entre las piernas.',
-  'Extiende la cadera de forma explosiva: la kettlebell sube por inercia hasta la altura del pecho. Exhala fuerte («tss») arriba con el abdomen firme al 50–70 % y el suelo pélvico activo.',
+  'Extiende la cadera de forma explosiva: la kettlebell sube por inercia hasta la altura del pecho o por encima de la cabeza; con el pecho basta. Exhala fuerte («tss») arriba con el abdomen firme al 50–70 % y el suelo pélvico activo.',
   'Arriba, cuerpo alineado: sin echarte atrás. Deja caer la kettlebell y vuelve a la bisagra.'],
   clave:'Es bisagra, no sentadilla ni tirón de brazos. Si hay escape, vuelve al peso muerto rumano.'},
 
@@ -1004,54 +1091,98 @@ Object.assign(EX,{
   'Media rodilla con las manos juntas al pecho: gira el tronco de lado a lado ×6, sin mover la pelvis.',
   'De pie: abre y cierra los brazos en cruz y gira el tronco con los brazos sueltos ×10.'],
   clave:'Es para entrar en calor, no para cansarte: al terminar, la respiración está algo más rápida, pero puedes hablar.'},
- gsilla:{n:'Sentadilla a silla → sentadilla goblet',video:'sentadilla-silla',img:[['goblet-0','Goblet: peso al pecho'],['goblet-1','Abajo: tronco erguido, rodillas hacia los pies']],pasos:[
-  'Semanas 1–4: de pie delante de una silla, pies a la anchura de la cadera. Lleva la cadera atrás y baja hasta rozar la silla, sin dejarte caer. Sube empujando el suelo con todo el pie.',
-  'Semanas 5–8: sentadilla goblet, con una mancuerna o kettlebell liviana pegada al pecho. Baja tan profundo como puedas con la espalda recta.',
-  'Exhala al subir. Las rodillas siguen la dirección de los pies.'],
-  clave:'Si duele la rodilla, usa una silla más alta y baja menos.'},
- gflex:{n:'Flexiones de brazos (progresión)',video:'flex-pared',img:[['flexinc-0','Inclinada: manos en un apoyo alto'],['flexinc-1','Cuerpo recto de los talones a la cabeza'],['flexsuelo-0','En el suelo (semanas 7–8)'],['flexsuelo-1','Pecho cerca del suelo']],pasos:[
-  'Elige la altura según la semana: pared (1–2), mesa o encimera (3–4), banco o silla firme (5–6), rodillas o suelo (7–8).',
-  'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
-  'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.'],
-  clave:'Si no completas las repeticiones con buena técnica, sube la altura del apoyo.'},
+ gsilla:{n:'Sentadilla a silla → sentadilla goblet',video:'sentadilla-silla',img:[['goblet-0','Goblet: peso al pecho'],['goblet-1','Abajo: tronco erguido, rodillas hacia los pies']],pasosW:[[1,4,
+   ['De pie delante de una silla, pies a la anchura de la cadera. Lleva la cadera atrás y baja hasta rozar la silla, sin dejarte caer.',
+   'Sube empujando el suelo con todo el pie.',
+   'Exhala al subir. Las rodillas siguen la dirección de los pies.']],
+  [5,8,
+   ['Sentadilla goblet: una mancuerna o kettlebell liviana pegada al pecho, pies a la anchura de los hombros.',
+   'Baja tan profundo como puedas con la espalda recta.',
+   'Exhala al subir. Las rodillas siguen la dirección de los pies.']]],
+  pasos:['De pie delante de una silla, pies a la anchura de la cadera. Lleva la cadera atrás y baja hasta rozar la silla, sin dejarte caer.',
+   'Sube empujando el suelo con todo el pie.',
+   'Exhala al subir. Las rodillas siguen la dirección de los pies.'],clave:'Si duele la rodilla, usa una silla más alta y baja menos.'},
+ gflex:{n:'Flexiones de brazos (progresión)',etapasEn:['global'],video:'flex-pared',img:[['flexinc-0','Inclinada: manos en un apoyo alto'],['flexinc-1','Cuerpo recto de los talones a la cabeza'],['flexsuelo-0','En el suelo (semanas 7–8)'],['flexsuelo-1','Pecho cerca del suelo']],pasosW:[[1,2,
+   ['En la pared: de pie a un paso largo de la pared, manos apoyadas a la altura del pecho.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [3,4,
+   ['En una mesa o encimera firme: manos en el borde, cuerpo inclinado.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [5,6,
+   ['En un banco o una silla firme apoyada contra la pared: manos en el borde.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']],
+  [7,8,
+   ['En el suelo: con las rodillas apoyadas o completa, según puedas mantener el cuerpo recto.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.']]],
+  pasos:['Manos en el suelo o en el apoyo que indica tu sesión.',
+   'Manos algo más anchas que los hombros y el cuerpo recto: abdomen y glúteos apretados.',
+   'Baja el pecho hacia el apoyo con los codos a unos 45° del cuerpo y empuja hasta extender los brazos. Exhala al empujar.'],clave:'Si no completas las repeticiones con buena técnica, sube la altura del apoyo.'},
  gremob:{n:'Remo con banda',video:'remo-banda',img:[['remo-0','Brazos extendidos'],['remo-1','Codos atrás, escápulas juntas']],pasos:[
   'Banda anclada a la altura del pecho (en una puerta o una columna). De pie, rodillas un poco flexionadas.',
   'Tira llevando los codos atrás, cerca del cuerpo, y junta las escápulas. Exhala al tirar.',
   'Vuelve despacio, sin dejar que la banda te arrastre.'],
   clave:'Hombros lejos de las orejas.'},
- gpuente:{n:'Puente de glúteo',video:'puente-bilateral',img:[['puente-0','Abajo: rodillas flexionadas'],['puente-1','Arriba: rodilla, cadera y hombro alineados'],['puentepierna-1','A una pierna (semanas 7–8)']],pasos:[
-  'Boca arriba, rodillas flexionadas y pies apoyados a la anchura de la cadera.',
-  'Exhala y sube la cadera empujando con los talones hasta alinear rodilla, cadera y hombro. Aprieta los glúteos arriba.',
-  'Baja despacio. En las semanas 7–8, hazlo a una pierna.'],
-  clave:'La zona lumbar no se arquea: el trabajo es de glúteo.'},
- gcurl:{n:'Zancada lateral',video:'zancada-lateral',img:[],pasos:[
-  'De pie con los pies juntos. Da un paso amplio al lado y lleva la cadera atrás sobre esa pierna, con la otra estirada.',
-  'La rodilla que se dobla sigue la dirección del pie; el tronco se inclina un poco hacia delante con la espalda recta.',
-  'Empuja el suelo para volver al centro. Exhala al volver.',
-  'Desde la semana 5, con una mancuerna sujeta frente al pecho.'],
-  clave:'Es el movimiento lateral que casi nunca se entrena: prepara cadera y rodilla para cambios de dirección.'},
+ gpuente:{n:'Puente de glúteo',video:'puente-bilateral',img:[['puente-0','Abajo: rodillas flexionadas'],['puente-1','Arriba: rodilla, cadera y hombro alineados'],['puentepierna-1','A una pierna (semanas 7–8)']],pasosW:[[1,6,
+   ['Boca arriba, rodillas flexionadas y pies apoyados a la anchura de la cadera.',
+   'Exhala y sube la cadera empujando con los talones hasta alinear rodilla, cadera y hombro. Aprieta los glúteos arriba.',
+   'Baja despacio.']],
+  [7,8,
+   ['Boca arriba, una rodilla flexionada con el pie apoyado y la otra pierna estirada en el aire.',
+   'Exhala y sube la cadera empujando con el talón apoyado hasta alinear rodilla, cadera y hombro, sin que la pelvis caiga hacia el lado libre.',
+   'Baja despacio. Haz todas las repeticiones de un lado y cambia.']]],
+  pasos:['Boca arriba, rodillas flexionadas y pies apoyados a la anchura de la cadera.',
+   'Exhala y sube la cadera empujando con los talones hasta alinear rodilla, cadera y hombro. Aprieta los glúteos arriba.',
+   'Baja despacio.'],clave:'La zona lumbar no se arquea: el trabajo es de glúteo.'},
+ gcurl:{n:'Zancada lateral',video:'zancada-lateral',img:[],pasosW:[[1,4,
+   ['De pie con los pies juntos. Da un paso amplio al lado y lleva la cadera atrás sobre esa pierna, con la otra estirada.',
+   'La rodilla que se dobla sigue la dirección del pie; el tronco se inclina un poco hacia delante con la espalda recta.',
+   'Empuja el suelo para volver al centro. Exhala al volver.']],
+  [5,8,
+   ['De pie con los pies juntos y una mancuerna sujeta frente al pecho.',
+   'Da un paso amplio al lado y lleva la cadera atrás sobre esa pierna, con la otra estirada.',
+   'La rodilla que se dobla sigue la dirección del pie; el tronco se inclina un poco hacia delante con la espalda recta.',
+   'Empuja el suelo para volver al centro. Exhala al volver.']]],
+  pasos:['De pie con los pies juntos. Da un paso amplio al lado y lleva la cadera atrás sobre esa pierna, con la otra estirada.',
+   'La rodilla que se dobla sigue la dirección del pie; el tronco se inclina un poco hacia delante con la espalda recta.',
+   'Empuja el suelo para volver al centro. Exhala al volver.'],clave:'Es el movimiento lateral que casi nunca se entrena: prepara cadera y rodilla para cambios de dirección.'},
  gtricep:{n:'Pallof press con banda',video:'pallof-pie',img:[['pallof-0','Banda al costado, manos al pecho'],['pallof-1','Brazos estirados sin girar']],pasos:[
   'Banda atada a la altura del pecho, a tu costado. Tómala con las dos manos frente al pecho.',
   'Separa un poco los pies, rodillas suaves y abdomen firme.',
   'Estira los brazos al frente y aguanta los segundos indicados sin que el tronco gire. Vuelve y repite. Luego cambia de lado.'],
   clave:'Entrenas al tronco a resistir el giro: la base de una espalda que no se lesiona.'},
- gcorea:{n:'Abdomen: dead bug + plancha',video:'deadbug',img:[['deadbug-0','Dead bug: brazos al techo, rodillas a 90°'],['deadbug-1','Extiende brazo y pierna contrarios'],['plancha-0','Plancha con rodillas apoyadas'],['plancha-1','Plancha completa']],pasos:[
-  'Dead bug: boca arriba, brazos al techo y caderas y rodillas a 90°. Exhala mientras extiendes un brazo y la pierna contraria, sin que la zona lumbar se despegue del suelo. Alterna.',
-  'Plancha: antebrazos bajo los hombros, con las rodillas apoyadas al principio y completa desde la semana 5. Cuerpo recto, respirando.',
-  'Haz una serie de dead bug y una de plancha, y repite.'],
-  clave:'Respira durante todo el ejercicio: nunca aguantes el aire.'},
+ gcorea:{n:'Abdomen: dead bug + plancha',video:'deadbug',img:[['deadbug-0','Dead bug: brazos al techo, rodillas a 90°'],['deadbug-1','Extiende brazo y pierna contrarios'],['plancha-0','Plancha con rodillas apoyadas'],['plancha-1','Plancha completa']],pasosW:[[1,4,
+   ['Dead bug: boca arriba, brazos al techo y caderas y rodillas a 90°. Exhala mientras extiendes un brazo y la pierna contraria, sin que la zona lumbar se despegue del suelo. Alterna.',
+   'Plancha con rodillas apoyadas: antebrazos bajo los hombros, cuerpo recto de las rodillas a la cabeza, respirando.',
+   'Haz una serie de dead bug y una de plancha, y repite.']],
+  [5,8,
+   ['Dead bug: boca arriba, brazos al techo y caderas y rodillas a 90°. Exhala mientras extiendes un brazo y la pierna contraria, sin que la zona lumbar se despegue del suelo. Alterna.',
+   'Plancha completa: antebrazos bajo los hombros y apoyo en las puntas de los pies, cuerpo recto de los talones a la cabeza, respirando.',
+   'Haz una serie de dead bug y una de plancha, y repite.']]],
+  pasos:['Dead bug: boca arriba, brazos al techo y caderas y rodillas a 90°. Exhala mientras extiendes un brazo y la pierna contraria, sin que la zona lumbar se despegue del suelo. Alterna.',
+   'Plancha con rodillas apoyadas: antebrazos bajo los hombros, cuerpo recto de las rodillas a la cabeza, respirando.',
+   'Haz una serie de dead bug y una de plancha, y repite.'],clave:'Respira durante todo el ejercicio: nunca aguantes el aire.'},
  gcaminata:{n:'Cardio: caminata rápida o bici',video:'marcha',img:[['cinta-0','Cinta o caminata al aire libre'],['cinta-1','Ritmo constante']],pasos:[
   'Caminata rápida, bici o elíptica a ritmo constante.',
   'Intensidad: puedes hablar en frases, pero no cantar (RPE 5–6).',
   'Si tienes reloj: 60–70 % de la FC máxima (220 − edad, como referencia).'],
   clave:'Suma por tu cuenta caminatas de 20–30 min los días que no entrenas: es lo que más mejora la salud.'},
- gstep:{n:'Subida a escalón (step-up)',video:'step-up',img:[['stepup-0','Un pie en el escalón'],['stepup-1','Arriba: cadera y rodilla extendidas']],pasos:[
-  'Un pie completo sobre un escalón o cajón bajo (15–30 cm). Apóyate en una pared si lo necesitas.',
-  'Sube empujando con el pie de arriba, sin impulsarte con el de abajo. Exhala al subir.',
-  'Baja despacio. Haz todas las repeticiones con una pierna y cambia.'],
-  clave:'La rodilla sigue la dirección del pie. Desde la semana 5, con mancuernas o un escalón más alto.'},
+ gstep:{n:'Subida a escalón (step-up)',video:'step-up',img:[['stepup-0','Un pie en el escalón'],['stepup-1','Arriba: cadera y rodilla extendidas']],pasosW:[[1,4,
+   ['Un pie completo sobre un escalón o cajón bajo (15–30 cm). Apóyate en una pared si lo necesitas.',
+   'Sube empujando con el pie de arriba, sin impulsarte con el de abajo. Exhala al subir.',
+   'Baja despacio. Haz todas las repeticiones con una pierna y cambia.'],'La rodilla sigue la dirección del pie.'],
+  [5,8,
+   ['Un pie completo sobre un escalón o cajón bajo (15–30 cm). Apóyate en una pared si lo necesitas.',
+   'Sube empujando con el pie de arriba, sin impulsarte con el de abajo. Exhala al subir.',
+   'Baja despacio. Haz todas las repeticiones con una pierna y cambia.'],'La rodilla sigue la dirección del pie. Ahora con mancuernas o un escalón más alto.']],
+  pasos:['Un pie completo sobre un escalón o cajón bajo (15–30 cm). Apóyate en una pared si lo necesitas.',
+   'Sube empujando con el pie de arriba, sin impulsarte con el de abajo. Exhala al subir.',
+   'Baja despacio. Haz todas las repeticiones con una pierna y cambia.'],clave:'La rodilla sigue la dirección del pie.'},
  gpress:{n:'Press de hombros con mancuernas, sentado',video:'press-sentado',img:[['pressh-0','Mancuernas a la altura de los hombros'],['pressh-1','Brazos arriba sin arquear la espalda']],pasos:[
-  'Sentado con la espalda apoyada, una mancuerna en cada mano a la altura de los hombros.',
+  'Sentado en un banco con la espalda recta, una mancuerna en cada mano a la altura de los hombros.',
   'Empuja hacia arriba hasta casi extender los brazos. Exhala al subir.',
   'Baja controlado hasta la altura de las orejas.'],
   clave:'Si molesta el hombro, empuja con las palmas mirándose y un poco hacia delante.'},
@@ -1060,11 +1191,17 @@ Object.assign(EX,{
   'Tira de la mancuerna llevando el codo atrás, cerca del cuerpo. Exhala al tirar.',
   'Baja controlado. Haz todas las repeticiones y cambia de lado.'],
   clave:'El tronco no gira.'},
- gbisagra:{n:'Bisagra de cadera → peso muerto rumano con mancuernas',video:'bisagra-palo',img:[['sakbisagra-2','De pie, peso delante de los muslos'],['sakbisagra-3','Cadera atrás con la espalda recta'],['rdl-0','Versión con barra']],pasos:[
-  'Semanas 1–2: con un palo apoyado en la espalda (cabeza, espalda alta y sacro en contacto). Lleva la cadera atrás sin perder el contacto y vuelve.',
-  'Desde la semana 3: con mancuernas delante de los muslos. Rodillas suaves, cadera atrás y espalda recta; baja hasta media tibia o hasta donde mantengas la espalda recta.',
-  'Sube empujando la cadera al frente y apretando los glúteos. Exhala al subir.'],
-  clave:'Es el movimiento para levantar cosas del suelo sin cargar la zona lumbar.'},
+ gbisagra:{n:'Bisagra de cadera → peso muerto rumano con mancuernas',video:'bisagra-palo',img:[['sakbisagra-2','De pie, peso delante de los muslos'],['sakbisagra-3','Cadera atrás con la espalda recta'],['rdl-0','Versión con barra']],pasosW:[[1,2,
+   ['Con un palo apoyado en la espalda (cabeza, espalda alta y sacro en contacto).',
+   'Rodillas suaves. Lleva la cadera atrás sin perder ningún contacto y vuelve.',
+   'Sube empujando la cadera al frente y apretando los glúteos. Exhala al subir.']],
+  [3,8,
+   ['Con mancuernas delante de los muslos, rodillas suaves.',
+   'Lleva la cadera atrás con la espalda recta; baja hasta media tibia o hasta donde mantengas la espalda recta.',
+   'Sube empujando la cadera al frente y apretando los glúteos. Exhala al subir.']]],
+  pasos:['Con un palo apoyado en la espalda (cabeza, espalda alta y sacro en contacto).',
+   'Rodillas suaves. Lleva la cadera atrás sin perder ningún contacto y vuelve.',
+   'Sube empujando la cadera al frente y apretando los glúteos. Exhala al subir.'],clave:'Es el movimiento para levantar cosas del suelo sin cargar la zona lumbar.'},
  gmartillo:{n:'Chop con banda (diagonal)',video:'chop',img:[['chop-0','Inicio: arriba y al lado'],['chop-1','Final: abajo y al otro lado']],pasos:[
   'Banda atada arriba a un costado. Tómala con las dos manos, brazos casi estirados.',
   'Lleva la banda en diagonal hacia la cadera contraria, con el tronco firme: los brazos guían, el tronco acompaña sin perder la postura.',
@@ -1075,16 +1212,28 @@ Object.assign(EX,{
   'Camina erguido los metros indicados sin inclinarte hacia el peso. Cambia de mano y vuelve.',
   'Pasos normales, hombros nivelados y respiración tranquila.'],
   clave:'Fuerza de agarre y un tronco que resiste la inclinación: carga útil para el día a día.'},
- gcoreb:{n:'Abdomen: bird dog + plancha lateral',video:'abdomen-b',img:[['sakplancha-1','Plancha lateral con rodillas apoyadas'],['sakplancha-2','Cadera arriba, cuerpo alineado'],['sidebridge-1','Plancha lateral completa (semanas 7–8)']],pasos:[
-  'Bird dog: en cuatro apoyos, extiende un brazo al frente y la pierna contraria atrás, aguanta 3 s sin girar la cadera y alterna.',
-  'Plancha lateral: antebrazo bajo el hombro, con las rodillas apoyadas al principio y piernas extendidas en las semanas 7–8. Cada lado.',
-  'Haz una serie de cada uno y repite.'],
-  clave:'Respira durante todo el ejercicio.'},
- ginterv:{n:'Cardio: intervalos suaves',video:'marcha',img:[['cinta-0','Caminata, bici o elíptica'],['cinta-1','Ritmo rápido y ritmo suave']],pasos:[
-  'Semanas 1–2: ritmo constante, igual que el día A.',
-  'Desde la semana 3: alterna 1 min rápido (RPE 7: hablas con dificultad) con 2 min suave. En las semanas 7–8, 1 min y 1 min.',
-  'En caminata, el rápido puede ser en subida. En bici, sube la resistencia.'],
-  clave:'Si no te recuperas en el tramo suave, alárgalo.'},
+ gcoreb:{n:'Abdomen: bird dog + plancha lateral',video:'abdomen-b',img:[['sakplancha-1','Plancha lateral con rodillas apoyadas'],['sakplancha-2','Cadera arriba, cuerpo alineado'],['sidebridge-1','Plancha lateral completa (semanas 7–8)']],pasosW:[[1,6,
+   ['Bird dog: en cuatro apoyos, extiende un brazo al frente y la pierna contraria atrás, aguanta 3 s sin girar la cadera y alterna.',
+   'Plancha lateral con rodillas apoyadas: antebrazo bajo el hombro, sube la cadera hasta alinear rodillas, cadera y hombros. Cada lado.',
+   'Haz una serie de cada uno y repite.']],
+  [7,8,
+   ['Bird dog: en cuatro apoyos, extiende un brazo al frente y la pierna contraria atrás, aguanta 3 s sin girar la cadera y alterna.',
+   'Plancha lateral completa: antebrazo bajo el hombro y piernas extendidas, cuerpo recto de los pies a la cabeza. Cada lado.',
+   'Haz una serie de cada uno y repite.']]],
+  pasos:['Bird dog: en cuatro apoyos, extiende un brazo al frente y la pierna contraria atrás, aguanta 3 s sin girar la cadera y alterna.',
+   'Plancha lateral con rodillas apoyadas: antebrazo bajo el hombro, sube la cadera hasta alinear rodillas, cadera y hombros. Cada lado.',
+   'Haz una serie de cada uno y repite.'],clave:'Respira durante todo el ejercicio.'},
+ ginterv:{n:'Cardio: intervalos suaves',video:'marcha',img:[['cinta-0','Caminata, bici o elíptica'],['cinta-1','Ritmo rápido y ritmo suave']],pasosW:[[1,2,
+   ['Ritmo constante, igual que el día A: puedes hablar, pero no cantar.',
+   'Caminata, bici o elíptica, la que te acomode.']],
+  [3,6,
+   ['Alterna 1 min rápido (RPE 7: hablas con dificultad) con 2 min suave.',
+   'En caminata, el tramo rápido puede ser en subida. En bici, sube la resistencia.']],
+  [7,8,
+   ['Alterna 1 min rápido (RPE 7: hablas con dificultad) con 1 min suave.',
+   'En caminata, el tramo rápido puede ser en subida. En bici, sube la resistencia.']]],
+  pasos:['Ritmo constante, igual que el día A: puedes hablar, pero no cantar.',
+   'Caminata, bici o elíptica, la que te acomode.'],clave:'Si no te recuperas en el tramo suave, alárgalo.'},
  gestira:{n:'Estiramientos',video:'flexor-cadera',img:[['flexor-0','Flexor de cadera'],['flexor-1','Glúteo de atrás apretado']],pasos:[
   'Flexor de cadera en caballero: 30 s por lado.',
   'Isquiotibiales: un talón en un escalón con la pierna estirada, cadera atrás. 30 s por lado.',
@@ -1136,14 +1285,26 @@ const MOD={aterrizar:'Aterrizar y frenar',suelo:'Suelo pélvico y espalda',equil
 const NIVEL=['','Nivel 1','Nivel 2','Nivel 3'];
 const CTRL='Control: si pierdes la posición, la serie termina ahí. Marca «Técnica limpia» solo si todas las repeticiones cumplieron los puntos de control.';
 Object.assign(EX,{
- xprep:{n:'Respiración y abdomen profundo',video:'respiracion-diafragmatica',img:[['gato-0','Gato-camello'],['puente-1','Puente de glúteo']],pasos:[
-  'Semanas 1–2 · respiración diafragmática: boca arriba con las rodillas dobladas, una mano en el pecho y otra en el abdomen. Inhala por la nariz llevando el aire al abdomen y a las costillas de los lados (la mano del pecho casi no se mueve) y exhala lento.',
-  'Abdomen profundo: al exhalar, lleva el ombligo suave hacia adentro y arriba y cierra el piso pélvico, sin mover la pelvis. Aguanta 10 s respirando suave, sin retener el aire. Es una contracción baja (20–30 %): si se aprietan los glúteos o se hunde el pecho, es demasiado.',
-  'Semanas 3–4 · ejercicio de Lewit: boca arriba, exhala por la boca lento y hasta el final, como si apagaras una vela lejana. Sentirás que el abdomen profundo se cierra; la zona lumbar no se mueve. Después, abdomen profundo en cuatro apoyos y sentado.',
-  'Semanas 5–6 · del abdomen profundo al activación del abdomen: activa el abdomen profundo y desde ahí tensa todo el contorno del abdomen , sin hundirlo ni inflarlo. Respira manteniéndolo: es la faja que usarás para moverte y cargar.',
-  'Semanas 7–8 · en tareas: mantén un activación suave del abdomen respirando de pie, caminando, al agacharte y al levantar una caja.',
-  'Termina con gato-camello ×6 y puente de glúteo ×8.'],
-  clave:'Primero aprendes a encender el abdomen profundo sin carga (abdomen profundo) y después a convertirlo en una faja firme  para moverte y cargar. Nunca aguantes el aire.'},
+ xprep:{n:'Respiración y abdomen profundo',video:'respiracion-diafragmatica',img:[['gato-0','Gato-camello'],['puente-1','Puente de glúteo']],
+  /* Lo que se explica cambia con la etapa (semanas 1–2, 3–4, 5–6 y 7–8): solo se muestra lo que toca hacer esa semana. */
+  pasosW:[[1,2,[
+  'Respiración diafragmática: boca arriba con las rodillas dobladas, una mano en el pecho y otra en el abdomen. Inhala por la nariz llevando el aire al abdomen y a las costillas de los lados (la mano del pecho casi no se mueve) y exhala lento.',
+  'Abdomen profundo boca arriba: al exhalar, lleva el ombligo suave hacia adentro y arriba y cierra el piso pélvico, sin mover la pelvis. Aguanta 10 s respirando suave. Es una contracción baja (20–30 %): si se aprietan los glúteos o se hunde el pecho, es demasiado.',
+  'Gato-camello ×6: en cuatro apoyos, redondea la espalda de a poco y luego llévala hacia abajo, lento y sin dolor.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.']],[3,4,[
+  'Ejercicio de Lewit ×5: boca arriba con las rodillas dobladas, exhala por la boca lento y hasta el final, como si apagaras una vela lejana. Sentirás que el abdomen profundo se cierra; la zona lumbar no se mueve.',
+  'Abdomen profundo en cuatro apoyos: manos bajo los hombros y rodillas bajo las caderas. Al exhalar, lleva el ombligo suave hacia adentro y arriba sin mover la espalda. Aguanta 10 s respirando suave. Si tu sesión lo indica, repítelo sentado.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.']],[5,6,[
+  'Abdomen profundo: lleva el ombligo suave hacia adentro y arriba, como ya aprendiste.',
+  'Abdomen firme: desde ahí, tensa todo el contorno del abdomen (adelante, a los lados y atrás) como una faja, sin hundirlo ni inflarlo. Aguanta 10 s respirando.',
+  'En la posición del día: boca arriba, en cuatro apoyos, de pie o caminando, según indica tu sesión. Mantén el abdomen firme respirando normal.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.']],[7,8,[
+  'Abdomen activo: activa una faja suave en todo el contorno del abdomen y respira normal sin soltarla.',
+  'De pie y caminando: mantenla mientras caminas 1 minuto.',
+  'Al agacharte o levantar una caja: actívala antes de bajar y exhala al subir, con la espalda neutra.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.']]],
+  pasos:[],
+  clave:'Contracción suave y respiración continua: nunca aguantes el aire.'},
  xbisagra:{n:'Bisagra de cadera con palo',video:'bisagra-palo',niv:['palo, frente al espejo','palo, sin espejo','con kettlebell liviana'],img:[['sakbisagra-2','De pie, columna neutra'],['sakbisagra-3','Cadera atrás sin perder la neutra']],pasos:[
   'Palo apoyado en la espalda con 3 contactos: cabeza, espalda alta y sacro.',
   'Rodillas suaves. Lleva la cadera atrás como si cerraras una puerta con el glúteo, sin perder ningún contacto.',
@@ -1196,18 +1357,39 @@ Object.assign(EX,{
   'Un compañero (o una app de señales) indica una dirección.',
   'Reacciona rápido: da el paso o el cambio de dirección y estabiliza 2 s en buena posición.',
   'Puntos de control: rodilla sobre el pie, cadera atrás, tronco quieto al frenar.'],clave:'La técnica tiene que aparecer sola, sin pensarla: esa es la meta del control motor.'},
- xdeadbug:{n:'Dead bug',video:'deadbug',niv:['solo piernas','completo','completo con banda'],img:[['deadbug-0','Brazos al techo, caderas y rodillas a 90°'],['deadbug-1','Extiende brazo y pierna contrarios']],pasos:[
-  'Boca arriba, brazos al techo y caderas y rodillas a 90°. Semanas 1–4: activación suave del abdomen profundo (ombligo adentro y arriba, piso pélvico cerrado). Semanas 5–8: activación suave del abdomen.',
-  'Exhala mientras extiendes brazo y pierna contrarios, despacio, y vuelve.',
-  'Puntos de control: la zona lumbar no se despega, el abdomen no se abomba, respiras sin aguantar el aire.'],clave:CTRL},
- xbirddog:{n:'Bird dog',video:'birddog',niv:['por partes (brazos, luego piernas)','completo','completo con banda'],img:[],pasos:[
-  'En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Semanas 1–4: activación suave del abdomen profundo antes de moverte. Semanas 5–8: activación suave del abdomen.',
-  'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
-  'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).'],clave:CTRL},
- xplancha:{n:'Plancha (variante del día)',video:'plancha',niv:['con rodillas apoyadas','completa','completa con desafío'],img:[['plancha-0','Rodillas apoyadas'],['plancha-1','Plancha completa'],['sidebridge-1','Plancha lateral']],pasos:[
-  'Antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
-  'Variante del día: frontal, lateral o con toque de hombro según la semana.',
-  'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.'],clave:CTRL},
+ xdeadbug:{n:'Dead bug',video:'deadbug',niv:['solo piernas','completo','completo con banda'],img:[['deadbug-0','Brazos al techo, caderas y rodillas a 90°'],['deadbug-1','Extiende brazo y pierna contrarios']],pasosW:[[1,4,
+   ['Boca arriba, brazos al techo y caderas y rodillas a 90°. Activa suave el abdomen profundo: ombligo adentro y arriba, piso pélvico cerrado.',
+   'Exhala mientras extiendes brazo y pierna contrarios, despacio, y vuelve.',
+   'Puntos de control: la zona lumbar no se despega, el abdomen no se abomba, respiras sin aguantar el aire.']],
+  [5,8,
+   ['Boca arriba, brazos al techo y caderas y rodillas a 90°. Activa suave todo el abdomen, como una faja.',
+   'Exhala mientras extiendes brazo y pierna contrarios, despacio, y vuelve.',
+   'Puntos de control: la zona lumbar no se despega, el abdomen no se abomba, respiras sin aguantar el aire.']]],
+  pasos:['Boca arriba, brazos al techo y caderas y rodillas a 90°. Activa suave el abdomen profundo: ombligo adentro y arriba, piso pélvico cerrado.',
+   'Exhala mientras extiendes brazo y pierna contrarios, despacio, y vuelve.',
+   'Puntos de control: la zona lumbar no se despega, el abdomen no se abomba, respiras sin aguantar el aire.'],clave:CTRL},
+ xbirddog:{n:'Bird dog',video:'birddog-rodillas',niv:['por partes (brazos, luego piernas)','completo','completo con banda'],img:[],pasosW:[[1,4,
+   ['En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Activa suave el abdomen profundo antes de moverte.',
+   'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
+   'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).']],
+  [5,8,
+   ['En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Activa suave todo el abdomen, como una faja, antes de moverte.',
+   'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
+   'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).']]],
+  pasos:['En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Activa suave el abdomen profundo antes de moverte.',
+   'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
+   'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).'],clave:CTRL},
+ xplancha:{n:'Plancha (variante del día)',video:'plancha',niv:['con rodillas apoyadas','completa','completa con desafío'],img:[['plancha-0','Rodillas apoyadas'],['plancha-1','Plancha completa'],['sidebridge-1','Plancha lateral']],pasosW:[[3,4,
+   ['Plancha frontal: antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']],
+  [5,6,
+   ['Plancha lateral: de costado, antebrazo bajo el hombro; sube la cadera hasta alinear el cuerpo. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']],
+  [7,8,
+   ['Plancha alta con toque de hombro: manos bajo los hombros y pies algo separados. Toca el hombro contrario con una mano, alternando, sin que la pelvis rote.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']]],
+  pasos:['Plancha frontal: antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
+   'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.'],clave:CTRL},
  xpallof:{n:'Pallof press',video:'pallof-pie',niv:['de pie, banda suave','en estocada','de pie, banda dura'],img:[['pallof-0','Manos en el esternón'],['pallof-1','Brazos extendidos']],pasos:[
   'De lado al anclaje de la banda. Exhala mientras extiendes los brazos al frente y aguanta 2 s.',
   'Puntos de control: el tronco no gira, la pelvis no se mueve.'],clave:CTRL},
@@ -1223,10 +1405,17 @@ Object.assign(EX,{
   'Maleta: una carga en una mano. Granjero: una en cada mano.',
   'Camina erguido con pasos cortos y abdomen activo, respirando.',
   'Puntos de control: el tronco no se inclina hacia la carga, hombros nivelados.'],clave:CTRL},
- xlanz:{n:'Lanzamiento con balón medicinal',video:'pase-pecho',niv:['balón de 1–2 kg','balón de 3 kg','balón de 4 kg'],img:[['lanzpecho-0','Balón en el pecho'],['lanzpecho-1','Empuje explosivo']],pasos:[
-  'Pase de pecho o lanzamiento rotacional contra la pared, según la semana.',
-  'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
-  'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.'],clave:CTRL},
+ xlanz:{n:'Lanzamiento con balón medicinal',video:'pase-pecho',niv:['balón de 1–2 kg','balón de 3 kg','balón de 4 kg'],img:[['lanzpecho-0','Balón en el pecho'],['lanzpecho-1','Empuje explosivo']],pasosW:[[7,7,
+   ['Pase de pecho contra la pared: balón en el pecho, empújalo explosivo con las dos manos.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.']],
+  [8,8,
+   ['Lanzamiento rotacional contra la pared: de lado a la pared, gira desde la cadera y lanza el balón.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.']]],
+  pasos:['Pase de pecho contra la pared: balón en el pecho, empújalo explosivo con las dos manos.',
+   'Activación del abdomen y exhala fuerte al lanzar. Recibe amortiguando.',
+   'Puntos de control: la fuerza sale de piernas y tronco firme; la zona lumbar no se arquea ni se tuerce.'],clave:CTRL},
  xcalma:{n:'Cierre y autoevaluación',video:'respiracion-diafragmatica',img:[['flexor-0','Estiramiento del flexor de cadera']],pasos:[
   'Respiración diafragmática: boca arriba con las rodillas dobladas y una mano en el abdomen. Inhala por la nariz llevando el aire al abdomen y a los costados, y exhala lento y largo, 6–8 s. 5 respiraciones.',
   'Pregúntate: ¿qué ejercicio me costó controlar? Anótalo en «Cómo te sentiste»; es lo que tu entrenador y el Coach van a revisar.'],clave:'Aprender a darte cuenta de cómo te mueves es parte del entrenamiento.'},
@@ -1400,7 +1589,7 @@ Object.assign(EX,{
  fds3:{n:'Sentadilla con apoyo y brazos arriba',video:'sent-apoyo',img:[],pasos:['De pie frente a un rodillo vertical o una silla firme, con las manos apoyadas.','Baja a una sentadilla profunda apoyado, con los talones en el suelo.','Abajo, suelta un brazo y llévalo arriba, luego el otro. Sube con los brazos arriba.'],clave:'Busca el tronco recto y las rodillas sobre los pies.'},
  fds4:{n:'Sentadilla profunda con banda en las rodillas',video:'sent-banda',img:[['monster-0','Mini banda sobre las rodillas']],pasos:['Mini banda sobre las rodillas y brazos arriba.','Baja lento a una sentadilla profunda empujando las rodillas contra la banda, con los talones en el suelo.','Sube sin dejar que las rodillas se junten.'],clave:'Es la sentadilla del test: hazla con la misma técnica.'},
  fhs1:{n:'Rotaciones de cadera sobre cajón',video:'rot-cadera-cajon',img:[],pasos:['De pie, con un pie sobre un cajón o escalón alto (cadera y rodilla a 90°) y las manos en la rodilla.','Gira la rodilla hacia dentro y hacia fuera desde la cadera, sin mover la pelvis ni el pie de apoyo.'],clave:'Movimiento lento, solo desde la cadera.'},
- fhs2:{n:'Puente de glúteo con pierna elevada',video:'puente-una-pierna',img:[['puentepierna-0','Abajo'],['puentepierna-1','Arriba']],pasos:['Boca arriba, un pie apoyado y la otra rodilla abrazada al pecho para fijar la pelvis.','Sube la cadera apretando el glúteo de la pierna apoyada, sin arquear la espalda. Baja lento.'],clave:'La rodilla abrazada no se separa del pecho.'},
+ fhs2:{n:'Puente de glúteo con pierna elevada',video:'puente-abrazo',img:[['puentepierna-0','Abajo'],['puentepierna-1','Arriba']],pasos:['Boca arriba, un pie apoyado y la otra rodilla abrazada al pecho para fijar la pelvis.','Sube la cadera apretando el glúteo de la pierna apoyada, sin arquear la espalda. Baja lento.'],clave:'La rodilla abrazada no se separa del pecho.'},
  fhs3:{n:'Elevación a una pierna con pausa',video:'elev-pausa',img:[],pasos:['De pie, palo sobre los hombros.','Sube una rodilla a 90° con la punta del pie hacia arriba y aguanta 3 s sin que la pelvis ni el palo se inclinen.','Baja controlado y cambia de pierna.'],clave:'Pelvis nivelada y pierna de apoyo estirada.'},
  fhs4:{n:'Elevación a una pierna con rotación',video:'elev-rotacion',img:[],pasos:['Igual que la anterior: sube la rodilla a 90° con el palo sobre los hombros.','Arriba, abre la rodilla hacia el lado y vuelve al centro antes de bajar.'],clave:'El palo y la pelvis no se mueven.'},
  fil1:{n:'Estocada arrodillada con palo',video:'fil2',img:[['split-1','Rodilla de atrás en el suelo, palo en la espalda']],pasos:['En estocada con la rodilla de atrás apoyada, pies en línea como en el test, y el palo vertical en la espalda: toca la cabeza, la espalda alta y el sacro.','Mano del lado de la pierna de atrás arriba y la otra abajo, sujetando el palo.','Lleva la cadera adelante suavemente, sin que el palo se despegue de los tres puntos ni el tronco se incline. Aguanta 2 s y vuelve.'],clave:'El palo no se despega: tronco erguido y pelvis quieta.'},
@@ -2768,7 +2957,7 @@ function renderSesion(m){
 function exCard(s,d,it,sub){
   const k=key(s,d,it.id),reg=S.registro[k]||{},aj=S.ajustes[k];
   const A=autoEj(s,d,it),showOrig=!!UI.orig[k];
-  const V=(showOrig||!A.changed)?{n:EX[it.id].n,img:EX[it.id].img,pasos:EX[it.id].pasos,clave:EX[it.id].clave,pres:pres(s,d,it)}:A;
+  const V=(showOrig||!A.changed)?{n:EX[it.id].n,img:EX[it.id].img,pasos:pasosEj(it.id,s),clave:claveEj(it.id,s),pres:pres(s,d,it)}:A;
   const frames=V.img||[],fk=it.id+'|'+V.n;
   let fi=UI.frames[fk]||0;if(fi>=frames.length)fi=0;
   let media=null;
@@ -3461,7 +3650,7 @@ async function buscarOtro(texto,status,btn){
   if(!sample)return;
   btn.disabled=true;status.textContent='Revisando el plan ejercicio por ejercicio. Puede tardar un minuto…';
   const ids=[];const seen=new Set();
-  allRows().forEach(([d,it])=>{const id=ALIAS[it.id]||it.id;if(seen.has(id))return;seen.add(id);ids.push(`${id}: ${EX[it.id].n} (día ${d}${it.w?', semanas '+it.w[0]+'–'+it.w[1]:''}). ${EX[it.id].pasos.slice(0,2).join(' ')}`)});
+  allRows().forEach(([d,it])=>{const id=ALIAS[it.id]||it.id;if(seen.has(id))return;seen.add(id);ids.push(`${id}: ${EX[it.id].n} (día ${d}${it.w?', semanas '+it.w[0]+'–'+it.w[1]:''}). ${pasosEj(it.id,it.w?it.w[0]:1).slice(0,2).join(' ')}`)});
   const prompt=`Eres fisioterapeuta deportivo y preparador físico. El atleta (${atl().nombre}${atl().sexo?', sexo '+sexoTxt(atl().sexo):''}${atl().edad?', '+atl().edad+' años':''}${atl().sesiones?', '+atl().sesiones+' entrenamientos por semana':''}) sigue ${esBase()?'un programa de 8 semanas de control motor (patrones de sentadilla, bisagra, zancada, equilibrio, estabilidad de tronco y un módulo de aterrizajes, suelo pélvico o equilibrio), con niveles por ejercicio y RPE 4–6. Sesiones de 30–35 min':esGlob()?'un programa de 8 semanas de cuerpo completo para personas sedentarias (piernas, empuje, tirón, brazos, abdomen y cardio suave), con mancuernas livianas, bandas y peso corporal. Sesiones de 40–50 min':esCore()?'un programa de 8 semanas de core (abdomen, glúteo y espalda) con énfasis en la activación del abdomen coordinado con el piso pélvico y la respiración, pensado para hernia lumbar e incontinencia de esfuerzo. Sesiones de 45–55 min':'un plan de 8 semanas, 2 días por semana, para potencia, aceleración, salto y resistencia cardiovascular. Sesiones de 50–70 min'}.
 Diagnóstico o condición del atleta: "${texto}".
 Revisa cada ejercicio y di si se mantiene ("ok"), se adapta ("adaptar") o se sustituye ("sustituir"). Incluye solo los que necesiten un cambio o una precaución concreta. Para cada uno, 1–2 frases concretas: rango, carga, volumen o alternativa exacta. Añade 2–4 reglas generales (criterio de dolor, señales para parar, progresión).
@@ -3562,7 +3751,7 @@ function conF(str,f){
 }
 function autoEj(s,d,it){
   const ex=EX[it.id];
-  const base={n:ex.n,img:ex.img,pasos:ex.pasos,clave:ex.clave,pres:pres(s,d,it),changed:false};
+  const base={n:ex.n,img:ex.img,pasos:pasosEj(it.id,s),clave:claveEj(it.id,s),pres:pres(s,d,it),changed:false};
   const sal=S.salud||{};
   if(sal.auto===false||S.ajustes[key(s,d,it.id)])return base;
   const c=rulesFor(it.id).filter(r=>r.o);
@@ -4191,7 +4380,7 @@ function renderPlay(m){
     h('p',{class:'note',text:'Ejercicio '+(P.i+1)+' de '+steps.length}),g.length===2?h('div',{class:'pres sslinea'},h('strong',{text:'Superserie · '}),ssLinea(s,d,g[0],g[1])):'');// append(null) escribiría «null»
   const inputs=[];
   g.forEach(it=>{
-    const k=key(s,d,it.id),reg=S.registro[k]||{},A=autoEj(s,d,it),V=A.changed?A:{n:EX[it.id].n,img:EX[it.id].img,pasos:EX[it.id].pasos,clave:EX[it.id].clave,pres:pres(s,d,it)};
+    const k=key(s,d,it.id),reg=S.registro[k]||{},A=autoEj(s,d,it),V=A.changed?A:{n:EX[it.id].n,img:EX[it.id].img,pasos:pasosEj(it.id,s),clave:claveEj(it.id,s),pres:pres(s,d,it)};
     const fr=V.img||[];let fi=0;const tall=fr.some(f=>f[0].startsWith('sak'));
     let media=null;const vk=vidDe(it.id,V);
     const an=!vk&&animDe(it.id,V);
