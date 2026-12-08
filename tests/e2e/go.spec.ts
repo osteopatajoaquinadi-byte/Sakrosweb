@@ -199,6 +199,36 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("«Cómo se hace» muestra solo la etapa de la semana, sin mezclar semanas", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, { docs: [atleta("u1", { programa: "base", nivel: 2 })] });
+    await page.goto("/go");
+    await page.getByRole("tab", { name: "Hoy" }).click();
+    await page.getByRole("button", { name: "Ver la sesión completa" }).click();
+    const prep = page.locator("article.ex").first();
+    await prep.getByText("Cómo se hace").first().click();
+    const pasos = prep.locator("details ol").first();
+    await expect(pasos).toContainText("Respiración diafragmática");
+    await expect(pasos).not.toContainText("Lewit");
+    await expect(pasos).not.toContainText(/semanas? \d/i);
+    // Ningún ejercicio con etapas nombra semanas dentro de sus pasos o su clave, y cada etapa trae pasos.
+    const malos = await page.evaluate(() => {
+      const w = window as unknown as { pasosEj: (id: string, s: number) => string[]; claveEj: (id: string, s: number) => string | null };
+      // EX es una constante global de la app (no está en window): se lee por nombre.
+      const EX = (0, eval)("EX") as Record<string, { pasosW?: unknown[] }>;
+      const out: string[] = [];
+      for (const id of Object.keys(EX).filter((k) => EX[k].pasosW))
+        for (let s = 1; s <= 8; s++) {
+          const ps = w.pasosEj(id, s);
+          if (!ps.length || [...ps, w.claveEj(id, s) || ""].some((x) => /semanas? \d|desde la semana/i.test(x))) out.push(`${id} s${s}`);
+        }
+      return out;
+    });
+    expect(malos).toEqual([]);
+    expect(await page.evaluate(() => (window as unknown as { pasosEj: (id: string, s: number) => string[] }).pasosEj("xprep", 3)[0])).toMatch(/^Ejercicio de Lewit/);
+    expect(errores).toEqual([]);
+  });
+
   test("un error inesperado de la app queda registrado", async ({ page }) => {
     const fake = await montarGo(page, { docs: [atleta("u1", { programa: "global" })] });
     await page.goto("/go");
