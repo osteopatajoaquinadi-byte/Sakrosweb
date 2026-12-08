@@ -309,7 +309,7 @@ function reportarError(tipo,mensaje,detalle){
 window.addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportarError('error',e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.code==='cancelled'||r.name==='AbortError'))return;reportarError('promesa',(r&&r.message)||(r&&r.code)||String(r),r&&r.stack)});
 const VIDEOS_B64={};
-const VIDEOS={'prep-core-2':'x','remo-banda-pie':'x','monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
+const VIDEOS={'prep-core-2':'x','remo-banda-pie':'x','monster-walk':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','bisagra-palo':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior':'x','sentadilla-silla':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
 function videoURL(k){return '/go/media/'+k+'.mp4'}
 /* Dosis en palabras: «3×8/lado · 3 s» → «3 series de 8 repeticiones por lado · aguanta 3 s en cada repetición». Solo para mostrar. */
 function presTxt(t){t=String(t||'');
@@ -337,6 +337,8 @@ const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suel
   gflex:'cuerpo recto de la cabeza a los talones; baja el pecho entre las manos.',
   vsalto:'3 pasos, el penúltimo largo; despegue a dos pies y caída silenciosa.',vbloqueo:'paso lateral, salto vertical con las manos adelante y caída estable.'};
 const RES_NO=/^(Tiempo|Vueltas|Series|Circuito|Puntos de control|Test|Semanas|Desde la semana|Intensidad|Si tienes|Variante|Ritmo|Pregúntate|Progresión|Orden|Trabajo|Cada repetición|Mantén|Reacciona|Lanzado|Con trineo|Extiende|Arriba|Palo apoyado|Maleta|Knack|La misma vuelta)/i;
+/* Pasos de «Cómo se hace» para la semana s: si el ejercicio cambia por etapas (pasosS, 4 etapas de 2 semanas), solo la de esa semana. */
+function pasosEj(id,s){const x=EX[id];return x.pasosS?x.pasosS[Math.min(x.pasosS.length-1,Math.max(0,Math.floor(((+s||1)-1)/2)))]:x.pasos}
 function resumenEj(id,V){
   const pasos=V.pasos||[];
   if(RES[id]&&V.n===EX[id].n)return {lista:RES[id]};
@@ -699,7 +701,7 @@ const EXC={
   'Suelo pélvico y abdomen firme al 50 %. Sube la cadera hasta alinear rodillas, cadera y cabeza.',
   'Aguanta el tiempo marcado respirando y baja. Repite y cambia de lado.'],
   clave:'La cadera no cae ni se va hacia atrás.'},
- kbirddog:{n:'Bird dog',video:'birddog',img:[],pasos:[
+ kbirddog:{n:'Bird dog',video:'birddog-rodillas',img:[],pasos:[
   'En cuadrupedia, manos bajo los hombros y rodillas bajo las caderas. Abdomen firme al 30 %.',
   'Extiende un brazo al frente y la pierna contraria atrás, hasta la horizontal. Aguanta el tiempo marcado.',
   'La pelvis no rota: puedes apoyar un vaso de plástico en la zona lumbar como control.',
@@ -837,7 +839,7 @@ const EXC={
   'Inhala al bajar en vertical. Activa el suelo pélvico y exhala al subir. Abdomen firme al 50–70 %.',
   'La rodilla delantera sigue al pie.'],
   clave:'Tronco erguido.'},
- kextension:{n:'Bird dog con pausa (extensores)',video:'birddog',img:[],pasos:[
+ kextension:{n:'Bird dog con pausa (extensores)',video:'birddog-rodillas',img:[],pasos:[
   'Sin banco: en cuatro apoyos, manos bajo los hombros y rodillas bajo la cadera. Abdomen firme al 50 %.',
   'Extiende un brazo al frente y la pierna contraria atrás hasta alinearlos con el tronco y aguanta 5 s, con la espalda neutra.',
   'Vuelve sin apoyar y alterna. Las repeticiones son por lado.',
@@ -1136,14 +1138,26 @@ const MOD={aterrizar:'Aterrizar y frenar',suelo:'Suelo pélvico y espalda',equil
 const NIVEL=['','Nivel 1','Nivel 2','Nivel 3'];
 const CTRL='Control: si pierdes la posición, la serie termina ahí. Marca «Técnica limpia» solo si todas las repeticiones cumplieron los puntos de control.';
 Object.assign(EX,{
- xprep:{n:'Respiración y abdomen profundo',video:'respiracion-diafragmatica',img:[['gato-0','Gato-camello'],['puente-1','Puente de glúteo']],pasos:[
-  'Semanas 1–2 · respiración diafragmática: boca arriba con las rodillas dobladas, una mano en el pecho y otra en el abdomen. Inhala por la nariz llevando el aire al abdomen y a las costillas de los lados (la mano del pecho casi no se mueve) y exhala lento.',
-  'Abdomen profundo: al exhalar, lleva el ombligo suave hacia adentro y arriba y cierra el piso pélvico, sin mover la pelvis. Aguanta 10 s respirando suave, sin retener el aire. Es una contracción baja (20–30 %): si se aprietan los glúteos o se hunde el pecho, es demasiado.',
-  'Semanas 3–4 · ejercicio de Lewit: boca arriba, exhala por la boca lento y hasta el final, como si apagaras una vela lejana. Sentirás que el abdomen profundo se cierra; la zona lumbar no se mueve. Después, abdomen profundo en cuatro apoyos y sentado.',
-  'Semanas 5–6 · del abdomen profundo al activación del abdomen: activa el abdomen profundo y desde ahí tensa todo el contorno del abdomen , sin hundirlo ni inflarlo. Respira manteniéndolo: es la faja que usarás para moverte y cargar.',
-  'Semanas 7–8 · en tareas: mantén un activación suave del abdomen respirando de pie, caminando, al agacharte y al levantar una caja.',
-  'Termina con gato-camello ×6 y puente de glúteo ×8.'],
-  clave:'Primero aprendes a encender el abdomen profundo sin carga (abdomen profundo) y después a convertirlo en una faja firme  para moverte y cargar. Nunca aguantes el aire.'},
+ xprep:{n:'Respiración y abdomen profundo',video:'respiracion-diafragmatica',img:[['gato-0','Gato-camello'],['puente-1','Puente de glúteo']],
+  /* Lo que se explica cambia con la etapa (semanas 1–2, 3–4, 5–6 y 7–8): solo se muestra lo que toca hacer esa semana. */
+  pasosS:[[
+  'Respiración diafragmática: boca arriba con las rodillas dobladas, una mano en el pecho y otra en el abdomen. Inhala por la nariz llevando el aire al abdomen y a las costillas de los lados (la mano del pecho casi no se mueve) y exhala lento.',
+  'Abdomen profundo boca arriba: al exhalar, lleva el ombligo suave hacia adentro y arriba y cierra el piso pélvico, sin mover la pelvis. Aguanta 10 s respirando suave. Es una contracción baja (20–30 %): si se aprietan los glúteos o se hunde el pecho, es demasiado.',
+  'Gato-camello ×6: en cuatro apoyos, redondea la espalda de a poco y luego llévala hacia abajo, lento y sin dolor.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.'],[
+  'Ejercicio de Lewit ×5: boca arriba con las rodillas dobladas, exhala por la boca lento y hasta el final, como si apagaras una vela lejana. Sentirás que el abdomen profundo se cierra; la zona lumbar no se mueve.',
+  'Abdomen profundo en cuatro apoyos: manos bajo los hombros y rodillas bajo las caderas. Al exhalar, lleva el ombligo suave hacia adentro y arriba sin mover la espalda. Aguanta 10 s respirando suave. Si tu sesión lo indica, repítelo sentado.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.'],[
+  'Abdomen profundo: lleva el ombligo suave hacia adentro y arriba, como ya aprendiste.',
+  'Abdomen firme: desde ahí, tensa todo el contorno del abdomen (adelante, a los lados y atrás) como una faja, sin hundirlo ni inflarlo. Aguanta 10 s respirando.',
+  'En la posición del día: boca arriba, en cuatro apoyos, de pie o caminando, según indica tu sesión. Mantén el abdomen firme respirando normal.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.'],[
+  'Abdomen activo: activa una faja suave en todo el contorno del abdomen y respira normal sin soltarla.',
+  'De pie y caminando: mantenla mientras caminas 1 minuto.',
+  'Al agacharte o levantar una caja: actívala antes de bajar y exhala al subir, con la espalda neutra.',
+  'Puente de glúteo ×8: boca arriba con los pies apoyados, sube la cadera apretando los glúteos y baja lento.']],
+  pasos:[],
+  clave:'Contracción suave y respiración continua: nunca aguantes el aire.'},
  xbisagra:{n:'Bisagra de cadera con palo',video:'bisagra-palo',niv:['palo, frente al espejo','palo, sin espejo','con kettlebell liviana'],img:[['sakbisagra-2','De pie, columna neutra'],['sakbisagra-3','Cadera atrás sin perder la neutra']],pasos:[
   'Palo apoyado en la espalda con 3 contactos: cabeza, espalda alta y sacro.',
   'Rodillas suaves. Lleva la cadera atrás como si cerraras una puerta con el glúteo, sin perder ningún contacto.',
@@ -1200,7 +1214,7 @@ Object.assign(EX,{
   'Boca arriba, brazos al techo y caderas y rodillas a 90°. Semanas 1–4: activación suave del abdomen profundo (ombligo adentro y arriba, piso pélvico cerrado). Semanas 5–8: activación suave del abdomen.',
   'Exhala mientras extiendes brazo y pierna contrarios, despacio, y vuelve.',
   'Puntos de control: la zona lumbar no se despega, el abdomen no se abomba, respiras sin aguantar el aire.'],clave:CTRL},
- xbirddog:{n:'Bird dog',video:'birddog',niv:['por partes (brazos, luego piernas)','completo','completo con banda'],img:[],pasos:[
+ xbirddog:{n:'Bird dog',video:'birddog-rodillas',niv:['por partes (brazos, luego piernas)','completo','completo con banda'],img:[],pasos:[
   'En cuatro apoyos, manos bajo los hombros y rodillas bajo las caderas. Semanas 1–4: activación suave del abdomen profundo antes de moverte. Semanas 5–8: activación suave del abdomen.',
   'Exhala y extiende brazo y pierna contrarios hasta la horizontal; aguanta 3 s respirando.',
   'Puntos de control: la pelvis no rota (prueba con un vaso de plástico en la zona lumbar).'],clave:CTRL},
@@ -2768,7 +2782,7 @@ function renderSesion(m){
 function exCard(s,d,it,sub){
   const k=key(s,d,it.id),reg=S.registro[k]||{},aj=S.ajustes[k];
   const A=autoEj(s,d,it),showOrig=!!UI.orig[k];
-  const V=(showOrig||!A.changed)?{n:EX[it.id].n,img:EX[it.id].img,pasos:EX[it.id].pasos,clave:EX[it.id].clave,pres:pres(s,d,it)}:A;
+  const V=(showOrig||!A.changed)?{n:EX[it.id].n,img:EX[it.id].img,pasos:pasosEj(it.id,s),clave:EX[it.id].clave,pres:pres(s,d,it)}:A;
   const frames=V.img||[],fk=it.id+'|'+V.n;
   let fi=UI.frames[fk]||0;if(fi>=frames.length)fi=0;
   let media=null;
@@ -3461,7 +3475,7 @@ async function buscarOtro(texto,status,btn){
   if(!sample)return;
   btn.disabled=true;status.textContent='Revisando el plan ejercicio por ejercicio. Puede tardar un minuto…';
   const ids=[];const seen=new Set();
-  allRows().forEach(([d,it])=>{const id=ALIAS[it.id]||it.id;if(seen.has(id))return;seen.add(id);ids.push(`${id}: ${EX[it.id].n} (día ${d}${it.w?', semanas '+it.w[0]+'–'+it.w[1]:''}). ${EX[it.id].pasos.slice(0,2).join(' ')}`)});
+  allRows().forEach(([d,it])=>{const id=ALIAS[it.id]||it.id;if(seen.has(id))return;seen.add(id);ids.push(`${id}: ${EX[it.id].n} (día ${d}${it.w?', semanas '+it.w[0]+'–'+it.w[1]:''}). ${pasosEj(it.id,it.w?it.w[0]:1).slice(0,2).join(' ')}`)});
   const prompt=`Eres fisioterapeuta deportivo y preparador físico. El atleta (${atl().nombre}${atl().sexo?', sexo '+sexoTxt(atl().sexo):''}${atl().edad?', '+atl().edad+' años':''}${atl().sesiones?', '+atl().sesiones+' entrenamientos por semana':''}) sigue ${esBase()?'un programa de 8 semanas de control motor (patrones de sentadilla, bisagra, zancada, equilibrio, estabilidad de tronco y un módulo de aterrizajes, suelo pélvico o equilibrio), con niveles por ejercicio y RPE 4–6. Sesiones de 30–35 min':esGlob()?'un programa de 8 semanas de cuerpo completo para personas sedentarias (piernas, empuje, tirón, brazos, abdomen y cardio suave), con mancuernas livianas, bandas y peso corporal. Sesiones de 40–50 min':esCore()?'un programa de 8 semanas de core (abdomen, glúteo y espalda) con énfasis en la activación del abdomen coordinado con el piso pélvico y la respiración, pensado para hernia lumbar e incontinencia de esfuerzo. Sesiones de 45–55 min':'un plan de 8 semanas, 2 días por semana, para potencia, aceleración, salto y resistencia cardiovascular. Sesiones de 50–70 min'}.
 Diagnóstico o condición del atleta: "${texto}".
 Revisa cada ejercicio y di si se mantiene ("ok"), se adapta ("adaptar") o se sustituye ("sustituir"). Incluye solo los que necesiten un cambio o una precaución concreta. Para cada uno, 1–2 frases concretas: rango, carga, volumen o alternativa exacta. Añade 2–4 reglas generales (criterio de dolor, señales para parar, progresión).
@@ -3562,7 +3576,7 @@ function conF(str,f){
 }
 function autoEj(s,d,it){
   const ex=EX[it.id];
-  const base={n:ex.n,img:ex.img,pasos:ex.pasos,clave:ex.clave,pres:pres(s,d,it),changed:false};
+  const base={n:ex.n,img:ex.img,pasos:pasosEj(it.id,s),clave:ex.clave,pres:pres(s,d,it),changed:false};
   const sal=S.salud||{};
   if(sal.auto===false||S.ajustes[key(s,d,it.id)])return base;
   const c=rulesFor(it.id).filter(r=>r.o);
@@ -4191,7 +4205,7 @@ function renderPlay(m){
     h('p',{class:'note',text:'Ejercicio '+(P.i+1)+' de '+steps.length}),g.length===2?h('div',{class:'pres sslinea'},h('strong',{text:'Superserie · '}),ssLinea(s,d,g[0],g[1])):'');// append(null) escribiría «null»
   const inputs=[];
   g.forEach(it=>{
-    const k=key(s,d,it.id),reg=S.registro[k]||{},A=autoEj(s,d,it),V=A.changed?A:{n:EX[it.id].n,img:EX[it.id].img,pasos:EX[it.id].pasos,clave:EX[it.id].clave,pres:pres(s,d,it)};
+    const k=key(s,d,it.id),reg=S.registro[k]||{},A=autoEj(s,d,it),V=A.changed?A:{n:EX[it.id].n,img:EX[it.id].img,pasos:pasosEj(it.id,s),clave:EX[it.id].clave,pres:pres(s,d,it)};
     const fr=V.img||[];let fi=0;const tall=fr.some(f=>f[0].startsWith('sak'));
     let media=null;const vk=vidDe(it.id,V);
     const an=!vk&&animDe(it.id,V);
