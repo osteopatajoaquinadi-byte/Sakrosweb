@@ -609,7 +609,10 @@ test.describe("Sakros Go", () => {
     await expect.poll(() => page.evaluate("esRend()")).toBe(true);
     expect(await page.evaluate("vidDe('gflex', EX.gflex)")).toBe("flexiones");
     await page.evaluate("ATL[UI.atleta] = { ...ATL[UI.atleta], programa: 'global' }");
-    expect(await page.evaluate("vidDe('gflex', EX.gflex)")).toBe("flex-pared");
+    expect(await page.evaluate("vidDe('gflex', EX.gflex)")).toBe("flex-pared-2");
+    expect(await page.evaluate("(UI.sem = 4, vidDe('gflex', EX.gflex))")).toBe("flex-banco");
+    expect(await page.evaluate("(UI.sem = 7, vidDe('gflex', EX.gflex))")).toBe("flex-suelo");
+    expect(await page.evaluate("(UI.sem = 5, vidDe('gsilla', EX.gsilla))")).toBe("sentadilla-goblet");
     expect(errores).toEqual([]);
   });
 
@@ -782,7 +785,7 @@ test.describe("Sakros Go", () => {
     await page.goto("/go");
     await expect(page.locator(".adaptado")).toContainText("Adaptado a tu hombro");
     await page.evaluate("ATL[UI.atleta] = { ...ATL[UI.atleta], programa: 'base', nivel: 1 }");
-    expect(await page.evaluate("vidDe('xempuje', EX.xempuje)")).toBe("flex-pared");
+    expect(await page.evaluate("vidDe('xempuje', EX.xempuje)")).toBe("flex-pared-2");
     await page.evaluate("ATL[UI.atleta] = { ...ATL[UI.atleta], nivel: 3 }");
     expect(await page.evaluate("vidDe('xempuje', EX.xempuje)")).toBe("flexiones");
     expect(await page.evaluate("document.documentElement.outerHTML.includes('EXOS')")).toBe(false);
