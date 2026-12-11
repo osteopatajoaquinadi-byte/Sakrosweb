@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import EvalOsteopatia, { OSTEO_FORM_ID, OsteoResumen } from "./EvalOsteopatia";
+import { SEGUIMIENTO_OSTEO_ID, SeguimientoResumen } from "./SeguimientoOsteo";
 
 /* ── Tipos ── */
 type FieldType = "text" | "textarea" | "select" | "multiselect" | "number";
@@ -526,6 +527,7 @@ export function ClinicalDataDisplay({
 }) {
   const [expanded, setExpanded] = useState(false);
   if (data?._form === OSTEO_FORM_ID) return <OsteoResumen data={data} />;
+  if (data?._form === SEGUIMIENTO_OSTEO_ID) return <SeguimientoResumen data={data} />;
   const fields = SCHEMAS[serviceType];
 
   // Filtrar solo campos que tienen datos

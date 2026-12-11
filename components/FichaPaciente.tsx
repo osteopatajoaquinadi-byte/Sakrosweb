@@ -9,6 +9,8 @@ import CorreoPaciente from "./fichas/CorreoPaciente";
 import CuestionariosPaciente from "./cuestionarios/CuestionariosPaciente";
 import DocumentosKine from "./fichas/DocumentosKine";
 import AdjuntosPaciente from "./fichas/AdjuntosPaciente";
+import SeguimientoOsteo, { SEGUIMIENTO_OSTEO_ID, type SesionOsteo } from "./SeguimientoOsteo";
+import { OSTEO_FORM_ID } from "./EvalOsteopatia";
 import { blankKine, type KinePlan } from "./fichas/constants";
 import type { Permission } from "@/lib/equipo-auth";
 
@@ -140,6 +142,27 @@ function sesionInicial(defaults?: SessionDefaults) {
   };
 }
 
+/* Historial de osteopatía del paciente: evaluación completa más reciente,
+   seguimientos posteriores y número que le toca a la próxima sesión. */
+function historialOsteo(sessions: Session[]) {
+  const osteo = sessions
+    .filter((s) => s.service_type === "Osteopatía")
+    .sort((a, b) => a.session_date.localeCompare(b.session_date) || a.created_at.localeCompare(b.created_at))
+    .map((s, i): SesionOsteo & { form: unknown } => ({
+      fecha: s.session_date,
+      numero: i + 1,
+      data: s.clinical_data ?? {},
+      form: s.clinical_data?._form,
+    }));
+  let iBase = -1;
+  osteo.forEach((s, i) => {
+    if (s.form === OSTEO_FORM_ID) iBase = i;
+  });
+  const base = iBase >= 0 ? osteo[iBase] : null;
+  const previos = base ? osteo.slice(iBase + 1).filter((s) => s.form === SEGUIMIENTO_OSTEO_ID) : [];
+  return { base, previos, numero: osteo.length + 1 };
+}
+
 export default function FichaPaciente({
   patientId,
   permissions,
@@ -169,6 +192,8 @@ export default function FichaPaciente({
   const [clinicalData, setClinicalData] = useState<Record<string, unknown>>({});
   // EVA y notas libres quedan plegadas: la ficha de evaluación del servicio va primero
   const [showEvaNotas, setShowEvaNotas] = useState(false);
+  // Osteopatía desde la 2.ª sesión: seguimiento, salvo que se pida la evaluación completa
+  const [osteoCompleta, setOsteoCompleta] = useState(false);
   const [savingSession, setSavingSession] = useState(false);
 
   // Formulario de pago
@@ -236,6 +261,8 @@ export default function FichaPaciente({
     fetchData();
   }, [fetchData]);
 
+  const osteoHist = historialOsteo(sessions);
+
   async function handleSaveSession(e: React.FormEvent) {
     e.preventDefault();
     setSavingSession(true);
@@ -269,6 +296,7 @@ export default function FichaPaciente({
       } else {
         setShowNewSession(false);
         setShowEvaNotas(false);
+        setOsteoCompleta(false);
         setClinicalData({});
         setSessionForm(sesionInicial(sessionDefaults));
         fetchData();
@@ -697,6 +725,7 @@ export default function FichaPaciente({
                     onChange={(e) => {
                       setSessionForm({ ...sessionForm, service_type: e.target.value });
                       setClinicalData({}); // Reset al cambiar servicio
+                      setOsteoCompleta(false);
                     }}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-teal-700 focus:outline-none">
                     {SERVICE_TYPES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -711,14 +740,28 @@ export default function FichaPaciente({
 
               {/* Ficha de evaluación del servicio elegido, directo */}
               <div className="mt-5 p-4 rounded-lg bg-teal-50/50 border border-teal-100">
-                <ClinicalEvalForm
-                  key={sessionForm.service_type}
-                  serviceType={sessionForm.service_type}
-                  value={clinicalData}
-                  onChange={setClinicalData}
-                  patientName={patient?.name}
-                  patientEmail={patient?.email}
-                />
+                {sessionForm.service_type === "Osteopatía" && osteoHist.base && !osteoCompleta ? (
+                  <SeguimientoOsteo
+                    base={osteoHist.base}
+                    previos={osteoHist.previos}
+                    numero={osteoHist.numero}
+                    value={clinicalData}
+                    onChange={setClinicalData}
+                    onUsarCompleta={() => {
+                      setClinicalData({});
+                      setOsteoCompleta(true);
+                    }}
+                  />
+                ) : (
+                  <ClinicalEvalForm
+                    key={sessionForm.service_type}
+                    serviceType={sessionForm.service_type}
+                    value={clinicalData}
+                    onChange={setClinicalData}
+                    patientName={patient?.name}
+                    patientEmail={patient?.email}
+                  />
+                )}
               </div>
 
               {/* EVA y notas libres, opcionales */}
