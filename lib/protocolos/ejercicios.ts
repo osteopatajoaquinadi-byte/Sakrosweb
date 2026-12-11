@@ -1163,9 +1163,12 @@ const LISTA: Base[] = [
   },
 ];
 
-export const EJERCICIOS: Ejercicio[] = LISTA.map((e) =>
-  ({ ...e, imagenes: [`/images/ejercicios/${e.id}-1.jpg`, `/images/ejercicios/${e.id}-2.jpg`] }),
-);
+// Imágenes generadas con scripts/ilustraciones (animar.py y animar_fotos.py).
+export const EJERCICIOS: Ejercicio[] = LISTA.map((e) => ({
+  ...e,
+  imagenes: [`/images/ejercicios/${e.id}-1.jpg`, `/images/ejercicios/${e.id}-2.jpg`],
+  animacion: `/images/ejercicios/${e.id}.gif`,
+}));
 
 const BY_ID = new Map(EJERCICIOS.map((e) => [e.id, e]));
 

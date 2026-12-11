@@ -35,6 +35,8 @@ export type BrandedEmail = {
   paragraphs: string[];
   details?: [string, string][];
   list?: { title: string; items: string[] };
+  // Tarjetas con imagen (ej. ejercicios animados del plan). img: URL absoluta https.
+  cards?: { title: string; items: { img: string; alt: string; name: string; detail: string; note?: string }[] };
   cta?: { label: string; href: string };
   box?: { title: string; lines: string[]; tone: Tone; link?: { label: string; href: string } };
   // Muestra el recuadro antes del botón (ej. datos de transferencia).
@@ -79,6 +81,15 @@ export function renderBrandedEmail(e: BrandedEmail): { html: string; text: strin
         .join("")}</ol>`
     : "";
 
+  const cards = e.cards
+    ? `<p style="margin:6px 0 10px;font-size:14px;font-weight:700;color:${INK}">${esc(e.cards.title)}</p>${e.cards.items
+        .map(
+          (c, n) =>
+            `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;border:1px solid ${LINE};border-radius:14px;border-collapse:separate;overflow:hidden"><tr><td style="padding:0;background:#f4faf9"><img src="${esc(c.img)}" alt="${esc(c.alt)}" width="502" style="display:block;width:100%;max-width:502px;height:auto;border:0"></td></tr><tr><td style="padding:12px 16px 14px"><p style="margin:0 0 2px;font-size:15px;font-weight:700;color:${INK}">${n + 1}. ${esc(c.name)}</p><p style="margin:0;font-size:14px;color:${TEAL};font-weight:600">${esc(c.detail)}</p>${c.note ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.5;color:${MUTED};white-space:pre-line">${esc(c.note)}</p>` : ""}</td></tr></table>`
+        )
+        .join("")}`
+    : "";
+
   const cta = e.cta
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 20px"><tr><td style="border-radius:999px;background:${TEAL}"><a href="${esc(e.cta.href)}" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">${esc(e.cta.label)}</a></td></tr></table>`
     : "";
@@ -112,7 +123,7 @@ ${badge ? `<div style="margin:0 0 14px">${badge}</div>` : ""}
 ${e.image ? `<img src="${esc(e.image.src)}" alt="${esc(e.image.alt)}" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:0;border-radius:12px;margin:0 0 18px">` : ""}
 ${p(e.greeting)}
 ${e.paragraphs.map(p).join("")}
-${details}${list}${e.boxFirst ? box + cta : cta + box}${tips}
+${details}${list}${cards}${e.boxFirst ? box + cta : cta + box}${tips}
 ${e.closing.map((c, i) => {
   const last = i === e.closing.length - 1;
   const spaced = i < e.closing.length - 2;
@@ -136,6 +147,7 @@ ${esc(siteConfig.address.street)}, ${esc(siteConfig.address.city)}<br>
     ...(e.details ?? []).map(([k, v]) => `${k}: ${v}`),
     e.details?.length ? "" : null,
     ...(e.list ? [e.list.title, ...e.list.items.map((i, n) => `  ${n + 1}. ${i}`), ""] : []),
+    ...(e.cards ? [e.cards.title, ...e.cards.items.map((c, n) => `  ${n + 1}. ${c.name}: ${c.detail}${c.note ? ` (${c.note})` : ""}`), ""] : []),
     ...(e.cta ? [`${e.cta.label}: ${e.cta.href}`, ""] : []),
     ...(e.box ? [e.box.title, ...e.box.lines, ...(e.box.link ? [`${e.box.link.label}: ${e.box.link.href}`] : []), ""] : []),
     ...(e.tips?.length ? ["Para tu sesión:", ...e.tips.map((t) => `- ${t}`), ""] : []),

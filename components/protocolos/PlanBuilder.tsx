@@ -98,7 +98,13 @@ export default function PlanBuilder({ plan, perfil, onCambiar, onAgregar, onEdit
       const res = await fetch("/api/protocolos/enviar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ to, paciente: datos.paciente, filename: nombreArchivo(datos), pdf }),
+        body: JSON.stringify({
+          to,
+          paciente: datos.paciente,
+          filename: nombreArchivo(datos),
+          pdf,
+          items: datos.items.map(({ ejercicioId, nombre, dosis, notas }) => ({ ejercicioId, nombre, dosis, notas })),
+        }),
       });
       const d = await res.json().catch(() => ({}));
       setMsg(res.ok ? `Plan enviado a ${to}. Al salir, el plan se vacía para el próximo paciente.` : d.error || "No se pudo enviar el correo.");

@@ -40,6 +40,8 @@ export interface Ejercicio {
   video?: string;
   /** Fotos de posición inicial y final (rutas públicas). */
   imagenes?: string[];
+  /** Animación en bucle (GIF) que muestra el movimiento de inicio a final. */
+  animacion?: string;
 }
 
 export interface EjercicioEnFase {

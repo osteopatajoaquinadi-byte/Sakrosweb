@@ -5,7 +5,7 @@ import { creditoImagenes } from "@/lib/protocolos/ejercicios";
 import type { Ejercicio } from "@/lib/protocolos/types";
 import FuentesEjercicio from "./FuentesEjercicio";
 
-/** Miniatura + botón "Cómo se hace" que despliega fotos e instrucciones. */
+/** Miniatura + botón "Cómo se hace" que despliega la animación e instrucciones. */
 export default function FichaEjercicio({ ejercicio: e, dosis }: { ejercicio: Ejercicio; dosis?: string }) {
   const [abierta, setAbierta] = useState(false);
   return (
@@ -30,7 +30,18 @@ export default function FichaEjercicio({ ejercicio: e, dosis }: { ejercicio: Eje
 
       {abierta && (
         <div className="mt-3 space-y-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
-          {e.imagenes && (
+          {e.animacion ? (
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={e.animacion}
+                alt={`${e.nombre}: movimiento de inicio a final`}
+                loading="lazy"
+                className="mx-auto w-full max-w-md rounded-lg"
+              />
+              <p className="mt-1 text-[10px] text-slate-400">{creditoImagenes([e.id])}</p>
+            </div>
+          ) : e.imagenes && (
             <div>
               <div className="grid grid-cols-2 gap-2">
                 {e.imagenes.map((src, i) => (
