@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { userName, fmtCLP } from "./constants";
+import { KINE_SESION_ID, KineSesionResumen } from "./RegistroSesionKine";
 
 /* ── Types ── */
 export type SessionForCard = {
@@ -132,6 +133,9 @@ export default function SessionCard({
               <p className="text-xs text-gray-700">{notes}</p>
             </div>
           )}
+
+          {/* Sesión registrada con el plan de 4 bloques */}
+          {session.clinical_data?._form === KINE_SESION_ID && <KineSesionResumen data={session.clinical_data} />}
 
           {/* Kine blocks */}
           {isKine && (

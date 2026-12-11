@@ -717,10 +717,10 @@ export function MinutaVista({ plan, diaVisto, onDia }: { plan: Data; diaVisto: n
 }
 
 /* Resumen de solo lectura para el historial de sesiones */
-export function OsteoResumen({ data }: { data: Data }) {
-  const [abierto, setAbierto] = useState(false);
+export function OsteoResumen({ data, abiertoInicial = false }: { data: Data; abiertoInicial?: boolean }) {
+  const [abierto, setAbierto] = useState(abiertoInicial);
   const [diaVisto, setDiaVisto] = useState(0);
-  const lleno = (v: unknown) => v !== undefined && v !== null && v !== "" && v !== false;
+  const lleno = (v: unknown) => v !== undefined && v !== null && v !== "" && v !== false && !(Array.isArray(v) && v.length === 0);
   const filas: [string, [string, string][]][] = [];
   const add = (sec: string, pares: [string, unknown][]) => {
     const ok = pares.filter(([, v]) => lleno(v)).map(([k, v]) => [k, Array.isArray(v) ? v.join(", ") : v === true ? "Sí" : String(v)] as [string, string]);

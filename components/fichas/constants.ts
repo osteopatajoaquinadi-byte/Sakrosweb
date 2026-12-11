@@ -433,6 +433,115 @@ export const PROFESSIONALS = [
 ] as const;
 
 // ── Blank data templates ──
+// ── Planificación de la sesión kinésica: 4 bloques, 60 minutos ──
+export const SESION_MIN_TOTAL = 60;
+/** Segundos de preparación de tejido blando por grupo muscular. */
+export const SEG_POR_MUSCULO = 90;
+
+export type RegionTejido = "" | "superior" | "inferior" | "ambos";
+
+/** Síndrome cruzado superior (Janda): músculos que suelen tener aumento de tono. */
+export const TONO_SUPERIOR = [
+  "Trapecio superior",
+  "Elevador de la escápula",
+  "Pectoral mayor",
+  "Pectoral menor",
+  "Suboccipitales",
+  "Esternocleidomastoideo",
+];
+/** Síndrome cruzado inferior (Janda): músculos que suelen tener aumento de tono. */
+export const TONO_INFERIOR = [
+  "Psoas ilíaco",
+  "Recto femoral",
+  "Tensor de la fascia lata",
+  "Erectores lumbares",
+  "Cuadrado lumbar",
+];
+/** Otros grupos que se pueden elegir si la evaluación los muestra. */
+export const OTROS_SUPERIOR = ["Dorsal ancho", "Escalenos", "Infraespinoso / redondo menor", "Romboides", "Flexores de antebrazo"];
+export const OTROS_INFERIOR = ["Isquiotibiales", "Aductores", "Piriforme", "Glúteo medio", "Gastrocnemio / sóleo", "Cintilla iliotibial"];
+
+export function musculosDeRegion(region: RegionTejido): string[] {
+  if (region === "superior") return [...TONO_SUPERIOR];
+  if (region === "inferior") return [...TONO_INFERIOR];
+  if (region === "ambos") return [...TONO_SUPERIOR, ...TONO_INFERIOR];
+  return [];
+}
+
+/** Bloque 1: herramienta sugerida para cada grupo muscular (90 s). */
+export const TEJIDO_TECNICA: Record<string, string> = {
+  "Trapecio superior": "Pelota contra la pared o liberación manual",
+  "Elevador de la escápula": "Pelota contra la pared",
+  "Pectoral mayor": "Pelota contra la pared o foam roller en diagonal",
+  "Pectoral menor": "Pelota contra la pared",
+  "Suboccipitales": "Doble pelota (peanut) en supino",
+  "Esternocleidomastoideo": "Liberación manual suave",
+  "Dorsal ancho": "Foam roller en lateral",
+  "Escalenos": "Liberación manual suave",
+  "Infraespinoso / redondo menor": "Pelota contra la pared",
+  "Romboides": "Pelota o peanut en supino",
+  "Flexores de antebrazo": "Pelota sobre la mesa",
+  "Psoas ilíaco": "Pelota de psoas en prono",
+  "Recto femoral": "Foam roller en prono",
+  "Tensor de la fascia lata": "Pelota o foam roller en lateral",
+  "Erectores lumbares": "Foam roller con rodillas flectadas",
+  "Cuadrado lumbar": "Pelota en lateral, entre costilla y cresta ilíaca",
+  "Isquiotibiales": "Foam roller sentado",
+  "Aductores": "Foam roller en prono, pierna en rana",
+  "Piriforme": "Pelota sentado, tobillo sobre rodilla",
+  "Glúteo medio": "Pelota en lateral",
+  "Gastrocnemio / sóleo": "Foam roller o pelota sentado",
+  "Cintilla iliotibial": "Foam roller en lateral",
+};
+
+/** Bloque 2: movilidad sugerida según el patrón SFMA con disfunción. */
+export const MOVILIDAD_POR_PATRON: Record<string, string[]> = {
+  cervical: ["Retracción cervical (chin tuck) en supino", "Assisted Supine T-Bar Cervical Rotation", "Quadruped T-Spine Rotation Lumbar Locked"],
+  upper: ["Tall Kneeling KB Halo", "Open book en lateral (rotación torácica)", "Wall slides con costillas abajo"],
+  flex_multi: ["Cat/Camel Hip Flexed", "Toe touch progression (talones elevados)", "Rock back en cuadrupedia"],
+  ext_multi: ["Half Kneeling Hip Flexor Stretch", "Prone press-up", "Foam Roll - T-Spine"],
+  rot_multi: ["Brettzel 2.0", "Quadruped T-Spine Rotation Lumbar Locked", "Open book en lateral (rotación torácica)"],
+  sls: ["Open Half Kneeling Ankle Mobility with KB", "90/90 hip switches", "Half Kneeling Hip Flexor Stretch"],
+  ods: ["Open Half Kneeling Ankle Mobility with KB", "Goblet squat hold con apertura de cadera", "Rock back en cuadrupedia"],
+};
+/** Bloque 2 si no hay SFMA marcado: según la región. */
+export const MOVILIDAD_POR_REGION: Record<"superior" | "inferior", string[]> = {
+  superior: ["Quadruped T-Spine Rotation Lumbar Locked", "Tall Kneeling KB Halo", "Open book en lateral (rotación torácica)"],
+  inferior: ["Half Kneeling Hip Flexor Stretch", "Brettzel 2.0", "Open Half Kneeling Ankle Mobility with KB"],
+};
+
+/** Activación del pilar: base fija del bloque 3. */
+export const PILAR_BASE = [
+  "Respiración 90/90 con costillas abajo",
+  "Bracing en supino (dead bug)",
+  "Bird dog con costillas abajo",
+  "Plancha / plancha lateral con bracing",
+];
+/** Bloque 3: progresión del pilar mezclada con la región del objetivo. */
+export const PILAR_POR_REGION: Record<"superior" | "inferior", string[]> = {
+  superior: ["Plank Row with DB", "Half Kneeling Chop with Med Ball", "Bear Crawl from Quadruped"],
+  inferior: ["Single-Leg Bridge", "Half Kneeling Turns Anterior Load", "Single Leg Stance with Core Engagement with Cable System"],
+};
+
+/** Bloque 4 si no hay objetivos de carga marcados: según la región. */
+export const ESPECIFICO_POR_REGION: Record<"superior" | "inferior", string[]> = {
+  superior: ["Half Kneeling Single Arm KB Press", "Lunge Forward Single Arm Up with One KB", "Farmer's Walk Single Arm Down with One KB"],
+  inferior: ["Deadlift Double Leg Double Arm with One KB", "Lunge Forward Goblet with One KB", "Deadlift Single Leg Single Arm with One KB"],
+};
+
+export function blankSesion() {
+  return {
+    region: "" as RegionTejido,
+    musculos: [] as string[],
+    /** true si se eligieron músculos a mano y no los del síndrome cruzado. */
+    musculosElegidos: false,
+    movilidad: { min: 15, desc: "" },
+    pilar: { min: 15, desc: "" },
+    especifico: { obj: "", desc: "" },
+  };
+}
+export type SesionKine = ReturnType<typeof blankSesion>;
+
 export function blankKine() {
   return {
     motivo: "",
@@ -467,6 +576,7 @@ export function blankKine() {
       motorControl: { desc: "", obj: "" },
       load: { desc: "", obj: "" },
     },
+    sesion: blankSesion(),
   };
 }
 

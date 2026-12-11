@@ -3,7 +3,8 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { KinePlan } from "./constants";
-import { FMS_TESTS, SFMA_DETAIL, OBJECTIVES } from "./constants";
+import { FMS_TESTS, SFMA_DETAIL, OBJECTIVES, SEG_POR_MUSCULO, SESION_MIN_TOTAL } from "./constants";
+import { sesionDe, minutosTejido, minutosEspecifico } from "./PlanSesion";
 
 /* ── Types ── */
 export interface PatientInfo {
@@ -530,23 +531,39 @@ export async function generateInforme(
     y += 2;
   }
 
-  const blockLabels: Record<string, string> = {
-    mobilization: "Movilización",
-    motorControl: "Control Motor",
-    load: "Carga",
-  };
-  (["mobilization", "motorControl", "load"] as const).forEach((bk) => {
-    const block = plan.blocks[bk];
-    if (block.desc || block.obj) {
-      checkPage(12);
+  /* Planificación de cada sesión: 4 bloques en 60 minutos */
+  const ses = sesionDe(plan);
+  const objEsp = plan.objectives.find((o) => o.id === ses.especifico.obj)?.text?.trim() ?? "";
+  const bloquesPdf: { titulo: string; lineas: string[] }[] = [
+    {
+      titulo: `1. Preparación de tejido blando (${minutosTejido(ses)} min)`,
+      lineas: ses.musculos.length ? [`${SEG_POR_MUSCULO} s por grupo: ${ses.musculos.join(", ")}`] : [],
+    },
+    { titulo: `2. Movilidad de patrones restrictivos (${ses.movilidad.min || 0} min)`, lineas: ses.movilidad.desc ? [ses.movilidad.desc] : [] },
+    {
+      titulo: `3. Activación del pilar: costillas abajo y bracing (${ses.pilar.min || 0} min)`,
+      lineas: ses.pilar.desc ? [...(objEsp ? ["Integrado con el objetivo del bloque 4."] : []), ses.pilar.desc] : [],
+    },
+    {
+      titulo: `4. Objetivo específico de tratamiento (${minutosEspecifico(ses)} min)`,
+      lineas: [...(objEsp ? [`Objetivo: ${objEsp}`] : []), ...(ses.especifico.desc ? [ses.especifico.desc] : [])],
+    },
+  ];
+  if (bloquesPdf.some((bq) => bq.lineas.length)) {
+    checkPage(12);
+    doc.setFont("helvetica", "bold");
+    doc.text(`Planificación de cada sesión (${SESION_MIN_TOTAL} min):`, 14, y);
+    y += 5;
+    bloquesPdf.filter((bq) => bq.lineas.length).forEach((bq) => {
+      checkPage(10);
       doc.setFont("helvetica", "bold");
-      doc.text(`${blockLabels[bk]}:`, 14, y);
-      y += 5;
+      doc.text(bq.titulo, 16, y);
+      y += 4.5;
       doc.setFont("helvetica", "normal");
-      if (block.obj) { paragraph(`Objetivo: ${block.obj}`); }
-      if (block.desc) { paragraph(block.desc); }
-    }
-  });
+      bq.lineas.forEach((l) => paragraph(l));
+    });
+    y += 2;
+  }
 
   if (plan.ejercicios) {
     fieldLine("Ejercicios indicados", plan.ejercicios);

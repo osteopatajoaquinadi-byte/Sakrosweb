@@ -8,11 +8,11 @@ import {
   blankKine,
   type KinePlan,
   type SfmaClassification,
-  type BlockType,
 } from "./constants";
 import SessionCard, { type SessionForCard } from "./SessionCard";
 import type { PatientInfo } from "./pdf-kine";
 import DocumentosKine from "./DocumentosKine";
+import PlanSesion from "./PlanSesion";
 
 /* ── Helpers ── */
 const uid = () =>
@@ -161,20 +161,6 @@ export default function KinesiologyTab({ plan, onChange, sessions = [], isAdmin 
             },
           },
         },
-      },
-    });
-  };
-
-  const setBlk = (
-    block: BlockType,
-    field: "desc" | "obj",
-    value: string,
-  ) => {
-    onChange({
-      ...kp,
-      blocks: {
-        ...kp.blocks,
-        [block]: { ...kp.blocks[block], [field]: value },
       },
     });
   };
@@ -842,110 +828,8 @@ export default function KinesiologyTab({ plan, onChange, sessions = [], isAdmin 
             )}
           </div>
 
-          {/* ── Three blocks ── */}
-          {(
-            [
-              {
-                key: "mobilization" as const,
-                label: "Bloque 1 — Movilizacion articular",
-                icon: "🔄",
-                hint: "Tecnicas manuales, movilizacion, stretching...",
-              },
-              {
-                key: "motorControl" as const,
-                label: "Bloque 2 — Control motor",
-                icon: "⚙",
-                hint: "Estabilizacion, patrones de movimiento, propiocepcion...",
-              },
-              {
-                key: "load" as const,
-                label: "Bloque 3 — Carga progresiva",
-                icon: "💪",
-                hint: "Fuerza, resistencia, potencia. Ejercicios base...",
-              },
-            ] as const
-          ).map((blk) => {
-            /* Suggested exercises from checked objectives for this block */
-            const suggestedExercises = OBJECTIVES.filter(
-              (o) => o.block === blk.key && kp.checkedObjectives?.[o.id],
-            ).flatMap((o) =>
-              o.exercises.map((ex) => ({
-                ex,
-                objLabel: o.label,
-                icon: o.icon,
-              })),
-            );
-
-            return (
-              <div
-                key={blk.key}
-                className="rounded-xl border border-[#CEC8BE] bg-white p-4 shadow-sm"
-              >
-                <h3 className="text-[13px] font-bold text-[#0B3D2E] mb-3">
-                  {blk.icon} {blk.label}
-                </h3>
-
-                {/* Suggested exercises */}
-                {suggestedExercises.length > 0 && (
-                  <div className="mb-3">
-                    <label className="block text-xs font-semibold text-[#9C9687] mb-1.5">
-                      Ejercicios sugeridos (segun objetivos marcados)
-                    </label>
-                    <div className="space-y-1">
-                      {suggestedExercises.map(({ ex, objLabel, icon }, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between rounded-lg bg-green-50 border border-green-200 px-3 py-1.5"
-                        >
-                          <span className="text-xs font-medium text-[#0B3D2E]">
-                            {icon} {ex}
-                          </span>
-                          <span className="text-[10px] text-[#9C9687] italic ml-2 shrink-0">
-                            {objLabel}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#9C9687] mb-1">
-                      Objetivo clinico vinculado
-                    </label>
-                    <select
-                      className={inputCls}
-                      value={kp.blocks[blk.key].obj}
-                      onChange={(e) =>
-                        setBlk(blk.key, "obj", e.target.value)
-                      }
-                    >
-                      <option value="">Sin objetivo vinculado</option>
-                      {kp.objectives.map((o) => (
-                        <option key={o.id} value={o.id}>
-                          {o.text || "(sin texto)"}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#9C9687] mb-1">
-                      Descripcion / Ejercicios a trabajar
-                    </label>
-                    <textarea
-                      className={textareaCls}
-                      value={kp.blocks[blk.key].desc}
-                      onChange={(e) =>
-                        setBlk(blk.key, "desc", e.target.value)
-                      }
-                      placeholder={blk.hint}
-                    />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {/* ── Planificación de la sesión: 4 bloques, 60 min ── */}
+          <PlanSesion kp={kp} onChange={(sesion) => setKP("sesion", sesion)} />
         </div>
       )}
 
