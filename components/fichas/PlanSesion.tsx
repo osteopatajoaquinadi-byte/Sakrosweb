@@ -41,7 +41,7 @@ export function sesionDe(kp: KinePlan): SesionKine {
   s.movilidad.desc = kp.blocks?.mobilization?.desc ?? "";
   s.pilar.desc = kp.blocks?.motorControl?.desc ?? "";
   s.especifico.desc = kp.blocks?.load?.desc ?? "";
-  s.especifico.obj = kp.blocks?.load?.obj ?? "";
+  s.especifico.obj = kp.blocks?.load?.obj || kp.blocks?.motorControl?.obj || kp.blocks?.mobilization?.obj || "";
   return s;
 }
 
@@ -120,7 +120,7 @@ function Sugerencias({ titulo, items, texto, onAdd }: { titulo: string; items: S
       <p className="mb-1.5 text-xs font-semibold text-[#9C9687]">{titulo}</p>
       <div className="space-y-1">
         {unicos(items).map(({ ex, nota }) => {
-          const puesto = !!texto && texto.includes(ex);
+          const puesto = !!texto && texto.split("\n").some((l) => l.replace(/^\s*-\s*/, "").trim() === ex);
           return (
             <div key={ex} className="flex items-center justify-between gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-1.5">
               <span className="text-xs font-medium text-[#0B3D2E]">

@@ -525,8 +525,8 @@ export const PILAR_POR_REGION: Record<"superior" | "inferior", string[]> = {
 
 /** Bloque 4 si no hay objetivos de carga marcados: según la región. */
 export const ESPECIFICO_POR_REGION: Record<"superior" | "inferior", string[]> = {
-  superior: ["Half Kneeling Single Arm KB Press", "Plank Row with DB", "Farmer's Walk Single Arm Down with One KB"],
-  inferior: ["Deadlift Double Leg Double Arm with One KB", "Lunge Forward Goblet with One KB", "Single-Leg Bridge"],
+  superior: ["Half Kneeling Single Arm KB Press", "Lunge Forward Single Arm Up with One KB", "Farmer's Walk Single Arm Down with One KB"],
+  inferior: ["Deadlift Double Leg Double Arm with One KB", "Lunge Forward Goblet with One KB", "Deadlift Single Leg Single Arm with One KB"],
 };
 
 export function blankSesion() {

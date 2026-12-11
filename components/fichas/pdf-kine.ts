@@ -542,7 +542,7 @@ export async function generateInforme(
     { titulo: `2. Movilidad de patrones restrictivos (${ses.movilidad.min || 0} min)`, lineas: ses.movilidad.desc ? [ses.movilidad.desc] : [] },
     {
       titulo: `3. Activación del pilar: costillas abajo y bracing (${ses.pilar.min || 0} min)`,
-      lineas: [...(objEsp ? [`Integrado con: ${objEsp}`] : []), ...(ses.pilar.desc ? [ses.pilar.desc] : [])],
+      lineas: ses.pilar.desc ? [...(objEsp ? ["Integrado con el objetivo del bloque 4."] : []), ses.pilar.desc] : [],
     },
     {
       titulo: `4. Objetivo específico de tratamiento (${minutosEspecifico(ses)} min)`,
@@ -554,7 +554,7 @@ export async function generateInforme(
     doc.setFont("helvetica", "bold");
     doc.text(`Planificación de cada sesión (${SESION_MIN_TOTAL} min):`, 14, y);
     y += 5;
-    bloquesPdf.forEach((bq) => {
+    bloquesPdf.filter((bq) => bq.lineas.length).forEach((bq) => {
       checkPage(10);
       doc.setFont("helvetica", "bold");
       doc.text(bq.titulo, 16, y);
