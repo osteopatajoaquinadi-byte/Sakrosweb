@@ -11,6 +11,7 @@ import DocumentosKine from "./fichas/DocumentosKine";
 import AdjuntosPaciente from "./fichas/AdjuntosPaciente";
 import SeguimientoOsteo, { SEGUIMIENTO_OSTEO_ID, type SesionOsteo } from "./SeguimientoOsteo";
 import { OSTEO_FORM_ID } from "./EvalOsteopatia";
+import RegistroSesionKine from "./fichas/RegistroSesionKine";
 import { blankKine, type KinePlan } from "./fichas/constants";
 import type { Permission } from "@/lib/equipo-auth";
 
@@ -750,6 +751,18 @@ export default function FichaPaciente({
                     onUsarCompleta={() => {
                       setClinicalData({});
                       setOsteoCompleta(true);
+                    }}
+                  />
+                ) : sessionForm.service_type === "Kinesiología" ? (
+                  <RegistroSesionKine
+                    kp={patient?.clinical_plans?.kinePlan ?? blankKine()}
+                    numero={sessions.filter((x) => x.service_type === "Kinesiología").length + 1}
+                    value={clinicalData}
+                    onChange={setClinicalData}
+                    onIrAlPlan={() => {
+                      setShowNewSession(false);
+                      setClinicalData({});
+                      setActiveSection("kine");
                     }}
                   />
                 ) : (
