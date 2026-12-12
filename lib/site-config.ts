@@ -24,7 +24,7 @@ export const siteConfig = {
   bookingUrl: "https://wa.me/56945399692",
   // Enlace "Pedir reseñas" del Perfil de Empresa en Google. Mientras esté
   // vacío no se envían los correos que piden reseña.
-  googleReviewUrl: "",
+  googleReviewUrl: "https://g.page/r/CaoA3rL1Ee9UEBM/review",
 };
 
 // Datos para pagar por transferencia (pantalla de reserva y correos).
