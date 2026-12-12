@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/sakros-go", destination: "/sakros-go/index.html" },
       // Comunidad Sakros: membresía para pacientes (página estática).
       { source: "/comunidad", destination: "/comunidad/index.html" },
+      // Punción seca 3D: animación de puntos gatillo (página estática).
+      { source: "/puncion-seca", destination: "/puncion-seca/index.html" },
     ];
   },
   async redirects() {

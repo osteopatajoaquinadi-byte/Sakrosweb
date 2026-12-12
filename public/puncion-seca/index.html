@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Punción seca 3D · Cuádriceps, TFL y glúteos · Sakros</title>
+<meta name="description" content="Animación 3D de la punción seca de los puntos gatillo miofasciales del cuádriceps (recto femoral, vastos medial, intermedio y lateral), tensor de la fascia lata y glúteos mayor, medio y menor, según los mapas de Travell y Simons.">
+<link rel="canonical" href="https://www.sakros.cl/puncion-seca">
+<meta name="theme-color" content="#0B1116">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B1116;--bg2:#101921;--card:#152029;--card2:#1A2732;--line:#263542;
+  --ink:#EEF2F5;--soft:#B3BFCA;--muted:#7F8D9A;
+  --accent:#EE6446;--accent-soft:rgba(238,100,70,.14);--ok:#5CC48C;--gold:#F2C14E;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr 360px;grid-template-rows:56px 1fr;height:100vh;height:100dvh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--bg2)}
+header a{color:var(--soft);text-decoration:none;font-size:13px}
+header h1{font:700 22px/1 var(--display);letter-spacing:.02em;margin:0;text-transform:uppercase}
+header h1 span{color:var(--accent)}
+header .sub{color:var(--muted);font-size:13px;margin-left:auto}
+nav.lista{overflow:auto;border-right:1px solid var(--line);padding:12px 10px 20px;background:var(--bg2)}
+.grupo{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 8px 8px}
+.grupo:first-child{margin-top:4px}
+.mus{margin:0 0 6px;border-radius:12px;padding:8px 10px;background:transparent;border:1px solid transparent}
+.mus.on{background:var(--card);border-color:var(--line)}
+.mus b{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--soft)}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1A0B07;font-weight:700}
+.escena{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#16232e 0%,#0B1116 70%)}
+.escena canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.escena canvas:active{cursor:grabbing}
+.fase{position:absolute;left:16px;top:14px;right:16px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.fase span{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(21,32,41,.82);border:1px solid var(--line);color:var(--muted)}
+.fase span.hecho{color:var(--soft)}
+.fase span.ahora{background:var(--accent);border-color:var(--accent);color:#1A0B07;font-weight:700}
+.nota{position:absolute;left:16px;bottom:78px;max-width:min(560px,calc(100% - 32px));background:rgba(11,17,22,.86);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--soft);backdrop-filter:blur(6px)}
+.nota strong{color:var(--ink)}
+.leyenda{position:absolute;right:16px;bottom:78px;background:rgba(11,17,22,.86);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--soft);line-height:1.7}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rel{position:absolute;pointer-events:none;font:700 16px/1 var(--display);letter-spacing:.06em;color:var(--gold);text-shadow:0 0 8px rgba(0,0,0,.9);opacity:0;transform:translate(-50%,-140%);white-space:nowrap}
+.ctrl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(21,32,41,.92);border:1px solid var(--line);border-radius:999px;padding:6px 8px;backdrop-filter:blur(6px)}
+.ctrl button{background:transparent;border:0;border-radius:999px;min-width:38px;height:38px;padding:0 10px;font-size:14px;color:var(--soft)}
+.ctrl button:hover{background:var(--card2);color:var(--ink)}
+.ctrl button.play{background:var(--accent);color:#1A0B07;font-weight:700;min-width:46px}
+.ctrl button.act{color:var(--ink);background:var(--card2)}
+.ctrl .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.05)}
+.barra i{display:block;height:100%;width:0;background:var(--accent)}
+aside.info{overflow:auto;border-left:1px solid var(--line);padding:18px 18px 28px;background:var(--bg2)}
+.info .musc{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.info h2{font:700 30px/1.05 var(--display);margin:6px 0 4px;text-transform:uppercase}
+.info .pos{display:inline-block;font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+.info dl{margin:0}
+.info dt{font:700 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
+.info dd{margin:0;color:var(--soft)}
+.info dd.prec{color:#FFD9CF;background:var(--accent-soft);border:1px solid rgba(238,100,70,.35);border-radius:10px;padding:8px 10px}
+.info .fuente{margin-top:22px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:1100px){.app{grid-template-columns:220px 1fr 310px}}
+@media (max-width:820px){
+  .app{display:block;height:auto}
+  header{height:52px;position:sticky;top:0;z-index:5}
+  header .sub{display:none}
+  .escena{height:62vh;height:62svh}
+  nav.lista{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;overflow-x:auto}
+  .grupo{display:none}
+  .mus{flex:0 0 auto;margin:0;background:var(--card)}
+  aside.info{border-left:0}
+  .nota{bottom:70px;font-size:12.5px;padding:8px 11px}
+  .leyenda{top:auto;bottom:auto;top:48px;right:10px}
+  .fase span{font-size:11px;padding:2px 7px}
+  .fase span:not(.ahora){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="/" aria-label="Volver a Sakros">← Sakros</a>
+    <h1>Punción seca <span>3D</span></h1>
+    <div class="sub">Puntos gatillo según Travell &amp; Simons · cuádriceps, TFL y glúteos</div>
+  </header>
+
+  <nav class="lista" id="lista" aria-label="Músculos y puntos gatillo"></nav>
+
+  <main class="escena" id="escena">
+    <canvas id="c" aria-label="Animación 3D de la punción seca"></canvas>
+    <div class="fase" id="fase"></div>
+    <div class="rel" id="rel">REL</div>
+    <div class="nota" id="nota"></div>
+    <div class="leyenda" id="leyenda" hidden>
+      <div><i style="background:#ff2a1f"></i>Zona esencial de dolor referido</div>
+      <div><i style="background:#ff8a70;opacity:.7;width:7px;height:7px"></i>Zona de derrame</div>
+      <div><i style="background:#ffd166;box-shadow:0 0 6px #ffd166"></i>Punto gatillo (X en la piel)</div>
+    </div>
+    <div class="ctrl" role="toolbar" aria-label="Controles">
+      <button id="bPrev" title="Punto anterior" aria-label="Punto anterior">⏮</button>
+      <button id="bPlay" class="play" title="Pausa / reproducir" aria-label="Pausa">❚❚</button>
+      <button id="bNext" title="Punto siguiente" aria-label="Punto siguiente">⏭</button>
+      <span class="sep"></span>
+      <button id="bVel" title="Velocidad">1×</button>
+      <button id="bPiel" class="act" title="Mostrar u ocultar la piel">Piel</button>
+      <button id="bAuto" class="act" title="Recorrer todos los puntos seguidos">Recorrido</button>
+    </div>
+    <div class="barra"><i id="barra"></i></div>
+  </main>
+
+  <aside class="info" id="info" aria-live="polite"></aside>
+</div>
+
+<script src="/go/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+var T = THREE, V3 = T.Vector3, D = Math.PI / 180;
+
+/* =====================================================================
+   1. Datos clínicos · puntos gatillo (PGM) según los mapas de Travell & Simons
+   Coordenadas del modelo: [altura y (m), ángulo θ (°), profundidad k (0 = eje del muslo, 1 = piel)]
+   θ: 0 anterior · 90 lateral · 180 posterior · 270 medial
+   Zonas de dolor referido: [y1, y2, θ1, θ2] sobre la piel.
+   ===================================================================== */
+var POS = {
+  supino: 'Decúbito supino',
+  lateral: 'Decúbito lateral sobre el lado contrario, cojín entre las rodillas',
+  prono: 'Decúbito prono, cojín bajo la pelvis'
+};
+var MUSCULOS = {
+  rf:   { nombre: 'Recto femoral', grupo: 'Cuádriceps', pose: 'supino' },
+  vm:   { nombre: 'Vasto medial', grupo: 'Cuádriceps', pose: 'supino' },
+  vi:   { nombre: 'Vasto intermedio', grupo: 'Cuádriceps', pose: 'supino' },
+  vl:   { nombre: 'Vasto lateral', grupo: 'Cuádriceps', pose: 'lateral' },
+  tfl:  { nombre: 'Tensor de la fascia lata', grupo: 'Cadera', pose: 'supino' },
+  gmax: { nombre: 'Glúteo mayor', grupo: 'Glúteos', pose: 'prono' },
+  gmed: { nombre: 'Glúteo medio', grupo: 'Glúteos', pose: 'lateral' },
+  gmin: { nombre: 'Glúteo menor', grupo: 'Glúteos', pose: 'lateral' }
+};
+
+var PGM = [
+  { id: 'rf', m: 'rf', corto: 'PGM proximal', at: [0.92, 12, 0.75],
+    loc: 'Proximal, justo por debajo de la espina ilíaca anteroinferior (EIAI), en el vientre superior del músculo.',
+    ref: 'Rótula y región prerrotuliana, con dolor profundo en la rodilla; típicamente nocturno. Puede extenderse a la cara anterior distal del muslo.',
+    zonas: { e: [[0.5, 0.58, -32, 32]], d: [[0.58, 0.7, -24, 24]] },
+    palp: 'Plana, perpendicular a las fibras, con la cadera en leve flexión para relajar el músculo.',
+    aguja: '0,30 × 50 mm', prof: '2–4 cm',
+    dir: 'Perpendicular a la piel, levemente de lateral a medial hacia el nódulo.',
+    prec: 'El paquete vasculonervioso femoral (triángulo femoral) está medial al recto femoral: palpa el pulso femoral y mantén la aguja siempre lateral a él.' },
+
+  { id: 'vm1', m: 'vm', corto: 'PGM distal (VMO)', at: [0.585, 330, 0.7],
+    loc: 'Distal, en las fibras oblicuas (VMO), por encima del borde superomedial de la rótula.',
+    ref: 'Cara anterior y medial de la rodilla. Puede provocar episodios de “rodilla que cede” (debilidad súbita del cuádriceps).',
+    zonas: { e: [[0.5, 0.575, 300, 360]], d: [[0.575, 0.64, 310, 350]] },
+    palp: 'Plana contra el fémur, con la rodilla en leve flexión sobre un cojín y la cadera en ligera rotación externa.',
+    aguja: '0,30 × 40 mm', prof: '1,5–3 cm',
+    dir: 'Perpendicular, de anteromedial a lateral, hacia el fémur.',
+    prec: 'Bolsa suprarrotuliana y cápsula articular por debajo y distal: no dirigir la aguja hacia la articulación.' },
+
+  { id: 'vm2', m: 'vm', corto: 'PGM medio', at: [0.70, 310, 0.67],
+    loc: 'Tercio medio del muslo, cara anteromedial del vientre muscular.',
+    ref: 'Franja lineal en la cara anteromedial del muslo que desciende hasta la rodilla.',
+    zonas: { e: [[0.52, 0.58, 295, 335]], d: [[0.58, 0.74, 312, 340]] },
+    palp: 'Plana, perpendicular a las fibras, empujando el tejido contra el fémur.',
+    aguja: '0,30 × 50 mm', prof: '2–3,5 cm',
+    dir: 'De anteromedial a anterolateral, apuntando al fémur; nunca hacia posteromedial.',
+    prec: 'El canal aductor (arteria y vena femorales, nervio safeno) está posteromedial: dirige la aguja hacia el fémur.' },
+
+  { id: 'vi', m: 'vi', corto: 'PGM profundo', at: [0.80, 22, 0.5], entrada: [0.80, 40],
+    loc: 'Tercio proximal–medio, profundo al recto femoral. Se aborda por el borde lateral del recto femoral.',
+    ref: 'Cara anterior del muslo, máxima en su porción media, extendiéndose hacia la rodilla.',
+    zonas: { e: [[0.6, 0.8, -22, 30]], d: [[0.54, 0.6, -18, 24], [0.8, 0.86, -10, 20]] },
+    palp: 'Plana y profunda, desplazando el recto femoral hacia medial. El PGM rara vez se palpa directamente: se guía por la sensibilidad profunda.',
+    aguja: '0,30 × 60 mm', prof: '4–6 cm',
+    dir: 'Por lateral al recto femoral, oblicua hacia medial y profunda, hacia la cara anterior del fémur.',
+    prec: 'Mantener la entrada lateral al recto femoral para alejarse del paquete femoral. El contacto con el periostio es doloroso: retira 1–2 mm si ocurre.' },
+
+  { id: 'vl1', m: 'vl', corto: 'PGM distal anterior', at: [0.60, 52, 0.72],
+    loc: 'Distal y anterolateral, por encima del borde lateral de la rótula.',
+    ref: 'Rótula y cara lateral de la rodilla, ascendiendo por la cara anterolateral del muslo.',
+    zonas: { e: [[0.5, 0.6, 20, 75]], d: [[0.6, 0.72, 40, 82]] },
+    palp: 'Plana contra el fémur, perpendicular a las fibras.',
+    aguja: '0,30 × 50 mm', prof: '2–4 cm',
+    dir: 'Perpendicular a la piel, hacia el fémur.',
+    prec: 'No profundizar hacia distal y medial: bolsa suprarrotuliana.' },
+
+  { id: 'vl2', m: 'vl', corto: 'PGM medio lateral', at: [0.74, 82, 0.7],
+    loc: 'Tercio medio, cara lateral del muslo, bajo la cintilla iliotibial.',
+    ref: 'Toda la cara lateral del muslo, desde la cresta ilíaca hasta la rodilla: el patrón más extenso del vasto lateral.',
+    zonas: { e: [[0.55, 0.95, 70, 110]], d: [[0.95, 1.1, 80, 112], [0.5, 0.55, 70, 105]] },
+    palp: 'Plana contra el fémur; la cintilla iliotibial obliga a presionar con firmeza.',
+    aguja: '0,30 × 60–75 mm', prof: '3–6 cm',
+    dir: 'Perpendicular, atravesando la cintilla iliotibial, hacia el fémur.',
+    prec: 'Músculo grueso y denso: elige la longitud según el perímetro del muslo. Sin estructuras críticas en la trayectoria lateral.' },
+
+  { id: 'vl3', m: 'vl', corto: 'PGM posterolateral', at: [0.63, 98, 0.7],
+    loc: 'Distal y posterolateral, junto al tabique intermuscular lateral.',
+    ref: 'Cara lateral de la rodilla y posterolateral del muslo. Puede asociarse a hipomovilidad de la rótula (“rótula bloqueada”).',
+    zonas: { e: [[0.5, 0.58, 75, 130]], d: [[0.58, 0.76, 95, 140]] },
+    palp: 'Plana, desde posterolateral, deslizando los dedos sobre el tabique intermuscular.',
+    aguja: '0,30 × 50 mm', prof: '2,5–4 cm',
+    dir: 'Perpendicular, de posterolateral a anteromedial, hacia el fémur.',
+    prec: 'No dirigir la aguja hacia posterior: nervio ciático y sus ramas en la región posterior y la fosa poplítea.' },
+
+  { id: 'vl4', m: 'vl', corto: 'PGM proximal', at: [0.87, 92, 0.7],
+    loc: 'Proximal, bajo el trocánter mayor.',
+    ref: 'Cara lateral del muslo a nivel proximal y región trocantérea; puede simular una bursitis trocantérea.',
+    zonas: { e: [[0.8, 0.95, 72, 112]], d: [[0.72, 0.8, 78, 108]] },
+    palp: 'Plana contra el fémur, inmediatamente distal al trocánter.',
+    aguja: '0,30 × 60 mm', prof: '3–5 cm',
+    dir: 'Perpendicular, hacia la diáfisis femoral.',
+    prec: 'Diferenciar del dolor de la bolsa trocantérea; no es necesario contactar el hueso.' },
+
+  { id: 'tfl', m: 'tfl', corto: 'PGM del vientre', at: [0.99, 50, 0.84],
+    loc: 'Tercio proximal del vientre, por debajo y lateral a la espina ilíaca anterosuperior (EIAS), anterior al trocánter mayor.',
+    ref: 'Cadera y cara anterolateral del muslo, pudiendo llegar a la rodilla. Puede confundirse con bursitis trocantérea.',
+    zonas: { e: [[0.66, 0.96, 42, 92]], d: [[0.56, 0.66, 50, 85], [0.96, 1.02, 60, 100]] },
+    palp: 'Plana: se localiza pidiendo una rotación interna suave de la cadera; el vientre se siente bajo los dedos.',
+    aguja: '0,30 × 40–50 mm', prof: '1,5–3 cm',
+    dir: 'Perpendicular a la piel o levemente oblicua hacia posterior, en dirección al ilíaco.',
+    prec: 'El nervio cutáneo femoral lateral emerge medial a la EIAS: punciona siempre lateral a ella.' },
+
+  { id: 'gmax1', m: 'gmax', corto: 'PGM 1 · junto al sacro', at: [1.02, 205, 0.83],
+    loc: 'Fibras superiores y mediales, junto al borde lateral del sacro.',
+    ref: 'Línea a lo largo del sacro y la articulación sacroilíaca, hasta el pliegue glúteo.',
+    zonas: { e: [[0.94, 1.1, 205, 232]], d: [[0.86, 0.94, 195, 230]] },
+    palp: 'Plana, contra el plano óseo sacro-ilíaco.',
+    aguja: '0,30 × 50–60 mm', prof: '2–4 cm',
+    dir: 'Perpendicular, hacia el sacro / ala ilíaca, que actúa de tope óseo.',
+    prec: 'Bajo riesgo si la aguja apunta al hueso. Asepsia rigurosa por la cercanía del pliegue interglúteo.' },
+
+  { id: 'gmax2', m: 'gmax', corto: 'PGM 2 · sobre el isquion', at: [0.89, 195, 0.84],
+    loc: 'Fibras inferiores, inmediatamente por encima de la tuberosidad isquiática. Es el PGM más frecuente del glúteo mayor.',
+    ref: 'Todo el glúteo, profundo, con predominio inferior; molestia al estar sentado.',
+    zonas: { e: [[0.86, 1.0, 145, 215]], d: [[0.8, 0.86, 150, 205], [1.0, 1.05, 170, 210]] },
+    palp: 'Plana; también en pinza en las fibras más inferiores.',
+    aguja: '0,30 × 60 mm', prof: '2,5–5 cm',
+    dir: 'Perpendicular u oblicua hacia medial, en dirección a la tuberosidad isquiática.',
+    prec: 'El nervio ciático sale bajo el piriforme, entre la tuberosidad isquiática y el trocánter mayor: no profundizar hacia lateral; usa el isquion como tope.' },
+
+  { id: 'gmax3', m: 'gmax', corto: 'PGM 3 · inferomedial', at: [0.87, 222, 0.82],
+    loc: 'Fibras más inferiores y mediales, cerca del cóccix.',
+    ref: 'Cóccix (puede simular una coccigodinia) y parte inferior del glúteo.',
+    zonas: { e: [[0.86, 0.95, 218, 238]], d: [[0.95, 1.0, 215, 235], [0.84, 0.88, 195, 225]] },
+    palp: 'Plana, contra el sacro distal y el cóccix.',
+    aguja: '0,30 × 40–50 mm', prof: '1,5–3 cm',
+    dir: 'Oblicua hacia medial, sobre el plano óseo.',
+    prec: 'No profundizar hacia la fosa isquioanal; asepsia rigurosa por la cercanía de la región perineal.' },
+
+  { id: 'gmed1', m: 'gmed', corto: 'PGM 1 · posterior', at: [1.05, 165, 0.74],
+    loc: 'Bajo la cresta ilíaca, en la porción posterior cerca de la articulación sacroilíaca.',
+    ref: 'Cresta ilíaca posterior, articulación sacroilíaca y sacro; puede extenderse al glúteo.',
+    zonas: { e: [[1.0, 1.1, 170, 232]], d: [[0.92, 1.0, 175, 215]] },
+    palp: 'Plana contra el ala ilíaca, justo bajo la cresta.',
+    aguja: '0,30 × 50–60 mm', prof: '2,5–5 cm',
+    dir: 'Perpendicular, hacia el ala ilíaca (tope óseo).',
+    prec: 'Nervio y vasos glúteos superiores salen por la escotadura ciática mayor: dirige la aguja al ala ilíaca, no hacia inferior y medial.' },
+
+  { id: 'gmed2', m: 'gmed', corto: 'PGM 2 · medio', at: [1.05, 118, 0.74],
+    loc: 'Bajo la parte media de la cresta ilíaca.',
+    ref: 'Región media y lateral del glúteo; puede descender a la cara posterolateral proximal del muslo.',
+    zonas: { e: [[0.92, 1.04, 100, 170]], d: [[0.82, 0.92, 100, 150]] },
+    palp: 'Plana contra el ala ilíaca.',
+    aguja: '0,30 × 50–60 mm', prof: '2,5–5 cm',
+    dir: 'Perpendicular, hacia el ala ilíaca.',
+    prec: 'Mantener la referencia ósea; profundidad según tejido adiposo del paciente.' },
+
+  { id: 'gmed3', m: 'gmed', corto: 'PGM 3 · anterior', at: [1.04, 72, 0.74],
+    loc: 'Bajo la cresta ilíaca, en la porción anterior, posterior a la EIAS.',
+    ref: 'A lo largo de la cresta ilíaca y la región lumbosacra.',
+    zonas: { e: [[1.0, 1.08, 195, 232]], d: [[1.04, 1.1, 60, 195]] },
+    palp: 'Plana contra el ala ilíaca, posterior a la EIAS.',
+    aguja: '0,30 × 50 mm', prof: '2–4 cm',
+    dir: 'Perpendicular, hacia el ala ilíaca.',
+    prec: 'Diferenciar del tensor de la fascia lata (más anterior e inferior).' },
+
+  { id: 'gmin1', m: 'gmin', corto: 'PGM anterior', at: [1.0, 72, 0.56],
+    loc: 'Porción anterior, profunda al tensor de la fascia lata y al glúteo medio anterior.',
+    ref: 'Glúteo lateral inferior, cara lateral del muslo y rodilla, y cara lateral de la pierna hasta el tobillo.',
+    zonas: { e: [[0.9, 1.0, 80, 125], [0.55, 0.9, 76, 104]], d: [[0.14, 0.55, 72, 108]] },
+    palp: 'Profunda; rara vez se palpa el nódulo: se guía por la reproducción del dolor referido.',
+    aguja: '0,30 × 75 mm', prof: '4–7 cm',
+    dir: 'Perpendicular y profunda, hasta acercarse al ala ilíaca, que sirve de tope.',
+    prec: 'Muy profundo. Punciona lateral a la EIAS (nervio cutáneo femoral lateral) y mantén la aguja dirigida al hueso.' },
+
+  { id: 'gmin2', m: 'gmin', corto: 'PGM posterior', at: [1.0, 122, 0.56],
+    loc: 'Porción posterior, profunda al glúteo medio, sobre el ala ilíaca.',
+    ref: 'Glúteo, cara posterior del muslo y pantorrilla: patrón de “pseudociática”.',
+    zonas: { e: [[0.88, 1.0, 140, 205], [0.55, 0.88, 160, 200]], d: [[0.26, 0.55, 160, 200]] },
+    palp: 'Profunda, a través del glúteo medio; se guía por la reproducción del dolor referido.',
+    aguja: '0,30 × 75 mm', prof: '4–7 cm',
+    dir: 'Perpendicular hacia el ala ilíaca; nunca hacia inferomedial.',
+    prec: 'Cerca de la escotadura ciática mayor (nervio ciático y paquete glúteo superior): usa siempre el ilion como tope.' }
+];
+
+var FASES = [
+  ['Posición', 0, 1.8, function (p) { return '<strong>Posición.</strong> ' + POS[MUSCULOS[p.m].pose] + '.'; }],
+  ['Palpación', 1.8, 4.0, function (p) { return '<strong>Palpación plana</strong> perpendicular a las fibras: se localiza la banda tensa y el nódulo hipersensible que reproduce el dolor del paciente.'; }],
+  ['Aproximación', 4.0, 5.0, function (p) { return '<strong>Asepsia y alineación.</strong> Los dedos fijan la banda tensa; la aguja (' + p.aguja + ') se alinea entre ellos. ' + p.dir; }],
+  ['Inserción', 5.0, 5.6, function () { return '<strong>Inserción rápida</strong> a través de la piel hasta el tejido subcutáneo.'; }],
+  ['Entrada y salida rápida', 5.6, 9.0, function (p) { return '<strong>Técnica de entrada y salida rápida</strong> (Hong) en abanico: cada respuesta de espasmo local (<strong>REL</strong>) confirma el PGM y se reproduce el dolor referido. Profundidad aprox.: ' + p.prof + '.'; }],
+  ['Retiro', 9.0, 9.7, function () { return '<strong>Retiro</strong> de la aguja sin abandonar el control de la banda tensa.'; }],
+  ['Hemostasia', 9.7, 11.4, function () { return '<strong>Hemostasia:</strong> compresión del punto de entrada 30–60 s. Luego estiramiento suave y reevaluación.'; }]
+];
+var DUR = 11.4;
+
+/* =====================================================================
+   2. Anatomía paramétrica: superficie de la piel y sistema de coordenadas
+   ===================================================================== */
+function tabla(t) { return t; }
+var CX = tabla([[1.14, 0.07], [1.05, 0.085], [0.95, 0.097], [0.85, 0.097], [0.7, 0.09], [0.55, 0.08], [0.45, 0.078], [0.25, 0.078], [0.04, 0.078]]);
+var CZ = tabla([[1.14, -0.005], [1.0, -0.012], [0.9, -0.005], [0.75, 0.005], [0.55, 0.0], [0.42, -0.01], [0.3, -0.018], [0.04, -0.005]]);
+var RX = tabla([[1.14, 0.115], [1.05, 0.13], [0.95, 0.125], [0.88, 0.1], [0.78, 0.085], [0.65, 0.075], [0.55, 0.062], [0.5, 0.056], [0.42, 0.053], [0.32, 0.05], [0.18, 0.036], [0.04, 0.03]]);
+var RZ = tabla([[1.14, 0.105], [1.05, 0.11], [0.95, 0.1], [0.88, 0.088], [0.78, 0.08], [0.65, 0.072], [0.55, 0.06], [0.5, 0.056], [0.42, 0.058], [0.32, 0.056], [0.18, 0.038], [0.04, 0.032]]);
+// interpolación cúbica (Catmull-Rom) sobre tablas ordenadas por y descendente
+function lt(t, y) {
+  var n = t.length;
+  if (y >= t[0][0]) return t[0][1];
+  if (y <= t[n - 1][0]) return t[n - 1][1];
+  var i = 0; while (i < n - 2 && y < t[i + 1][0]) i++;
+  var y0 = t[i][0], y1 = t[i + 1][0], v0 = t[i][1], v1 = t[i + 1][1];
+  var h = y0 - y1, u = (y0 - y) / h;
+  var m0 = i > 0 ? (t[i - 1][1] - v1) / (t[i - 1][0] - y1) * -h : (v1 - v0);
+  var m1 = i < n - 2 ? (v0 - t[i + 2][1]) / (y0 - t[i + 2][0]) * -h : (v1 - v0);
+  var u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * v1 + (u3 - u2) * m1;
+}
+function angd(a, b) { var d = ((a - b) % 360 + 540) % 360 - 180; return d; }
+function gauss(x, s) { return Math.exp(-0.5 * (x / s) * (x / s)); }
+function centro(y) { return new V3(lt(CX, y), y, lt(CZ, y)); }
+function Rmed(y) { return (lt(RX, y) + lt(RZ, y)) * 0.5; }
+function bulto(y, th) {
+  var b = 0;
+  b += 0.32 * gauss(angd(th, 178), 52) * gauss(y - 0.945, 0.065);   // glúteo
+  b += 0.12 * gauss(angd(th, 180), 60) * gauss(y - 0.36, 0.07);     // gemelos
+  b += 0.05 * gauss(angd(th, 0), 30) * gauss(y - 0.53, 0.025);      // rótula
+  b += 0.05 * gauss(angd(th, 300), 30) * gauss(y - 0.6, 0.05);      // VMO
+  return 1 + b;
+}
+// punto sobre (k = 1) o dentro (k < 1) del muslo/pelvis
+function sp(y, th, k) {
+  if (k === undefined) k = 1;
+  var c = centro(y), t = th * D, r = bulto(y, th);
+  var sn = Math.sin(t), rx = lt(RX, y);
+  if (sn < 0) rx = Math.min(rx, c.x - 0.005);      // cara medial: semielipse más corta, sin cruzar la línea media
+  var x = c.x + sn * rx * r * k;
+  var z = c.z + Math.cos(t) * lt(RZ, y) * r * k;
+  return new V3(x, y, z);
+}
+
+/* =====================================================================
+   3. Escena
+   ===================================================================== */
+var canvas = document.getElementById('c'), escena = document.getElementById('escena');
+var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+var scene = new T.Scene();
+scene.fog = new T.Fog(0x0B1116, 3.2, 7);
+var camera = new T.PerspectiveCamera(38, 1, 0.01, 30);
+scene.add(new T.HemisphereLight(0xffffff, 0x2a3540, 0.6));
+var key = new T.DirectionalLight(0xffffff, 0.7); key.position.set(1.5, 3, 2.5); scene.add(key);
+var rim = new T.DirectionalLight(0x9fc4ff, 0.45); rim.position.set(-2, 1.5, -2.5); scene.add(rim);
+var fill = new T.DirectionalLight(0xffe2d6, 0.25); fill.position.set(0, -1, 2); scene.add(fill);
+
+// camilla
+var camilla = new T.Group(); scene.add(camilla);
+var tapiz = new T.Mesh(new T.BoxGeometry(2.3, 0.07, 0.72), new T.MeshStandardMaterial({ color: 0x1c2730, roughness: 0.75 }));
+tapiz.position.y = -0.035; camilla.add(tapiz);
+var sabana = new T.Mesh(new T.BoxGeometry(2.25, 0.004, 0.66), new T.MeshStandardMaterial({ color: 0x2b4653, roughness: 0.95 }));
+sabana.position.y = 0.002; camilla.add(sabana);
+var metal = new T.MeshStandardMaterial({ color: 0x6d7a86, roughness: 0.35, metalness: 0.7 });
+[[-1.05, -0.3], [-1.05, 0.3], [1.05, -0.3], [1.05, 0.3]].forEach(function (p) {
+  var l = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.75, 10), metal); l.position.set(p[0], -0.44, p[1]); camilla.add(l);
+});
+var piso = new T.Mesh(new T.CircleGeometry(3.5, 64), new T.MeshStandardMaterial({ color: 0x0f171e, roughness: 1 }));
+piso.rotation.x = -Math.PI / 2; piso.position.y = -0.82; camilla.add(piso);
+
+// cuerpo (todo en coordenadas anatómicas locales)
+var cuerpo = new T.Group(); scene.add(cuerpo);
+
+// --- materiales
+var mPiel = new T.MeshStandardMaterial({ color: 0xd8a487, roughness: 0.6, transparent: true, opacity: 0.9, depthWrite: false });
+var mFantasma = new T.MeshStandardMaterial({ color: 0xcfae98, roughness: 0.7, transparent: true, opacity: 0.16, depthWrite: false, side: T.DoubleSide });
+var mHueso = new T.MeshStandardMaterial({ color: 0xcbbfa4, roughness: 0.55, side: T.DoubleSide });
+var mGuante = new T.MeshStandardMaterial({ color: 0x5b8fd6, roughness: 0.45 });
+var mAcero = new T.MeshStandardMaterial({ color: 0xdfe6ec, roughness: 0.18, metalness: 0.95 });
+var mMango = new T.MeshStandardMaterial({ color: 0xc8873a, roughness: 0.35, metalness: 0.75 });
+
+// --- piel (pierna izquierda del modelo, lado lateral = +x)
+function loftPiel(y0, y1, ny, nt, fn) {
+  var pos = [], idx = [];
+  for (var i = 0; i <= ny; i++) {
+    var y = y0 + (y1 - y0) * i / ny;
+    for (var j = 0; j <= nt; j++) { var p = fn(y, 360 * j / nt); pos.push(p.x, p.y, p.z); }
+  }
+  for (i = 0; i < ny; i++) for (j = 0; j < nt; j++) {
+    var a = i * (nt + 1) + j, b = a + nt + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  var g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+var gPiel = loftPiel(1.14, 0.04, 110, 72, function (y, th) { return sp(y, th, 1); });
+var piel = new T.Mesh(gPiel, mPiel); piel.renderOrder = 6; cuerpo.add(piel);
+var pieM = new T.Mesh(new T.SphereGeometry(1, 20, 14), mPiel); pieM.scale.set(0.038, 0.03, 0.11); pieM.position.set(0.078, 0.03, 0.045); pieM.renderOrder = 6; cuerpo.add(pieM);
+// pierna contraria y tronco (contexto, translúcidos)
+var fant = new T.Group(); cuerpo.add(fant);
+var pc = new T.Mesh(gPiel, mFantasma); pc.scale.x = -1; pc.renderOrder = 7; fant.add(pc);
+var pcp = pieM.clone(); pcp.material = mFantasma; pcp.position.x *= -1; fant.add(pcp);
+var tronco = new T.Mesh(loftPiel(1.13, 1.66, 30, 48, function (y, th) {
+  var rx = lt([[1.66, 0.07], [1.6, 0.19], [1.5, 0.185], [1.35, 0.16], [1.22, 0.17], [1.13, 0.185]], y);
+  var rz = lt([[1.66, 0.05], [1.6, 0.1], [1.5, 0.115], [1.35, 0.1], [1.22, 0.105], [1.13, 0.105]], y);
+  return new V3(Math.sin(th * D) * rx, y, Math.cos(th * D) * rz - 0.006);
+}), mFantasma); tronco.renderOrder = 7; fant.add(tronco);
+var cabeza = new T.Mesh(new T.SphereGeometry(0.095, 24, 16), mFantasma); cabeza.scale.set(0.85, 1.1, 0.95); cabeza.position.set(0, 1.78, 0.01); fant.add(cabeza);
+
+// --- huesos
+var huesos = new T.Group(); cuerpo.add(huesos);
+function tubo(pts, r, mat, seg) {
+  var c = new T.CatmullRomCurve3(pts); var m = new T.Mesh(new T.TubeGeometry(c, seg || 40, r, 12, false), mat); huesos.add(m); return m;
+}
+function bola(p, r, mat, s) { var m = new T.Mesh(new T.SphereGeometry(r, 18, 12), mat); m.position.copy(p); if (s) m.scale.set(s[0], s[1], s[2]); huesos.add(m); return m; }
+var cabezaF = new V3(0.082, 0.955, 0.005), troc = sp(0.935, 92, 0.5);
+bola(cabezaF, 0.024, mHueso);
+tubo([cabezaF, new V3(0.12, 0.94, 0.004), troc.clone().add(new V3(-0.015, -0.02, 0))], 0.015, mHueso);
+bola(troc, 0.02, mHueso, [1, 1.3, 1.1]);
+tubo([troc.clone().add(new V3(-0.01, -0.01, 0)), sp(0.85, 85, 0.35), sp(0.72, 60, 0.15), centro(0.6), centro(0.52)], 0.014, mHueso);
+bola(centro(0.505).add(new V3(0, 0, -0.005)), 0.028, mHueso, [1.55, 0.9, 1.1]);
+bola(sp(0.535, 0, 0.83), 0.019, mHueso, [1, 1.2, 0.5]);
+bola(centro(0.465).add(new V3(0, 0, -0.004)), 0.026, mHueso, [1.6, 0.6, 1.1]);
+tubo([centro(0.47), centro(0.3), centro(0.08)], 0.013, mHueso);
+tubo([sp(0.45, 110, 0.55), sp(0.08, 100, 0.55)], 0.006, mHueso);
+// ilion: lámina curva desde la EIAS (θ 40) hasta la EIPS (θ 205)
+function parche(nu, nv, fn, mat) {
+  var pos = [], idx = [];
+  for (var i = 0; i <= nv; i++) for (var j = 0; j <= nu; j++) { var p = fn(j / nu, i / nv); pos.push(p.x, p.y, p.z); }
+  for (i = 0; i < nv; i++) for (j = 0; j < nu; j++) { var a = i * (nu + 1) + j, b = a + nu + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  var m = new T.Mesh(g, mat); huesos.add(m); return m;
+}
+parche(30, 12, function (u, v) {
+  var y = 1.1 - v * 0.15, th = (40 + 165 * u) * (1 - v) + (72 + 70 * u) * v, k = 0.64 * (1 - v) + 0.47 * v;
+  return sp(y, th, k);
+}, mHueso);
+parche(10, 12, function (u, v) {
+  var y = 1.1 - v * 0.2, th = 205 + (255 - 205) * u * (1 - 0.4 * v); return sp(y, th, 0.74 - 0.1 * v);
+}, mHueso);
+bola(sp(1.07, 36, 0.78), 0.01, mHueso);             // EIAS
+bola(sp(1.0, 22, 0.7), 0.008, mHueso);              // EIAI
+bola(sp(0.885, 205, 0.6), 0.018, mHueso, [1, 1.3, 1]); // tuberosidad isquiática
+
+/* =====================================================================
+   4. Músculos: tubos con sección elíptica que siguen las fibras
+   cada punto: [y, θ, k, radio relativo]; fr = escala radial, ft = escala tangencial
+   ===================================================================== */
+var COLOR_M = 0xa33a2e;
+var MUS = {};
+function mallaMusculo(pts4, fr, ft, mat) {
+  var pts = pts4.map(function (p) { return sp(p[0], p[1], p[2]); });
+  var curva = new T.CatmullRomCurve3(pts, false, 'centripetal');
+  var NS = 64, NR = 20, pos = [], idx = [], n = pts4.length;
+  for (var i = 0; i <= NS; i++) {
+    var t = i / NS, P = curva.getPointAt(t), Tg = curva.getTangentAt(t);
+    var u = t * (n - 1), i0 = Math.min(n - 2, Math.floor(u)), f = u - i0, s = (1 - Math.cos(Math.PI * f)) / 2;
+    var rr = (pts4[i0][3] * (1 - s) + pts4[i0 + 1][3] * s) * Rmed(P.y);
+    rr *= Math.pow(Math.min(1, t / 0.07, (1 - t) / 0.07), 0.6);
+    var c = centro(P.y), R = P.clone().sub(c); R.y = 0;
+    var N = R.clone().sub(Tg.clone().multiplyScalar(R.dot(Tg))).normalize(), B = new V3().crossVectors(Tg, N).normalize();
+    for (var j = 0; j <= NR; j++) {
+      var a = j / NR * Math.PI * 2;
+      var q = P.clone().addScaledVector(N, Math.cos(a) * rr * fr).addScaledVector(B, Math.sin(a) * rr * ft);
+      pos.push(q.x, q.y, q.z);
+    }
+  }
+  for (i = 0; i < NS; i++) for (j = 0; j < NR; j++) { var a0 = i * (NR + 1) + j, b0 = a0 + NR + 1; idx.push(a0, a0 + 1, b0, b0, a0 + 1, b0 + 1); }
+  var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  var m = new T.Mesh(g, mat); m.renderOrder = 2;
+  return { mesh: m, curva: curva };
+}
+function musculo(id, haces, fr, ft, color) {
+  var mat = new T.MeshStandardMaterial({ color: color || COLOR_M, roughness: 0.55, emissive: 0x000000, transparent: true, opacity: 1 });
+  var g = new T.Group(); cuerpo.add(g);
+  var obj = { id: id, mat: mat, grupo: g, curvas: [], op: 1, glow: 0 };
+  haces.forEach(function (h) { var r = mallaMusculo(h, fr, ft, mat); g.add(r.mesh); obj.curvas.push(r.curva); });
+  MUS[id] = obj; return obj;
+}
+musculo('vi', [[[0.9, 25, 0.4, 0.05], [0.82, 18, 0.48, 0.22], [0.7, 10, 0.48, 0.24], [0.6, 5, 0.5, 0.2], [0.55, 0, 0.62, 0.06]]], 0.7, 1.6, 0x93362b);
+musculo('rf', [[[1.0, 18, 0.72, 0.06], [0.92, 12, 0.75, 0.2], [0.8, 8, 0.75, 0.22], [0.68, 4, 0.76, 0.2], [0.58, 0, 0.8, 0.12], [0.545, 0, 0.85, 0.04]]], 0.8, 1.1);
+musculo('vl', [[[0.93, 95, 0.68, 0.08], [0.86, 90, 0.68, 0.36], [0.75, 82, 0.68, 0.42], [0.64, 68, 0.69, 0.38], [0.57, 48, 0.75, 0.22], [0.535, 28, 0.82, 0.06]]], 0.6, 1.4);
+musculo('vm', [[[0.84, 300, 0.62, 0.05], [0.76, 305, 0.66, 0.2], [0.66, 315, 0.68, 0.32], [0.585, 328, 0.7, 0.36], [0.545, 345, 0.78, 0.14], [0.53, 352, 0.84, 0.04]]], 0.65, 1.3);
+musculo('tfl', [[[1.065, 36, 0.8, 0.05], [1.0, 48, 0.84, 0.17], [0.93, 62, 0.85, 0.16], [0.87, 74, 0.86, 0.06]]], 0.55, 1.6, 0xb2443a);
+musculo('itb', [[[0.88, 76, 0.94, 0.05], [0.78, 86, 0.95, 0.11], [0.66, 88, 0.95, 0.11], [0.57, 75, 0.95, 0.09], [0.5, 55, 0.95, 0.05]]], 0.15, 2.2, 0xd9d2c4);
+// abanico: interpola haces entre los bordes del músculo (claves: [haz, posición 0–1 entre los bordes])
+function abanico(bordes, n) {
+  var out = [];
+  for (var i = 0; i < n; i++) {
+    var u = i / (n - 1) * (bordes.length - 1), b0 = Math.min(bordes.length - 2, Math.floor(u)), f = u - b0, A = bordes[b0], B = bordes[b0 + 1];
+    out.push(A.map(function (p, j) { return p.map(function (v, c) { return v + (B[j][c] - v) * f; }); }));
+  }
+  return out;
+}
+musculo('gmin', abanico([
+  [[1.05, 55, 0.55, 0.04], [1.01, 68, 0.56, 0.13], [0.965, 80, 0.57, 0.1], [0.94, 88, 0.58, 0.04]],
+  [[1.06, 95, 0.55, 0.05], [1.01, 95, 0.56, 0.14], [0.965, 92, 0.57, 0.1], [0.94, 90, 0.58, 0.04]],
+  [[1.05, 140, 0.55, 0.04], [1.01, 125, 0.56, 0.13], [0.965, 105, 0.57, 0.09], [0.94, 93, 0.58, 0.04]]], 7), 0.5, 1.5, 0x8f3329);
+musculo('gmed', abanico([
+  [[1.08, 55, 0.72, 0.04], [1.03, 70, 0.74, 0.15], [0.97, 85, 0.74, 0.11], [0.935, 93, 0.72, 0.04]],
+  [[1.1, 95, 0.72, 0.05], [1.04, 95, 0.74, 0.17], [0.98, 95, 0.74, 0.12], [0.935, 95, 0.72, 0.04]],
+  [[1.1, 135, 0.72, 0.05], [1.04, 125, 0.74, 0.17], [0.98, 108, 0.74, 0.12], [0.935, 98, 0.72, 0.04]],
+  [[1.08, 175, 0.72, 0.04], [1.03, 155, 0.74, 0.15], [0.97, 120, 0.74, 0.1], [0.935, 100, 0.72, 0.04]]], 10), 0.55, 1.9, 0x9d382d);
+musculo('gmax', abanico([
+  [[1.08, 205, 0.8, 0.04], [1.02, 160, 0.83, 0.15], [0.96, 118, 0.86, 0.11], [0.92, 100, 0.88, 0.04]],
+  [[0.97, 228, 0.8, 0.05], [0.92, 185, 0.815, 0.19], [0.86, 135, 0.86, 0.14], [0.82, 108, 0.88, 0.05]],
+  [[0.86, 232, 0.8, 0.04], [0.83, 205, 0.82, 0.14], [0.79, 170, 0.86, 0.1], [0.76, 130, 0.88, 0.04]]], 12), 0.5, 2.1, 0xab3f33);
+// el TFL se continúa con la cintilla iliotibial
+MUS.tfl.extra = 'itb';
+
+/* =====================================================================
+   5. Texturas y elementos de la técnica
+   ===================================================================== */
+function texPunto(blando) {
+  var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
+  var g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(blando ? 0.25 : 0.55, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); return t;
+}
+function texAnillo() {
+  var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d');
+  x.strokeStyle = 'rgba(255,220,120,1)'; x.lineWidth = 7; x.shadowColor = 'rgba(255,200,80,1)'; x.shadowBlur = 12;
+  x.beginPath(); x.arc(64, 64, 46, 0, Math.PI * 2); x.stroke(); return new T.CanvasTexture(c);
+}
+var TP = texPunto(false), TPB = texPunto(true);
+
+// aguja: punta en el origen, cuerpo hacia +z
+var aguja = new T.Group(); cuerpo.add(aguja);
+(function () {
+  var cuerpoA = new T.Mesh(new T.CylinderGeometry(0.0006, 0.0006, 1, 8), mAcero); cuerpoA.rotation.x = Math.PI / 2; aguja.add(cuerpoA);
+  var punta = new T.Mesh(new T.ConeGeometry(0.0006, 0.003, 8), mAcero); punta.rotation.x = -Math.PI / 2; punta.position.z = 0.0015; aguja.add(punta);
+  var mango = new T.Mesh(new T.CylinderGeometry(0.0022, 0.0022, 0.03, 14), mMango); mango.rotation.x = Math.PI / 2; aguja.add(mango);
+  var tapa = new T.Mesh(new T.SphereGeometry(0.0024, 12, 8), mMango); aguja.add(tapa);
+  aguja.userData = { cuerpo: cuerpoA, mango: mango, tapa: tapa };
+})();
+aguja.visible = false;
+function largoAguja(L) {
+  var u = aguja.userData;
+  u.cuerpo.scale.y = L; u.cuerpo.position.z = L / 2 + 0.002;
+  u.mango.position.z = L + 0.015; u.tapa.position.z = L + 0.03;
+}
+
+// dedos con guante (índice y medio)
+function dedo() {
+  var g = new T.Group();
+  var tip = new T.Mesh(new T.SphereGeometry(1, 18, 12), mGuante); tip.scale.set(0.0078, 0.007, 0.011); g.add(tip);
+  var fal = new T.Mesh(new T.CylinderGeometry(0.0078, 0.0085, 0.05, 16), mGuante); fal.rotation.x = Math.PI / 2; fal.position.z = 0.025; g.add(fal);
+  g.visible = false; cuerpo.add(g); return g;
+}
+var dedoA = dedo(), dedoB = dedo();
+
+// marcadores de PGM, banda tensa, X en la piel, onda de REL
+var marcador = new T.Mesh(new T.SphereGeometry(0.0065, 18, 12), new T.MeshBasicMaterial({ color: 0xffd166, transparent: true, depthTest: false }));
+marcador.renderOrder = 20; cuerpo.add(marcador);
+var halo = new T.Sprite(new T.SpriteMaterial({ map: TPB, color: 0xffb03a, transparent: true, depthTest: false, blending: T.AdditiveBlending }));
+halo.scale.set(0.05, 0.05, 1); halo.renderOrder = 19; cuerpo.add(halo);
+var onda = new T.Sprite(new T.SpriteMaterial({ map: texAnillo(), transparent: true, depthTest: false, blending: T.AdditiveBlending, opacity: 0 }));
+onda.renderOrder = 21; cuerpo.add(onda);
+var otrosPGM = new T.Group(); cuerpo.add(otrosPGM);
+var mBanda = new T.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0, depthTest: false });
+var banda = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 10), mBanda); banda.renderOrder = 18; cuerpo.add(banda);
+var cruz = new T.Group(); cuerpo.add(cruz);
+(function () {
+  var mx = new T.MeshBasicMaterial({ color: 0x1b1b1b, transparent: true, opacity: 0 });
+  [45, -45].forEach(function (a) { var b = new T.Mesh(new T.BoxGeometry(0.014, 0.0022, 0.0006), mx); b.rotation.z = a * D; cruz.add(b); });
+  cruz.userData.mat = mx;
+})();
+
+// dolor referido: puntos sobre la piel (estilo de los mapas de Travell)
+function azar(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function nubeDolor(p, i) {
+  var rnd = azar(1234 + i * 97), g = new T.Group();
+  [['e', 60000, 0.0058, 0xff1f14, TP], ['d', 20000, 0.0045, 0xff7a5c, TPB]].forEach(function (c) {
+    var pos = [];
+    (p.zonas[c[0]] || []).forEach(function (z) {
+      var y1 = z[0], y2 = z[1], t1 = z[2], t2 = z[3];
+      var area = (y2 - y1) * (t2 - t1) / 360 * 2 * Math.PI * Rmed((y1 + y2) / 2), n = Math.round(area * c[1]);
+      for (var k = 0; k < n; k++) {
+        var y = y1 + (y2 - y1) * rnd(), th = t1 + (t2 - t1) * rnd();
+        // bordes difusos: descartar parte de los puntos cerca del borde
+        var bx = Math.min(y - y1, y2 - y) / (y2 - y1), bt = Math.min(th - t1, t2 - th) / (t2 - t1);
+        if (Math.min(bx, bt) < 0.12 && rnd() > Math.min(bx, bt) / 0.12) continue;
+        var q = sp(y, th, 1.012); pos.push(q.x, q.y, q.z);
+      }
+    });
+    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    var mat = new T.PointsMaterial({ size: c[2], map: c[4], color: c[3], transparent: true, opacity: 0, depthWrite: false, alphaTest: 0.01 });
+    var pts = new T.Points(geo, mat); pts.renderOrder = 9; g.add(pts);
+  });
+  g.userData.a = 0; cuerpo.add(g); return g;
+}
+
+/* =====================================================================
+   6. Geometría derivada de cada PGM (entrada, dirección, fibras)
+   ===================================================================== */
+PGM.forEach(function (p, i) {
+  p.P = sp(p.at[0], p.at[1], p.at[2]);
+  var e = p.entrada || [p.at[0], p.at[1]];
+  p.E = sp(e[0], e[1], 1);
+  p.o = p.E.clone().sub(p.P).normalize();         // hacia afuera, a lo largo de la aguja
+  p.Dp = p.E.distanceTo(p.P);                      // profundidad del PGM en el modelo
+  // dirección de las fibras: tangente del haz más cercano al PGM
+  var best = 1e9, tg = new V3(0, 1, 0);
+  MUS[p.m].curvas.forEach(function (c) {
+    for (var s = 0; s <= 120; s++) { var q = c.getPointAt(s / 120), d = q.distanceTo(p.P); if (d < best) { best = d; tg = c.getTangentAt(s / 120); } }
+  });
+  p.f = tg.clone().sub(p.o.clone().multiplyScalar(tg.dot(p.o))).normalize();  // fibras, en el plano de la piel
+  p.c = new V3().crossVectors(p.o, p.f).normalize();                          // perpendicular a las fibras
+  p.nube = nubeDolor(p, i);
+  // encuadre: el PGM y su zona de dolor referido
+  var arr = p.nube.children[0].geometry.attributes.position.array, cen = new V3(), n = arr.length / 3;
+  for (var j = 0; j < arr.length; j += 3) cen.x += arr[j], cen.y += arr[j + 1], cen.z += arr[j + 2];
+  cen.multiplyScalar(1 / Math.max(1, n));
+  p.cen = n ? p.P.clone().multiplyScalar(0.5).addScaledVector(cen, 0.5) : p.P.clone();
+  var rad = p.cen.distanceTo(p.P);
+  for (j = 0; j < arr.length; j += 3) rad = Math.max(rad, p.cen.distanceTo(new V3(arr[j], arr[j + 1], arr[j + 2])));
+  p.rad = rad;
+});
+
+/* =====================================================================
+   7. Posturas del paciente sobre la camilla
+   ===================================================================== */
+var X = new V3(1, 0, 0), Y = new V3(0, 1, 0), Z = new V3(0, 0, 1);
+function base(ix, iy, iz) { return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(ix, iy, iz)); }
+var POSE = {
+  supino: { q: base(Z, X, Y) },
+  lateral: { q: base(Y, X, Z.clone().negate()) },
+  prono: { q: base(Z.clone().negate(), X, Y.clone().negate()) }
+};
+(function () { // altura para apoyar el cuerpo sobre la camilla
+  var muestras = [];
+  for (var y = 0.06; y <= 1.12; y += 0.03) for (var th = 0; th < 360; th += 10) { var p = sp(y, th, 1); muestras.push(p, new V3(-p.x, p.y, p.z)); }
+  for (var y2 = 1.15; y2 <= 1.6; y2 += 0.05) for (var t2 = 0; t2 < 360; t2 += 15) muestras.push(new V3(Math.sin(t2 * D) * 0.18, y2, Math.cos(t2 * D) * 0.105));
+  Object.keys(POSE).forEach(function (k) {
+    var mn = 1e9; muestras.forEach(function (p) { var w = p.clone().applyQuaternion(POSE[k].q); if (w.y < mn) mn = w.y; });
+    POSE[k].h = -mn + 0.004;
+  });
+})();
+var OFFX = -0.85; // centra el cuerpo sobre la camilla (cabeza hacia +x)
+
+/* =====================================================================
+   8. Cámara orbital con transiciones suaves
+   ===================================================================== */
+var cam = { az: 0.6, el: 0.5, dist: 2.4, tgt: new V3(0, 0.1, 0) };
+var usr = { az: 0, el: 0, zoom: 1 };
+function vistaPara(p, q, h) {
+  var P = p.cen.clone().applyQuaternion(q); P.x += OFFX; P.y += h;
+  var o = p.o.clone().applyQuaternion(q);
+  var s = new V3().crossVectors(o, X).normalize(); if (s.z < 0) s.negate();
+  var v = o.clone().multiplyScalar(0.8).addScaledVector(s, 0.6).addScaledVector(Y, 0.3).normalize();
+  if (v.y < 0.2) { v.y = 0.2; v.normalize(); }
+  var d = Math.max(0.5, Math.min(1.7, p.rad * 2.5 + 0.12));
+  if (camera.aspect < 1.2) d *= Math.pow(1.2 / camera.aspect, 0.7);
+  return { tgt: P, az: Math.atan2(v.x, v.z), el: Math.asin(v.y), dist: d };
+}
+(function () {
+  var dn = null;
+  canvas.addEventListener('pointerdown', function (e) { dn = { x: e.clientX, y: e.clientY, az: usr.az, el: usr.el }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!dn) return; usr.az = dn.az - (e.clientX - dn.x) * 0.008; usr.el = Math.max(-0.9, Math.min(0.9, dn.el + (e.clientY - dn.y) * 0.006));
+  });
+  canvas.addEventListener('pointerup', function () { dn = null; });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); usr.zoom = Math.max(0.45, Math.min(3, usr.zoom * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+  canvas.addEventListener('dblclick', function () { usr.az = 0; usr.el = 0; usr.zoom = 1; });
+})();
+
+/* =====================================================================
+   9. Interfaz
+   ===================================================================== */
+var $ = function (id) { return document.getElementById(id); };
+var estado = { i: 0, t: 0, play: true, vel: 1, piel: true, auto: true, qPrev: POSE.supino.q.clone(), hPrev: POSE.supino.h, primera: true };
+var lista = $('lista');
+(function () {
+  var grupos = {};
+  Object.keys(MUSCULOS).forEach(function (m) {
+    var M = MUSCULOS[m];
+    if (!grupos[M.grupo]) { var gtit = document.createElement('div'); gtit.className = 'grupo'; gtit.textContent = M.grupo; lista.appendChild(gtit); grupos[M.grupo] = 1; }
+    var d = document.createElement('div'); d.className = 'mus'; d.dataset.m = m;
+    d.innerHTML = '<b>' + M.nombre + '</b><div class="chips"></div>';
+    PGM.forEach(function (p, i) {
+      if (p.m !== m) return;
+      var b = document.createElement('button'); b.className = 'chip'; b.textContent = p.corto; b.dataset.i = i;
+      b.addEventListener('click', function () { ir(i, true); });
+      d.querySelector('.chips').appendChild(b);
+    });
+    lista.appendChild(d);
+  });
+})();
+$('fase').innerHTML = FASES.map(function (f) { return '<span>' + f[0] + '</span>'; }).join('');
+var faseEls = $('fase').children;
+
+function pintarInfo() {
+  var p = PGM[estado.i], M = MUSCULOS[p.m];
+  $('info').innerHTML =
+    '<div class="musc">' + M.grupo + ' · ' + M.nombre + '</div>' +
+    '<h2>' + p.corto + '</h2>' +
+    '<span class="pos">' + POS[M.pose] + '</span>' +
+    '<dl>' +
+    '<dt>Localización</dt><dd>' + p.loc + '</dd>' +
+    '<dt>Dolor referido</dt><dd>' + p.ref + '</dd>' +
+    '<dt>Palpación</dt><dd>' + p.palp + '</dd>' +
+    '<dt>Aguja y profundidad</dt><dd>' + p.aguja + ' · ' + p.prof + ' (orientativa, según el biotipo)</dd>' +
+    '<dt>Dirección</dt><dd>' + p.dir + '</dd>' +
+    '<dt>Precauciones</dt><dd class="prec">' + p.prec + '</dd>' +
+    '</dl>' +
+    '<div class="fuente">Localizaciones y patrones de dolor referido basados en Travell, Simons &amp; Simons, <em>Myofascial Pain and Dysfunction: The Trigger Point Manual</em> (vol. 2; 3.ª ed., Donnelly et al., 2019). Las zonas se muestran de forma esquemática. ' +
+    'Material educativo para profesionales con formación en punción seca: no reemplaza la formación práctica ni el razonamiento clínico. Contraindicaciones habituales: belonefobia, anticoagulación o coagulopatías no controladas, infección local, linfedema, y precaución en embarazo.</div>';
+  [].forEach.call(lista.querySelectorAll('.mus'), function (d) { d.classList.toggle('on', d.dataset.m === p.m); });
+  [].forEach.call(lista.querySelectorAll('.chip'), function (b) { b.classList.toggle('on', +b.dataset.i === estado.i); });
+  var on = lista.querySelector('.chip.on'); if (on && on.scrollIntoView && window.innerWidth < 820) on.closest('.mus').scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+
+function ir(i, manual) {
+  estado.qPrev = cuerpo.quaternion.clone(); estado.hPrev = cuerpo.position.y;
+  estado.i = (i + PGM.length) % PGM.length; estado.t = 0;
+  if (manual) { usr.az = 0; usr.el = 0; }
+  // otros PGM del mismo músculo
+  while (otrosPGM.children.length) otrosPGM.remove(otrosPGM.children[0]);
+  var p = PGM[estado.i];
+  PGM.forEach(function (q) {
+    if (q.m !== p.m || q === p) return;
+    var s = new T.Mesh(new T.SphereGeometry(0.0045, 12, 8), new T.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.45, depthTest: false }));
+    s.position.copy(q.P); s.renderOrder = 19; otrosPGM.add(s);
+  });
+  // banda tensa a lo largo de las fibras
+  banda.position.copy(p.P); banda.quaternion.setFromUnitVectors(Y, p.f); banda.scale.set(0.0026, 0.08, 0.0026);
+  cruz.position.copy(p.E).addScaledVector(p.o, 0.0015);
+  cruz.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(p.f, p.c, p.o));
+  pintarInfo();
+}
+
+$('bPlay').addEventListener('click', function () { estado.play = !estado.play; this.textContent = estado.play ? '❚❚' : '▶'; this.setAttribute('aria-label', estado.play ? 'Pausa' : 'Reproducir'); });
+$('bPrev').addEventListener('click', function () { ir(estado.i - 1, true); });
+$('bNext').addEventListener('click', function () { ir(estado.i + 1, true); });
+$('bVel').addEventListener('click', function () { var v = [0.5, 1, 1.5, 2], k = (v.indexOf(estado.vel) + 1) % v.length; estado.vel = v[k]; this.textContent = String(v[k]).replace('.', ',') + '×'; });
+$('bPiel').addEventListener('click', function () { estado.piel = !estado.piel; this.classList.toggle('act', estado.piel); });
+$('bAuto').addEventListener('click', function () { estado.auto = !estado.auto; this.classList.toggle('act', estado.auto); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === ' ') { e.preventDefault(); $('bPlay').click(); }
+  else if (e.key === 'ArrowRight') ir(estado.i + 1, true);
+  else if (e.key === 'ArrowLeft') ir(estado.i - 1, true);
+});
+
+/* =====================================================================
+   10. Animación
+   ===================================================================== */
+function ss(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+var PER = 0.42, T_PIST = 5.6, T_FIN = 9.0;
+var REL_K = [[1, 1], [2, 0.7], [4, 0.45], [6, 0.25]];
+function angGolpe(k) { return k === 0 ? 0 : 6.5 * D; }
+
+function colocarDedo(g, pos, eje) {
+  g.position.copy(pos); g.quaternion.setFromUnitVectors(Z, eje.clone().normalize()); g.visible = true;
+}
+
+var relEl = $('rel'), notaEl = $('nota'), barra = $('barra'), leyenda = $('leyenda');
+var ultimaFase = -1, reloj = new T.Clock(), tiempo = 0;
+
+function cuadro() {
+  var dt = Math.min(0.05, reloj.getDelta()); tiempo += dt;
+  if (estado.play) estado.t += dt * estado.vel;
+  if (estado.t >= DUR) { if (estado.auto) ir(estado.i + 1, false); else estado.t = DUR - 0.0001; }
+  var t = estado.t, p = PGM[estado.i], M = MUSCULOS[p.m], pose = POSE[M.pose];
+
+  // postura del paciente
+  var k = ss(0, 1.5, t);
+  cuerpo.quaternion.copy(estado.qPrev).slerp(pose.q, k);
+  cuerpo.position.set(OFFX, lerp(estado.hPrev, pose.h, k), 0);
+
+  // piel y músculos
+  var opPiel = estado.piel ? lerp(0.92, 0.2, ss(1.4, 2.6, t)) : 0.05;
+  if (estado.primera && t < 1.4) opPiel = estado.piel ? 0.92 : 0.05;
+  mPiel.opacity += (opPiel - mPiel.opacity) * Math.min(1, dt * 6);
+  mPiel.depthWrite = mPiel.opacity > 0.7;
+  mFantasma.opacity = estado.piel ? 0.14 : 0.06;
+  var foco = ss(1.0, 2.2, t);
+  // respuesta de espasmo local
+  var rel = 0, tPeak = -1;
+  REL_K.forEach(function (r) { var ti = T_PIST + PER * (r[0] + 0.5); if (t >= ti && t < T_FIN + 0.3) { rel += r[1] * Math.exp(-(t - ti) * 7); if (t - ti < 0.6) tPeak = t - ti; } });
+  Object.keys(MUS).forEach(function (id) {
+    var m = MUS[id], activo = id === p.m || (MUS[p.m].extra === id);
+    var objetivo = activo ? 0.97 : lerp(1, id === 'itb' ? 0.1 : 0.13, foco);
+    m.mat.opacity += (objetivo - m.mat.opacity) * Math.min(1, dt * 5);
+    m.mat.depthWrite = m.mat.opacity > 0.6;
+    var pulso = activo && id === p.m ? foco * (0.18 + 0.1 * Math.sin(tiempo * 3)) + rel * 0.9 : 0;
+    m.mat.emissive.setRGB(pulso * 0.9, pulso * 0.25, pulso * 0.1);
+    m.grupo.position.set(0, 0, 0);
+    if (id === p.m && rel > 0.02) m.grupo.position.copy(p.o).multiplyScalar(0.0035 * rel * Math.sin(tiempo * 70));
+  });
+
+  // marcadores
+  var vis = ss(1.8, 2.6, t);
+  marcador.position.copy(p.P); marcador.material.opacity = vis;
+  var lat = 1 + 0.25 * Math.sin(tiempo * 5) + rel * 1.2;
+  marcador.scale.setScalar(lat);
+  halo.position.copy(p.P); halo.material.opacity = vis * (0.55 + 0.25 * Math.sin(tiempo * 5)) + rel * 0.5;
+  otrosPGM.children.forEach(function (s) { s.material.opacity = 0.5 * vis; });
+  mBanda.opacity = ss(2.4, 3.4, t) * (0.38 + 0.12 * Math.sin(tiempo * 4)) * (1 - ss(10.4, 11.2, t)) + rel * 0.45;
+  cruz.userData.mat.opacity = ss(3.2, 3.7, t) * (1 - ss(10.6, 11.2, t)) * (estado.piel ? 1 : 0.4);
+  cruz.visible = cruz.userData.mat.opacity > 0.01; banda.visible = mBanda.opacity > 0.01;
+  marcador.visible = halo.visible = vis > 0.01; otrosPGM.visible = vis > 0.01;
+
+  // dedos: palpación plana perpendicular a las fibras, fijación y hemostasia
+  var ejeDedo = p.o.clone().multiplyScalar(0.75).addScaledVector(p.f, -0.65);
+  if (t > 1.6 && t < 11.3) {
+    var sube = 1 - ss(1.8, 2.4, t), roce = 0, aprieta = ss(2.3, 2.6, t) * 0.003;
+    if (t > 2.4 && t < 3.8) roce = 0.009 * Math.sin((t - 2.4) * Math.PI * 2 * 1.1) * (1 - ss(3.5, 3.8, t));
+    var sep = 0.017 + 0.002 * ss(3.8, 4.2, t);
+    var bA = p.E.clone().addScaledVector(p.c, sep + roce), bB = p.E.clone().addScaledVector(p.c, -sep + roce);
+    var off = 0.008 - aprieta + sube * 0.07;
+    var hemo = ss(9.05, 9.6, t), suelta = ss(10.9, 11.3, t);
+    var pA = bA.clone().addScaledVector(p.o, off).lerp(p.E.clone().addScaledVector(p.o, 0.006 - 0.003 * ss(9.6, 9.9, t)), hemo).addScaledVector(p.o, suelta * 0.07);
+    var pB = bB.clone().addScaledVector(p.o, off + hemo * 0.07);
+    colocarDedo(dedoA, pA, ejeDedo); colocarDedo(dedoB, pB, ejeDedo);
+    dedoB.visible = hemo < 0.98;
+  } else { dedoA.visible = dedoB.visible = false; }
+
+  // aguja
+  var prof = null, ang = 0, azim = 0;
+  if (t >= 4.0 && t < 9.75) {
+    if (t < 5.0) prof = lerp(-0.05, -0.0015, ss(4.0, 4.9, t));
+    else if (t < T_PIST) prof = lerp(-0.0015, 0.5 * p.Dp, ss(5.0, 5.45, t));
+    else if (t < T_FIN) {
+      var tt = t - T_PIST, kk = Math.floor(tt / PER), s = (tt % PER) / PER;
+      var pul = Math.pow(Math.sin(Math.PI * Math.min(1, s / 0.8)), 0.55);
+      prof = p.Dp * (0.5 + 0.6 * pul);
+      var a0 = angGolpe(kk - 1), a1 = angGolpe(kk), mz = ss(0, 0.12, s);
+      ang = lerp(a0, a1, mz); azim = lerp((kk - 1) * 2.4, kk * 2.4, mz);
+    } else prof = lerp(0.5 * p.Dp, -0.06, ss(T_FIN, 9.6, t));
+  }
+  if (prof !== null) {
+    var eje = new V3().copy(p.o);
+    if (ang) { var ax = p.c.clone().multiplyScalar(Math.cos(azim)).addScaledVector(p.f, Math.sin(azim)).normalize(); eje.applyAxisAngle(ax, ang); }
+    var L = Math.max(0.05, p.Dp * 1.5);
+    largoAguja(L);
+    aguja.position.copy(p.E).addScaledVector(eje, -prof);
+    aguja.quaternion.setFromUnitVectors(Z, eje);
+    aguja.visible = true;
+  } else aguja.visible = false;
+
+  // onda de REL
+  if (tPeak >= 0) { var sc = 0.02 + tPeak * 0.12; onda.scale.set(sc, sc, 1); onda.material.opacity = (1 - tPeak / 0.6) * 0.9; onda.position.copy(p.P); }
+  else onda.material.opacity = 0;
+  onda.visible = onda.material.opacity > 0.01;
+
+  // dolor referido
+  PGM.forEach(function (q) {
+    var obj = q === p ? ss(T_PIST + PER * 1.5, T_PIST + PER * 1.5 + 1.2, t) * (1 - 0.35 * ss(10.6, 11.4, t)) : 0;
+    q.nube.userData.a += (obj - q.nube.userData.a) * Math.min(1, dt * (obj > q.nube.userData.a ? 4 : 6));
+    q.nube.visible = q.nube.userData.a > 0.01;
+    q.nube.children[0].material.opacity = q.nube.userData.a * 0.95;
+    q.nube.children[1].material.opacity = q.nube.userData.a * 0.6;
+  });
+  leyenda.hidden = !(t > 2);
+
+  // cámara
+  var v = vistaPara(p, pose.q, pose.h);
+  if (t < 1.2 && estado.primera) { v.dist = 1.15; }
+  var fz = estado.primera && t < 1.2 ? 1 : Math.min(1, dt * 2.2);
+  if (estado.primera && t >= 1.2) fz = Math.min(1, dt * 1.6);
+  cam.tgt.lerp(v.tgt, fz);
+  var daz = angd((v.az + usr.az) / D, cam.az / D) * D;
+  cam.az += daz * fz; cam.el += (Math.max(-0.2, Math.min(1.45, v.el + usr.el)) - cam.el) * fz;
+  cam.dist += (v.dist * usr.zoom - cam.dist) * fz;
+  if (estado.primera && t > 2.5) estado.primera = false;
+  camera.position.set(cam.tgt.x + cam.dist * Math.cos(cam.el) * Math.sin(cam.az), cam.tgt.y + cam.dist * Math.sin(cam.el), cam.tgt.z + cam.dist * Math.cos(cam.el) * Math.cos(cam.az));
+  camera.lookAt(cam.tgt);
+  key.position.copy(camera.position).add(new V3(0.6, 1.5, 0.3));
+
+  // fase actual en la interfaz
+  var fi = 0; for (var j = 0; j < FASES.length; j++) if (t >= FASES[j][1]) fi = j;
+  if (fi !== ultimaFase || estado.i !== estado._iPrev) {
+    for (j = 0; j < faseEls.length; j++) { faseEls[j].className = j < fi ? 'hecho' : (j === fi ? 'ahora' : ''); }
+    notaEl.innerHTML = FASES[fi][3](p); ultimaFase = fi; estado._iPrev = estado.i;
+  }
+  barra.style.width = (100 * t / DUR).toFixed(2) + '%';
+
+  // etiqueta REL proyectada en pantalla
+  if (rel > 0.05) {
+    var w = p.P.clone(); cuerpo.localToWorld(w); w.project(camera);
+    relEl.style.left = ((w.x * 0.5 + 0.5) * escena.clientWidth) + 'px';
+    relEl.style.top = ((-w.y * 0.5 + 0.5) * escena.clientHeight) + 'px';
+    relEl.style.opacity = Math.min(1, rel * 1.6);
+  } else relEl.style.opacity = 0;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(cuadro);
+}
+
+function tam() {
+  var w = escena.clientWidth, h = escena.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', tam);
+tam();
+cuerpo.quaternion.copy(POSE.supino.q); cuerpo.position.set(OFFX, POSE.supino.h, 0);
+var v0 = vistaPara(PGM[0], POSE.supino.q, POSE.supino.h);
+cam.tgt.copy(v0.tgt); cam.az = v0.az; cam.el = 0.55; cam.dist = 1.4;
+var param = new URLSearchParams(location.search).get('p'), ini = 0;
+PGM.forEach(function (q, i) { if (q.id === param) ini = i; });
+ir(ini, false);
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { estado.vel = 0.5; $('bVel').textContent = '0,5×'; }
+requestAnimationFrame(cuadro);
+window.__ps = { estado: estado, ir: ir, PGM: PGM };
+})();
+</script>
+</body>
+</html>
