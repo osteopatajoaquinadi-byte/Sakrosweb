@@ -199,6 +199,24 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("entrenador: en Prep, la pestaña Sesión muestra los ejercicios de cada zona con su video", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, {
+      quien: { rol: "coach", atleta: null, email: "coach@sakros.cl" },
+      docs: [atleta("u1", { programa: "prep", nombre: "Ana", sexo: "M", edad: 30, sesiones: 3 })],
+    });
+    await page.goto("/go");
+    await page.locator("#atleta-sel").selectOption("u1");
+    await page.getByRole("tab", { name: "Sesión" }).click();
+    const zonas = page.locator("details.prepvid");
+    await expect(zonas).toHaveCount(4);
+    await zonas.first().locator("> summary").click();
+    const tarjetas = zonas.first().locator("article.ex");
+    await expect(tarjetas).toHaveCount(4);
+    await expect(tarjetas.first().locator("video, img").first()).toBeVisible();
+    expect(errores).toEqual([]);
+  });
+
   test("entrenador: el perfil ofrece Prep y no lo pierde al guardar", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, {
