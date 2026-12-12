@@ -199,6 +199,20 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("entrenador: el perfil ofrece Prep y no lo pierde al guardar", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, {
+      quien: { rol: "coach", atleta: null, email: "coach@sakros.cl" },
+      docs: [atleta("u1", { programa: "prep", nombre: "Ana", sexo: "M", edad: 30, sesiones: 3 })],
+    });
+    await page.goto("/go");
+    await page.locator("#atleta-sel").selectOption("u1");
+    await page.getByRole("button", { name: "Perfil", exact: true }).click();
+    await expect(page.locator("#pf-prog")).toHaveValue("prep");
+    await expect(page.locator("#pf-prog option[value=prep]")).toHaveCount(1);
+    expect(errores).toEqual([]);
+  });
+
   test("«Cómo se hace» muestra solo la etapa de la semana, sin mezclar semanas", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, { docs: [atleta("u1", { programa: "base", nivel: 2 })] });
@@ -598,6 +612,21 @@ test.describe("Sakros Go", () => {
     expect(g.a2).toContain("cargada");
     expect(g.a5).toContain("cargada");
     expect(g.b5).not.toContain("pushjerk");
+    expect(errores).toEqual([]);
+  });
+
+  test("plan personal: un extra con ini va al comienzo, después de los tejidos, y los de la biblioteca nueva aparecen", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const p = Array(8).fill("Derecha 5×45 s");
+    const plan = { extra: { A: [{ id: "isocuad1", b: "1x", ini: true, p }, { id: "extrodilla", b: "4A", p: Array(8).fill("Derecha 3×12") }] } };
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 2, plan })] });
+    await page.goto("/go");
+    await expect(page.getByText(/Hoy toca/).first()).toBeVisible();
+    const ids = (await page.evaluate("rows('A', 5).map(x => x.id)")) as string[];
+    expect(ids[0]).toMatch(/^tejido/);
+    expect(ids[1]).toBe("isocuad1");
+    expect(ids.indexOf("extrodilla")).toBe(ids.indexOf("regen") - 1);
+    expect(await page.evaluate("['isocuad1','extrodilla','puenteiso','nordicasist'].every(k => ALT[k] && ALT[k].pasos.length)")).toBe(true);
     expect(errores).toEqual([]);
   });
 
