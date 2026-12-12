@@ -2362,7 +2362,11 @@ function personal(r,d){
   const reg=id=>{if(!EX[id]&&typeof ALT!=='undefined'&&ALT[id])EX[id]={...ALT[id]};return !!EX[id]};// también vale la biblioteca de alternativas
   Object.values(su).forEach(reg);
   const ex=((P.extra||{})[d]||[]).filter(e=>reg(e.id)&&Array.isArray(e.p)&&!out.some(x=>x.id===e.id));
-  if(ex.length){const iR=out.findIndex(x=>x.id==='regen');const add=ex.map(e=>({id:e.id,b:e.b||'3x',p:e.p,tm:e.tm||3}));out.splice(iR<0?out.length:iR,0,...add)}
+  // ini: true → va al comienzo de la sesión, justo después del trabajo de tejidos (p. ej., isometría para el dolor).
+  const mk=e=>({id:e.id,b:e.b||'3x',p:e.p,tm:e.tm||3});
+  const fin=ex.filter(e=>!e.ini),ini=ex.filter(e=>e.ini);
+  if(fin.length){const iR=out.findIndex(x=>x.id==='regen');out.splice(iR<0?out.length:iR,0,...fin.map(mk))}
+  if(ini.length){const iT=out.findIndex(x=>/^tejido/.test(x.id));out.splice(iT+1,0,...ini.map(mk))}
   return out;
 }
 // Rendimiento: la preparación dura 10–12 min (tejido 3 + correctivos 4 + pilar 3 + activación 2).
@@ -3738,6 +3742,22 @@ const ALT={
   'De costado, con el antebrazo bajo el hombro y la pierna de arriba apoyada en un banco (rodilla en el banco para la versión corta, tobillo para la larga).',
   'Sube la cadera hasta alinear el cuerpo, apretando la pierna de arriba contra el banco. La de abajo queda colgando o en el suelo.',
   'Aguanta el tiempo marcado sin que la cadera caiga. Empieza con la versión corta.']},
+ isocuad1:{n:'Isometría de cuádriceps a una pierna',video:'wallsit',img:[],pasos:[
+  'Wall sit a una pierna: espalda contra la pared, rodilla a 60–90° y el otro pie apenas apoyado. O sentadilla española: banda gruesa detrás de las rodillas, anclada adelante, y tronco vertical.',
+  'Empuja el suelo con fuerza y aguanta el tiempo marcado. Respira normal.',
+  'El dolor puede llegar como máximo a 3/10 y tiene que bajar al terminar. Si sube, haz menos ángulo de rodilla.'],clave:'Va al inicio: calma el dolor y prepara el cuádriceps antes de saltar.'},
+ extrodilla:{n:'Extensión de rodilla con banda',img:[],pasos:[
+  'Sentado en un banco alto, con una banda anclada atrás a la altura del tobillo (o en máquina de extensiones).',
+  'Estira la rodilla desde 90° hasta casi recta, sin bloquearla, y aguanta 1 s arriba.',
+  'Baja en 3 s. Sin dolor por encima de 3/10.'],clave:'Fuerza del cuádriceps sin impacto.'},
+ puenteiso:{n:'Puente isométrico de isquiotibiales a una pierna',img:[['puentepierna-1','Cadera arriba, talón en el apoyo']],pasos:[
+  'Boca arriba, con el talón en un banco o silla y la rodilla doblada a unos 90°. La otra pierna arriba.',
+  'Sube la cadera empujando con el talón hacia abajo y hacia ti, y aguanta arriba el tiempo marcado.',
+  'La pelvis no cae hacia el lado libre. Si da calambre, acerca un poco el banco.'],clave:'Fuerza del isquiotibial en el mismo ángulo en que se midió.'},
+ nordicasist:{n:'Nórdico asistido con banda',img:[],pasos:[
+  'De rodillas sobre algo blando, con los tobillos sujetos (pareja, mueble pesado o barra) y una banda gruesa anclada adelante y por detrás del pecho.',
+  'Cuerpo recto de rodillas a cabeza: déjate caer hacia adelante lo más lento que puedas, frenando con los isquiotibiales.',
+  'Cuando ya no puedas frenar, apoya las manos y vuelve empujando. Sin dolor en la rodilla.'],clave:'La bajada es lo que cuenta: lenta y con el cuerpo recto.'},
  wallsit:{n:'Sentadilla isométrica en pared',video:'wallsit',img:[],pasos:[
   'Espalda contra la pared, rodillas a 60–90° y pies a la anchura de la cadera.',
   'Aguanta el tiempo marcado empujando el suelo, sin dolor en la zona lesionada.']},
