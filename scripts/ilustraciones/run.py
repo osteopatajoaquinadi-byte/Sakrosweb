@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fig import Lienzo
 from PIL import Image, ImageDraw, ImageFont
 import ejercicios as E
+import ejercicios_mas  # noqa: F401
 out = sys.argv[1]; ids = sys.argv[2:] or list(E.R)
 os.makedirs(out, exist_ok=True)
 for k in ids:

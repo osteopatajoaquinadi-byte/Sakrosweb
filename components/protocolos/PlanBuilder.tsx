@@ -327,7 +327,7 @@ export default function PlanBuilder({ plan, perfil, onCambiar, onAgregar, onEdit
               ))}
             </ul>
             <p className="text-[11px] text-slate-400">
-              Los enlaces de ExRx, HEP2go y Rehab Hero abren una búsqueda del ejercicio en esos sitios. Su contenido tiene derechos de sus autores y no se copia al PDF. Las fotos incluidas son de free-exercise-db (dominio público).
+              Los enlaces de ExRx, HEP2go y Rehab Hero abren una búsqueda del ejercicio en esos sitios. Su contenido tiene derechos de sus autores y no se copia al PDF. Las ilustraciones son propias de Sakros.
             </p>
           </div>
         )}

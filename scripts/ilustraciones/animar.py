@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fig  # noqa: E402
 import ejercicios as E  # noqa: E402
+import ejercicios_mas  # noqa: E402,F401  (registra los ejercicios que antes tenían fotos)
 
 SS = 3  # sobremuestreo para bordes suaves
 OUT_W, OUT_H = 560, 373  # tamaño de los cuadros fijos

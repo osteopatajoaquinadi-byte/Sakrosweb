@@ -4,8 +4,8 @@ import type { Ejercicio, RegionEjercicio } from "./types";
    Biblioteca de ejercicios de rehabilitación — Sakros
 
    Las instrucciones son propias y están escritas para el paciente.
-   Fotos: free-exercise-db (github.com/yuhonas/free-exercise-db),
-   dominio público (Unlicense). ExRx, HEP2go y Rehab Hero se usan solo
+   Las ilustraciones y animaciones son propias de Sakros
+   (scripts/ilustraciones). ExRx, HEP2go y Rehab Hero se usan solo
    como enlaces de búsqueda: su contenido tiene derechos reservados.
    ══════════════════════════════════════════════════════════ */
 
@@ -22,22 +22,9 @@ export const REGIONES: { id: RegionEjercicio; label: string }[] = [
   { id: "general", label: "General / aeróbico" },
 ];
 
-/** Ejercicios con fotos de free-exercise-db (dominio público). El resto usa ilustraciones propias de Sakros. */
-const FOTOS_LIBRES = new Set([
-  "bridge", "single-bridge", "side-plank", "mini-squat", "squat", "leg-press", "knee-ext", "step-up",
-  "split-squat", "hamstring-curl", "nordic", "rdl", "hip-flexor-stretch", "er-band", "side-lying-er",
-  "ir-band", "scaption", "row-band", "overhead-press", "upper-trap-stretch", "shrug", "dead-bug",
-  "plank", "cat-camel", "knee-to-chest", "bike", "yoga-flow",
-  "wrist-ext-ecc", "wrist-flex", "ankle-rom", "calf-stretch", "standing-hip-abd", "standing-hip-ext", "adductor-band",
-  "calf-raise", "hop-progression", "agility", "running-prog", "askling-extender", "sprint-prog",
-]);
-
 /** Crédito de las imágenes de una lista de ejercicios (vacío si no hay ninguno). */
 export function creditoImagenes(ids: string[]): string {
-  const partes: string[] = [];
-  if (ids.some((id) => FOTOS_LIBRES.has(id))) partes.push("Fotos: free-exercise-db (dominio público)");
-  if (ids.some((id) => !FOTOS_LIBRES.has(id))) partes.push("Ilustraciones: Sakros");
-  return partes.join(" · ");
+  return ids.length ? "Ilustraciones: Sakros" : "";
 }
 
 type Base = Omit<Ejercicio, "imagenes">;
@@ -1163,7 +1150,7 @@ const LISTA: Base[] = [
   },
 ];
 
-// Imágenes generadas con scripts/ilustraciones (animar.py y animar_fotos.py).
+// Imágenes generadas con scripts/ilustraciones/animar.py.
 export const EJERCICIOS: Ejercicio[] = LISTA.map((e) => ({
   ...e,
   imagenes: [`/images/ejercicios/${e.id}-1.jpg`, `/images/ejercicios/${e.id}-2.jpg`],
