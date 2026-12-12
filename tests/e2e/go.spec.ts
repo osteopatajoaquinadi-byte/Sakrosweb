@@ -217,6 +217,30 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("Rendimiento: la pared va como ejercicio aparte antes de la velocidad multidireccional, y todos los ejercicios dicen qué haces", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend" })] });
+    await page.goto("/go");
+    const r = await page.evaluate(() => {
+      const rows = (0, eval)("rows") as (d: string, s: number) => { id: string }[];
+      const pres = (0, eval)("pres") as (s: number, d: string, it: unknown) => string;
+      const EX = (0, eval)("EX") as Record<string, unknown>, ALT = (0, eval)("ALT") as Record<string, unknown>, QH = (0, eval)("QH") as Record<string, string>;
+      const a = rows("A", 1), b = rows("B", 1);
+      const ia = a.findIndex((x) => x.id === "mdcut"), ib = b.findIndex((x) => x.id === "mdcross");
+      return {
+        antesA: a[ia - 1]?.id, antesB: b[ib - 1]?.id,
+        dinamico: pres(1, "A", a[ia]), pared: pres(1, "A", a[ia - 1]),
+        sinQH: [...Object.keys(EX), ...Object.keys(ALT)].filter((i) => !QH[i]),
+      };
+    });
+    expect(r.antesA).toBe("mdpcorte");
+    expect(r.antesB).toBe("mdpcruce");
+    expect(r.dinamico).not.toContain("pared");
+    expect(r.pared).toContain("switches");
+    expect(r.sinQH).toEqual([]);
+    expect(errores).toEqual([]);
+  });
+
   test("entrenador: el perfil ofrece Prep y no lo pierde al guardar", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, {
