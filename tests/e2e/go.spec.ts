@@ -241,6 +241,22 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("las series de la activación y la evaluación muestran solo lo del sexo del perfil", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", sexo: "M" })] });
+    await page.goto("/go");
+    await page.getByRole("tab", { name: "Hoy" }).click();
+    const r = await page.evaluate(() => {
+      const pasosEj = (0, eval)("pasosEj") as (id: string, s: number) => string[];
+      const porSexo = (0, eval)("porSexo") as (t: string) => string;
+      return { act: pasosEj("actB", 1).join(" "), tspu: porSexo("Boca abajo. Hombres: pulgares a la altura de la frente. Mujeres: pulgares a la altura del mentón.") };
+    });
+    expect(r.act).toContain("Series: 2 de cada ejercicio");
+    expect(r.act).not.toMatch(/hombres|mujeres/i);
+    expect(r.tspu).toBe("Boca abajo. Pulgares a la altura del mentón.");
+    expect(errores).toEqual([]);
+  });
+
   test("entrenador: el perfil ofrece Prep y no lo pierde al guardar", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, {

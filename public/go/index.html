@@ -341,8 +341,16 @@ const RES_NO=/^(Tiempo|Vueltas|Series|Circuito|Puntos de control|Test|Semanas|De
    se muestra solo el tramo de la semana s (y su clave, si la trae); si no, los pasos y la clave de siempre. */
 function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW||(x.etapasEn&&!x.etapasEn.includes(prog())))return null;s=+s||1;
   return x.pasosW.find(e=>s>=e[0]&&s<=e[1])||(s<x.pasosW[0][0]?x.pasosW[0]:x.pasosW[x.pasosW.length-1])}
-function pasosEj(id,s){const e=etapaEj(id,s);return e?e[2]:EX[id].pasos}
-function claveEj(id,s){const e=etapaEj(id,s);return e&&e.length>3?e[3]:EX[id].clave}
+// Texto según el sexo del perfil: muestra solo lo que corresponde a esa persona (Prefiero no decirlo sigue la dosis de mujeres,
+// como PP). Sin sexo en el perfil, queda el texto completo.
+const sxTxt=()=>{const x=atl().sexo;return x==='H'?'H':(x==='M'||x==='N')?'M':''};
+function porSexo(t){const x=sxTxt();if(!x||typeof t!=='string')return t;const H=x==='H';
+  return t.replace(/hombres (\d+) de cada ejercicio, mujeres (\d+)(, con foco extra en la rodilla alineada con el pie)?/,(m,a,b,c)=>H?a+' de cada ejercicio':b+' de cada ejercicio'+(c||''))
+    .replace(/Hombres: ([^.]*)\. Mujeres: ([^.]*)\./,(m,a,b)=>{const v=H?a:b;return v[0].toUpperCase()+v.slice(1)+'.'})
+    .replace(/\(hombres: a la altura ([^;]*); mujeres: ([^)]*)\)/,(m,a,b)=>'(a la altura '+(H?a:b)+')')
+    .replace(/(\d+) min \((\d+) en mujeres\)/,(m,a,b)=>(H?a:b)+' min');}
+function pasosEj(id,s){const e=etapaEj(id,s),p=e?e[2]:EX[id].pasos;return Array.isArray(p)?p.map(porSexo):p}
+function claveEj(id,s){const e=etapaEj(id,s);return porSexo(e&&e.length>3?e[3]:EX[id].clave)}
 // «Qué haces»: una frase simple por ejercicio, para quien nunca lo ha hecho.
 const QH={
  // Rendimiento: preparación
@@ -2277,7 +2285,7 @@ function cardPrueba(t,coach){
   // Video a la izquierda y descripción a la derecha, para ver todo sin desplazarse.
   card.append(h('div',{class:'fmsgrid'},ejemploFms(t,card),h('div',{class:'fmstxt'},
     h('p',{class:'note'},h('strong',{text:'Material: '}),t.mat),h('p',{class:'note'},h('strong',{text:'Cámara: '}),t.cam+' Buena luz y ropa ajustada.'),
-    h('ol',{},t.pasos.map(p=>h('li',{text:p}))))));
+    h('ol',{},t.pasos.map(p=>h('li',{text:porSexo(p)}))))));
   if(t.med){const m0=r.med||{};const inp=(k,lbl)=>{const e=h('input',{id:'fm-'+k,inputmode:'decimal',placeholder:'cm'});e.value=m0[k]??'';e.addEventListener('change',()=>patchR('sm',x=>{x.med={...(x.med||{}),[k]:e.value.trim()}}));return h('label',{class:'f',for:'fm-'+k},lbl,e)};
     card.append(h('div',{class:'row'},inp('mano','Largo de la mano'),inp('d','Puños, derecha arriba'),inp('i','Puños, izquierda arriba')))}
   t.lados.forEach(l=>{
@@ -3234,7 +3242,7 @@ function exCard(s,d,it,sub){
         field('Kg reales','kg-'+k,reg.kg,v=>{const c=upd('kg',v);debounce(k,()=>write('registro',k,c))},{num:1,ph:kgPh}),
         field('Esfuerzo (1–10)','rpe-'+k,reg.rpe,v=>{const c=upd('rpe',v);debounce(k,()=>write('registro',k,c))},{num:1,ph:'1–10'})),
       tecBox(s,d,it,V),
-      h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:p}))),V.clave?h('p',{class:'clave',text:V.clave}):null));
+      h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:porSexo(p)}))),V.clave?h('p',{class:'clave',text:porSexo(V.clave)}):null));
     return {media,body,V};
   }
   return h('article',{class:'ex'+(reg.hecho?' done':'')+(media?'':' nomedia')},media,
@@ -3254,7 +3262,7 @@ function exCard(s,d,it,sub){
         field('Kg reales','kg-'+k,reg.kg,v=>{const c=upd('kg',v);debounce(k,()=>write('registro',k,c))},{num:1,ph:kgPh}),
         field('Esfuerzo (1–10)','rpe-'+k,reg.rpe,v=>{const c=upd('rpe',v);debounce(k,()=>write('registro',k,c))},{num:1,ph:'1–10'}),
         field('Nota','nota-'+k,reg.nota,v=>{const c=upd('nota',v);debounce(k,()=>write('registro',k,c))},{ph:'Reps, sensaciones…'})),
-            h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:p}))),V.clave?h('p',{class:'clave',text:V.clave}):null)));
+            h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:porSexo(p)}))),V.clave?h('p',{class:'clave',text:porSexo(V.clave)}):null)));
 }
 /* Superserie en una sola tarjeta: una línea con las vueltas y un solo «Marcar hecho» para los dos. */
 function ssLinea(s,d,a,b){
@@ -3536,7 +3544,7 @@ function renderProgreso(m){
     h('li',{text:'RPE 7 = te quedan 3 repeticiones; RPE 8 = te quedan 2. Nunca al fallo.'}),
     h('li',{text:'Si la RPE pasa de la marcada, repite el peso la semana siguiente. Si te sobran 2 o más repeticiones, sube 2,5 kg.'}),
     h('li',{text:'Las letras A y B del mismo número son superserie: alterna una serie de cada uno con 90 s de pausa. Cada ejercicio muestra sus minutos; la sesión está pensada para 50–70 min.'}),
-    h('li',{text:'Si vas justo de tiempo, quita el puente explosivo (2B) del día A o una serie del 30/30 del día B. El calentamiento no pasa de 12 min (15 en mujeres).'}),
+    h('li',{text:porSexo('Si vas justo de tiempo, quita el puente explosivo (2B) del día A o una serie del 30/30 del día B. El calentamiento no pasa de 12 min (15 en mujeres).')}),
     h('li',{text:'Separa los días al menos 48 h, por ejemplo lunes y jueves.'}))));
 }
 
@@ -4650,7 +4658,7 @@ function renderPlay(m){
     const card=h('article',{class:'playcard'},media,h('div',{class:'body'},
       h('h2',{class:'playname',text:V.n}),h('div',{class:'pres big',text:presTxt(V.pres)}),resumenBox(it.id,V),
       A.changed?h('p',{class:'auto'},A.motivo):null,dxBox(it.id),
-            h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:p}))),V.clave?h('p',{class:'clave',text:V.clave}):null)));
+            h('details',{},h('summary',{},'Cómo se hace'),h('ol',{},V.pasos.map(p=>h('li',{text:porSexo(p)}))),V.clave?h('p',{class:'clave',text:porSexo(V.clave)}):null)));
     if(esClave(it.id)){const kg=h('input',{id:'pk-'+it.id,inputmode:'decimal',placeholder:(V.pres.match(/(\d+(?:,\d+)?) kg/)||[])[1]||'kg'});kg.value=reg.kg||'';
       const rp=h('input',{id:'pr-'+it.id,inputmode:'decimal',placeholder:'1–10'});rp.value=reg.rpe||'';inputs.push([k,it,kg,rp]);
       // Se guarda mientras escribe: si toca el cronómetro, «Anterior» o «Saltar», los kilos y el RPE no se pierden.
