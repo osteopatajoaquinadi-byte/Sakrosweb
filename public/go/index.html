@@ -2109,8 +2109,12 @@ function renderHoyPrep(m){
 }
 function renderSesionPrep(m){
   m.append(cardFms());
-  Object.keys(ZONA).forEach(z=>m.append(h('section',{class:'card'},h('h2',{text:'Prep · '+ZONA[z]}),h('p',{class:'note',text:ZDESC[z]}),
-    h('ol',{},prepRows(z,1).map(it=>h('li',{},EX[it.id].n+' · ',h('span',{class:'note',text:pres(1,z,it)})))))));
+  // Cada zona muestra su resumen y, al abrirla, los ejercicios con su video (como los ve la persona).
+  const n=prepN();
+  Object.keys(ZONA).forEach(z=>{const rs=prepRows(z,n);
+    m.append(h('section',{class:'card'},h('h2',{text:'Prep · '+ZONA[z]}),h('p',{class:'note',text:ZDESC[z]}),
+      h('ol',{},rs.map(it=>h('li',{},EX[it.id].n+' · ',h('span',{class:'note',text:pres(n,z,it)})))),
+      h('details',{class:'prepvid'},h('summary',{text:'Ver los ejercicios con video'}),...rs.map(it=>exCard(n,z,it)))))});
 }
 function renderProgresoPrep(m){
   const hist=Object.entries(S.sesiones).filter(([k])=>/^p\d/.test(k)).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
