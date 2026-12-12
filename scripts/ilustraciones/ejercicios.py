@@ -228,7 +228,7 @@ def crocodile(c, i):
 @ej
 def bird_dog(c, i):
     c.suelo(); c.colchoneta(120, 1060)
-    hip = (640, 270)
+    hip = (640, 168)
     if i == 0:
         br = {"near": (-90, -90), "far": (-90, -90)}
         pi = {"near": (-90, 0, 0), "far": (-90, 0, 0)}
@@ -237,7 +237,7 @@ def bird_dog(c, i):
         br = {"near": (-90, -90), "far": (176, 176)}
         pi = {"near": (-6, -6, -20), "far": (-90, 0, 0)}
         hl = {"near_leg", "far_arm"}
-    J = c.figura(hip, torso=178, cabeza=178, brazos=br, piernas=pi, hl=hl, mira=-60)
+    J = c.figura(hip, torso=163, cabeza=172, brazos=br, piernas=pi, hl=hl, mira=-60)
     if i == 1:
         c.flecha((J["near_ankle"][0] - 140, 420), (J["near_ankle"][0] + 20, 420))
         c.flecha((J["far_wrist"][0] + 140, 420), (J["far_wrist"][0] - 20, 420))

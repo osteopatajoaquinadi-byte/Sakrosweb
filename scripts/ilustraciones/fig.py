@@ -163,12 +163,14 @@ class Lienzo:
 
     # ── figura lateral ──
     def figura(self, hip, torso=90, cabeza=None, brazos=None, piernas=None, hl=(), S=1.0,
-               mira=None, sin_far=False, sh_off=(0, 0), manos=None):
+               mira=None, sin_far=False, sh_off=(0, 0), manos=None, curva=0):
         """
         brazos: {'near': (ua, fa), 'far': (ua, fa)}; manos opcional: {'near': ang}
         piernas: {'near': (th, sh, ft), 'far': (...)}
         mira: ángulo de la cara (nariz) para orientar la cabeza.
         hl: partes resaltadas: near_arm, far_arm, near_leg, far_leg, torso, head
+        curva: espalda curva (positivo: se arquea hacia la izquierda del tronco, p. ej. hacia el techo
+        en cuatro apoyos con la cabeza a la izquierda). Con curva el tronco se dibuja en 4 tramos.
         """
         Ld = {k: v * S for k, v in BASE.items()}
         brazos = brazos or {"near": (-90, -90), "far": (-90, -90)}
@@ -178,7 +180,12 @@ class Lienzo:
         wl, wa, wt = 34 * S, 30 * S, 58 * S
         J = {"hip": hip}
         J["neck"] = pol(hip, torso, Ld["torso"])
-        J["sh"] = pol(hip, torso, Ld["torso"] - 22 * S)
+        ctrl = pol(pol(hip, torso, Ld["torso"] / 2), torso + 90, curva * 2)
+
+        def bez(t):
+            return tuple((1 - t) ** 2 * hip[q] + 2 * (1 - t) * t * ctrl[q] + t ** 2 * J["neck"][q] for q in (0, 1))
+
+        J["sh"] = bez(0.87) if curva else pol(hip, torso, Ld["torso"] - 22 * S)
         J["sh"] = (J["sh"][0] + sh_off[0], J["sh"][1] + sh_off[1])
         J["head"] = pol(J["neck"], cabeza, Ld["neck"] + Ld["head"])
 
@@ -223,7 +230,12 @@ class Lienzo:
             pierna("far")
             brazo("far")
         ct = C_HL if "torso" in hl else C_NEAR
-        self.seg(hip, J["neck"], ct, wt)
+        if curva:
+            tramo = [bez(n / 4) for n in range(5)]
+            for a, b in zip(tramo, tramo[1:]):
+                self.seg(a, b, ct, wt)
+        else:
+            self.seg(hip, J["neck"], ct, wt)
         ch = C_HL if "head" in hl else C_NEAR
         self.seg(J["neck"], pol(J["neck"], cabeza, Ld["neck"] + 6), ch, wa * 0.9)
         self.circ(J["head"], Ld["head"], fill=ch)
@@ -237,11 +249,11 @@ class Lienzo:
 
     # ── figura frontal / vista superior ──
     def frontal(self, centro, eje=90, brazos=None, piernas=None, hl=(), S=1.0, cabeza_giro=0,
-                hombro_ancho=1.0, sin_piernas=False):
+                hombro_ancho=1.0, sin_piernas=False, cabeza_ang=0, elev=0):
         """
         Figura simétrica vista de frente (o desde arriba si está acostada).
         eje: dirección de los pies a la cabeza. brazos/piernas: ángulos relativos al
-        eje hacia abajo (0 = paralelo al cuerpo hacia los pies; positivo = hacia afuera).
+        eje hacia abajo (0 = paralelo al cuerpo hacia los pies; positivo = hacia la línea media, negativo = hacia afuera).
         brazos: {'izq': (ua, fa), 'der': (ua, fa)}; piernas: {'izq': (th, sh), 'der': (...)}
         """
         Ld = {k: v * S for k, v in BASE.items()}
@@ -252,7 +264,7 @@ class Lienzo:
         hw, sw = 34 * S, 74 * S * hombro_ancho
         pelvis = centro
         cuello = pol(pelvis, eje, Ld["torso"])
-        hombro_c = pol(pelvis, eje, Ld["torso"] - 24 * S)
+        hombro_c = pol(pelvis, eje, Ld["torso"] - 24 * S + elev)
         J = {}
         wl, wa, wt = 34 * S, 30 * S, 58 * S
 
@@ -277,8 +289,8 @@ class Lienzo:
         self.poly([hi, hd, pd, pi], fill=col("torso"), outline=col("torso"), width=1)
         self.seg(hi, hd, col("torso"), wa)
         self.seg(pelvis, cuello, col("torso"), wt * 0.6)
-        cab = pol(cuello, eje, Ld["neck"] + Ld["head"])
-        self.seg(cuello, pol(cuello, eje, Ld["neck"] + 6), col("head"), wa * 0.9)
+        cab = pol(cuello, eje + cabeza_ang, Ld["neck"] + Ld["head"])
+        self.seg(cuello, pol(cuello, eje + cabeza_ang, Ld["neck"] + 6), col("head"), wa * 0.9)
         self.circ(cab, Ld["head"], fill=col("head"))
         if cabeza_giro:
             n = pol(cab, perp, cabeza_giro * Ld["head"] * 0.9)
