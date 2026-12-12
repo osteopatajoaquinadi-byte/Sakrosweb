@@ -343,8 +343,217 @@ function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW||(x.etapasEn&&!x.etapasEn
   return x.pasosW.find(e=>s>=e[0]&&s<=e[1])||(s<x.pasosW[0][0]?x.pasosW[0]:x.pasosW[x.pasosW.length-1])}
 function pasosEj(id,s){const e=etapaEj(id,s);return e?e[2]:EX[id].pasos}
 function claveEj(id,s){const e=etapaEj(id,s);return e&&e.length>3?e[3]:EX[id].clave}
+// «Qué haces»: una frase simple por ejercicio, para quien nunca lo ha hecho.
+const QH={
+ // Rendimiento: preparación
+ tejidoA:'Pasa el rodillo o una pelotita por 2 o 3 músculos de las piernas, despacio, 45–90 s en cada uno.',
+ tejidoB:'Apoya el rodillo, la barra del rack o una pelotita en 2 o 3 músculos de la espalda, el hombro o las piernas, 45–90 s en cada uno.',
+ movA:'Movimientos suaves para soltar la cadera y la espalda: 3 repeticiones de cada uno por lado.',
+ movB:'Movimientos suaves para soltar la cadera y la espalda: 3 repeticiones de cada uno por lado.',
+ pilarA:'Un circuito de abdomen sin pausa: plancha de frente, plancha de lado, puente de glúteo y Pallof con banda.',
+ pilarB:'El mismo circuito de abdomen y, al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
+ actA:'Pasos de lado con una banda en las piernas y saltitos; después practicas caer de un salto suave y quieto.',
+ actB:'Practicas caer de un salto: primero con los dos pies y después con uno, quedándote quieto 2 s.',
+ prepA:'Rodillo, movilidad y activación para llegar listo al entrenamiento.',
+ prepB:'Rodillo y, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
+ // Rendimiento: potencia y fuerza
+ cajon:'Saltas con los dos pies arriba de un cajón y caes suave; te bajas caminando.',
+ cargada:'Con la barra en la cadera, saltas y la subes rápido hasta los hombros, recibiéndola con las rodillas dobladas.',
+ sentadilla:'Con la barra en la espalda, bajas como si te sentaras y vuelves a subir.',
+ pallof:'Plancha de lado o, boca arriba, mueves brazos y piernas sin que la espalda se despegue del suelo.',
+ puenteexp:'Boca arriba con la barra en la cadera, subes la cadera lo más rápido que puedas y bajas lento.',
+ bulgara:'Con un pie atrás sobre un banco, bajas y subes con la pierna de adelante; después, de rodillas, te dejas caer lento hacia adelante.',
+ intervalos:'Bloques de cardio a ritmo duro, en que no puedes hablar, con pausas suaves entre ellos.',
+ regen:'Para terminar: respiras lento boca arriba y estiras la parte de adelante de la cadera.',
+ salidas:'Desde una posición baja con una mano en el suelo, sales corriendo lo más rápido que puedas unos metros.',
+ sprint:'Aceleras de a poco y corres un tramo corto a tu máxima velocidad.',
+ pushpress:'Con la barra en los hombros, doblas un poco las rodillas y la empujas sobre la cabeza ayudándote con las piernas.',
+ skater:'Saltas de lado de un pie al otro, como un patinador, y caes quieto.',
+ frontal:'Con la barra delante, apoyada en los hombros, bajas como si te sentaras y vuelves a subir.',
+ dominadas:'Colgado de una barra, subes el cuerpo hasta que el mentón pase la barra.',
+ muerto:'Levantas la barra desde el suelo hasta quedar de pie, con la espalda recta.',
+ hipthrust:'Con la espalda alta en un banco y la barra en la cadera, subes la cadera apretando los glúteos.',
+ t3030:'Cardio: 30 s muy fuerte y 30 s suave, varias veces seguidas.',
+ zona2:'Cardio suave y continuo, a un ritmo en el que puedes hablar en frases cortas.',
+ mdpcorte:'Inclinado de lado contra la pared, aguantas la posición y luego despegas y apoyas rápido el pie de afuera.',
+ mdpcruce:'Inclinado de lado contra la pared, aguantas con una rodilla arriba y luego cambias de pierna rápido.',
+ mdcut:'Te desplazas de lado rápido y, al final, frenas y cambias de dirección.',
+ mdcross:'Cruzas una pierna por delante para desplazarte de lado y frenas en una posición baja y estable.',
+ // Core
+ kprep:'Respiras activando el abdomen y el suelo pélvico, y haces movimientos suaves de espalda y cadera.',
+ kcurlup:'Boca arriba, levantas apenas la cabeza y los hombros del suelo, sin doblar la espalda baja.',
+ kdeadbug:'Boca arriba, con brazos y piernas arriba, estiras un brazo y la pierna contraria sin que la espalda se despegue del suelo.',
+ kplanchar:'Te apoyas en los antebrazos y las rodillas con el cuerpo recto, y aguantas.',
+ kpuente:'Boca arriba con las rodillas dobladas, subes la cadera apretando los glúteos.',
+ kclam:'De lado, con una banda en las rodillas, abres la rodilla de arriba sin separar los pies.',
+ kremoband:'De pie, tiras de una banda hacia ti llevando los codos atrás.',
+ klateralr:'De lado, apoyado en el antebrazo y las rodillas, subes la cadera y aguantas.',
+ kbirddog:'En cuatro apoyos, estiras un brazo y la pierna contraria sin mover la espalda.',
+ kpallofsr:'Con una rodilla en el suelo y la banda a tu lado, empujas la banda al frente sin dejar que el tronco gire.',
+ kpuente1:'Boca arriba, con un pie apoyado y la otra pierna arriba, subes la cadera.',
+ kmonster:'Con una banda en las piernas y las rodillas dobladas, das pasos cortos de lado.',
+ kfacepull:'Tiras de una banda hacia la cara, separando las manos.',
+ kdeadbugc:'Igual que el dead bug, pero con un peso en una mano.',
+ kplanchat:'En plancha sobre las manos, tocas un hombro con la mano contraria sin mover la cadera.',
+ khipthrust:'Con la espalda alta en un banco y peso en la cadera, subes la cadera apretando los glúteos.',
+ krdl:'Con las piernas casi estiradas, llevas la cadera atrás y bajas el peso por delante de las piernas; vuelves apretando los glúteos.',
+ kgoblet:'Con un peso pegado al pecho, bajas hasta tocar un cajón con los glúteos y vuelves a subir.',
+ kremomanc:'Con una mano y una rodilla en un banco, subes la mancuerna llevando el codo atrás.',
+ klateral:'De lado, apoyado en el antebrazo y los pies, subes la cadera y aguantas.',
+ kpallofpaso:'De pie, con la banda estirada al frente, das pasos de lado sin dejar que el tronco gire.',
+ kbirddogc:'Igual que el bird dog, con una banda o un peso en el tobillo.',
+ kstepup:'Subes a un cajón bajo empujando con la pierna de arriba y bajas despacio.',
+ kpuentetalon:'Boca arriba, con un talón sobre un banco, subes la cadera.',
+ kjalon:'Tiras de una banda o polea desde arriba hacia el pecho.',
+ kmaleta:'Caminas con un peso en una sola mano, sin inclinarte hacia el lado.',
+ krollout:'De rodillas, haces rodar una rueda o un fitball hacia adelante un poco y vuelves, sin que la espalda se hunda.',
+ khipthrustp:'Hip thrust con más peso: subes la cadera apretando los glúteos.',
+ ktrapbar:'Dentro de la barra hexagonal o con una kettlebell, levantas el peso desde abajo hasta quedar de pie.',
+ kgobletp:'Con un peso pegado al pecho, bajas lo más profundo que puedas con la espalda recta y vuelves a subir.',
+ kremoinv:'Colgado de un TRX o de una barra baja, con el cuerpo recto, llevas el pecho hacia las manos.',
+ kgranjero:'Caminas con un peso pesado en cada mano, erguido.',
+ klateralabd:'En plancha de lado, subes y bajas la pierna de arriba.',
+ kchop:'De lado a una polea o elástico, llevas las manos en diagonal girando desde la cadera.',
+ ksplit:'Con un pie adelante y otro atrás, bajas la rodilla de atrás hacia el suelo y vuelves a subir.',
+ kextension:'En cuatro apoyos, estiras un brazo y la pierna contraria y aguantas 5 s.',
+ kremobisagra:'Inclinado hacia adelante con la espalda recta, subes una mancuerna llevando el codo atrás.',
+ kcarrera:'Caminas con un peso en cada mano y, a mitad de camino, sigues con uno solo.',
+ kcalma:'Para terminar: respiras lento y estiras la parte de adelante de la cadera.',
+ klanzsup:'Boca arriba, lanzas un balón hacia arriba desde el pecho y lo recibes.',
+ klanzpecho:'De pie, lanzas un balón desde el pecho contra una pared con las dos manos.',
+ klanzfront:'Con una rodilla en el suelo, lanzas el balón desde el pecho contra una pared.',
+ klanzrot:'Con una rodilla en el suelo y de lado a la pared, giras desde la cadera y lanzas el balón contra la pared.',
+ klanzrotp:'De pie y de lado a la pared, giras desde la cadera y lanzas el balón contra la pared.',
+ klanzover:'De pie, lanzas un balón desde arriba de la cabeza hacia adelante.',
+ klanzatras:'Con el balón entre las rodillas, te estiras rápido y lo lanzas hacia atrás por encima de la cabeza.',
+ klanzscoop:'Desde una sentadilla corta, te estiras rápido y lanzas el balón hacia arriba.',
+ ksentbarra:'Con la barra delante, apoyada en los hombros, bajas como si te sentaras y vuelves a subir.',
+ kmuertobarra:'Levantas la barra desde el suelo hasta quedar de pie, con la espalda recta.',
+ kremobarra:'Inclinado hacia adelante con la espalda recta, tiras de la barra hacia el abdomen.',
+ klandmine:'De pie, empujas con una mano el extremo de una barra apoyada en el suelo, hacia arriba y adelante.',
+ kjammer:'Con el extremo de la barra en el hombro, te estiras rápido y la empujas hacia arriba.',
+ kswing:'Llevas la kettlebell entre las piernas y la balanceas al frente estirando la cadera de golpe.',
+ kpuentex:'Boca arriba con la barra en la cadera, subes la cadera lo más rápido que puedas y bajas lento.',
+ // Activo
+ gcalor:'Para entrar en calor: unos minutos de movimiento suave y algunos ejercicios de movilidad.',
+ gsilla:'Bajas como si te sentaras en una silla, sin llegar a sentarte, y vuelves a subir.',
+ gflex:'Flexiones de brazos, primero con las manos en un apoyo alto y, cuando sale fácil, más abajo.',
+ gremob:'De pie, tiras de una banda hacia ti llevando los codos atrás.',
+ gpuente:'Boca arriba con las rodillas dobladas, subes la cadera apretando los glúteos.',
+ gcurl:'Das un paso amplio al lado y llevas la cadera atrás sobre esa pierna, con la otra estirada.',
+ gtricep:'Con una banda a tu lado, la empujas al frente sin dejar que el tronco gire.',
+ gcorea:'Boca arriba mueves brazos y piernas sin despegar la espalda; después, plancha con rodillas apoyadas.',
+ gcoreb:'En cuatro apoyos estiras brazo y pierna contrarios; después, plancha de lado con las rodillas apoyadas.',
+ gcaminata:'Caminata rápida, bici o elíptica a un ritmo en el que puedes hablar.',
+ gstep:'Subes a un escalón empujando con la pierna de arriba y bajas despacio.',
+ gpress:'Sentado, empujas dos mancuernas desde los hombros hacia arriba.',
+ gremom:'Con una mano y una rodilla en un banco o una silla, subes la mancuerna llevando el codo atrás.',
+ gbisagra:'Llevas la cadera atrás con la espalda recta, como para cerrar una puerta con los glúteos, y vuelves.',
+ gmartillo:'Con una banda atada arriba a un costado, la llevas en diagonal hacia la cadera contraria.',
+ gpatada:'Caminas con un peso en una mano, sin inclinarte hacia el lado.',
+ ginterv:'Cardio con tramos un poco más rápidos y tramos suaves.',
+ gestira:'Estiras suave la cadera, la parte de atrás del muslo y el pecho, y respiras lento.',
+ // Fundamentos
+ xprep:'Respiras lento activando suave el abdomen.',
+ xbisagra:'Con un palo en la espalda, llevas la cadera atrás sin que el palo se despegue y vuelves.',
+ xsent:'Bajas como si te sentaras, en el tiempo indicado, y vuelves a subir.',
+ xzanc:'Con un pie adelante y otro atrás, bajas la rodilla de atrás hacia el suelo y subes.',
+ xequi:'Te paras en una pierna, cerca de una pared o una silla, y aguantas.',
+ xrdl1:'Parado en una pierna, inclinas el tronco adelante mientras la otra pierna se va atrás, y vuelves.',
+ xstepdown:'Parado en un escalón, bajas despacio un pie hasta tocar el suelo y vuelves a subir.',
+ xsent1:'Parado en una pierna, bajas despacio hasta tocar un cajón y vuelves a subir.',
+ xbis1:'Parado en una pierna, llevas la cadera atrás e inclinas el tronco, y vuelves.',
+ xstepup:'Subes a un escalón empujando con la pierna de arriba y bajas despacio.',
+ xzancdin:'Das un paso largo, bajas la rodilla de atrás y vuelves al inicio.',
+ xlevantar:'Levantas una caja del suelo con la espalda recta y la dejas en una mesa.',
+ xreact:'Alguien te indica una dirección y te mueves rápido hacia ese lado, frenando quieto.',
+ xdeadbug:'Boca arriba, con brazos y piernas arriba, estiras un brazo y la pierna contraria sin que la espalda se despegue del suelo.',
+ xbirddog:'En cuatro apoyos, estiras un brazo y la pierna contraria sin mover la espalda.',
+ xplancha:'Te apoyas en los antebrazos con el cuerpo recto y aguantas, respirando.',
+ xpallof:'Con una banda a tu lado, la empujas al frente sin dejar que el tronco gire.',
+ xempuje:'Flexiones de brazos, con las manos en la pared, en un apoyo o en el suelo, según tu nivel.',
+ xtiron:'Tiras de una banda o un peso hacia ti llevando los codos atrás.',
+ xcarry:'Caminas con peso en una o dos manos, erguido.',
+ xlanz:'Lanzas un balón desde el pecho contra una pared y lo recibes.',
+ xcalma:'Para terminar: respiras lento boca arriba y anotas qué te costó.',
+ xmat:'Practicas caer de un salto y frenar, quedándote quieto 2 s en cada caída.',
+ xmsuelo:'Practicas cerrar y subir el suelo pélvico mientras haces fuerza.',
+ xmequi:'Caminas en línea y practicas bajar al suelo y levantarte.',
+ // Correctivos de la evaluación de movimiento
+ fds1:'De pie, con un cojín entre las rodillas, bajas a tocar la punta de los pies y subes despacio.',
+ fds2:'Tocas la punta de los pies y, sin soltarlas, bajas a una sentadilla profunda.',
+ fds3:'Tomado de un apoyo, bajas a una sentadilla profunda y subes los brazos de a uno.',
+ fds4:'Con una banda en las rodillas y los brazos arriba, bajas a una sentadilla profunda.',
+ fhs1:'Con un pie arriba de un cajón, giras la rodilla hacia adentro y hacia afuera.',
+ fhs2:'Boca arriba, con una pierna arriba, subes la cadera empujando con la otra.',
+ fhs3:'Con un palo en los hombros, subes una rodilla y aguantas 3 s.',
+ fhs4:'Con un palo en los hombros, subes una rodilla, la abres hacia el lado y vuelves.',
+ fil1:'Con una rodilla en el suelo y un palo en la espalda, llevas la cadera adelante sin que el palo se despegue.',
+ fil2:'Con una rodilla en el suelo, la despegas unos centímetros y aguantas 2 s.',
+ fil3:'Con una rodilla en el suelo y un palo en los hombros, giras el tronco y vuelves.',
+ fil4:'Con una rodilla en el suelo y una banda a tu lado, la empujas al frente sin que el tronco gire.',
+ fsm1:'Sentado contra la pared, deslizas los brazos hacia arriba sin despegarlos de la pared.',
+ fsm2:'Sentado contra la pared, con un palo detrás de la espalda, tiras para subir más el brazo de arriba.',
+ fsm3:'Acostado de lado, abres el brazo de arriba hacia el otro lado, siguiéndolo con la mirada.',
+ fsm4:'Acostado de lado, haces un círculo grande con el brazo de arriba.',
+ faslr1:'Boca arriba, subes una pierna estirada tomándola con las manos.',
+ faslr2:'Boca arriba, subes una pierna estirada con ayuda de una banda en el pie.',
+ faslr3:'Boca arriba, con una pierna arriba, bajas la otra estirada y la vuelves a subir.',
+ faslr4:'Boca arriba, con un peso arriba en las manos, subes y bajas una pierna estirada.',
+ ftspu1:'De rodillas, con un peso en el pecho, estiras los brazos al frente y vuelves.',
+ ftspu2:'En cuatro apoyos, avanzas moviendo a la vez una mano y la rodilla contraria.',
+ ftspu3:'Flexiones de brazos con las manos en un cajón o un banco.',
+ ftspu4:'Desde la plancha sobre las manos, bajas lento hasta el suelo y vuelves a subir con las rodillas apoyadas.',
+ frs1:'En plancha sobre las manos, llevas una rodilla hacia el codo y alternas.',
+ frs2:'De lado, apoyado en el antebrazo y las rodillas, subes la cadera y aguantas 2 s.',
+ frs3:'En cuatro apoyos, estiras brazo y pierna contrarios y luego juntas el codo con la rodilla.',
+ frs4:'En cuatro apoyos, con las rodillas apenas despegadas del suelo, avanzas y retrocedes.',
+ // Prep
+ frodPI:'Pasas el rodillo por las piernas y los glúteos, despacio, 45–90 s en cada zona.',
+ frodPS:'Pasas el rodillo por la espalda alta y una pelota por el pecho, 45–90 s en cada zona.',
+ frodPC:'Pasas el rodillo por la espalda, los glúteos y las piernas, 45–90 s en cada zona.',
+ frodPR:'Pasas una pelota por la planta del pie y el rodillo por las piernas, 45–90 s en cada zona.',
+ factPI:'Movilidad de tobillo y espalda, respiraciones y, al final, sentadilla, bisagra y puente sin peso.',
+ factPS:'Movilidad de espalda, respiraciones y, al final, flexiones, remo y brazos con banda.',
+ factPC:'Movilidad de tobillo y espalda, respiraciones y, al final, sentadilla, flexión, remo y bird dog.',
+ factPR:'Movilidad de tobillo, respiraciones y saltitos, cayendo suave.',
+ // Vóley y otros
+ vhombro:'Ejercicios con banda para el hombro: giros hacia afuera y brazos en forma de Y, T y W.',
+ vsalto:'Das 3 pasos de carrera y saltas con los dos pies como para rematar.',
+ vbloqueo:'Te desplazas de lado y saltas con los brazos arriba, como para bloquear.',
+ vrally:'Repeticiones cortas que imitan un punto: te desplazas, te tiras al suelo, te levantas y saltas.',
+ powerclean:'Levantas la barra desde el suelo y la subes rápido hasta los hombros, recibiéndola con las rodillas dobladas.',
+ pushjerk:'Con la barra en los hombros, la empujas hacia arriba con las piernas y te metes debajo con los brazos estirados.',
+ bulgaram:'Con un pie atrás sobre un banco y mancuernas, bajas y subes con la pierna de adelante.',
+ bancamanc:'Acostado en un banco, empujas dos mancuernas desde el pecho hacia arriba.',
+ rdlbarra:'Con las piernas casi estiradas, llevas la cadera atrás y bajas la barra por delante de las piernas; vuelves apretando los glúteos.',
+ kchopband:'De lado a un elástico, llevas las manos en diagonal girando desde la cadera.',
+ jumpshrug:'Con la barra a la altura de las rodillas, saltas y encoges los hombros, sin subir la barra a los hombros.',
+ trapbar:'Dentro de la barra hexagonal, levantas el peso desde abajo hasta quedar de pie.',
+ // Biblioteca de alternativas
+ caida1:'Das un paso al vacío desde un cajón bajo, caes en una pierna y te quedas quieto 2–3 s.',
+ cossack:'Con los pies muy separados, bajas sobre una pierna mientras la otra queda estirada.',
+ estdisco:'Con el pie de adelante sobre un disco, das un paso atrás y bajas la rodilla de atrás.',
+ landmine:'De pie, empujas con una mano el extremo de una barra apoyada en el suelo, hacia arriba y adelante.',
+ boxsquat:'Bajas hasta sentarte un instante en un cajón alto y vuelves a subir.',
+ talones:'Subes y bajas en la punta de los pies.',
+ bandalateral:'Con una banda en las piernas y las rodillas dobladas, das pasos cortos de lado.',
+ puenteisquios:'Haces la sentadilla búlgara y después, boca arriba, subes la cadera con una pierna.',
+ trineocaminando:'Caminas en subida a buen ritmo, con peso o en una cinta inclinada.',
+ trote:'Corres suave y continuo, a un ritmo en el que puedes hablar.',
+ skipsab:'Corres en el lugar subiendo las rodillas (skip A) y estirando la pierna adelante (skip B).',
+ aterrizaje:'Saltas suave y caes con los dos pies, quieto y sin ruido.',
+ copenhague:'De lado, con la pierna de arriba apoyada en un banco, subes la cadera y aguantas.',
+ isocuad1:'Con la espalda en la pared y la rodilla doblada, aguantas apoyado en una sola pierna el tiempo indicado.',
+ extrodilla:'Sentado en un banco alto, estiras la rodilla contra una banda y bajas en 3 s.',
+ puenteiso:'Boca arriba, con un talón sobre un banco o una silla, subes la cadera y aguantas el tiempo indicado.',
+ nordicasist:'De rodillas, con los tobillos sujetos y una banda que te ayuda, te dejas caer hacia adelante lo más lento posible.',
+ wallsit:'Con la espalda en la pared y las rodillas dobladas, aguantas como sentado en una silla.',
+ equilibrio:'Te paras en una pierna y aguantas.'
+};
 function resumenEj(id,V){
   const pasos=V.pasos||[];
+  if(QH[id]&&(EX[id]?EX[id].n:V.n)===V.n)return {qh:QH[id]};
   if(RES[id]&&V.n===EX[id].n)return {lista:RES[id]};
   if(RESC[id]&&V.n===EX[id].n)return {clave:RESC[id]};
   const nm=pasos.map(x=>(/^([^:]{3,60}):\s/.exec(x)||[])[1]).filter(x=>x&&!RES_NO.test(x)&&!/\(semanas?/i.test(x));
@@ -355,6 +564,7 @@ function resumenEj(id,V){
 }
 function resumenBox(id,V){
   const r=resumenEj(id,V);if(!r)return null;
+  if(r.qh)return h('p',{class:'resum'},h('strong',{text:'Qué haces: '}),r.qh);
   if(r.lista)return h('p',{class:'resum'},h('strong',{text:'Qué haces: '}),r.lista.join(' → '));
   return h('p',{class:'resum'},h('strong',{text:r.clave?'Clave: ':'Inicio: '}),r.clave||r.inicio);
 }
@@ -710,25 +920,47 @@ PLAN.U=[{..._row('A','tejidoA')},{..._row('A','movA')},{..._row('A','pilarA')},{
 DUR.C=[55,57,60,45,60,63,65,48];DUR.U=[63,66,66,52,66,69,72,60];
 DIA.C='Fuerza unilateral, saltos laterales y velocidad multidireccional';DIA.U='Sesión completa: potencia, fuerza y velocidad multidireccional';
 EX.mdcut={n:'Velocidad multidireccional: desplazamiento lateral y corte',video:'pared-corte',img:[['skater-0','Base baja, peso en el borde interno'],['pared-1','Postura contra la pared']],pasos:[
-  'Bloque 1 · Pared (técnica, «pared 1×10 s/lado»): ponte DE LADO a la pared, a un brazo de distancia. Apoya solo la mano de adentro (la más cercana a la pared) a la altura del hombro, con el brazo estirado, y aleja los pies hasta que el cuerpo quede inclinado hacia la pared, recto desde el pie de afuera hasta la cabeza. Base más ancha que los hombros y el peso en el borde interno del pie de afuera: esa es la posición de corte. Mantenla 10 s, luego carga y despega la pierna de afuera ×5. Date vuelta y repite del otro lado.',
-  'Bloque 2 · Dinámico, en una zona de 5 m: llevas la fuerza y la posición que sostuviste en la pared a un movimiento real.',
-  'Shuffle continuo: desplazamiento lateral rápido y fluido, ganando inercia. Base atlética baja, pies paralelos apuntando al frente. Empuja fuerte el suelo con la pierna de atrás, sin cruzar los pies ni saltar hacia arriba.',
-  'Corte: al llegar al final de los 5 m, clava la pierna de afuera con la misma inclinación y flexión que trabajaste en la pared, frena y sal explosivo hacia el otro lado.',
-  'Volumen (por ejemplo «2×3/lado»): el primer número son las series y el segundo, los cortes por lado en cada serie. En 2×3/lado haces 2 series; en cada una, 3 cortes hacia la izquierda y 3 hacia la derecha, alternados o por bloques.',
-  'Nivel 1: continuo en 5 m. Nivel 2: cortes dirigidos (a un cono o a la voz de un compañero). Nivel 3: secuencias con una aceleración corta de 3–5 m.',
-  'Cada repetición al 100 % y pausa completa: menos de 90 s entre repeticiones y hasta 2 min entre series.'],
-  clave:'Quédate «bajo el techo»: la cabeza no sube ni baja. Si la técnica se pierde, la serie termina.'};
+  'Marca una zona de 5 m. Ponte en base: pies más separados que los hombros, rodillas dobladas, cadera atrás y el tronco un poco inclinado adelante.',
+  'Desplázate de lado rápido (shuffle): empuja el suelo con la pierna de atrás, sin cruzar los pies ni saltar hacia arriba.',
+  'Al llegar al final, frena clavando el pie de afuera, inclinado como en la pared, y sal rápido hacia el otro lado. Eso es un corte.',
+  '«2×3/lado» quiere decir 2 series de 3 cortes hacia cada lado.',
+  'Si la dosis dice «cortes dirigidos», cortas cuando alguien te avisa o al llegar a un cono. Si dice «shuffle → corte → aceleración», después del corte corres 3–5 m hacia adelante.',
+  'Cada corte a máxima velocidad. Descansa hasta 90 s entre repeticiones y hasta 2 min entre series.'],
+  clave:'La cabeza no sube ni baja al desplazarte. Si pierdes la técnica, termina la serie.'};
 EX.mdcross={n:'Velocidad multidireccional: paso cruzado',video:'pared-cruce',img:[['pared-1','Postura contra la pared'],['salida-1','Salida explosiva']],pasos:[
-  'Bloque 1 · Pared (técnica, «pared 1×10 s/lado»): ponte DE LADO a la pared, a un brazo de distancia. Apoya solo la mano de adentro (la más cercana a la pared) a la altura del hombro, con el brazo estirado, y aleja los pies para que el cuerpo quede inclinado hacia la pared, recto desde los pies hasta la cabeza. Sube la rodilla de la pierna más cercana a la pared (posición de paso cruzado) y mantén 10 s; luego carga y despega ×5. Date vuelta y repite del otro lado.',
-  'Bloque 2 · Paso cruzado a la base (nivel 1, «2×3/lado»): trabaja el cambio de dirección cruzando la pierna por delante del cuerpo para desplazarte de lado y terminar en una posición atlética estable, la base.',
-  'Inicio: de pie y de perfil a la dirección en la que vas a salir, erguido o en semi-base.',
-  'Paso cruzado: empuja el suelo con la pierna de adentro (borde externo del pie) y cruza la pierna de afuera por delante del cuerpo, ganando terreno hacia el lado.',
-  'Base: justo después del cruce, frena cayendo de golpe en la posición de base: pies más anchos que los hombros, cadera atrás, rodillas flexionadas, tronco inclinado adelante y centro de gravedad bajo.',
-  'Mantén la base 1–2 s, quieto y controlado, antes de la siguiente repetición. 2 series de 3 repeticiones por lado.',
-  'Claves: produce la fuerza lateral con los bordes de los pies; los hombros miran al frente mientras la cadera gira para cruzar; la caída a la base es silenciosa y amortiguada.',
-  'Nivel 1: paso cruzado a la base. Nivel 2: shuffle → paso cruzado → aceleración. Nivel 3: corte → paso cruzado → aceleración.',
-  'Cada repetición al 100 %: pausa de hasta 90 s.'],
-  clave:'La rodilla de afuera apunta a donde vas: el giro sale de la cadera, no de los pies.'};
+  'De pie, de perfil hacia el lado al que vas a salir.',
+  'Empuja el suelo con la pierna de adentro y cruza la pierna de afuera por delante del cuerpo, ganando terreno hacia el lado.',
+  'Justo después de cruzar, frena cayendo en base: pies más separados que los hombros, rodillas dobladas y cadera atrás. Quédate quieto 1–2 s.',
+  '«2×3/lado» quiere decir 2 series de 3 repeticiones hacia cada lado.',
+  'Si la dosis dice «shuffle → paso cruzado → aceleración», te desplazas de lado, cruzas y sales corriendo 5–10 m. Si empieza con «corte», primero frenas y cambias de dirección.',
+  'Cada repetición a máxima velocidad. Descansa hasta 90 s entre repeticiones.'],
+  clave:'Los hombros miran al frente y el giro sale de la cadera. Cae en la base sin ruido.'};
+// La pared va como ejercicio aparte, antes del trabajo dinámico: primero la posición quieta y unos switches,
+// después las series del desplazamiento. Así la persona hace una cosa a la vez.
+const PARED_DE={mdcut:'mdpcorte',mdcross:'mdpcruce'};
+const PARED_P=[0,1,2,3,4,5,6,7].map(i=>i===3||i===7?'1×10 s/lado + 3 switches por lado':'1×10 s/lado + 5 switches por lado');
+function conPared(r){
+  if(!esRend())return r;
+  const out=[];
+  r.forEach(it=>{const pid=PARED_DE[it.id];
+    if(pid&&!r.some(x=>x.id===pid)){out.push({id:pid,b:it.b,blq:it.blq,p:PARED_P,tm:3});out.push({...it,p:(it.p||[]).map(x=>String(x).replace(/pared 1×10 s\/lado \+ /,'')),tm:9})}
+    else out.push(it)});
+  return out;
+}
+EX.mdpcorte={n:'Pared: posición de corte',video:'pared-corte',img:[['pared-1','Postura contra la pared']],pasos:[
+  'Ponte de lado a la pared, a un brazo de distancia. Apoya en la pared solo la mano más cercana, con el brazo estirado a la altura del hombro.',
+  'Aleja los pies de la pared hasta que el cuerpo quede inclinado y recto, como una tabla apoyada, desde el pie de afuera hasta la cabeza. Pies más separados que los hombros.',
+  'Aguanta 10 s empujando el suelo con el pie de afuera.',
+  'Switches: despega y vuelve a apoyar rápido el pie de afuera, las veces que indica la dosis, sin perder la inclinación.',
+  'Date vuelta y repite del otro lado.'],
+  clave:'El cuerpo no se dobla en la cadera: queda recto e inclinado hacia la pared.'};
+EX.mdpcruce={n:'Pared: posición de paso cruzado',video:'pared-cruce',img:[['pared-1','Postura contra la pared']],pasos:[
+  'Ponte de lado a la pared, a un brazo de distancia. Apoya en la pared solo la mano más cercana, con el brazo estirado a la altura del hombro.',
+  'Aleja los pies de la pared hasta que el cuerpo quede inclinado y recto, como una tabla apoyada.',
+  'Sube la rodilla de la pierna más cercana a la pared y aguanta 10 s sobre la otra pierna.',
+  'Switches: baja ese pie y vuelve a subir la rodilla rápido, las veces que indica la dosis, sin perder la inclinación.',
+  'Date vuelta y repite del otro lado.'],
+  clave:'El cuerpo no se dobla en la cadera: queda recto e inclinado hacia la pared.'};
 EX.zona2={n:'Aeróbico continuo en zona 2',img:[['cinta-1','Cinta inclinada a ritmo suave'],['remo-1','Remo continuo']],pasos:[
   'Ritmo continuo al 60–70 % de la FC máxima: puedes hablar en frases cortas.',
   'En bici, remo, cinta inclinada o trote suave.',
@@ -2325,7 +2557,7 @@ function cardComplVoley(s){
 const BLQN={rend:['','Preparación','Velocidad y potencia','Fuerza y rotación','Cierre'],core:['','Preparación','Core y potencia','Fuerza','Carga y cierre'],
   global:['','Calentamiento','Piernas','Tren superior','Core, cardio y cierre'],base:['','Preparación','Control motor','Fuerza y patrones','Módulo y cierre']};
 const blqNom=n=>(BLQN[prog()]||BLQN.rend)[n]||'';
-const B_POT=new Set(['mdcut','mdcross','cajon','salidas','sprint','cargada','puenteexp','skater','vsalto','vbloqueo']);
+const B_POT=new Set(['mdcut','mdcross','mdpcorte','mdpcruce','cajon','salidas','sprint','cargada','puenteexp','skater','vsalto','vbloqueo']);
 const B_ENE=new Set(['intervalos','t3030','zona2','regen','trote','vrally']);
 function blq4(r){
   const pg=prog(),L='abcdefghij',U='ABCDEFGHIJ';
@@ -2487,7 +2719,7 @@ function compRows(d){const t=String(d).slice(0,2),v=esVoley(),e=equipo(),barra=e
   return [f('tejidoA','1a','Rodillo · 2 min, si tienes uno a mano',2),f('movA','1b','3 min',3),f('pilarA','1c','1 vuelta',3),f('actA','1d','1 serie',2),
     f('xreact','2','2×3 · progresivo hasta la máxima velocidad de reacción',3),
     salto('3','2×3 · progresivo hasta el máximo',3)].filter(Boolean)}
-function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(rows0(d,s)),d,s),d),d),d,s),s),d,s)))}
+function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conPared(conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(rows0(d,s)),d,s),d),d),d,s),s),d,s))))}
 // Sin polea: el chop se hace con elástico.
 EX.kchopband={n:'Chop o lift con elástico (diagonal)',video:'chop',img:[['chop-0','Inicio: arriba y al lado'],['chop-1','Final: diagonal abajo']],pasos:[
   'Ancla el elástico arriba, por ejemplo en lo alto del rack (chop), o abajo, cerca del suelo (lift).',
@@ -2626,7 +2858,7 @@ function chkAviso(s,d){
     h('button',{class:'linkbtn',onclick:async()=>{const sk=sesKey(s,d);const cur={...S.sesiones[sk],chk:{...c,normal:!c.normal},t:Date.now()};S.sesiones[sk]=cur;await write('sesiones',sk,cur);render()}},c.normal?'Volver a suave':'Hacerla normal'));
 }
 
-const TM={mdcut:12,mdcross:12,kremomanc:4,ksplit:5,gflex:3,kpallofsr:3,klanzrot:3,klanzfront:3,tejido:3,mov:4,pilar:3,act:2,cajon:5,puenteexp:3,cargada:7,sentadilla:10,pallof:2,regen:2,salidas:4,sprint:3,pushpress:6,pushjerk:6,powerclean:7,jumpshrug:5,trapbar:8,rdlbarra:5,bulgaram:5,bancamanc:4,kremobarra:4,klanzover:3,kchop:3,klandmine:5,skater:2,frontal:8,dominadas:2,muerto:8,hipthrust:3,zona2:0,intervalos:0,t3030:0};
+const TM={mdcut:9,mdcross:9,mdpcorte:3,mdpcruce:3,kremomanc:4,ksplit:5,gflex:3,kpallofsr:3,klanzrot:3,klanzfront:3,tejido:3,mov:4,pilar:3,act:2,cajon:5,puenteexp:3,cargada:7,sentadilla:10,pallof:2,regen:2,salidas:4,sprint:3,pushpress:6,pushjerk:6,powerclean:7,jumpshrug:5,trapbar:8,rdlbarra:5,bulgaram:5,bancamanc:4,kremobarra:4,klanzover:3,kchop:3,klandmine:5,skater:2,frontal:8,dominadas:2,muerto:8,hipthrust:3,zona2:0,intervalos:0,t3030:0};
 function tmin(it,s){
   if(it.tm!=null)return it.tm;
   if(String(it.id).startsWith('g'))return tminG(it,s);
@@ -2748,8 +2980,11 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty){const a=docum
 // Una sesión hecha no se «deshace» si después cambia un ejercicio (variante, nivel del correctivo, equipo):
 // cuenta lo marcado aunque el ejercicio ya no esté en la lista, y si la sesión tiene fecha y algo marcado (se cerró con «Guardar y terminar»), está completa.
 function done(s,d){const it=rows(d,s),t=it.length;
-  const pre=key(s,d,''),igual=it.filter(x=>S.registro[key(s,d,x.id)]?.hecho).length;
-  const todos=Object.entries(S.registro||{}).filter(([k,v])=>k.startsWith(pre)&&v&&v.hecho).length;
+  // La pared se separó del trabajo dinámico después: en sesiones anteriores cuenta como hecha si el dinámico lo está.
+  const hr=id=>S.registro[key(s,d,id)]?.hecho,padre=id=>Object.keys(PARED_DE).find(k=>PARED_DE[k]===id);
+  const porPadre=it.filter(x=>!hr(x.id)&&padre(x.id)&&hr(padre(x.id))).length;
+  const pre=key(s,d,''),igual=it.filter(x=>hr(x.id)).length+porPadre;
+  const todos=Object.entries(S.registro||{}).filter(([k,v])=>k.startsWith(pre)&&v&&v.hecho).length+porPadre;
   if(todos&&((S.sesiones||{})[sesKey(s,d)]||{}).fecha)return [t,t];
   return [Math.min(t,Math.max(igual,todos)),t]}
 function render(){
