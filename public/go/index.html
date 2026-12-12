@@ -2799,7 +2799,7 @@ function renderPerfil(m,nuevo){
     (()=>{const c=h('input',{type:'checkbox',id:'pf-piloto'});c.checked=!!a.piloto;f.piloto=c;
       return h('label',{class:'tcrow',for:'pf-piloto'},c,h('span',{text:'Atleta piloto: sin límite de análisis de técnica ni de consultas por WhatsApp'}))})(),
     h('div',{class:'row'},inp('edad','Edad *',a.edad,{num:1,ph:'años'}),inp('sesiones','Entrenamientos por semana *',a.sesiones,{num:1,ph:'ej.: 2'})),
-    (()=>{const sel=h('select',{id:'pf-prog'},[['base',PROG.base],['rend',PROG.rend],['core',PROG.core],['global',PROG.global]].map(([v,l])=>{const o=h('option',{value:v},l);if((a.programa||'rend')===v)o.selected=true;return o}));f.prog=sel;
+    (()=>{const sel=h('select',{id:'pf-prog'},[['prep',PROG.prep],['base',PROG.base],['rend',PROG.rend],['core',PROG.core],['global',PROG.global]].map(([v,l])=>{const o=h('option',{value:v},l);if((a.programa||'rend')===v)o.selected=true;return o}));f.prog=sel;
       f.mods={};const mb=h('div',{class:'opts'},Object.entries(MOD).map(([k,l])=>{const c=h('input',{type:'checkbox',id:'pf-mod-'+k});c.checked=(a.modulos||[]).includes(k);f.mods[k]=c;return h('label',{class:'tcrow',for:'pf-mod-'+k},c,h('span',{text:l}))}));
       const nvs=h('select',{id:'pf-nivel'},[1,2,3].map(n=>{const o=h('option',{value:n},NIVEL[n]);if((a.nivel||1)===n)o.selected=true;return o}));f.nivel=nvs;
       const sig=h('select',{id:'pf-sig'},[['rend',PROGC.rend],['core',PROGC.core],['global',PROGC.global]].map(([v,l])=>{const o=h('option',{value:v},l);if((a.siguiente||'global')===v)o.selected=true;return o}));f.sig=sig;

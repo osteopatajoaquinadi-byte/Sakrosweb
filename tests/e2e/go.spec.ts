@@ -199,6 +199,20 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("entrenador: el perfil ofrece Prep y no lo pierde al guardar", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await montarGo(page, {
+      quien: { rol: "coach", atleta: null, email: "coach@sakros.cl" },
+      docs: [atleta("u1", { programa: "prep", nombre: "Ana", sexo: "M", edad: 30, sesiones: 3 })],
+    });
+    await page.goto("/go");
+    await page.locator("#atleta-sel").selectOption("u1");
+    await page.getByRole("button", { name: "Perfil", exact: true }).click();
+    await expect(page.locator("#pf-prog")).toHaveValue("prep");
+    await expect(page.locator("#pf-prog option[value=prep]")).toHaveCount(1);
+    expect(errores).toEqual([]);
+  });
+
   test("«Cómo se hace» muestra solo la etapa de la semana, sin mezclar semanas", async ({ page }) => {
     const errores = vigilarErrores(page);
     await montarGo(page, { docs: [atleta("u1", { programa: "base", nivel: 2 })] });
