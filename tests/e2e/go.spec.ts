@@ -808,6 +808,71 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("saltos con video: altura por tiempo de vuelo y distancia con la estatura (datos simulados)", async ({ page }) => {
+    await page.goto("/go/terminos.html");
+    await page.addScriptTag({ url: "/go/biomec.js" });
+    const r = await page.evaluate(() => {
+      // Persona de pie (nariz 0,2 · talones 0,9 del alto), 30 cuadros/s, un salto entre 1,0 y 1,5 s.
+      const cuadro = (t: number, dx: number, dy: number) => {
+        const p: number[][] = Array.from({ length: 33 }, () => [0.3 + dx, 0.5 + dy, 1]);
+        const set = (i: number, x: number, y: number) => { p[i] = [x + dx, y + dy, 1]; };
+        set(0, 0.3, 0.2); set(23, 0.3, 0.5); set(24, 0.3, 0.5); set(25, 0.3, 0.7); set(26, 0.3, 0.7);
+        set(27, 0.3, 0.88); set(28, 0.3, 0.88); set(29, 0.285, 0.9); set(30, 0.285, 0.9); set(31, 0.315, 0.9); set(32, 0.315, 0.9);
+        return { t, p, m: Array.from({ length: 33 }, () => [0, 0, 0]) };
+      };
+      const serie = (distX: number) => {
+        const cs = [];
+        for (let i = 0; i <= 90; i++) {
+          const t = i / 30, u = (t - 1) / 0.5, vuela = u > 0 && u < 1;
+          const dy = vuela ? -0.6 * u * (1 - u) : 0; // los pies suben y bajan
+          const dx = t <= 1 ? 0 : t >= 1.5 ? distX : distX * u;
+          cs.push(cuadro(t, dx, dy));
+        }
+        return { w: 2000, h: 1000, dur: 3, cuadros: cs };
+      };
+      const B = (window as unknown as { Biomec: { saltos: (s: unknown, t: string, e?: number) => { mejor: number; intentos: unknown[] } } }).Biomec;
+      // Horizontal: 1,80 m de estatura → talón-nariz (0,7 del alto = 700 px) = 1,584 m. Del despegue (punta) a la caída (talón): 0,4 del ancho = 800 px.
+      return { v: B.saltos(serie(0), "vertical"), h: B.saltos(serie(0.43), "horizontal", 180) };
+    });
+    // Vuelo de 0,5 s → g·t²/8 = 30,7 cm (tolerancia por los cuadros).
+    expect(r.v.intentos).toHaveLength(1);
+    expect(r.v.mejor).toBeGreaterThan(27);
+    expect(r.v.mejor).toBeLessThan(34);
+    // 800 px × 1,584 m / 700 px = 181 cm.
+    expect(r.h.mejor).toBeGreaterThan(171);
+    expect(r.h.mejor).toBeLessThan(191);
+  });
+
+  test("tests: medir el salto vertical con video y anotarlo en la semana 0", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    await page.addInitScript(() => {
+      (window as unknown as { Biomec: unknown }).Biomec = {
+        analizarSalto: async (_f: unknown, tipo: string, _e: unknown, prog: (p: number) => void) => {
+          prog(0.5);
+          return tipo === "vertical" ? { tipo, fps: 60, intentos: [{ t: 1, vuelo: 0.48, cm: 28.2 }, { t: 4, vuelo: 0.5, cm: 30.7 }], mejor: 30.7 } : { error: "sin-vuelo" };
+        },
+      };
+    });
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3 })] });
+    await page.goto("/go");
+    await page.getByRole("tab", { name: "Tests" }).click();
+    const comp = page.locator("#tests-comp");
+    if (await comp.count()) await comp.locator("> summary").click();
+    const card = page.locator("#saltos-video");
+    const cmj = card.locator("details.tec").first();
+    await cmj.locator("summary").click();
+    await cmj.locator("input[type=file]").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await expect(cmj).toContainText("Mejor intento: 30,7 cm");
+    await expect(cmj).toContainText("Intento 1: 28,2 cm");
+    await cmj.getByRole("button", { name: "Anotar en semana 0" }).click();
+    await expect(page.locator("#t0-cmj")).toHaveValue("30,7");
+    const hor = card.locator("details.tec").nth(1);
+    await hor.locator("summary").click();
+    await hor.locator("input[type=file]").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await expect(hor).toContainText("No encontré el salto");
+    expect(errores).toEqual([]);
+  });
+
   test("Prep no ofrece el grupo de WhatsApp con Joaquín", async ({ page }) => {
     await montarGo(page, { docs: [atleta("u1", { programa: "prep", frecuencia: 2 })] });
     await page.goto("/go");
