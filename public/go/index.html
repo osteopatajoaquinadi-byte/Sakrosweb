@@ -232,7 +232,7 @@ details.card>summary{font-weight:700}
 .cargab .cb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
 .cargab .cb i{display:block;width:70%;background:var(--accent);border-radius:4px 4px 0 0}.cargab .cb.desc i{background:var(--deload)}
 .cargab .v{font-size:.7rem;color:var(--muted)}.cargab .pct{font-size:.72rem;font-weight:700}
-.tec{margin-top:6px}.tec summary{cursor:pointer;color:var(--accent);font-weight:600}.tec p{margin:6px 0;font-size:.92rem}
+.tec{margin-top:6px}.biobox{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}.biotab{overflow-x:auto}.biotab table{border-collapse:collapse;font-size:.82rem;width:100%}.biotab th,.biotab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.biotab th:first-child,.biotab td:first-child{text-align:left}figure.bio{margin:6px 0}.biograf{width:100%;height:auto;display:block}.biograf .eje{stroke:var(--line);stroke-width:1}.biograf .vel{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.tec summary{cursor:pointer;color:var(--accent);font-weight:600}.tec p{margin:6px 0;font-size:.92rem}
 .ssmedia{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ssmedia .media{aspect-ratio:4/5}
 .ex.ss .sub{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.ex.ss .sub h4{margin:0;font-size:1rem}
 .sslinea{font-size:1.05rem;line-height:1.35}
@@ -2124,19 +2124,65 @@ async function subirTec(s,d,it,V,file){
   const k=key(s,d,it.id);TECBUSY[k]='Sacando los cuadros del video…';TECERR[k]=null;render();
   try{
     const blobs=await framesDe(file,10,640);const cuadros=await Promise.all(blobs.map(b64De));
+    const bio=await bioDe(k,file,idTec(it,V));
     let paths=[];
     if(SB){TECBUSY[k]='Subiendo…';render();const base=UI.atleta+'/tec/'+it.id+'-'+Date.now();
       for(let i=0;i<blobs.length;i++){const p=base+'-'+i+'.jpg';const{error}=await SB.storage.from('go-fms').upload(p,blobs[i],{contentType:'image/jpeg',upsert:true});if(error)throw new Error('subida');paths.push(p)}}
     if(!SB)throw {msg:'La revisión necesita conexión con Sakros.'};
     TECBUSY[k]='El Coach está revisando tu técnica…';render();
-    const res=await fetch('/api/go/tecnica',{method:'POST',headers:await authHeaders(),body:JSON.stringify({nombre:V.n,pres:V.pres,pasos:V.pasos||[],clave:V.clave||'',cuadros,sexo:atl().sexo||''})});
+    const res=await fetch('/api/go/tecnica',{method:'POST',headers:await authHeaders(),body:JSON.stringify({nombre:V.n,pres:V.pres,pasos:V.pasos||[],clave:V.clave||'',cuadros,sexo:atl().sexo||'',...(bio?{bio}:{})})});
     const j=await res.json().catch(()=>({}));
     if(j.code==='limite_semanal'&&TECCUPO&&!TECCUPO.ilimitado)TECCUPO={...TECCUPO,usadas:TECCUPO.max};
     if(!res.ok)throw {msg:j.error||'No se pudo analizar el video.'};
     if(j.cupo){TECCUPO={...(TECCUPO||{}),...j.cupo};delete j.cupo}
-    const cur={...(S.registro[k]||{semana:semReg(s),dia:d,ej:it.id}),tec:{frames:paths,ia:j,t:Date.now()},t:Date.now()};
+    const cur={...(S.registro[k]||{semana:semReg(s),dia:d,ej:it.id}),tec:{frames:paths,ia:j,t:Date.now(),...(bio?{bio}:{})},t:Date.now()};
     S.registro[k]=cur;await write('registro',k,cur);delete TECBUSY[k];render();
   }catch(e){delete TECBUSY[k];registrarVideo('Video de técnica',e,file);TECERR[k]=e.msg||(e.message==='largo'?'El video dura más de 90 s: graba solo una serie.':e.message==='subida'?'No se pudo subir. Revisa la conexión.':'No se pudo leer el video. Grábalo de nuevo con la cámara del teléfono.');render()}
+}
+/* Seguimiento biomecánico (public/go/biomec.js): en levantamientos donde la velocidad importa (clean,
+   sentadillas, hip thrust, peso muerto) el teléfono marca la pose cuadro a cuadro y mide velocidad,
+   aceleración, profundidad y balance. Si falla, la revisión sigue solo con los cuadros. */
+const BIO_IDS=['cargada','powerclean','jumpshrug','pushpress','muerto','trapbar','kmuertobarra','ktrapbar','rdlbarra','krdl','sentadilla','frontal','ksentbarra','kgoblet','kgobletp','boxsquat','xsent','hipthrust','khipthrust','khipthrustp'];
+function idTec(it,V){if(EX[it.id]&&EX[it.id].n===V.n)return it.id;const T={...(typeof ALT!=='undefined'?ALT:{}),...EX};return Object.keys(T).find(x=>T[x]&&T[x].n===V.n)||''}
+let _bio=null;
+function cargaBio(){if(window.Biomec)return Promise.resolve();if(!_bio){_bio=new Promise((ok,no)=>{const e=document.createElement('script');e.src='/go/biomec.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});_bio.catch(()=>{_bio=null})}return _bio}
+async function bioDe(k,file,id){
+  if(!BIO_IDS.includes(id))return null;
+  try{
+    TECBUSY[k]='Siguiendo tu movimiento cuadro a cuadro…';render();
+    await cargaBio();let ult=-1;
+    const r=await window.Biomec.analizar(file,id,p=>{const q=Math.floor(p*10);if(q!==ult){ult=q;TECBUSY[k]='Siguiendo tu movimiento cuadro a cuadro… '+q*10+' %';render()}});
+    return r&&!r.error&&(r.reps||[]).length?r:null;
+  }catch(e){return null}
+}
+const BIO_TIPO={olimpico:'la barra',muerto:'la barra',sentadilla:'la cadera',hipthrust:'la cadera'};
+const nf=(x,dec=2)=>typeof x==='number'?x.toFixed(dec).replace('.',','):'–';
+function bioBox(b,lectura){
+  if(!b||!(b.reps||[]).length)return null;
+  const R=b.reps,cols=[['Rep.',(r,i)=>String(i+1)],['Vel. media',r=>nf(r.vm)+' m/s'],['Vel. máx.',r=>nf(r.vp)+' m/s'],['Acel. máx.',r=>nf(r.ap,1)+' m/s²']];
+  if(R.some(r=>r.rodilla!=null))cols.push(['Rodilla abajo',r=>r.rodilla!=null?r.rodilla+'°':'–']);
+  if(R.some(r=>r.tronco!=null))cols.push(['Tronco',r=>r.tronco!=null?r.tronco+'°':'–']);
+  if(R.some(r=>r.caderaExt!=null))cols.push(['Cadera extendida',r=>r.caderaExt!=null?r.caderaExt+'°':'–']);
+  if(R.some(r=>r.caderaArriba!=null))cols.push(['Cadera arriba',r=>r.caderaArriba!=null?r.caderaArriba+'°':'–']);
+  if(R.some(r=>r.barraHoriz!=null))cols.push(['Barra se aleja',r=>r.barraHoriz!=null?r.barraHoriz+' cm':'–']);
+  if(R.some(r=>r.balanceAP!=null||r.balanceML!=null))cols.push(['Balance',r=>r.balanceAP!=null?r.balanceAP+' cm':r.balanceML!=null?r.balanceML+' cm':'–']);
+  const tabla=h('div',{class:'biotab'},h('table',{},h('thead',{},h('tr',{},cols.map(c=>h('th',{text:c[0]})))),h('tbody',{},R.map((r,i)=>h('tr',{},cols.map(c=>h('td',{text:c[1](r,i)})))))));
+  // Gráfico: velocidad vertical de la barra o la cadera en el tiempo (sobre 0: sube; bajo 0: baja).
+  let graf=null;const cv=b.curva||[];
+  if(cv.length>4){const W=300,H=90,mx=Math.max(0.3,...cv.map(Math.abs)),y=v=>H/2-v/mx*(H/2-4),x=i=>i/(cv.length-1)*W;
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','biograf');svg.setAttribute('role','img');
+    svg.setAttribute('aria-label','Velocidad de '+(BIO_TIPO[b.tipo]||'la cadera')+' en el tiempo');
+    const ln=document.createElementNS(ns,'line');ln.setAttribute('x1',0);ln.setAttribute('x2',W);ln.setAttribute('y1',H/2);ln.setAttribute('y2',H/2);ln.setAttribute('class','eje');svg.append(ln);
+    const pl=document.createElementNS(ns,'polyline');pl.setAttribute('points',cv.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' '));pl.setAttribute('class','vel');svg.append(pl);
+    graf=h('figure',{class:'bio'},svg,h('figcaption',{class:'note',text:'Velocidad de '+(BIO_TIPO[b.tipo]||'la cadera')+': sobre la línea sube, bajo la línea baja. Máx. '+nf(mx)+' m/s.'}))}
+  const notas=[];
+  if(b.serie&&typeof b.serie.perdidaVel==='number')notas.push('La velocidad cae '+b.serie.perdidaVel+' % de tu mejor repetición a la última.');
+  if(b.objeto==='muneca')notas.push('No se pudo seguir el disco, así que se midió la muñeca (menos preciso). Con discos de color o una cinta de color en el extremo de la barra, la medición mejora.');
+  if(b.vista==='frente')notas.push('Grabado de frente: para la profundidad y el tronco, graba de perfil.');
+  return h('div',{class:'biobox'},h('p',{},h('strong',{text:'Seguimiento del movimiento: '}),'medido en tu teléfono, de '+(b.objeto==='disco'?'la barra (el disco)':BIO_TIPO[b.tipo]||'la cadera')+'.'),
+    graf,tabla,lectura?h('p',{},h('strong',{text:'Qué dicen los números: '}),lectura):null,
+    ...notas.map(t=>h('p',{class:'note',text:t})),
+    h('p',{class:'note',text:'Medición 2D con una cámara: úsala para comparar tus series entre sí, no como medición de laboratorio.'}))
 }
 function tecBox(s,d,it,V){
   if(!EX[it.id]||esPrep())return null;
@@ -2151,6 +2197,7 @@ function tecBox(s,d,it,V){
     if((ia.corregir||[]).length)kids.push(h('p',{},h('strong',{text:'Corrige: '}),ia.corregir.join(' · ')));
     if(ia.clave)kids.push(h('p',{},h('strong',{text:'Para la próxima serie: '}),ia.clave));
     if(ia.seguridad)kids.push(h('p',{class:'dxline',text:ia.seguridad}));
+    {const bb=bioBox(t.bio,ia.lectura);if(bb)kids.push(bb)}
     kids.push(h('p',{class:'note',text:'Revisión del Coach Osteojuaco IA · confianza '+(ia.confianza||'baja')+'. Tu entrenador puede comentarla.'}));
   }
   if(coach&&t){const ta=h('textarea',{rows:2,placeholder:'Comentario para el atleta…'});ta.value=t.coment||'';
@@ -2162,7 +2209,7 @@ function tecBox(s,d,it,V){
   if(cu)kids.push(h('p',{class:'note',text:quedan?'Te quedan '+quedan+' de '+cu.max+' análisis esta semana. Se renuevan el lunes.':'Ya usaste tus '+cu.max+' análisis de esta semana. Se renuevan el lunes.'}));
   if(!TECBUSY[k]&&quedan!==0)kids.push(h('div',{class:'row'},h('button',{class:'btn',onclick:()=>inp.click()},t?'Grabar otro video':'Subir un video de una serie'),inp));
   const det=h('details',{class:'tec'},h('summary',{},'Revisar mi técnica'+(ia?' · revisado':'')+(t&&t.coment?' · con comentario':'')),
-    h('p',{class:'note',text:'Graba una serie de lado o de frente, con el cuerpo completo en el cuadro (máx. 90 s). El video no se guarda: solo algunos cuadros.'}),...kids);
+    h('p',{class:'note',text:BIO_IDS.includes(idTec(it,V))?'Graba una serie de perfil, con el teléfono fijo a la altura de la cadera y el cuerpo completo y la barra en el cuadro (máx. 90 s). El teléfono mide la velocidad y el balance; el video no se guarda: solo algunos cuadros y los números.':'Graba una serie de lado o de frente, con el cuerpo completo en el cuadro (máx. 90 s). El video no se guarda: solo algunos cuadros.'}),...kids);
   if(ia||TECBUSY[k]||TECERR[k])det.open=true;
   return det;
 }
