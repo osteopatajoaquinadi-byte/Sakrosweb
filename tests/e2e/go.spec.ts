@@ -763,6 +763,51 @@ test.describe("Sakros Go", () => {
     await expect(tec).not.toContainText("análisis de esta semana");
   });
 
+  test("técnica de un levantamiento: el teléfono mide velocidad y balance y los manda con los cuadros", async ({ page }) => {
+    test.setTimeout(90_000);
+    const errores = vigilarErrores(page);
+    const pedidos: Record<string, unknown>[] = [];
+    // El seguimiento real (MediaPipe) se simula: aquí se prueba cómo la app lo usa y lo muestra.
+    await page.addInitScript(() => {
+      (window as unknown as { Biomec: unknown }).Biomec = {
+        tipoDe: () => "sentadilla",
+        analizar: async (_f: unknown, _id: string, prog: (p: number) => void) => {
+          prog(0.5);
+          return { v: 1, tipo: "sentadilla", punto: "cadera", vista: "perfil", fps: 28, cobertura: 97,
+            reps: [{ amp: 0.42, dur: 0.9, vm: 0.52, vp: 0.88, ap: 4.1, rodilla: 78, tronco: 38, balanceAP: 6 }, { amp: 0.4, dur: 1.1, vm: 0.41, vp: 0.7, ap: 3.2, rodilla: 81, tronco: 41, balanceAP: 9 }],
+            serie: { perdidaVel: 21 }, curva: [0, -0.4, -0.2, 0.5, 0.8, 0.1, 0, -0.4, 0.6, 0.7, 0], dtCurva: 0.1 };
+        },
+      };
+    });
+    await page.route("**/api/go/tecnica", async (r) => {
+      if (r.request().method() !== "POST") return r.fulfill({ json: { ilimitado: true } });
+      pedidos.push(r.request().postDataJSON());
+      return r.fulfill({ json: { bien: ["Buena profundidad."], corregir: [], clave: "Sube igual de rápido en todas.", seguridad: "", confianza: "media", regrabar: "", lectura: "Tu segunda repetición fue más lenta." } });
+    });
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3, piloto: true })] });
+    await page.goto("/go");
+    await page.getByText(/Ver la sesión completa/).first().click();
+    const ids = await page.evaluate(() => (0, eval)("BIO_IDS") as string[]);
+    const nombres = await page.evaluate((ids) => ids.map((i) => ((0, eval)("EX") as Record<string, { n: string }>)[i]?.n).filter(Boolean), ids);
+    const titulo = page.locator("article.ex h4", { hasText: new RegExp("^(" + nombres.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")$") }).first();
+    // El bloque de técnica más cercano a ese título (en una superserie hay uno por ejercicio).
+    const tec = titulo.locator("xpath=ancestor::*[.//details[contains(@class,'tec')]][1]").locator("details.tec").first();
+    await tec.scrollIntoViewIfNeeded();
+    await tec.locator("summary").click();
+    await expect(tec).toContainText("Graba una serie de perfil");
+    await tec.locator("input[type=file]").setInputFiles("tests/e2e/fixtures/prueba.webm");
+    await expect(tec).toContainText("Qué dicen los números: Tu segunda repetición fue más lenta.", { timeout: 40_000 });
+    expect(pedidos).toHaveLength(1);
+    const bio = pedidos[0].bio as { reps: unknown[] };
+    expect(bio.reps).toHaveLength(2);
+    expect((pedidos[0].cuadros as unknown[]).length).toBe(10);
+    await expect(tec.locator(".biotab tbody tr")).toHaveCount(2);
+    await expect(tec.locator(".biotab")).toContainText("0,52 m/s");
+    await expect(tec).toContainText("La velocidad cae 21 %");
+    await expect(tec.locator("svg.biograf polyline")).toHaveCount(1);
+    expect(errores).toEqual([]);
+  });
+
   test("Prep no ofrece el grupo de WhatsApp con Joaquín", async ({ page }) => {
     await montarGo(page, { docs: [atleta("u1", { programa: "prep", frecuencia: 2 })] });
     await page.goto("/go");
