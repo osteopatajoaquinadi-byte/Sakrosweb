@@ -109,7 +109,8 @@
       if (!isFinite(dur) || dur <= 0 || dur > 90) throw new Error('duracion');
       // Se reproduce más lento si el teléfono tarda en marcar cada cuadro, para medir ~24 cuadros por
       // segundo de video, sin pasar de ~60 s de espera.
-      const minRate = opt && opt.rate ? opt.rate : Math.min(1, Math.max(0.2, dur / 60));
+      const obj = (opt && opt.objetivo) || 24, espera = (opt && opt.espera) || 60;
+      const minRate = opt && opt.rate ? opt.rate : Math.min(1, Math.max(0.15, dur / espera));
       v.playbackRate = opt && opt.rate ? opt.rate : 0.5;
       const cuadros = [];
       const base = _ts + 1000;
@@ -130,7 +131,7 @@
               const t0 = performance.now();
               const r = pl.detectForVideo(v, ts);
               msTot += performance.now() - t0; nDet++;
-              if (nDet % 8 === 0 && !(opt && opt.rate)) v.playbackRate = Math.max(minRate, Math.min(1, 1000 / (msTot / nDet) / 24));
+              if (nDet % 8 === 0 && !(opt && opt.rate)) v.playbackRate = Math.max(minRate, Math.min(1, 1000 / (msTot / nDet) / obj));
               const p = r && r.landmarks && r.landmarks[0], m = r && r.worldLandmarks && r.worldLandmarks[0];
               if (p && m) {
                 const f = { t, p: p.map((q) => [q.x, q.y, q.visibility == null ? 1 : q.visibility]), m: m.map((q) => [q.x, q.y, q.z]) };
@@ -359,5 +360,107 @@
     return metricas(seg, tipo);
   }
 
-  window.Biomec = { tipoDe: (id) => EJ[id] || null, TIPO, cargar, seguir, metricas, analizar };
+  /* ---------- Saltos (tests) ----------
+     Vertical: altura por tiempo de vuelo, h = g·t²/8 (el método de las apps de salto). No necesita escala:
+     solo saber en qué cuadros los pies están en el aire. Horizontal: distancia de la punta del pie al
+     despegar al talón más atrasado al caer, en metros con la estatura (o, sin ella, con la escala del modelo). */
+  function saltos(seg, tipo, estatura) {
+    if (!seg || !seg.cuadros || seg.cuadros.length < 10) return { error: 'cuerpo' };
+    const W = seg.w || 1, H = seg.h || 1, cs = seg.cuadros;
+    const v = (f, i) => f.p[i][2] >= 0.5;
+    const Y = (f, i) => f.p[i][1] * H, X = (f, i) => f.p[i][0] * W;
+    const PIES = [29, 30, 31, 32];
+    // Punto más bajo de los pies en cada cuadro (y crece hacia abajo).
+    const bajo = cs.map((f) => { const q = PIES.filter((i) => v(f, i)); return q.length >= 2 ? Math.max(...q.map((i) => Y(f, i))) : null; });
+    const okb = bajo.filter((x) => x != null);
+    if (okb.length < cs.length * 0.6) return { error: 'pies' };
+    const pierna = med(cs.filter((f) => v(f, 23) && v(f, 27)).map((f) => d2([X(f, 23), Y(f, 23)], [X(f, 27), Y(f, 27)])));
+    if (!(pierna > 0)) return { error: 'cuerpo' };
+    // Cada vuelo es un pico de los pies (y mínima). El suelo de despegue y el de caída se buscan a cada lado:
+    // se avanza mientras el pie siga bajando. Así no importa si la persona se
+    // acerca o se aleja del teléfono y el suelo cambia de altura en la imagen.
+    const idx = [], yy = [];
+    bajo.forEach((y, i) => { if (y != null) { idx.push(i); yy.push(y); } });
+    const umbral = pierna * 0.08, alza = pierna * 0.15, tol = Math.max(2, pierna * 0.01);
+    const vuelos = [];
+    let k = 1;
+    while (k < yy.length - 1) {
+      if (!(yy[k] <= yy[k - 1] && yy[k] <= yy[k + 1])) { k++; continue; }
+      // Se baja desde el pico mientras el pie siga bajando; cerca del pico se tolera el ruido del marcador.
+      const sigue = (q, r) => yy[r] > yy[q] + 0.5 || (yy[q] - yy[k] < alza && yy[r] >= yy[q] - tol);
+      let a = k; while (a > 0 && sigue(a, a - 1) && cs[idx[k]].t - cs[idx[a - 1]].t <= 0.8) a--;
+      let b = k; while (b < yy.length - 1 && sigue(b, b + 1) && cs[idx[b + 1]].t - cs[idx[k]].t <= 0.8) b++;
+      // Pico chico (ruido o la cadencia de caminar): se sigue buscando.
+      if (yy[a] - yy[k] < alza || yy[b] - yy[k] < alza) { k++; continue; }
+      // Cruce del umbral a cada lado, con interpolación y corrección hasta el suelo con la velocidad del pie.
+      const cruza = (lim, i0, i1, paso) => {
+        for (let q = i0; q !== i1; q += paso) {
+          const y0 = yy[q], y1 = yy[q + paso];
+          if ((y0 - lim) * (y1 - lim) <= 0 && y0 !== y1) {
+            const u = (y0 - lim) / (y0 - y1), ta = cs[idx[q]].t, tb = cs[idx[q + paso]].t, t = ta + (tb - ta) * u;
+            const vel = Math.abs(y1 - y0) / Math.max(1e-3, Math.abs(tb - ta));
+            return t - paso * Math.min(0.05, umbral / Math.max(1, vel));
+          }
+        }
+        return null;
+      };
+      const t0 = cruza(yy[a] - umbral, a, k, 1), t1 = cruza(yy[b] - umbral, b, k, -1);
+      if (t0 != null && t1 != null && t1 - t0 >= 0.15) vuelos.push({ i0: idx[a], i1: idx[b], t0, t1 });
+      k = b + 1;
+    }
+    if (!vuelos.length) return { error: 'sin-vuelo' };
+    const fps = r1(cs.length / Math.max(0.1, cs[cs.length - 1].t - cs[0].t));
+    if (tipo === 'vertical') {
+      // Más de 0,9 s «en el aire» no es un salto (subirse a un cajón, o un video en cámara lenta).
+      // Menos de 0,25 s (≈ 8 cm) es un paso de carrera o un rebote, no un intento.
+      const intentos = vuelos.filter((x) => x.t1 - x.t0 <= 0.9 && x.t1 - x.t0 >= 0.25).map((x) => ({ t: r1(x.t0), vuelo: Math.round((x.t1 - x.t0) * 1000) / 1000, cm: r1(9.81 * (x.t1 - x.t0) ** 2 / 8 * 100) }));
+      if (!intentos.length) return { error: 'lenta' };
+      const mejor = intentos.reduce((a, b) => (b.cm > a.cm ? b : a));
+      return { tipo, fps, intentos, mejor: mejor.cm };
+    }
+    // Horizontal: escala con la estatura (talón → nariz ≈ 88 % de la estatura) o con los puntos 3D del modelo.
+    let esc = null, fuente = 'modelo';
+    const pre = cs.slice(0, vuelos[0].i0 + 1);
+    if (estatura > 100 && estatura < 230) {
+      const hs = pre.filter((f) => v(f, 0) && (v(f, 29) || v(f, 30))).map((f) => Math.max(...[29, 30].filter((i) => v(f, i)).map((i) => Y(f, i))) - Y(f, 0)).sort((a, b) => b - a);
+      const top = hs.slice(0, Math.max(3, Math.round(hs.length * 0.2)));
+      if (top.length >= 3) { esc = (0.88 * estatura / 100) / med(top); fuente = 'estatura'; }
+    }
+    if (!esc) {
+      const r = [];
+      pre.forEach((f) => { [[23, 25, 27], [24, 26, 28]].forEach(([c, k, a]) => { if (v(f, c) && v(f, k) && v(f, a)) { const pxl = d2([X(f, c), Y(f, c)], [X(f, k), Y(f, k)]) + d2([X(f, k), Y(f, k)], [X(f, a), Y(f, a)]); const ml = d3(f.m[c], f.m[k]) + d3(f.m[k], f.m[a]); if (pxl > 0) r.push([pxl, ml]); } }); });
+      if (r.length < 3) return { error: 'cuerpo' };
+      r.sort((a, b) => b[0] - a[0]);
+      esc = med(r.slice(0, Math.max(3, Math.round(r.length * 0.2))).map((x) => x[1] / x[0]));
+    }
+    const intentos = [];
+    vuelos.forEach((x) => {
+      const fA = cs[x.i0], fB = cs[x.i1];
+      const cad = (f) => (v(f, 23) && v(f, 24) ? (X(f, 23) + X(f, 24)) / 2 : v(f, 23) ? X(f, 23) : v(f, 24) ? X(f, 24) : null);
+      const ca = cad(fA), cb = cad(fB);
+      if (ca == null || cb == null) return;
+      const dir = Math.sign(cb - ca) || 1;
+      // Despegue: la punta del pie más adelantada en el último cuadro en el suelo.
+      const puntas = [31, 32].filter((i) => v(fA, i)).map((i) => X(fA, i) * dir);
+      if (!puntas.length) return;
+      const despegue = Math.max(...puntas);
+      // Caída: el talón más atrasado cuando ya está estable (0,3 a 0,9 s después de caer).
+      const est = cs.filter((f) => f.t >= x.t1 + 0.3 && f.t <= x.t1 + 0.9);
+      const talones = (est.length ? est : [fB]).map((f) => { const q = [29, 30].filter((i) => v(f, i)).map((i) => X(f, i) * dir); return q.length ? Math.min(...q) : null; }).filter((z) => z != null);
+      if (!talones.length) return;
+      const cm = Math.round((med(talones) - despegue) * esc * 100);
+      if (cm > 20) intentos.push({ t: r1(x.t0), cm, vuelo: Math.round((x.t1 - x.t0) * 1000) / 1000 });
+    });
+    if (!intentos.length) return { error: 'sin-vuelo' };
+    if (intentos.some((x) => x.vuelo > 1.5)) return { error: 'lenta' };
+    const mejor = intentos.reduce((a, b) => (b.cm > a.cm ? b : a));
+    return { tipo, fps, intentos, mejor: mejor.cm, escala: fuente };
+  }
+  async function analizarSalto(file, tipo, estatura, onProg) {
+    // Se mide cada cuadro del video (hasta 60 por segundo) aunque tarde un poco más.
+    const seg = await seguir(file, onProg, { objetivo: 60, espera: 90 });
+    return saltos(seg, tipo, estatura);
+  }
+
+  window.Biomec = { tipoDe: (id) => EJ[id] || null, TIPO, cargar, seguir, metricas, analizar, saltos, analizarSalto };
 })();

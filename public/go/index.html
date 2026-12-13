@@ -3361,6 +3361,7 @@ function renderTestsRend(m){
   const rows=GRP.flatMap(([g,ids])=>[h('tr',{class:'grp'},h('th',{colspan:'3',text:g})),...ids.map(id=>fila(TESTS.find(x=>x[0]===id)))]);
   m.append(h('section',{class:'card'},h('h2',{text:'Resultados'}),
     h('div',{class:'scroll'},h('table',{},h('thead',{},h('tr',{},h('th',{text:'Test'}),h('th',{text:'Semana 0'}),h('th',{text:'Semana 8'}))),h('tbody',{},rows)))));
+  if(!basico)m.append(saltoVideoCard(T,upd));
   m.append(h('p',{class:'note',text:'Pesos máximos (5RM): el mayor peso con el que haces 5 repeticiones bien ejecutadas, sin perder técnica. Anota solo los kg. Con ellos se planifican tus pesos de partida de sentadillas y peso muerto (si tu entrenador no los fijó).'}));
   {const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isNaN(x)?null:x},BAJA=[];
    const ev=h('section',{class:'card'},h('h2',{text:'Tu progreso'}));let n=0;
@@ -3378,6 +3379,45 @@ function renderTestsRend(m){
   const medV=basico?med.filter(([a])=>/Fuerza/.test(a)):solo?med.filter(([a])=>/Salto|Fuerza/.test(a)):med;
   m.append(h(modoCli()?'details':'section',{class:'card'},modoCli()?h('summary',{},'Cómo medirlos'):h('h2',{text:'Cómo medirlos'}),h('ul',{class:'medir'},medV.map(([a,b])=>h('li',{},h('strong',{text:a+': '}),b)))));
   function inp(id,v,on,ph){const e=h('input',{id,placeholder:ph||'','aria-label':id});e.value=v??'';e.addEventListener('input',()=>on(e.value));return e}
+}
+/* Saltos con video: el teléfono mide el salto vertical (tiempo de vuelo) y el horizontal (distancia) con
+   el seguimiento de la pose (public/go/biomec.js). El video no sale del teléfono. */
+const SALTO={};
+const SALTOERR={nada:'No se vio el cuerpo completo. Graba con los pies siempre dentro del cuadro.',cuerpo:'No se vio el cuerpo completo. Graba con el cuerpo y los pies siempre dentro del cuadro.',pies:'No se ven bien los pies. Graba con el teléfono fijo y los pies siempre dentro del cuadro.','sin-vuelo':'No encontré el salto. Graba con el teléfono fijo, a la altura de las rodillas, con los pies siempre en el cuadro.',lenta:'Parece grabado en cámara lenta: graba en modo video normal (si puedes, a 60 cuadros por segundo).'};
+async function medirSalto(tipo,file,T,upd){
+  const k=tipo;SALTO[k]={busy:'Preparando…'};render();
+  try{
+    await cargaBio();
+    let ult=-1;
+    const est=parseFloat(String(T.estatura??'').replace(',','.'));
+    const r=await window.Biomec.analizarSalto(file,tipo==='cmj'?'vertical':'horizontal',isNaN(est)?null:est,p=>{const q=Math.floor(p*10);if(q!==ult){ult=q;SALTO[k]={busy:'Siguiendo tu salto cuadro a cuadro… '+q*10+' %'};render()}});
+    SALTO[k]=r&&!r.error?{r}:{err:SALTOERR[(r&&r.error)||'nada']||SALTOERR.nada};
+  }catch(e){SALTO[k]={err:e&&e.message==='duracion'?'El video dura más de 90 s: graba solo los 3 intentos.':'No se pudo leer el video. Grábalo de nuevo con la cámara del teléfono.'}}
+  render();
+}
+function saltoVideoCard(T,upd){
+  const uno=(tipo,tit,guia)=>{
+    const inp=h('input',{type:'file',accept:'video/*',hidden:true});inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(f)medirSalto(tipo,f,T,upd)});
+    const st=SALTO[tipo]||{},kids=[h('p',{class:'note',text:guia})];
+    if(st.busy)kids.push(h('p',{class:'note',text:st.busy}));
+    if(st.err)kids.push(h('p',{class:'dxline',text:st.err}));
+    if(st.r){const r=st.r,u=tipo==='cmj'?' cm':' cm';
+      kids.push(h('p',{},h('strong',{text:'Mejor intento: '+String(r.mejor).replace('.',',')+u})));
+      kids.push(h('ul',{class:'medir'},r.intentos.map((x,i)=>h('li',{text:'Intento '+(i+1)+': '+String(x.cm).replace('.',',')+u+' · '+String(x.vuelo).replace('.',',')+' s en el aire'}))));
+      if(tipo==='horizontal')kids.push(h('p',{class:'note',text:r.escala==='estatura'?'Calculado con tu estatura.':'Sin tu estatura, la escala es aproximada: anótala arriba para medir mejor.'}));
+      if(r.fps<40)kids.push(h('p',{class:'note',text:'Se midieron '+Math.round(r.fps)+' cuadros por segundo. Si tu teléfono permite grabar a 60, la medición es más precisa.'}));
+      const val=String(tipo==='cmj'?r.mejor:Math.round(r.mejor)).replace('.',',');
+      kids.push(h('div',{class:'row'},
+        h('button',{class:'btn',onclick:()=>{upd(tipo+'_0',val);delete SALTO[tipo];render()}},'Anotar en semana 0'),
+        h('button',{class:'btn',onclick:()=>{upd(tipo+'_8',val);delete SALTO[tipo];render()}},'Anotar en semana 8')))}
+    if(!st.busy)kids.push(h('div',{class:'row'},h('button',{class:'btn'+(st.r?'':' primary'),onclick:()=>inp.click()},st.r||st.err?'Medir otro video':'Subir el video del salto'),inp));
+    const det=h('details',{class:'tec'},h('summary',{},tit),...kids);if(st.busy||st.err||st.r)det.open=true;return det};
+  const estI=h('input',{id:'t-estatura',inputmode:'numeric',placeholder:'cm','aria-label':'Estatura (cm)'});estI.value=T.estatura??'';estI.addEventListener('input',()=>upd('estatura',estI.value.trim()));
+  return h('section',{class:'card',id:'saltos-video'},h('h2',{text:'Mide tus saltos con video'}),
+    h('p',{class:'note',text:'El teléfono sigue tu cuerpo cuadro a cuadro y calcula el salto. El video no sale del teléfono. Puedes hacer los 3 intentos en el mismo video: se toma el mejor.'}),
+    uno('cmj','Salto vertical (CMJ)','Teléfono fijo en el suelo o una silla, a 2–3 m, de frente o de perfil, con los pies siempre en el cuadro. Manos en la cintura. Graba en video normal, no en cámara lenta (a 60 cuadros por segundo si puedes). La altura se calcula con el tiempo en el aire.'),
+    uno('horizontal','Salto horizontal','Teléfono fijo de perfil, a 3–4 m y a la altura de las rodillas, con la línea de salida y la caída en el cuadro. Pies juntos detrás de la línea y cae sin dar pasos. Para medir mejor, anota tu estatura.'),
+    h('label',{class:'f'},'Tu estatura (cm), para el salto horizontal',estI));
 }
 // Vista cliente: 1) evaluación de movilidad y control (FMS), la principal. 2) Tests complementarios, opcionales y plegados.
 function renderTestsCli(m){
