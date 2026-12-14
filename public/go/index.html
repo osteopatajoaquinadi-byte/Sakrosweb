@@ -4930,8 +4930,8 @@ function cardPaywall(){
     await cargarAcceso();e.target.disabled=false;
     if(famV()||promoV()){render();return}
     try{localStorage.removeItem('go-codigo')}catch(x){}cst.textContent='El código no es válido o ya venció.'}},'Aplicar')),cst);const st=h('p',{class:'note',role:'status'});
-  const yaPrep=yaPrepDe();
-  const orden=esPrep()?['prep','entrenamiento']:['entrenamiento','prep'];
+  const yaPrep=yaPrepDe(),prepCom=yaPrep&&ACC.origen==='comunidad';
+  const orden=prepCom?['entrenamiento']:esPrep()?['prep','entrenamiento']:['entrenamiento','prep'];
   const plan=k=>{const P=PLANES[k],pr=v[P.k],pa=v[P.kA];
     const btn=h('button',{class:'btn'+(k===orden[0]?' primary big':''),onclick:()=>suscribirme(btn,st,k,'mes')},'Suscribirme a '+P.n.replace('Sakros Go ','')+(pa>=1000?' · mensual':''));
     const btnA=pa>=1000?h('button',{class:'btn',onclick:()=>suscribirme(btnA,st,k,'anual')},'Pagar 1 año · '+clp(pa)):null;
@@ -4949,10 +4949,12 @@ function cardPaywall(){
     miembro&&!yaPrep?h('p',{class:'note',text:'(Precio de miembro de la Comunidad Sakros: Entrenamiento a '+clp(v.precio)+' al mes mientras sigas en la Comunidad.)'}):
     fam&&!yaPrep?h('p',{class:'note',text:'(Precio Black Friday para pacientes de Sakros, válido hasta el '+famHasta+'. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):
     OFERTA&&!yaPrep?h('p',{class:'note',text:'(Válido hasta el 31 de diciembre. Si te suscribes ahora, mantienes este precio mientras sigas suscrito.)'}):null,
+    prepCom?h('p',{class:'note',text:'Prep viene incluido en tu Comunidad Sakros. Los programas que se planifican son parte de Entrenamiento: como miembro lo pagas a '+clp(v.precio)+' al mes.'}):
     yaPrep?h('p',{class:'note',text:'Para cambiar: cancela la renovación de Prep (en la pestaña Tu plan; el acceso sigue hasta el fin del mes pagado) y suscríbete a Entrenamiento.'}):null,
+    prepCom&&!esPrep()?h('div',{class:'row'},h('button',{class:'btn',onclick:async e=>{e.target.disabled=true;await saveAtleta(UI.atleta,{...atl(),programa:'prep'});UI.tab='hoy';render()}},'Usar Prep, incluido en mi Comunidad')):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
-    miembro||yaPrep?null:h('p',{class:'note'},'¿Eres paciente de Sakros? En la ',h('a',{href:'/comunidad',target:'_blank',rel:'noopener'},'Comunidad Sakros'),' tienes Entrenamiento a $12.500 al mes, el Método REST y precio de miembro en el centro.'),
+    miembro||yaPrep?null:h('p',{class:'note'},'¿Eres paciente de Sakros? En la ',h('a',{href:'/comunidad',target:'_blank',rel:'noopener'},'Comunidad Sakros'),' tienes Prep incluido, Entrenamiento a $12.500 al mes, el Método REST y precio de miembro en el centro.'),
     h('ul',{class:'medir'},['Entrena 1, 2 o 3 veces por semana, como te acomode.','El período corre igual aunque no completes los entrenamientos.','Cancela cuando quieras desde la app.'].map(x=>h('li',{text:x}))),
     h('details',{class:'limdet'},h('summary',{},'Límites de uso de cada plan'),h('ul',{class:'medir'},[
       'Entrenamiento: Coach Osteojuaco IA hasta 40 mensajes al día, 3 análisis de técnica por video a la semana y 1 consulta semanal con Joaquín en el grupo de WhatsApp.',
@@ -4963,7 +4965,7 @@ function cardPaywall(){
     h('p',{class:'note'},'Al suscribirte aceptas los ',h('a',{href:'/go/terminos.html',target:'_blank',rel:'noopener'},'términos y el descargo de salud'),'.'));
 }
 function renderPaywall(m){
-  if(ACC&&ACC.activo){m.append(cardMiSuscripcion(true));if(planAcc()==='prep'&&ACC.origen==='mercadopago')m.append(cardPaywall());return}
+  if(ACC&&ACC.activo){m.append(cardMiSuscripcion(true));if(planAcc()==='prep'&&(ACC.origen==='mercadopago'||ACC.origen==='comunidad'))m.append(cardPaywall());return}
   m.append(cardPaywall());m.append(h('div',{class:'row'},h('button',{class:'linkbtn',onclick:()=>{UI.tab='hoy';UI.sem=1;render()}},'← Volver a Hoy')))}
 function cardMiSuscripcion(enTab){
   if(ROL!=='cliente'||!ACC||(ACC.activo&&!enTab))return null;
@@ -4976,6 +4978,8 @@ function cardMiSuscripcion(enTab){
       e.target.disabled=true;st.textContent='Cancelando…';
       try{const r=await fetch('/api/go/suscripcion',{method:'DELETE',headers:await authHeaders()});const j=await r.json().catch(()=>({}));
         if(r.ok){await cargarAcceso();render()}else{st.textContent=j.error||'No se pudo cancelar.';e.target.disabled=false}}catch(x){st.textContent='Sin conexión.';e.target.disabled=false}}},'Cancelar renovación'):null;
+    if(ACC.origen==='comunidad')return h('section',{class:'card'},h('h2',{text:'Tu plan · Prep incluido en la Comunidad Sakros'}),
+      h('p',{class:'note',text:'Como miembro de la Comunidad Sakros tienes Prep sin costo mientras sigas en la Comunidad (este mes, hasta el '+fechaCorta(ACC.hasta)+'). Los programas que se planifican (Fundamentos, Core, Activo o Rendimiento) son parte de Entrenamiento, que pagas a precio de miembro.'}));
     return h('section',{class:'card'},h('h2',{text:'Tu suscripción · '+(ACC.origen==='coach'?'Entrenamiento':PLANES[planAcc()].n.replace('Sakros Go ',''))}),
       h('p',{class:'note',text:ACC.origen==='coach'?'Acceso activo hasta el '+fechaCorta(ACC.hasta)+' (te lo dio tu entrenador).':renueva?'Activa. Se renueva sola el '+fechaCorta(ACC.hasta)+'.':'Activa hasta el '+fechaCorta(ACC.hasta)+'. No se renovará.'}),
       h('div',{class:'row'},cancel),st);

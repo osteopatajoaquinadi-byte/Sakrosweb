@@ -133,7 +133,7 @@ export async function POST(request: NextRequest) {
   if (m.rol === "cliente") {
     const [{ data: ficha }, activo] = await Promise.all([
       db.from("go_docs").select("data").eq("path", "atletas").eq("id", m.atleta ?? "").maybeSingle(),
-      accesoActivo(db, m.atleta),
+      accesoActivo(db, m.atleta, m.userId),
     ]);
     if (!activo && !(ficha?.data as { piloto?: boolean } | undefined)?.piloto) {
       return NextResponse.json(

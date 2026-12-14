@@ -250,10 +250,21 @@ export async function sincronizarSuscripcion(db: Db, preapprovalId: string) {
   return { atleta, hasta, estado: pre.status, plan };
 }
 
-export async function accesoActivo(db: Db, atleta: string | null): Promise<boolean> {
+export async function accesoActivo(db: Db, atleta: string | null, userId?: string | null): Promise<boolean> {
   if (!atleta) return false;
   const { data } = await db.from("go_accesos").select("hasta").eq("atleta", atleta).maybeSingle();
-  return !!data?.hasta && new Date(data.hasta) > new Date();
+  if (!!data?.hasta && new Date(data.hasta) > new Date()) return true;
+  return !!(await prepComunidadHasta(db, userId));
+}
+
+// Los miembros activos de la Comunidad Sakros tienen Sakros Go Prep incluido mientras sigan en la
+// Comunidad. Todo lo que se planifica (Entrenamiento) se paga, a precio de miembro. Devuelve hasta
+// cuándo vale (el fin del mes pagado de la Comunidad) o null.
+export async function prepComunidadHasta(db: Db, userId?: string | null): Promise<string | null> {
+  if (!userId) return null;
+  const { data } = await db.from("comunidad_miembros").select("hasta").eq("user_id", userId).maybeSingle();
+  const hasta = (data as { hasta?: string | null } | null)?.hasta ?? null;
+  return hasta && new Date(hasta) > new Date() ? hasta : null;
 }
 
 // Suscripción mensual de la Comunidad Sakros (sakros.cl/comunidad). Misma cuenta de
