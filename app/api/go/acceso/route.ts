@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { goMiembro } from "@/lib/go-auth";
-import { TERMINOS_V, esCodigoFamilia, leerVenta, promoDe, sincronizarSuscripcion } from "@/lib/go-suscripcion";
+import { TERMINOS_V, esCodigoFamilia, leerVenta, prepComunidadHasta, promoDe, sincronizarSuscripcion } from "@/lib/go-suscripcion";
 import { errorServidor } from "@/lib/go-errores";
 import { PRECIO_GO_MIEMBRO, esMiembroActivo } from "@/lib/comunidad";
 
@@ -26,18 +26,19 @@ export async function GET(request: NextRequest) {
       await errorServidor("Sincronizar suscripción", e, m);
     }
   }
-  const activo = !!a?.hasta && new Date(a.hasta) > new Date();
-  // Miembros de la Comunidad Sakros: Entrenamiento mensual a precio de miembro.
+  const pagado = !!a?.hasta && new Date(a.hasta) > new Date();
+  // Miembros de la Comunidad Sakros: Prep incluido y Entrenamiento mensual a precio de miembro.
   const miembro = await esMiembroActivo(db, m.userId);
+  const prepCom = !pagado && miembro ? await prepComunidadHasta(db, m.userId) : null;
   const v = miembro && venta.precio >= 1000 ? { ...venta, precio: Math.min(venta.precio, PRECIO_GO_MIEMBRO) } : venta;
   return NextResponse.json({
     miembroComunidad: miembro,
     rol: "cliente",
-    activo,
-    hasta: a?.hasta ?? null,
-    origen: a?.origen ?? null,
-    plan: a?.plan ?? "entrenamiento",
-    estado: a?.mp_estado ?? null,
+    activo: pagado || !!prepCom,
+    hasta: prepCom ?? a?.hasta ?? null,
+    origen: prepCom ? "comunidad" : a?.origen ?? null,
+    plan: prepCom ? "prep" : a?.plan ?? "entrenamiento",
+    estado: prepCom ? null : a?.mp_estado ?? null,
     // El precio familia Sakros solo se muestra con el código (?codigo=).
     // Código de alianza (?codigo=VOLEYAM): descuento en los primeros meses.
     venta: {

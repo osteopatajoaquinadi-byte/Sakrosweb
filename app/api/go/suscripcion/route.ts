@@ -36,6 +36,9 @@ export async function POST(request: NextRequest) {
   if (body.codigo != null && body.codigo !== "" && !(esCodigoFamilia(body.codigo) && venta.familia) && !promo) {
     return NextResponse.json({ error: "El código no es válido o ya venció." }, { status: 400 });
   }
+  if (plan === "prep" && (await esMiembroActivo(db, m.userId))) {
+    return NextResponse.json({ error: "Prep ya viene incluido en tu membresía de la Comunidad Sakros." }, { status: 409 });
+  }
   let precio = precioDe(venta, plan, periodo, esCodigoFamilia(body.codigo));
   // Miembros de la Comunidad Sakros: Entrenamiento mensual a precio de miembro.
   if (plan === "entrenamiento" && periodo === "mes" && precio >= 1000 && (await esMiembroActivo(db, m.userId))) {

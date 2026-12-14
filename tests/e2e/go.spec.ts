@@ -910,6 +910,31 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("Comunidad Sakros: Prep viene incluido y lo planificado se paga a precio de miembro", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const fake = await montarGo(page, {
+      docs: [atleta("u1", { programa: "rend", frecuencia: 3 })],
+      acceso: {
+        rol: "cliente", activo: true, plan: "prep", origen: "comunidad", miembroComunidad: true, terminosV: "2026-11",
+        hasta: new Date(Date.now() + 20 * 86400000).toISOString(),
+        venta: { activo: true, precio: 12500, precioPrep: 12990 },
+      },
+    });
+    await page.goto("/go");
+    await expect(page.getByText(/Hoy toca/).first()).toBeVisible();
+    await page.evaluate("UI.tab='paywall';render()");
+    const main = page.locator("main");
+    await expect(main).toContainText("Prep incluido en la Comunidad Sakros");
+    await expect(main).toContainText("Prep viene incluido en tu Comunidad Sakros");
+    await expect(main).toContainText("$12.500");
+    // No se le vende Prep ni se le pide cancelar una renovación que no existe.
+    await expect(main.getByRole("button", { name: /Suscribirme a Prep/ })).toHaveCount(0);
+    await expect(main).not.toContainText("cancela la renovación");
+    await main.getByRole("button", { name: "Usar Prep, incluido en mi Comunidad" }).click();
+    await expect.poll(() => (fake.docs.get("atletas|u1")?.data as { programa?: string } | undefined)?.programa).toBe("prep");
+    expect(errores).toEqual([]);
+  });
+
   test("pago: el código de una alianza (VOLEYAM) muestra el descuento del primer mes y viaja al pagar", async ({ page }) => {
     const errores = vigilarErrores(page);
     const pedidos: unknown[] = [];

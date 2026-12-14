@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
   if (!m) return NextResponse.json({ error: "Inicia sesión de nuevo.", code: "not_granted" }, { status: 401 });
   const db = getServiceClient();
   const c = await gastoActual(db, m);
-  const tipo = m.rol === "coach" ? "coach" : (await accesoActivo(db, m.atleta)) ? "suscriptor" : "prueba";
+  const tipo = m.rol === "coach" ? "coach" : (await accesoActivo(db, m.atleta, m.userId)) ? "suscriptor" : "prueba";
   return NextResponse.json({
     ilimitado: c.ilimitado,
     mensajesDia: LIMITE[tipo],
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
   const db = getServiceClient();
   const pausa = await bloqueoPorGasto(db, m);
   if (pausa) return NextResponse.json({ error: pausa, code: "limite_mensual" }, { status: 429 });
-  const tipo = m.rol === "coach" ? "coach" : (await accesoActivo(db, m.atleta)) ? "suscriptor" : "prueba";
+  const tipo = m.rol === "coach" ? "coach" : (await accesoActivo(db, m.atleta, m.userId)) ? "suscriptor" : "prueba";
   const { data: permitido } = await db.rpc("go_usar", { p_user: m.userId, p_max: LIMITE[tipo] });
   if (permitido === false) {
     return NextResponse.json(
