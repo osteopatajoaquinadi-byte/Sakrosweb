@@ -497,13 +497,13 @@ const QH={
  fhs3:'Con un palo en los hombros, subes una rodilla y aguantas 3 s.',
  fhs4:'Con un palo en los hombros, subes una rodilla, la abres hacia el lado y vuelves.',
  fil1:'Con una rodilla en el suelo y un palo en la espalda, llevas la cadera adelante sin que el palo se despegue.',
- fil2:'Con una rodilla en el suelo, la despegas unos centímetros y aguantas 2 s.',
- fil3:'Con una rodilla en el suelo y un palo en los hombros, giras el tronco y vuelves.',
- fil4:'Con una rodilla en el suelo y una banda a tu lado, la empujas al frente sin que el tronco gire.',
- fsm1:'Sentado contra la pared, deslizas los brazos hacia arriba sin despegarlos de la pared.',
- fsm2:'Sentado contra la pared, con un palo detrás de la espalda, tiras para subir más el brazo de arriba.',
- fsm3:'Acostado de lado, abres el brazo de arriba hacia el otro lado, siguiéndolo con la mirada.',
- fsm4:'Acostado de lado, haces un círculo grande con el brazo de arriba.',
+ fil2:'Con una rodilla en el suelo y un palo en los hombros, giras el tronco y vuelves.',
+ fil3:'Con una rodilla en el suelo y una banda a tu lado, la empujas al frente sin que el tronco gire.',
+ fil4:'Con una rodilla en el suelo, la despegas unos centímetros y aguantas 2 s.',
+ fsm1:'Acostado de lado, abres el brazo de arriba hacia el otro lado, siguiéndolo con la mirada.',
+ fsm2:'Acostado de lado, haces un círculo grande con el brazo de arriba.',
+ fsm3:'Sentado contra la pared, con un palo detrás de la espalda, tiras para subir más el brazo de arriba.',
+ fsm4:'Sentado contra la pared, deslizas los brazos hacia arriba sin despegarlos de la pared.',
  faslr1:'Boca arriba, subes una pierna estirada tomándola con las manos.',
  faslr2:'Boca arriba, subes una pierna estirada con ayuda de una banda en el pie.',
  faslr3:'Boca arriba, con una pierna arriba, bajas la otra estirada y la vuelves a subir.',
@@ -512,10 +512,10 @@ const QH={
  ftspu2:'En cuatro apoyos, avanzas moviendo a la vez una mano y la rodilla contraria.',
  ftspu3:'Flexiones de brazos con las manos en un cajón o un banco.',
  ftspu4:'Desde la plancha sobre las manos, bajas lento hasta el suelo y vuelves a subir con las rodillas apoyadas.',
- frs1:'En plancha sobre las manos, llevas una rodilla hacia el codo y alternas.',
+ frs1:'En cuatro apoyos, estiras brazo y pierna contrarios y luego juntas el codo con la rodilla.',
  frs2:'De lado, apoyado en el antebrazo y las rodillas, subes la cadera y aguantas 2 s.',
- frs3:'En cuatro apoyos, estiras brazo y pierna contrarios y luego juntas el codo con la rodilla.',
- frs4:'En cuatro apoyos, con las rodillas apenas despegadas del suelo, avanzas y retrocedes.',
+ frs3:'En cuatro apoyos, con las rodillas apenas despegadas del suelo, avanzas y retrocedes.',
+ frs4:'En plancha sobre las manos, llevas una rodilla hacia el codo y alternas.',
  // Prep
  frodPI:'Pasas el rodillo por las piernas y los glúteos, despacio, 45–90 s en cada zona.',
  frodPS:'Pasas el rodillo por la espalda alta y una pelota por el pecho, 45–90 s en cada zona.',
@@ -585,7 +585,7 @@ function mediaVideo(k,alt,cls){
   return h('div',{class:'media tall vidm'+(cls?' '+cls:''),onclick:()=>{v.paused?v.play().catch(()=>{}):v.pause()}},v,h('span',{class:'tag',text:'Video · toca para pausar'}));
 }
 // Ejercicios sin video con animación 3D (maniquí Sakros Go). Se cargan solo al mostrarse.
-const ANIM=new Set('mdcut mdcross copenhague kgoblet gcurl sentadilla ksplit klanzscoop muerto kmuertobarra krdl gbisagra xbisagra xrdl1 xbis1 pushpress klandmine kjammer gpress dominadas kjalon gflex xempuje ftspu4 klateral klateralr klateralabd frs2 kbirddog kbirddogc xbirddog ftspu2 krollout kcurlup gcorea gcoreb xtiron kfacepull kmonster vhombro fsm1 fsm2 faslr1 faslr2 faslr3 kgranjero xcarry kcarrera gcaminata ginterv xlanz xlevantar vbloqueo tejidoA frodPI frodPS frodPR pilarA pilarB regen gcalor gestira xmequi xcalma xmsuelo xmat factPR fds1 fds4 fil1 fil4'.split(' '));
+const ANIM=new Set('mdcut mdcross copenhague kgoblet gcurl sentadilla ksplit klanzscoop muerto kmuertobarra krdl gbisagra xbisagra xrdl1 xbis1 pushpress klandmine kjammer gpress dominadas kjalon gflex xempuje ftspu4 klateral klateralr klateralabd frs2 kbirddog kbirddogc xbirddog ftspu2 krollout kcurlup gcorea gcoreb xtiron kfacepull kmonster vhombro fsm4 fsm3 faslr1 faslr2 faslr3 kgranjero xcarry kcarrera gcaminata ginterv xlanz xlevantar vbloqueo tejidoA frodPI frodPS frodPR pilarA pilarB regen gcalor gestira xmequi xcalma xmsuelo xmat factPR fds1 fds4 fil1 fil3'.split(' '));
 // Fuera de la lista (los graba el kinesiólogo): cargada, salto de ataque, paso cruzado, desplazamiento lateral y corte,
 // skater, salto al cajón / drop jump, lanzamiento rotacional, puente con rodilla abrazada y aperturas de lado.
 // En Base, la animación sigue el nivel del ejercicio (ej. flexión en la pared, en banco o de rodillas).
@@ -1486,11 +1486,11 @@ const PLANG={
  A:[
   {id:'gcalor',b:'1',p:fill('6 min')},
   {id:'gsilla',b:'2',p:['2×10 · a silla','2×12 · a silla','3×10 · a silla','3×12 · a silla','3×10 · goblet liviano','3×12 · goblet','3×10 · goblet, +peso','3×12 · goblet']},
-  {id:'gflex',b:'3',p:['2×8 · en pared','2×10 · en pared','3×8 · en mesa','3×10 · en mesa','3×8 · en banco','3×10 · en banco','3×6–8 · rodillas o suelo','3×8–10 · rodillas o suelo']},
-  {id:'gremob',b:'4',p:['2×12','2×15','3×12','3×15','3×12 · banda más dura','3×15 · banda más dura','3×12 · banda dura','3×15 · banda dura']},
+  {id:'gflex',b:'3',p:['2×8 · en pared','2×10 · en pared','3×8 · en mesa','3×10 · en mesa','3×8 · en banco','3×10 · en banco','3×6–8 · en el suelo, completa','3×8–10 · en el suelo, completa']},
+  {id:'gremob',b:'4',p:['2×12 · banda suave','2×15 · banda suave','3×12 · banda suave','3×15 · banda suave','3×12 · banda media','3×15 · banda media','3×12 · banda dura','3×15 · banda dura']},
   {id:'gpuente',b:'5',p:['2×12','2×15','3×12','3×15','3×12 · 2 s arriba','3×15 · 2 s arriba','3×8/lado · a una pierna','3×10/lado · a una pierna']},
   {id:'gcurl',b:'6A',p:['2×6/lado · sin peso','2×8/lado · sin peso','3×8/lado','3×10/lado','3×8/lado · con mancuerna','3×10/lado · con mancuerna','3×8/lado · +peso','3×10/lado · +peso']},
-  {id:'gtricep',b:'6B',p:['2×8/lado · 2 s','2×10/lado · 2 s','3×8/lado · 3 s','3×10/lado · 3 s','3×8/lado · banda más dura','3×10/lado · banda más dura','3×8/lado · de pie','3×10/lado · de pie']},
+  {id:'gtricep',b:'6B',p:['2×8/lado · 2 s','2×10/lado · 2 s','3×8/lado · 3 s','3×10/lado · 3 s','3×8/lado · banda más dura','3×10/lado · banda más dura','3×8/lado · en estocada, pies en línea','3×10/lado · en estocada, pies en línea']},
   {id:'gcorea',b:'7',p:['2 vueltas · dead bug 6/lado + plancha en rodillas 15 s','2 vueltas · dead bug 8/lado + plancha en rodillas 20 s','3 vueltas · dead bug 8/lado + plancha en rodillas 20 s','3 vueltas · dead bug 8/lado + plancha en rodillas 30 s','3 vueltas · dead bug 10/lado + plancha completa 20 s','3 vueltas · dead bug 10/lado + plancha completa 25 s','3 vueltas · dead bug 10/lado + plancha completa 30 s','3 vueltas · dead bug 12/lado + plancha completa 30 s']},
   {id:'gcaminata',b:'8',p:['10 min','10 min','12 min','12 min','12 min','15 min','15 min','15 min']},
   {id:'gestira',b:'9',p:fill('3 min')}],
@@ -1630,10 +1630,10 @@ Object.assign(EX,{
    'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.']]],
   pasos:['Plancha frontal: antebrazos bajo los hombros, cuerpo recto. Abdomen activo y respira durante toda la serie.',
    'Puntos de control: sin hundir la zona lumbar, cadera quieta, respiración continua.'],clave:CTRL},
- xpallof:{n:'Pallof press',video:'pallof-pie',niv:['de pie, banda suave','en estocada','de pie, banda dura'],img:[['pallof-0','Manos en el esternón'],['pallof-1','Brazos extendidos']],pasos:[
+ xpallof:{n:'Pallof press',video:'pallof-pie',niv:['semirrodillas, banda suave','de pie, banda media','en estocada, banda dura'],img:[['pallof-0','Manos en el esternón'],['pallof-1','Brazos extendidos']],pasos:[
   'De lado al anclaje de la banda. Exhala mientras extiendes los brazos al frente y aguanta 2 s.',
   'Puntos de control: el tronco no gira, la pelvis no se mueve.'],clave:CTRL},
- xempuje:{n:'Flexión de brazos',video:'flexiones',niv:['en la pared','en mesa o banco','de rodillas o en el suelo'],img:[['flexinc-0','Manos en un apoyo alto'],['flexinc-1','Cuerpo recto']],pasos:[
+ xempuje:{n:'Flexión de brazos',video:'flexiones',niv:['en la pared','en mesa o banco','en el suelo, completa'],img:[['flexinc-0','Manos en un apoyo alto'],['flexinc-1','Cuerpo recto']],pasos:[
   'Manos algo más anchas que los hombros, cuerpo recto de los talones a la cabeza.',
   'Baja en 3 s con los codos a unos 45° del cuerpo y empuja exhalando.',
   'Puntos de control: escápulas que se mueven (se juntan al bajar y se separan al subir), sin hundir la zona lumbar.'],clave:CTRL},
@@ -1695,8 +1695,8 @@ const PLANX={
   {id:'xcalma',b:'6',tm:2,p:fill('2 min')}],
  B:[
   {id:'xprep',b:'1',tm:6,p:PREPX},
-  {id:'xdeadbug',b:'2A',tm:4,p:['3×6/lado · lento','3×6/lado · lento','3×8/lado','3×8/lado · 3 s de pausa','3×8/lado','3×10/lado','3×8/lado · ritmo continuo','3×10/lado · ritmo continuo']},
-  {id:'xbirddog',b:'2B',tm:4,p:['3×6/lado · 3 s','3×6/lado · 3 s','3×6/lado · con vaso','3×8/lado · con vaso','3×8/lado · 3 s','3×8/lado · 5 s','3×8/lado · lento continuo','3×10/lado · lento continuo']},
+  {id:'xdeadbug',b:'2A',tm:4,p:['3×6/lado · lento','3×6/lado · lento','3×8/lado','3×8/lado · 3 s de pausa','3×8/lado · 3 s de pausa','3×10/lado · 3 s de pausa','3×8/lado · ritmo continuo','3×10/lado · ritmo continuo']},
+  {id:'xbirddog',b:'2B',tm:4,p:['3×6/lado · 3 s','3×6/lado · 3 s','3×6/lado · 5 s','3×8/lado · 5 s','3×8/lado · con vaso, 3 s','3×8/lado · con vaso, 5 s','3×8/lado · lento continuo, con vaso','3×10/lado · lento continuo, con vaso']},
   {id:'xpallof',b:'3',tm:4,w:[1,2],p:x8(['3×8/lado · 2 s','3×10/lado · 2 s'])},
   {id:'xplancha',b:'3',tm:4,w:[3,8],p:W3(3,['Frontal 3×20 s','Frontal 3×30 s','Lateral 3×20 s/lado','Lateral 3×30 s/lado','Con toque de hombro 3×6/lado','Con toque de hombro 3×8/lado'])},
   {id:'xempuje',b:'4A',tm:6,w:[1,4],p:x8(['2×8 · tempo 3-0-1','3×8 · tempo 3-0-1','3×8 · tempo 3-1-1','3×10 · tempo 3-1-1'])},
@@ -1779,7 +1779,7 @@ function renderTestsBase(m){
     h('li',{},h('strong',{text:'Módulo equilibrio: '}),'Timed Up and Go (pararse, caminar 3 m, volver y sentarse) y levantarse del suelo contando los apoyos que usa (manos, rodillas, silla).'))));
 }
 /* ---------- FMS por video y Sakros Go Prep ---------- */
-PROG.prep='Sakros Go Prep: 12 minutos de preparación antes de tu entrenamiento';PROGC.prep='Prep';
+PROG.prep='Sakros Go Prep: 25 minutos de movilidad y preparación';PROGC.prep='Prep';
 const ZONA={PI:'Piernas',PS:'Tren superior',PC:'Cuerpo completo',PR:'Correr o deporte'};
 const ZDESC={PI:'Sentadilla, peso muerto, zancadas, máquinas de pierna.',PS:'Press, remo, dominadas, hombros y brazos.',PC:'Circuito, funcional o cuerpo completo.',PR:'Trote, fútbol, tenis, pádel u otro deporte.'};
 const ZTEST={PI:['aslr','rs','il','hs','ds'],PS:['sm','rs','tspu'],PC:['aslr','sm','rs','tspu','il','hs','ds'],PR:['aslr','rs','il','hs','ds']};
@@ -1833,13 +1833,13 @@ Object.assign(EX,{
  fhs3:{n:'Elevación a una pierna con pausa',video:'elev-pausa-2',img:[],pasos:['De pie, palo sobre los hombros.','Sube una rodilla a 90° con la punta del pie hacia arriba y aguanta 3 s sin que la pelvis ni el palo se inclinen.','Baja controlado y cambia de pierna.'],clave:'Pelvis nivelada y pierna de apoyo estirada.'},
  fhs4:{n:'Elevación a una pierna con rotación',video:'elev-rotacion-2',img:[],pasos:['Igual que la anterior: sube la rodilla a 90° con el palo sobre los hombros.','Arriba, abre la rodilla hacia el lado y vuelve al centro antes de bajar.'],clave:'El palo y la pelvis no se mueven.'},
  fil1:{n:'Estocada arrodillada con palo',video:'fil2',img:[['split-1','Rodilla de atrás en el suelo, palo en la espalda']],pasos:['En estocada con la rodilla de atrás apoyada, pies en línea como en el test, y el palo vertical en la espalda: toca la cabeza, la espalda alta y el sacro.','Mano del lado de la pierna de atrás arriba y la otra abajo, sujetando el palo.','Lleva la cadera adelante suavemente, sin que el palo se despegue de los tres puntos ni el tronco se incline. Aguanta 2 s y vuelve.'],clave:'El palo no se despega: tronco erguido y pelvis quieta.'},
- fil2:{n:'Estocada arrodillada con despegue',video:'estocada-despegue',img:[['split-1','Rodilla de atrás cerca del suelo']],pasos:['En posición de estocada con la rodilla de atrás en el suelo y el tronco erguido.','Despega la rodilla de atrás unos centímetros y aguanta 2 s sin que el tronco se mueva. Vuelve a apoyarla suave.'],clave:'Pies en línea, como en el test.'},
- fil3:{n:'Rotación de tronco arrodillado',video:'rot-tronco-arrod',img:[],pasos:['Rodilla de atrás en el suelo, pies en línea y palo sobre los hombros.','Gira el tronco hacia el lado de la pierna de adelante y vuelve, sin mover la pelvis.'],clave:'Gira desde la espalda alta; la pelvis queda mirando al frente.'},
- fil4:{n:'Estocada isométrica con banda',video:'estocada-iso-banda',img:[['chop-0','Tirón de banda en diagonal']],pasos:['En estocada, con la rodilla de atrás apoyada y una banda anclada al lado, a la altura del pecho. Toma la banda con las dos manos frente al pecho.','Empuja la banda al frente hasta estirar los brazos, aguanta 2 s y vuelve al pecho, sin que el tronco gire hacia el anclaje ni se incline.'],clave:'El tronco queda quieto mientras los brazos trabajan.'},
- fsm1:{n:'Brazos contra la pared',video:'fsm1',img:[],pasos:['Sentado con la espalda contra la pared y las piernas cruzadas. Brazos en «W» contra la pared.','Desliza los brazos hacia arriba sin despegar codos, muñecas ni la zona lumbar de la pared, y vuelve.'],clave:'Exhala al subir; no fuerces si el hombro molesta.'},
- fsm2:{n:'Remo con palo contra la pared',video:'fsm2',img:[],pasos:['Sentado con la espalda contra la pared. Toma un palo por detrás de la espalda, una mano arriba y la otra abajo, en diagonal.','Con la mano de abajo tira del palo para llevar el brazo de arriba más alto, sin despegar la espalda de la pared. Aguanta 2 s.'],clave:'Hazlo con ambos lados; más series del lado que cuesta más.'},
- fsm3:{n:'Apertura de brazo de lado',video:'apertura-lado',img:[],pasos:['De lado, con las rodillas dobladas a 90° apoyadas sobre un cojín y los brazos estirados adelante.','Abre el brazo de arriba hacia el otro lado siguiéndolo con la mirada, sin que las rodillas se despeguen. Exhala al abrir.'],clave:'Gira la espalda alta, no la zona lumbar.'},
- fsm4:{n:'Círculo de hombro con tronco rotado',video:'circulo-hombro',img:[],pasos:['En la misma posición de lado, con las rodillas apoyadas.','Lleva el brazo de arriba en un círculo grande por encima de la cabeza y por detrás de la espalda, sin despegar las rodillas.'],clave:'Movimiento lento y amplio, respirando.'},
+ fil2:{n:'Rotación de tronco arrodillado',video:'rot-tronco-arrod',img:[],pasos:['Rodilla de atrás en el suelo, pies en línea y palo sobre los hombros.','Gira el tronco hacia el lado de la pierna de adelante y vuelve, sin mover la pelvis.'],clave:'Gira desde la espalda alta; la pelvis queda mirando al frente.'},
+ fil3:{n:'Estocada isométrica con banda',video:'estocada-iso-banda',img:[['chop-0','Tirón de banda en diagonal']],pasos:['En estocada, con la rodilla de atrás apoyada y una banda anclada al lado, a la altura del pecho. Toma la banda con las dos manos frente al pecho.','Empuja la banda al frente hasta estirar los brazos, aguanta 2 s y vuelve al pecho, sin que el tronco gire hacia el anclaje ni se incline.'],clave:'El tronco queda quieto mientras los brazos trabajan.'},
+ fil4:{n:'Estocada arrodillada con despegue',video:'estocada-despegue',img:[['split-1','Rodilla de atrás cerca del suelo']],pasos:['En posición de estocada con la rodilla de atrás en el suelo y el tronco erguido.','Despega la rodilla de atrás unos centímetros y aguanta 2 s sin que el tronco se mueva. Vuelve a apoyarla suave.'],clave:'Pies en línea, como en el test.'},
+ fsm1:{n:'Apertura de brazo de lado',video:'apertura-lado',img:[],pasos:['De lado, con las rodillas dobladas a 90° apoyadas sobre un cojín y los brazos estirados adelante.','Abre el brazo de arriba hacia el otro lado siguiéndolo con la mirada, sin que las rodillas se despeguen. Exhala al abrir.'],clave:'Gira la espalda alta, no la zona lumbar.'},
+ fsm2:{n:'Círculo de hombro con tronco rotado',video:'circulo-hombro',img:[],pasos:['En la misma posición de lado, con las rodillas apoyadas.','Lleva el brazo de arriba en un círculo grande por encima de la cabeza y por detrás de la espalda, sin despegar las rodillas.'],clave:'Movimiento lento y amplio, respirando.'},
+ fsm3:{n:'Remo con palo contra la pared',video:'fsm2',img:[],pasos:['Sentado con la espalda contra la pared. Toma un palo por detrás de la espalda, una mano arriba y la otra abajo, en diagonal.','Con la mano de abajo tira del palo para llevar el brazo de arriba más alto, sin despegar la espalda de la pared. Aguanta 2 s.'],clave:'Hazlo con ambos lados; más series del lado que cuesta más.'},
+ fsm4:{n:'Brazos contra la pared',video:'fsm1',img:[],pasos:['Sentado con la espalda contra la pared y las piernas cruzadas. Brazos en «W» contra la pared.','Desliza los brazos hacia arriba sin despegar codos, muñecas ni la zona lumbar de la pared, y vuelve.'],clave:'Exhala al subir; no fuerces si el hombro molesta.'},
  faslr1:{n:'Elevación de pierna con ayuda de las manos',video:'faslr1',img:[],pasos:['Boca arriba, una pierna estirada en el suelo.','Toma la otra pierna por detrás del muslo y súbela estirada lo más que puedas. Aguanta 2 s mientras empujas la pierna del suelo contra el suelo.'],clave:'La pierna de abajo no se dobla.'},
  faslr2:{n:'Elevación de pierna con banda',video:'faslr2',img:[],pasos:['Boca arriba, con una banda o toalla en el pie de la pierna que sube.','Sube la pierna estirada con ayuda de la banda hasta donde llegues sin doblar la rodilla, aguanta 2 s y baja lento.'],clave:'Gana rango sin que la pelvis se mueva.'},
  faslr3:{n:'Bajada de la pierna contraria',video:'faslr3',img:[],pasos:['Boca arriba, sostén una pierna arriba con la banda.','Baja la otra pierna estirada hasta casi tocar el suelo y vuelve a subirla, sin que la zona lumbar se despegue.'],clave:'Activación suave del abdomen y respiración continua.'},
@@ -1848,10 +1848,10 @@ Object.assign(EX,{
  ftspu2:{n:'Caminata en 4 apoyos',video:'ftspu2',img:[['plancha-0','Apoyo en manos y rodillas']],pasos:['Posición: en cuatro apoyos, manos bajo los hombros y rodillas bajo la cadera, apoyadas en el suelo. Activa suave el abdomen.','Avanza con pasos cortos, moviendo a la vez la mano y la rodilla contrarias (mano derecha con rodilla izquierda, y al revés).','Espalda plana y cadera a la altura de los hombros: sin hundirla, sin subirla y sin que se mueva de lado a lado.','Cada paso de una mano cuenta como una repetición; respira normal.','Si la cadera se balancea, acorta el paso. Cuando salga fácil, pasa al siguiente paso del correctivo.'],clave:'Imagina un vaso de agua sobre la espalda baja: el cuerpo avanza en bloque, sin derramarlo.'},
  ftspu3:{n:'Flexión de brazos en cajón',video:'flexion-cajon',img:[['flexinc-0','Manos en un apoyo alto'],['flexinc-1','Cuerpo recto']],pasos:['Manos en un cajón o banco firme, cuerpo recto de los talones a la cabeza.','Baja el pecho al borde y empuja, sin que la cadera se quede atrás.'],clave:'Sube en bloque, como en el test.'},
  ftspu4:{n:'Bajada lenta de flexión',video:'bajada-flexion',img:[['flexsuelo-0','Plancha alta'],['flexsuelo-1','Abajo, en bloque']],pasos:['Desde la plancha alta, baja lento en 3–4 s hasta el suelo, en bloque.','Apoya las rodillas para volver arriba y repite.'],clave:'Sin que la zona lumbar se hunda.'},
- frs1:{n:'Plancha alta con rodilla al codo',video:'plancha-rodilla-codo',img:[['plancha-1','Plancha alta']],pasos:['En plancha alta, manos bajo los hombros.','Lleva una rodilla hacia el codo del mismo lado, lento, sin que la cadera rote ni suba. Alterna.'],clave:'La pelvis queda paralela al suelo.'},
+ frs1:{n:'Bird dog con codo a rodilla',video:'birddog-codo',img:[],pasos:['En cuatro apoyos, activación suave del abdomen.','Extiende brazo y pierna contrarios hasta la horizontal, aguanta 2 s y junta el codo con la rodilla bajo el cuerpo.'],clave:'Prueba con un vaso en la zona lumbar: no se debe caer.'},
  frs2:{n:'Elevación de cadera de lado',video:'lateral-rodillas',img:[['sidebridge-0','Apoyo en antebrazo y rodillas'],['sidebridge-1','Cadera arriba']],pasos:['De lado, apoyado en el antebrazo y con las rodillas dobladas.','Sube la cadera hasta alinear el cuerpo y aguanta 2 s. Baja lento.'],clave:'El hombro queda sobre el codo.'},
- frs3:{n:'Bird dog con codo a rodilla',video:'birddog-codo',img:[],pasos:['En cuatro apoyos, activación suave del abdomen.','Extiende brazo y pierna contrarios hasta la horizontal, aguanta 2 s y junta el codo con la rodilla bajo el cuerpo.'],clave:'Prueba con un vaso en la zona lumbar: no se debe caer.'},
- frs4:{n:'Gateo con rodillas suspendidas',video:'gateo-suspendido',img:[],pasos:['En cuatro apoyos, despega las rodillas 2–3 cm del suelo.','Avanza mano y pie contrarios a la vez, adelante y atrás, sin que la cadera se mueva.','Una serie son 6–10 pasos hacia adelante y otros 6–10 hacia atrás.'],clave:'Pasos cortos y lentos.'},
+ frs3:{n:'Gateo con rodillas suspendidas',video:'gateo-suspendido',img:[],pasos:['En cuatro apoyos, despega las rodillas 2–3 cm del suelo.','Avanza mano y pie contrarios a la vez, adelante y atrás, sin que la cadera se mueva.','Una serie son 6–10 pasos hacia adelante y otros 6–10 hacia atrás.'],clave:'Pasos cortos y lentos.'},
+ frs4:{n:'Plancha alta con rodilla al codo',video:'plancha-rodilla-codo',img:[['plancha-1','Plancha alta']],pasos:['En plancha alta, manos bajo los hombros.','Lleva una rodilla hacia el codo del mismo lado, lento, sin que la cadera rote ni suba. Alterna.'],clave:'La pelvis queda paralela al suelo.'},
  frodPI:{n:'Rodillo: piernas',video:'tejido-a',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo'],['sakrodillo-3','Rodillo']],pasos:['Rodillo en cuádriceps, aductores, pantorrillas y glúteo: 45–90 s por zona, lento.','En un punto sensible, quédate encima 2–3 respiraciones. Molestia tolerable, nunca dolor fuerte.'],clave:'Prepara el tejido de lo que vas a entrenar hoy.'},
  frodPS:{n:'Rodillo: espalda alta y hombros',video:'tejido-b',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo']],pasos:['Rodillo bajo la espalda alta: extiéndete sobre él en 3–4 alturas, con las manos detrás de la cabeza.','De lado, rodillo bajo la axila para el dorsal. Pelota contra la pared para el pectoral: 45–90 s por zona.'],clave:'Respira lento y suelta el peso sobre el rodillo.'},
  frodPC:{n:'Rodillo: cuerpo completo',video:'rodillo-completo',img:[['sakrodillo-1','Rodillo'],['sakrodillo-2','Rodillo'],['sakrodillo-3','Rodillo']],pasos:['Rodillo en espalda alta, glúteo, cuádriceps y pantorrillas: 45–90 s por zona.','Quédate un poco más donde sientas más tensión.'],clave:'Rápido y amplio: es preparación, no un masaje largo.'},
@@ -1919,14 +1919,22 @@ async function irDirecto(v=true){await saveAtleta(UI.atleta,{...atl(),fmsNo:v,t:
 function corrDe(zona,n){
   if(fmsGen())return corrGen((prepN()-1)*n,n);
   const c=fmsPrioridad(zona).map(r=>r.id);// primero lo que más necesita; después, mantención
-  const resto=fmsAlguno()?FMSH.filter(id=>ZTEST[zona].includes(id)&&!fmsRes(id).dolor):ZDEF[zona];
+  const resto=fmsAlguno()?FMSH.filter(id=>ZTEST[zona].includes(id)&&!fmsRes(id).dolor):[...ZDEF[zona],...FMSH.filter(id=>ZTEST[zona].includes(id))];
   return [...new Set([...c,...resto])].slice(0,n).map(id=>'f'+id+nivCorr(id));
 }
-function corrPres(id){const t=corrTest(id),r=fmsRes(t);let p=id==='frs4'?'2×6–10 pasos adelante y atrás':CORRP[t];if(r.debil)p+=' · empieza por el lado '+LADOX[r.debil]+' y haz una serie extra de ese lado';return p}
+function corrPres(id){const t=corrTest(id),r=fmsRes(t);let p=id==='frs3'?'2×6–10 pasos adelante y atrás':CORRP[t];if(r.debil)p+=' · empieza por el lado '+LADOX[r.debil]+' y haz una serie extra de ese lado';return p}
 const prepFill=(s,v)=>Array(Math.max(8,s)).fill(v);
+const listaY=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' y '+L[L.length-1];
+// Sakros Go Prep: sesión propia de unos 25 minutos (la preparación dentro de los programas de Entrenamiento dura 12).
+// Rodillo 5 → movilidad 4 → 3 correctivos de 3 min → pilar 3 → activación 4. Con 12 o menos en la evaluación, rodillo de 6.
+const PREP_MIN=25;
 function prepRows(z,s){
   if(!ZONA[z])z='PC';
-  return [tejidoExtra()?{id:'frod'+z,b:'1',tm:5,p:prepFill(s,TEJ_LARGO)}:{id:'frod'+z,b:'1',tm:3,p:prepFill(s,'2–3 min · 2–3 grupos, 45–90 s cada uno')},...corrDe(z,2).map((id,i)=>({id,b:String(i+2),tm:3,p:prepFill(s,corrPres(id))})),{id:'fact'+z,b:'4',tm:3,p:prepFill(s,'3 min')}];
+  return [tejidoExtra()?{id:'frod'+z,b:'1',tm:6,p:prepFill(s,'5–6 min · 4 grupos, 45–90 s cada uno')}:{id:'frod'+z,b:'1',tm:5,p:prepFill(s,TEJ_LARGO)},
+    {id:z==='PS'?'gcalor':'movA',b:'2',tm:4,p:prepFill(s,'4 min, sin pausas')},
+    ...corrDe(z,3).map((id,i)=>({id,b:'3'+'abc'[i],tm:3,p:prepFill(s,corrPres(id))})),
+    {id:'pilarA',b:'4',tm:3,p:prepFill(s,'1 vuelta')},
+    {id:'fact'+z,b:'5',tm:4,p:prepFill(s,'2 vueltas · 4 min')}];
 }
 const zonaDia=(d,s)=>{const x=srcDia(d,s);return x==='A'?'PI':x==='B'?'PS':'PC'};
 // Correctivos del FMS en la sesión de entrenamiento.
@@ -1936,17 +1944,17 @@ const zonaDia=(d,s)=>{const x=srcDia(d,s);return x==='A'?'PI':x==='B'?'PS':'PC'}
 const esRend=()=>prog()==='rend';
 function corrSesion(d,s){
   const k=(s-1)*DIAS().length+Math.max(0,DIAS().indexOf(d)),rend=esRend();
-  if(!fmsListo())return {ids:corrGen(rend?k*2:k,rend?2:1),reemplaza:rend};
+  if(!fmsListo())return {ids:corrGen(k*2,2),reemplaza:rend};
   const def=fmsPrioridad('PC');
-  if(!def.length)return {ids:corrDe(zonaDia(d,s),rend?2:1),reemplaza:rend};
+  if(!def.length)return {ids:corrDe(zonaDia(d,s),2),reemplaza:rend};
   const uno=def.filter(x=>x.score===1).map(x=>x.id),dos=def.filter(x=>x.score!==1).map(x=>x.id);
-  // Rendimiento: 2 correctivos por sesión (preparación de 10–12 min). Si hay más de 2 puntajes de 1, rotan entre ellos.
-  // Otros programas: los de puntaje 1 siempre (hasta 3) y los de 2 rotando, hasta 3–4 en total.
-  const tope=rend?2:Math.max(3,Math.min(3,uno.length)+1);
+  // Todos los programas: 2 correctivos por sesión (la preparación dura 12 min). Primero los de puntaje 1;
+  // si hay más de 2, rotan entre ellos. Si queda lugar, los de puntaje 2 (o asimetría) rotan.
+  const tope=2;
   const rota=(L,n,off)=>{const r=[];for(let j=0;j<Math.min(n,L.length);j++)r.push(L[(off+j)%L.length]);return r};
   let ids;
-  if(rend&&uno.length>2)ids=rota(uno,2,k*2);
-  else{const fijos=uno.slice(0,rend?2:3),n=Math.min(dos.length,rend?2-fijos.length:Math.max(1,3-fijos.length));ids=[...fijos,...rota(dos,n,k*Math.max(1,n))]}
+  if(uno.length>2)ids=rota(uno,2,k*2);
+  else{const fijos=uno.slice(0,2),n=Math.min(dos.length,2-fijos.length);ids=[...fijos,...rota(dos,n,k*Math.max(1,n))]}
   return {ids:[...new Set(ids)].slice(0,tope).map(id=>'f'+id+nivCorr(id)),reemplaza:true};
 }
 function conCorr(r,d,s){
@@ -2384,9 +2392,9 @@ function renderHoyPrep(m){
   if(bloqueada(n)){m.append(cardPaywall());return}
   const enCurso=UI.play&&UI.play.atleta===UI.atleta&&ZONA[UI.play.d];
   m.append(h('section',{class:'card hero'},h('span',{class:'wholbl',text:'Sakros Go Prep'}),
-    h('h2',{text:'¿Qué vas a entrenar hoy?'}),h('p',{class:'note',text:'Unos '+(tejidoExtra()?14:12)+' minutos antes de entrenar: rodillo, 2 correctivos según tus resultados de movilidad y control, y activación.'}),
+    h('h2',{text:'¿Qué vas a entrenar hoy?'}),h('p',{class:'note',text:'Unos '+(tejidoExtra()?PREP_MIN+1:PREP_MIN)+' minutos de movilidad y preparación: rodillo, movilidad, 3 correctivos según tus resultados de movilidad y control, pilar y activación. Como sesión propia o antes de entrenar.'}),
     enCurso?h('div',{class:'row'},h('button',{class:'btn primary big',onclick:()=>{UI.prevTab='hoy';UI.tab='play';saveUI();render();scrollTo(0,0)}},'Continuar: '+ZONA[UI.play.d])):null,
-    ...Object.keys(ZONA).map(z=>h('button',{class:'bigopt',onclick:()=>iniciarSesion(n,z)},h('b',{text:ZONA[z]}),h('span',{text:ZDESC[z]+' Hoy: '+corrDe(z,2).map(id=>EX[id].n.toLowerCase()).join(' y ')+'.'})))));
+    ...Object.keys(ZONA).map(z=>h('button',{class:'bigopt',onclick:()=>iniciarSesion(n,z)},h('b',{text:ZONA[z]}),h('span',{text:ZDESC[z]+' Hoy: '+listaY(corrDe(z,3).map(id=>EX[id].n.toLowerCase()))+'.'})))));
   m.append(cardFms());
   const cs=cardMiSuscripcion();if(cs)m.append(cs);
   if(hist.length)m.append(h('section',{class:'card'},h('h2',{text:'Tus preparaciones'}),h('ul',{},hist.slice(0,6).map(([k,v])=>h('li',{text:(v.fecha||'')+' · '+(ZONA[v.dia]||'')+(v.min?' · '+v.min+' min':'')+(v.nota?' · '+v.nota:'')})))));
@@ -2412,14 +2420,14 @@ function renderProgresoPrep(m){
 }
 function selProg(){return h('div',{class:'freq',role:'group','aria-label':'Programa'},h('span',{class:'wholbl',text:'Programa'}),[['prep',PROGC.prep],['base',PROGC.base],['rend',PROGC.rend],['core',PROGC.core],['global',PROGC.global]].map(([p,l])=>h('button',{class:'opt','aria-pressed':prog()===p,onclick:async()=>{if(prog()===p)return;await saveAtleta(UI.atleta,{...atl(),programa:p,t:Date.now()});UI.orig={};render()}},l)))}
 function fmsContexto(){
-  if(fmsGen())return 'Evaluación de movimiento: la persona eligió no evaluarse e ir directo al entrenamiento. Sus correctivos son de movilidad general: rotan las 7 pruebas de la evaluación (dos por sesión en Rendimiento, uno en los otros programas y dos por Prep), no dirigidos a un déficit. Oriéntala con criterios generales de movilidad; si cuenta una molestia o un movimiento que le cuesta, sugiérele la evaluación por video, sin insistir.';
+  if(fmsGen())return 'Evaluación de movimiento: la persona eligió no evaluarse e ir directo al entrenamiento. Sus correctivos son de movilidad general: rotan las 7 pruebas de la evaluación (dos por sesión en todos los programas de Entrenamiento y tres por Prep), no dirigidos a un déficit. Oriéntala con criterios generales de movilidad; si cuenta una molestia o un movimiento que le cuesta, sugiérele la evaluación por video, sin insistir.';
   if(!fmsAlguno())return 'Evaluación de movimiento: no hecha todavía (opcional, por video desde la pestaña Tests).';
   const F=FF(),L=['Evaluación de movimiento'+(F.revisado?' (revisado por el kinesiólogo)':' (preliminar del Coach por video)')+': total '+(fmsTotal()??'incompleto')+'/21.'];
   FMSL.forEach(t=>{const R=fmsRes(t.id);L.push('- '+t.n+': '+scoreTxt(R.score)+(t.lados.length>1?' (der. '+scoreTxt(R.L.d)+', izq. '+scoreTxt(R.L.i)+')':'')+(R.dolor?' · CON DOLOR':'')+' · correctivo en el paso '+nivCorr(t.id)+' de 4')});
   return L.join('\n');
 }
 const RULES_PREP=`Eres el entrenador de la persona en Sakros Go Prep. Escribe en español latinoamericano neutro, con tuteo y sin voseo. Quien te escribe es el entrenador, kinesiólogo y osteópata, o la propia persona desde la vista de cliente.
-Sakros Go Prep: unos 12 minutos antes de cualquier entrenamiento (gimnasio, rutina propia o deporte), según la zona del día (piernas, tren superior, cuerpo completo, carrera o deporte): rodillo de la zona (2–3 grupos, 45–90 s cada uno, unos 3 min; 3 grupos y 4–5 min si la evaluación da 12 o menos), 2 correctivos (unos 3 min cada uno) y 3 min de activación con el abdomen activo y el patrón que se va a cargar. Nace de la experiencia del centro de entrenamiento de Sakros (2015–2020): con 10 minutos de preparación por zona, el puntaje promedio de la evaluación de movimiento pasó de 9 a 14 puntos en 6 meses. Es la experiencia del centro, no un estudio controlado: no prometas resultados ni prevención de lesiones.
+Sakros Go Prep: sesión de movilidad y preparación de unos 25 minutos, como sesión propia o antes de cualquier entrenamiento (gimnasio, rutina propia o deporte), según la zona del día (piernas, tren superior, cuerpo completo, carrera o deporte): rodillo de la zona (3 grupos, 45–90 s cada uno, unos 5 min; 4 grupos y 6 min si la evaluación da 12 o menos), movilidad de cadera y tronco (o de tronco y hombros en tren superior) 4 min, 3 correctivos (unos 3 min cada uno), 1 vuelta de pilar (plancha, plancha lateral, puente y Pallof, 3 min) y 4 min de activación con el abdomen activo y el patrón que se va a cargar. Dentro de los programas de Entrenamiento, la preparación dura 12 minutos (calentamiento o rodillo, 2 correctivos y activación). Nace de la experiencia del centro de entrenamiento de Sakros (2015–2020): con 10 minutos de preparación por zona, el puntaje promedio de la evaluación de movimiento pasó de 9 a 14 puntos en 6 meses. Es la experiencia del centro, no un estudio controlado: no prometas resultados ni prevención de lesiones.
 Correctivos: salen de la evaluación de movimiento por video. Orden de prioridad: primero las pruebas con dolor (no se corrigen con ejercicio: derivar al kinesiólogo), después las asimetrías y los puntajes de 1, en el orden elevación de pierna extendida, movilidad de hombro, estabilidad en rotación, flexión de estabilidad de tronco, estocada en línea, paso de valla y sentadilla profunda. Cada correctivo tiene 4 pasos y avanza con técnica limpia en 2 sesiones seguidas. Con asimetría, se empieza por el lado débil y se hace una serie extra de ese lado.
 Sobre su rutina del gimnasio: puedes orientar en técnica, dosis y descanso, y recomendar el programa de entrenamiento de Sakros Go si no tiene una rutina bien dirigida.
 Seguridad: dolor que aumenta, dolor irradiado, hormigueo o pérdida de fuerza → parar y consultar con su kinesiólogo.
@@ -2719,7 +2727,7 @@ const VAR_REND={
  ksplit:{2:['bulgaram',null,'/lado'],5:['bulgaram',null,'/lado'],7:['bulgaram',null,'/lado']},
  gflex:{2:['bancamanc'],5:['bancamanc'],7:['bancamanc']},
  pushpress:{2:['klandmine',null,'/lado'],5:['pushjerk',1.05],7:['pushjerk',1.05]},
- muerto:{2:['trapbar',1.05],5:['trapbar',1.05],7:['trapbar',1.05]},
+ muerto:{2:['trapbar',1.05]},
  klanzfront:{2:['klanzover'],5:['klanzover'],7:['klanzover']},
  hipthrust:{2:['rdlbarra',0.7],5:['rdlbarra',0.7],7:['rdlbarra',0.7]},
  kpallofsr:{2:['kchop',null,'/lado'],5:['kchop',null,'/lado'],7:['kchop',null,'/lado']}
@@ -2774,7 +2782,14 @@ function compRows(d){const t=String(d).slice(0,2),v=esVoley(),e=equipo(),barra=e
   return [f('tejidoA','1a','Rodillo · 2 min, si tienes uno a mano',2),f('movA','1b','3 min',3),f('pilarA','1c','1 vuelta',3),f('actA','1d','1 serie',2),
     f('xreact','2','2×3 · progresivo hasta la máxima velocidad de reacción',3),
     salto('3','2×3 · progresivo hasta el máximo',3)].filter(Boolean)}
-function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conPared(conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(rows0(d,s)),d,s),d),d),d,s),s),d,s))))}
+// Preparación de 12 min en Fundamentos y Activo: a su calentamiento (6) y los 2 correctivos (4) se suma la activación del día (2).
+// Core llega a 12 con su preparación (8) y los correctivos; Rendimiento, con la suya (ver prepRend).
+function prepDoce(r,d,s){
+  const pg=prog();if(pg!=='base'&&pg!=='global')return r;
+  const z=pg==='global'?'PC':zonaDia(d,s);let i=-1;r.forEach((it,j)=>{if(String(it.b).startsWith('1'))i=j});
+  const out=r.slice();out.splice(i+1,0,{id:'fact'+z,b:'1z',tm:2,p:prepFill(s,'1 vuelta · 2 min')});return out;
+}
+function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conPared(conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(prepDoce(rows0(d,s),d,s)),d,s),d),d),d,s),s),d,s))))}
 // Sin polea: el chop se hace con elástico.
 EX.kchopband={n:'Chop o lift con elástico (diagonal)',video:'chop',img:[['chop-0','Inicio: arriba y al lado'],['chop-1','Final: diagonal abajo']],pasos:[
   'Ancla el elástico arriba, por ejemplo en lo alto del rack (chop), o abajo, cerca del suelo (lift).',
@@ -3105,7 +3120,7 @@ function renderPerfil(m,nuevo){
       const sync=()=>{cl.hidden=sel.value!=='core';bl.hidden=sel.value!=='base';dl.hidden=sel.value!=='rend';if(f.cgCard)f.cgCard.hidden=sel.value!=='rend'};
       sel.addEventListener('change',sync);f.syncProg=sync;
       return h('div',{style:'display:grid;gap:10px'},h('label',{class:'f',for:'pf-prog'},'Programa de entrenamiento',sel),cl,dl,bl,
-        h('p',{class:'note',text:'Sakros Go Entrenamiento. Fundamentos: 8 semanas de control motor para quien nunca ha entrenado y quiere empezar a moverse (más básico que Activo). Core: espalda y suelo pélvico, con énfasis en la activación del abdomen, para hernia lumbar o incontinencia de esfuerzo. Activo: cuerpo completo para personas sedentarias o mantención. Rendimiento: potencia, salto y cardio (método por movimientos de Sakros). Aparte, Sakros Go Prep: 10 minutos de preparación según la evaluación de movilidad y control, para quien ya entrena.'}))})(),
+        h('p',{class:'note',text:'Sakros Go Entrenamiento. Fundamentos: 8 semanas de control motor para quien nunca ha entrenado y quiere empezar a moverse (más básico que Activo). Core: espalda y suelo pélvico, con énfasis en la activación del abdomen, para hernia lumbar o incontinencia de esfuerzo. Activo: cuerpo completo para personas sedentarias o mantención. Rendimiento: potencia, salto y cardio (método por movimientos de Sakros). Aparte, Sakros Go Prep: unos 25 minutos de movilidad y preparación según la evaluación de movilidad y control, para quien ya entrena.'}))})(),
     (()=>{const sel=h('select',{id:'pf-freq'},[['','Elegir…'],['1','1 vez por semana'],['2','2 veces por semana'],['3','3 veces por semana']].map(([v,l])=>{const o=h('option',{value:v},l);if(String(a.frecuencia||(nuevo?'':'2'))===v)o.selected=true;return o}));f.freq=sel;return h('label',{class:'f',for:'pf-freq'},'Sesiones de este plan por semana *',sel)})(),
     (()=>{const sel=h('select',{id:'pf-sexo'},[['','Elegir…'],['H','Masculino'],['M','Femenino'],['N','Prefiero no decirlo']].map(([v,l])=>{const o=h('option',{value:v},l);if((a.sexo||'')===v)o.selected=true;return o}));f.sexo=sel;return h('label',{class:'f',for:'pf-sexo'},'Sexo *',sel)})(),
     h('p',{class:'note',text:'En mujeres el plan suma más activación de zona media y de aterrizajes y frenadas (prevención de LCA).'}),
@@ -4457,7 +4472,7 @@ async function ask(text){
 }
 
 /* ---------- Vista cliente: bienvenida, Hoy y modo sesión ---------- */
-const PDESC={prep:'Unos 12 minutos antes de entrenar (14 si tu evaluación sale baja), según lo que entrenes ese día: rodillo, 2 correctivos según tus resultados de movilidad y control, y activación. Sirve para tu gimnasio, tu rutina o tu deporte.',base:'8 semanas para empezar a moverte, en casa: postura, equilibrio y movimientos básicos. Lo más básico de Sakros Go.',rend:'8 semanas de potencia, velocidad y resistencia, entrenando por movimientos.',core:'8 semanas para una espalda fuerte y un suelo pélvico que responde: fuerza real, sin miedo.',global:'8 semanas de cuerpo completo para empezar a entrenar o mantenerte en forma, con una progresión segura.'};
+const PDESC={prep:'Unos 25 minutos de movilidad y preparación, como sesión propia o antes de entrenar, según lo que entrenes ese día: rodillo, movilidad, 3 correctivos según tus resultados de movilidad y control, pilar y activación. Sirve para tu gimnasio, tu rutina o tu deporte.',base:'8 semanas para empezar a moverte, en casa: postura, equilibrio y movimientos básicos. Lo más básico de Sakros Go.',rend:'8 semanas de potencia, velocidad y resistencia, entrenando por movimientos.',core:'8 semanas para una espalda fuerte y un suelo pélvico que responde: fuerza real, sin miedo.',global:'8 semanas de cuerpo completo para empezar a entrenar o mantenerte en forma, con una progresión segura.'};
 const KEYLIFT=new Set([...CARGABLES,'khipthrust','khipthrustp','krdl','kgoblet','kgobletp','ksentbarra','kmuertobarra','kremobarra','kremomanc','ktrapbar','kgranjero','kswing','kstepup','ksplit','klandmine','kjammer','gsilla','gbisagra','gpress','gremom','gstep','gcurl','gmartillo']);
 const esClave=id=>KEYLIFT.has(id);
 const needsOnb=()=>{const a=atl();return !a.onb&&!a.programa&&!a.sexo};
@@ -4493,7 +4508,7 @@ function renderOnb(m){
       opt(O.obj==='global','Entrenar todo el cuerpo o mantenerme en forma','Cuerpo completo, con una progresión segura y sin lesionarme.',()=>{O.obj='global';O.paso=2;render()}),
       opt(O.obj==='core','Fortalecer espalda, abdomen y suelo pélvico','Para dolor lumbar, hernia o escapes de orina al hacer esfuerzo.',()=>{O.obj='core';O.paso=2;render()}),
       opt(O.obj==='rend','Rendir más en mi deporte','Saltar más, ser más rápido y aguantar más.',()=>{O.obj='rend';O.paso=2;render()}),
-      opt(O.obj==='prep','Ya entreno: quiero prepararme para no lesionarme','Unos 12 minutos antes de tu gimnasio o tu deporte, según tu evaluación de movimiento.',()=>{O.obj='prep';O.paso=2;render()}));
+      opt(O.obj==='prep','Ya entreno: quiero prepararme para no lesionarme','Unos 25 minutos de movilidad y preparación, antes de tu gimnasio o tu deporte o como sesión propia, según tu evaluación de movimiento.',()=>{O.obj='prep';O.paso=2;render()}));
   }else if(O.paso===2){
     card.append(paso(2,'¿Cuántos días por semana puedes entrenar?'),
       ...[[1,'1 día','Mínimo para mantener. Sumarás caminatas por tu cuenta.'],[2,'2 días','Lo recomendado para empezar.'],[3,'3 días','Para avanzar más rápido.']].map(([n,t,s])=>opt(O.dias===n,t,s,()=>{O.dias=n;O.paso=conEq?'eq':3;render()})),
@@ -4870,7 +4885,7 @@ const promoV=()=>(ACC&&ACC.venta&&ACC.venta.promo)||null;
 const conPromo=(pr,p)=>Math.round(pr*(100-p.descuento)/1000)*10;
 async function cargarAcceso(){if(!SB)return;try{const c=codFam();const r=await fetch('/api/go/acceso'+(c?'?codigo='+encodeURIComponent(c):''),{headers:await authHeaders()});if(r.ok)ACC=await r.json()}catch(e){}}
 const planAcc=()=>(ACC&&ACC.plan)||'entrenamiento';
-const PLANES={prep:{n:'Sakros Go Prep',d:'Unos 12 minutos de preparación antes de tu entrenamiento, según tu evaluación de movilidad y control.',k:'precioPrep',kA:'precioPrepAnual'},entrenamiento:{n:'Sakros Go Entrenamiento',d:'Tu programa completo (Fundamentos, Core, Activo o Rendimiento), el Coach, 3 análisis de técnica por semana, una consulta semanal con Joaquín en el grupo de WhatsApp y también Prep.',k:'precio',kA:'precioAnual'}};
+const PLANES={prep:{n:'Sakros Go Prep',d:'Unos 25 minutos de movilidad y preparación, según tu evaluación de movilidad y control.',k:'precioPrep',kA:'precioPrepAnual'},entrenamiento:{n:'Sakros Go Entrenamiento',d:'Tu programa completo (Fundamentos, Core, Activo o Rendimiento), el Coach, 3 análisis de técnica por semana, una consulta semanal con Joaquín en el grupo de WhatsApp y también Prep.',k:'precio',kA:'precioAnual'}};
 const BETA_TXT='Sakros Go está en beta: muchos ejercicios ya tienen video de Joaquín y otros se muestran con una animación 3D mientras terminamos de grabarlos. Por eso tiene precio beta.';
 // Prueba gratis: 3 entrenamientos terminados, en cualquier plan (Prep o Entrenamiento).
 // Una sesión cuenta al tocar «Guardar y terminar» (queda con sus minutos). Se puede volver a abrir una ya terminada.
