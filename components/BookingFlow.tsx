@@ -1,6 +1,6 @@
 "use client";
 
-import { bookingSlug, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
+import { bookingSlug, pagoSoloPrevio, sessionPrices, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
@@ -35,6 +35,7 @@ const SERVICES_LIST = [
   { slug: "posturologia", label: "Posturología Clínica", price: "$30.000" },
   { slug: "estudio-biomecanico", label: "Estudio Biomecánico", price: "$40.000" },
   { slug: "actividad-fisica-dirigida", label: "Actividad Física Dirigida", price: "$12.000" },
+  { slug: "traumatologia", label: "Traumatología", price: sessionPrices.traumatologia },
 ];
 
 const PROGRAMA = programaRehab;
@@ -74,7 +75,9 @@ export default function BookingFlow() {
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("in_clinic");
+  const [paymentMethod, setPaymentMethod] = useState(
+    pagoSoloPrevio.has(preselectedService) ? "online_webpay" : "in_clinic"
+  );
   const [notes, setNotes] = useState("");
   // Cobro propio de la reserva (Mercado Pago); si no hay, se usa el link fijo.
   const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
@@ -101,6 +104,9 @@ export default function BookingFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [weekAvailability]
   );
+
+  // Servicios que no se pagan en la clínica (ej. traumatología).
+  const soloPagoPrevio = !isProgram && pagoSoloPrevio.has(selectedService);
 
   const serviceName = isProgram
     ? "Programa de Rehabilitación Kinésica"
@@ -265,6 +271,16 @@ export default function BookingFlow() {
             Pagar ahora con {paymentProvider(paymentLinks[selectedService])}
           </a>
         )}
+        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro === null && !paymentLinks[selectedService] && (
+          <a
+            href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé ${serviceName} y quiero pagar online. ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mb-4 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+          >
+            Pedir link de pago por WhatsApp
+          </a>
+        )}
         {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro !== null && (
           <a
             href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé con precio de miembro Comunidad Sakros ($${precioMiembro.toLocaleString("es-CL")}). ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
@@ -344,7 +360,7 @@ export default function BookingFlow() {
                   setSelectedService(program ? "kinesiologia" : s.slug);
                   setIsProgram(program);
                   setProgramaPrevision("");
-                  setPaymentMethod("in_clinic");
+                  setPaymentMethod(pagoSoloPrevio.has(s.slug) ? "online_webpay" : "in_clinic");
                   setStep("date");
                 }}
                 className="text-left rounded-xl border border-slate-200 p-4 hover:border-teal-700 hover:shadow-sm transition"
@@ -608,8 +624,13 @@ export default function BookingFlow() {
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 Modalidad de pago
               </label>
-              <div className={`grid gap-2 ${isProgram || paymentLinks[selectedService] ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                {(isProgram || paymentLinks[selectedService]) && (
+              {soloPagoPrevio && (
+                <p className="mb-2 text-xs text-slate-500">
+                  Esta consulta se paga antes de la atención: no se recibe el pago en la clínica.
+                </p>
+              )}
+              <div className={`grid gap-2 ${(isProgram || paymentLinks[selectedService]) && !soloPagoPrevio ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {(isProgram || paymentLinks[selectedService] || soloPagoPrevio) && (
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("online_webpay")}
@@ -620,10 +641,11 @@ export default function BookingFlow() {
                     }`}
                   >
                     <p className="font-semibold">{isProgram ? "Pago con tarjeta" : "Pago online"}</p>
-                    <p className="text-xs text-slate-500">{isProgram ? "Online, al confirmar la reserva" : `Tarjeta con ${paymentProvider(paymentLinks[selectedService])}`}</p>
+                    <p className="text-xs text-slate-500">{isProgram ? "Online, al confirmar la reserva" : `Tarjeta con ${paymentProvider(paymentLinks[selectedService] ?? "")}`}</p>
                     {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                   </button>
                 )}
+                {!soloPagoPrevio && (
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("in_clinic")}
@@ -637,6 +659,7 @@ export default function BookingFlow() {
                   <p className="text-xs text-slate-500">Presencial el día de tu hora</p>
                   {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                 </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("online_transfer")}

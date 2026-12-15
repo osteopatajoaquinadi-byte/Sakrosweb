@@ -172,14 +172,20 @@ export function paymentReceivedEmail(
 
 // Reserva agendada por el equipo desde el panel (una hora o un programa).
 export function panelBookingEmail(
-  b: Omit<BookingInfo, "dateLabel" | "priceClp"> & { dates: string[] }
+  b: Omit<BookingInfo, "dateLabel" | "priceClp"> & {
+    dates: string[];
+    // Servicios que no se pagan en la clínica (ej. traumatología): el correo
+    // pide el pago antes de la consulta, por link o transferencia.
+    pagoPrevio?: { monto: string; payUrl?: string; provider?: string };
+  }
 ): Mail {
   const isProgram = b.dates.length > 1;
+  const pp = b.pagoPrevio;
   const r = renderBrandedEmail({
     preheader: isProgram
       ? `Agendamos tus ${b.dates.length} sesiones en Sakros.`
       : `Tu hora del ${b.dates[0]} a las ${b.start} está agendada.`,
-    badge: { text: "Reserva confirmada", tone: "confirmed" },
+    badge: pp ? { text: "Pendiente de pago", tone: "pending" } : { text: "Reserva confirmada", tone: "confirmed" },
     title: isProgram ? `Agendamos tu programa de ${b.dates.length} sesiones` : "Tu hora está agendada",
     greeting: `Hola ${b.firstName},`,
     paragraphs: [
@@ -194,6 +200,24 @@ export function panelBookingEmail(
       ...(isProgram ? [] : ([["Fecha", b.dates[0]]] as [string, string][])),
     ],
     list: isProgram ? { title: "Fechas", items: b.dates } : undefined,
+    ...(pp
+      ? {
+          box: {
+            tone: "info" as const,
+            title: "Pago antes de la consulta",
+            lines: [
+              `Esta consulta se paga antes de la atención (${pp.monto}${isProgram ? " por sesión" : ""}); no se recibe el pago en la clínica.`,
+              ...(pp.payUrl ? [`Puedes pagar online con ${pp.provider ?? "tarjeta"} o por transferencia:`] : ["Puedes pagar por transferencia:"]),
+              transferAccount.holder,
+              `RUT: ${transferAccount.rut}`,
+              transferAccount.bank,
+              `N° de cuenta: ${transferAccount.number}`,
+              `Envía el comprobante a nuestra secretaria por WhatsApp al ${phoneLabel}.`,
+            ],
+          },
+          cta: pp.payUrl ? { label: `Pagar ${pp.monto} con ${pp.provider ?? "tarjeta"}`, href: pp.payUrl } : undefined,
+        }
+      : {}),
     tips: sessionTips,
     closing: signOff(true),
   });

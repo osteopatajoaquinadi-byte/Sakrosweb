@@ -2,7 +2,7 @@ import { calendarNotificationsEnabled, emailFrom } from "@/lib/email";
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { Resend } from "resend";
-import { paymentLinks, paymentProvider, programaRehab, siteConfig } from "@/lib/site-config";
+import { pagoSoloPrevio, paymentLinks, paymentProvider, programaRehab, siteConfig } from "@/lib/site-config";
 import { bookingCreatedEmail, type BookingInfo, type PaymentPlan } from "@/lib/patient-emails";
 import { PAYMENT_HOLD_MINUTES, createCheckout, mercadoPagoEnabled } from "@/lib/mercadopago";
 import { releaseExpiredHolds } from "@/lib/payment-holds";
@@ -54,6 +54,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "Servicio no encontrado." },
         { status: 404 }
+      );
+    }
+
+    // Algunos servicios (ej. traumatología) no se pagan en la clínica.
+    const soloPagoPrevio = pagoSoloPrevio.has(service.slug);
+    if (soloPagoPrevio && payment_method !== "online_webpay" && payment_method !== "online_transfer") {
+      return NextResponse.json(
+        { error: "Esta consulta se paga antes de la atención: elige pago online o transferencia." },
+        { status: 400 }
       );
     }
 
@@ -139,7 +148,7 @@ export async function POST(request: NextRequest) {
     if (
       payment_method === "online_webpay" &&
       !isProgram &&
-      (pr.comunidad || (fixedLink && paymentProvider(fixedLink) === "Mercado Pago")) &&
+      (pr.comunidad || soloPagoPrevio || (fixedLink && paymentProvider(fixedLink) === "Mercado Pago")) &&
       mercadoPagoEnabled()
     ) {
       try {

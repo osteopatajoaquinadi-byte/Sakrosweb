@@ -23,6 +23,7 @@ const ENLACES = [
   { url: `${SITIO}/servicios/osteopatia`, label: "Osteopatía" },
   { url: `${SITIO}/servicios/kinesiologia`, label: "Kinesiología" },
   { url: `${SITIO}/servicios/posturologia`, label: "Posturología" },
+  { url: `${SITIO}/servicios/traumatologia`, label: "Traumatología" },
   { url: `${SITIO}/blog`, label: "Blog" },
 ];
 

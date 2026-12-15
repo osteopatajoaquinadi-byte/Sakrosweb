@@ -51,6 +51,10 @@ export const paymentLinks: Record<string, string> = {
   "actividad-fisica-dirigida": "https://www.tuu.cl/actividadfisica", // 1 sesión
 };
 
+// Servicios que no se pagan en la clínica: solo antes de la consulta, al
+// reservar (online o transferencia) o al confirmar la hora.
+export const pagoSoloPrevio: ReadonlySet<string> = new Set(["traumatologia"]);
+
 // Nombre de la plataforma de pago según el link, para los botones.
 export function paymentProvider(url: string): string {
   return url.includes("tuu.cl") ? "Tuu" : "Mercado Pago";
@@ -75,6 +79,7 @@ export const sessionPrices: Record<string, string> = {
   posturologia: "$30.000",
   "estudio-biomecanico": "$40.000",
   "actividad-fisica-dirigida": "$12.000",
+  traumatologia: "$PRECIO",
 };
 
 // Páginas de servicio cuyo nombre en el calendario de reservas es distinto.
@@ -354,6 +359,44 @@ export const services: Service[] = [
       {
         q: "¿El estudio siempre termina en plantillas?",
         a: "No. El estudio sirve para entender tu apoyo; si no hay indicación de plantillas, te lo diremos. En otros casos, los hallazgos orientan el tratamiento kinésico u osteopático.",
+      },
+    ],
+    legacyPaths: [],
+  },
+  {
+    slug: "traumatologia",
+    image: "/images/servicios/traumatologia.png",
+    name: "Traumatología",
+    shortName: "Traumatología",
+    tagline: "Consulta médica de huesos, articulaciones y lesiones",
+    metaDescription:
+      "Consulta de traumatología en Viña del Mar con el Dr. Christian González Jofre: diagnóstico de lesiones de huesos, articulaciones, músculos y tendones, exámenes y derivación coordinada con kinesiología.",
+    description:
+      "Consulta médica con el Dr. Christian González Jofre, traumatólogo, para diagnosticar lesiones y dolores de huesos, articulaciones, músculos y tendones. Si necesitas rehabilitación, la coordinamos con el equipo de kinesiología y osteopatía de Sakros.",
+    bullets: [
+      "Diagnóstico médico de lesiones deportivas, traumáticas y por sobreuso",
+      "Solicitud e interpretación de exámenes (radiografía, ecografía, resonancia)",
+      "Indicación de tratamiento, licencias y órdenes de kinesiología cuando corresponde",
+      "Trabajo coordinado con kinesiología y osteopatía en el mismo centro",
+    ],
+    forWho: [
+      "Tuviste un golpe, una torcedura o una caída y quieres saber qué tan seria es la lesión.",
+      "Tienes dolor de rodilla, hombro, tobillo, cadera o columna que no mejora con el tiempo.",
+      "Necesitas una evaluación médica, exámenes o una orden para empezar kinesiología.",
+      "Eres deportista y quieres un diagnóstico claro antes de volver a entrenar.",
+    ],
+    faqs: [
+      {
+        q: "¿Cuánto dura la consulta?",
+        a: "La consulta de traumatología dura 20 minutos. Trae tus exámenes previos (radiografías, ecografías, resonancias e informes), porque ayudan a llegar antes al diagnóstico.",
+      },
+      {
+        q: "¿Cómo se paga la consulta?",
+        a: "La consulta de traumatología se paga antes de la atención: al reservar, con pago online o transferencia, o al confirmar tu hora. No se recibe el pago en la clínica el día de la consulta.",
+      },
+      {
+        q: "¿Puedo hacer la kinesiología en Sakros después de la consulta?",
+        a: "Sí. Si el traumatólogo indica rehabilitación, puedes hacerla con nuestro equipo de kinesiología y osteopatía, que trabaja con la información de tu consulta.",
       },
     ],
     legacyPaths: [],
