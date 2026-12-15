@@ -39,7 +39,7 @@ export type Preapproval = {
   summarized?: { last_charged_date?: string | null; charged_quantity?: number | null } | null;
 };
 
-// Dos planes: Prep (10 min de preparación) y Entrenamiento (programas
+// Dos planes: Prep (25 min de movilidad y preparación) y Entrenamiento (programas
 // completos; incluye Prep).
 export type Plan = "prep" | "entrenamiento";
 export const esPlan = (v: unknown): v is Plan => v === "prep" || v === "entrenamiento";
