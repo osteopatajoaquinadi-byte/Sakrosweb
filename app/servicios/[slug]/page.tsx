@@ -56,7 +56,7 @@ export async function generateMetadata({
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
   return pageMetadata({
-    title: `${service.name} en Viña del Mar`,
+    title: service.metaTitle ?? `${service.name} en Viña del Mar`,
     description: service.metaDescription ?? service.description,
     path: `/servicios/${service.slug}`,
   });

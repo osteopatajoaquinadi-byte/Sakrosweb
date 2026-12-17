@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { blogPosts } from "@/lib/blog-posts";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog",
+  title: "Blog de kinesiología, osteopatía y vuelta al deporte",
   description:
     "Artículos sobre vuelta al deporte, dolor recurrente y recuperación funcional, desde Sakros en Viña del Mar.",
   path: "/blog",
