@@ -10,7 +10,7 @@ const pages: { path: string; title: RegExp }[] = [
   { path: "/servicios", title: /Servicios de osteopatía, kinesiología y posturología en Viña del Mar/ },
   ...services.map((s) => ({
     path: `/servicios/${s.slug}`,
-    title: new RegExp(`${s.name} en Viña del Mar \\| Sakros`),
+    title: new RegExp(`${s.metaTitle ?? `${s.name} en Viña del Mar`} \\| Sakros`),
   })),
   ...conditions.map((c) => ({
     path: `/kinesiologia/${c.slug}`,
@@ -18,8 +18,8 @@ const pages: { path: string; title: RegExp }[] = [
   })),
   { path: "/quienes-somos", title: /Quiénes Somos/ },
   { path: "/evidencia-metodologia", title: /Evidencia y Metodología/ },
-  { path: "/packs-tratamiento", title: /Packs de Tratamiento/ },
-  { path: "/reserva", title: /Reserva tu hora/ },
+  { path: "/packs-tratamiento", title: /Packs de sesiones de osteopatía y kinesiología/ },
+  { path: "/reserva", title: /Reserva online tu hora en Viña del Mar/ },
   { path: "/contacto", title: /Contacto y ubicación en Viña del Mar/ },
   { path: "/blog", title: /Blog/ },
 ];
@@ -123,7 +123,7 @@ test.describe("páginas por molestia @prod", () => {
 test.describe("kinesiología en Viña del Mar @prod", () => {
   test("la página apunta a la búsqueda local y lleva a reservar", async ({ page }) => {
     await page.goto("/servicios/kinesiologia");
-    await expect(page).toHaveTitle(/^Kinesiología en Viña del Mar \| Sakros$/);
+    await expect(page).toHaveTitle(/^Kinesiólogo y kinesiología en Viña del Mar \| Sakros$/);
     await expect(page.locator("h1")).toHaveText("Kinesiología");
     const body = (await page.locator("main").innerText()).toLowerCase();
     expect(body).toContain("rehabilitación");
