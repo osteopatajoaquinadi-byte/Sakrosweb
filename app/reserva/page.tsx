@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import BookingFlow from "@/components/BookingFlow";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Reserva tu hora",
+  title: "Reserva online tu hora en Viña del Mar",
   description:
     "Reserva online tu hora de osteopatía, kinesiología, posturología o estudio biomecánico en Sakros, Viña del Mar.",
   path: "/reserva",
