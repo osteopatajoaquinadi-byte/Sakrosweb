@@ -372,7 +372,7 @@
   }
   EJ.kbirddog = birddog('', 3); EJ.kbirddogc = birddog('banda', 3);
   EJ.xbirddog = birddog('', 3); EJ['xbirddog@1'] = birddog('partes', 3); EJ['xbirddog@2'] = birddog('', 3); EJ['xbirddog@3'] = birddog('banda', 3);
-  EJ.frs3 = birddog('codo', 2);
+  EJ.frs1 = birddog('codo', 2);
   // Gateo con rodillas suspendidas
   (function () {
     var g = o(cuatro, { pel: [0, 0.64, -0.3], lf: [0.12, 0.17, -0.74], rf: [-0.12, 0.17, -0.74], lfp: 75, rfp: 75, lkp: [0, -1, 0.6], rkp: [0, -1, 0.6], cue: 'Despega las rodillas 2–3 cm del suelo' });
@@ -385,7 +385,7 @@
     function lev(a2, b2, k1, k2) { var m = o(a2, {}); m[k1] = [b2[k1][0], b2[k1][1] + 0.06, (a2[k1][2] + b2[k1][2]) / 2]; m[k2] = [b2[k2][0], b2[k2][1] + 0.06, (a2[k2][2] + b2[k2][2]) / 2]; m.pel = [0, 0.64, (a2.pel[2] + b2.pel[2]) / 2]; return m; }
     K.push([0.35, lev(p0, p1, 'rh', 'lf')], [0.35, p1], [0.35, lev(p1, p2, 'lh', 'rf')], [0.35, p2], [0.35, lev(p2, p3, 'lh', 'rf')], [0.35, p3], [0.35, lev(p3, p4, 'rh', 'lf')], [0.35, p4], [0.5, o(p4, { cue: 'Y vuelve hacia atrás igual' })]);
     K.push([0.35, lev(p4, p3, 'rh', 'lf')], [0.35, p3], [0.35, lev(p3, p2, 'lh', 'rf')], [0.35, p2], [0.35, lev(p2, p1, 'lh', 'rf')], [0.35, p1], [0.35, lev(p1, p0, 'rh', 'lf')], [0.35, p0], [0.4, g]);
-    EJ.frs4 = { cam: 70, el: 16, ty: 0.42, rad: 5.1, k: K };
+    EJ.frs3 = { cam: 70, el: 16, ty: 0.42, rad: 5.1, k: K };
   })();
   // Plancha alta con rodilla al codo
   (function () {
@@ -393,7 +393,7 @@
     var b = de(o(pies(-0.75), plano, { pel: s.pel, pr: [s.p, 0, 0], lh: [0.22, 0.025, hz], rh: [-0.22, 0.025, hz], lep: [0.7, 0, -1], rep: [-0.7, 0, -1], cue: 'Plancha alta, manos bajo los hombros' }));
     var k1 = o(b, { pel: add(s.pel, [0, 0.03, 0], 1), lf: [0.3, 0.42, 0.12], lfp: 40, lkp: [1, -0.4, 0.4], cue: 'Rodilla hacia el codo del mismo lado, lento · la cadera no rota ni sube' });
     var K = [[0, b], [0.5, b], [1.2, k1], [0.5, k1], [1.2, b]];
-    EJ.frs1 = { cam: 50, el: 16, ty: 0.4, rad: 5.1, k: K.concat(M.esp(K.slice(1))) };
+    EJ.frs4 = { cam: 50, el: 16, ty: 0.4, rad: 5.1, k: K.concat(M.esp(K.slice(1))) };
   })();
   // Caminata de manos con rodillas apoyadas
   (function () {
@@ -546,10 +546,10 @@
   (function () {
     var w = o(sent, { lh: [0.44, 0.88, wz + 0.04], rh: [-0.44, 0.88, wz + 0.04], lhw: [0, 0, 0], rhw: [0, 0, 0], lep: [1, -0.7, -0.1], rep: [-1, -0.7, -0.1], lsc: [-0.4, -0.7], rsc: [-0.4, -0.7], cue: 'Espalda contra la pared, brazos en W apoyados' });
     var a = o(w, { lh: [0.24, 1.22, wz + 0.04], rh: [-0.24, 1.22, wz + 0.04], lep: [1, -0.3, -0.1], rep: [-1, -0.3, -0.1], lsc: [0.5, 0], rsc: [0.5, 0], cue: 'Desliza arriba sin despegar codos, muñecas ni la zona lumbar' });
-    EJ.fsm1 = { cam: 30, el: 14, ty: 0.55, rad: 3.8, props: [{ t: 'pared', z: wz }], k: [[0, w], [0.5, w], [1.6, a], [0.4, a], [1.6, o(w, { cue: 'Y vuelve' })]] };
+    EJ.fsm4 = { cam: 30, el: 14, ty: 0.55, rad: 3.8, props: [{ t: 'pared', z: wz }], k: [[0, w], [0.5, w], [1.6, a], [0.4, a], [1.6, o(w, { cue: 'Y vuelve' })]] };
     var pl = o(sent, { rh: [-0.14, 1.12, wz + 0.05], lh: [0.12, 0.3, wz + 0.05], rep: [-1, 0.5, 0.3], lep: [1, -0.3, 0.3], cue: 'Palo por detrás de la espalda, una mano arriba y otra abajo' });
     var t = o(pl, { rh: [-0.12, 1.24, wz + 0.05], lh: [0.12, 0.2, wz + 0.05], cue: 'Tira con la mano de abajo para subir el brazo de arriba · aguanta 2 s' });
-    EJ.fsm2 = { cam: 25, el: 14, ty: 0.55, rad: 3.8, dyn: { palo: 'man' }, props: [{ t: 'pared', z: wz }], k: [[0, pl], [0.5, pl], [1, t], [2, t], [1, pl]] };
+    EJ.fsm3 = { cam: 25, el: 14, ty: 0.55, rad: 3.8, dyn: { palo: 'man' }, props: [{ t: 'pared', z: wz }], k: [[0, pl], [0.5, pl], [1, t], [2, t], [1, pl]] };
   })();
   // De lado (sobre el lado derecho, cabeza hacia -x): apertura de brazo y círculo de hombro
   (function () {
@@ -558,12 +558,12 @@
     var ab = o(lado, { ch: [0, 55, 0], hd: [0, 50, -10], lh: [-0.18, 0.2, -0.55], lhw: [90, 0, 0], lep: [0, 1, -0.3], cue: 'Abre el brazo de arriba al otro lado siguiéndolo con la mirada · exhala' });
     var mid = o(lado, { ch: [0, 30, 0], hd: [0, 25, -10], lh: [-0.2, 0.95, 0.05], lhw: [0, 0, 0], lep: [0, 1, 0], cue: 'Abre el brazo de arriba al otro lado siguiéndolo con la mirada · exhala' });
     var props = [{ t: 'colch', p: [0.2, 0.1], s: [1.6, 1.0] }];
-    EJ.fsm3 = { cam: 20, el: 50, ty: 0.25, tx: 0.15, rad: 3.9, dyn: { cojin: 1 }, props: props, k: [[0, lado], [0.5, lado], [0.9, mid], [0.9, ab], [1.5, o(ab, { cue: 'Las rodillas no se despegan' })], [1.6, o(lado, { cue: 'Vuelve controlado' })]] };
+    EJ.fsm1 = { cam: 20, el: 50, ty: 0.25, tx: 0.15, rad: 3.9, dyn: { cojin: 1 }, props: props, k: [[0, lado], [0.5, lado], [0.9, mid], [0.9, ab], [1.5, o(ab, { cue: 'Las rodillas no se despegan' })], [1.6, o(lado, { cue: 'Vuelve controlado' })]] };
     var c1 = o(lado, { lh: [-0.78, 0.4, 0.15], lhw: [0, 0, 90], lep: [0, 1, 0], ch: [0, 10, 0], cue: 'Brazo de arriba en un círculo grande por encima de la cabeza' });
     var c2 = o(lado, { lh: [-0.45, 0.85, -0.2], lhw: [0, 0, 0], lep: [0, 1, 0], ch: [0, 35, 0], hd: [0, 30, -10], cue: 'Brazo de arriba en un círculo grande por encima de la cabeza' });
     var c3 = o(lado, { lh: [-0.05, 0.35, -0.5], lhw: [90, 0, 0], lep: [0.3, 1, -0.3], ch: [0, 50, 0], hd: [0, 40, -10], cue: 'Y por detrás de la espalda, sin despegar las rodillas' });
     var c4 = o(lado, { lh: [0.15, 0.5, -0.1], lhw: [90, 0, 0], lep: [0.3, 1, -0.3], ch: [0, 25, 0], cue: 'Y por detrás de la espalda, sin despegar las rodillas' });
-    EJ.fsm4 = { cam: 20, el: 50, ty: 0.25, tx: 0.15, rad: 3.9, dyn: { cojin: 1 }, props: props, k: [[0, lado], [0.6, lado], [1, c1], [1, c2], [1, c3], [0.9, c4], [1.1, lado]] };
+    EJ.fsm2 = { cam: 20, el: 50, ty: 0.25, tx: 0.15, rad: 3.9, dyn: { cojin: 1 }, props: props, k: [[0, lado], [0.6, lado], [1, c1], [1, c2], [1, c3], [0.9, c4], [1.1, lado]] };
   })();
   // ---- Elevación de pierna boca arriba ----
   function pierna(a, x) { var r = a * D; return [x, 0.13 + 0.86 * Math.sin(r), 0.03 + 0.86 * Math.cos(r)]; }
@@ -926,20 +926,20 @@
   (function () {
     var b = o(cab, { cue: 'Estocada, rodilla de atrás en el suelo, tronco erguido' });
     var u = o(b, { pel: [0, 0.62, -0.04], rf: [-0.13, 0.12, -0.5], rfp: 120, cue: 'Despega la rodilla de atrás unos centímetros · 2 s sin mover el tronco' });
-    EJ.fil2 = { cam: 70, k: [[0, b], [0.6, b], [0.8, u], [2, u], [0.8, o(b, { cue: 'Vuelve a apoyarla suave' })], [0.4, b]] };
+    EJ.fil4 = { cam: 70, k: [[0, b], [0.6, b], [0.8, u], [2, u], [0.8, o(b, { cue: 'Vuelve a apoyarla suave' })], [0.4, b]] };
   })();
   // Rotación de tronco arrodillado con palo sobre los hombros (pies en línea)
   (function () {
     var b = o(cab, { lf: [0.0, F, 0.42], rf: [0.0, F, -0.5], pel: [0, 0.56, -0.05], lhc: [0.46, 0.27, -0.06], rhc: [-0.46, 0.27, -0.06], lep: [0.5, -1, -0.3], rep: [-0.5, -1, -0.3], cue: 'Rodilla de atrás en el suelo, pies en línea, palo sobre los hombros' });
     var g = o(b, { ch: [0, 45, 0], sp: [0, 10, 0], hd: [0, 10, 0], cue: 'Gira el tronco hacia la pierna de adelante, sin mover la pelvis' });
-    EJ.fil3 = { cam: 25, dyn: { palo: 'hom' }, k: [[0, b], [0.5, b], [1.2, g], [0.6, g], [1.2, o(b, { cue: 'Y vuelve' })], [0.4, b]] };
+    EJ.fil2 = { cam: 25, dyn: { palo: 'hom' }, k: [[0, b], [0.5, b], [1.2, g], [0.6, g], [1.2, o(b, { cue: 'Y vuelve' })], [0.4, b]] };
   })();
   // Estocada isométrica con banda a la altura del pecho (anclada a la derecha)
   (function () {
     var anc = [-1.1, 1.05, 0.1];
     var b = o(cab, { pel: [0, 0.6, -0.05], rf: [-0.13, 0.12, -0.5], rfp: 120, lh: [-0.15, 1.05, 0.4], rh: [-0.25, 1.05, 0.38], lep: [1, -0.6, -0.3], rep: [-0.3, -1, -0.3], cue: 'En estocada, rodilla de atrás cerca del suelo, banda al lado' });
     var t = o(b, { lh: [0.08, 1.05, 0.15], rh: [-0.02, 1.05, 0.15], cue: 'Tira de la banda al pecho sin que el tronco gire ni se incline' });
-    EJ.fil4 = { cam: 30, dyn: { banda: [['mh', anc]] }, props: [{ t: 'ancla', p: [anc[0], anc[2]], y: anc[1] }], k: [[0, b], [0.5, b], [0.9, t], [0.6, t], [1.2, b]] };
+    EJ.fil3 = { cam: 30, dyn: { banda: [['mh', anc]] }, props: [{ t: 'ancla', p: [anc[0], anc[2]], y: anc[1] }], k: [[0, b], [0.5, b], [0.9, t], [0.6, t], [1.2, b]] };
   })();
   // Rotaciones de cadera con el pie sobre un cajón alto
   (function () {

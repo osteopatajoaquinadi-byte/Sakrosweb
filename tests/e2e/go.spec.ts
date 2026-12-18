@@ -212,7 +212,8 @@ test.describe("Sakros Go", () => {
     await expect(zonas).toHaveCount(4);
     await zonas.first().locator("> summary").click();
     const tarjetas = zonas.first().locator("article.ex");
-    await expect(tarjetas).toHaveCount(4);
+    // Prep de 25 min: rodillo, movilidad, 3 correctivos, pilar y activación
+    await expect(tarjetas).toHaveCount(7);
     await expect(tarjetas.first().locator("video, img").first()).toBeVisible();
     expect(errores).toEqual([]);
   });
@@ -550,6 +551,36 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("la preparación dura 12 min en todos los programas y el Prep, 25 min con movilidad, pilar y 3 correctivos", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    for (const programa of ["base", "global", "rend"]) {
+      await montarGo(page, { docs: [atleta("u1", { programa, frecuencia: 3 })] });
+      await page.goto("/go");
+      await expect(page.getByText(/Hoy toca/).first()).toBeVisible();
+      const m = (await page.evaluate(`(() => [1, 5].flatMap(s => DIAS().map(d => rows(d, s).filter(i => String(i.b).startsWith('1')).reduce((x, i) => x + tmin(i, s), 0))))()`)) as number[];
+      for (const x of m) expect(x, programa).toBe(12);
+    }
+    await montarGo(page, { docs: [atleta("u1", { programa: "prep" })] });
+    await page.goto("/go");
+    await expect(page.getByRole("heading", { name: "¿Qué vas a entrenar hoy?" })).toBeVisible();
+    const prep = (await page.evaluate(`(() => Object.keys(ZONA).map(z => { const r = rows(z, 1); return { z, min: r.reduce((x, i) => x + tmin(i, 1), 0), ids: r.map(i => i.id) }; }))()`)) as { z: string; min: number; ids: string[] }[];
+    for (const { z, min, ids } of prep) {
+      expect(min, z).toBe(25);
+      expect(ids).toContain(z === "PS" ? "gcalor" : "movA");
+      expect(ids).toContain("pilarA");
+      expect(ids.filter((i) => /^f(ds|hs|il|sm|aslr|tspu|rs)[1-4]$/.test(i))).toHaveLength(3);
+    }
+    // Los correctivos van de menor a mayor complejidad: el paso 1 es el más fácil y el 4, el más difícil.
+    const n = (await page.evaluate(`({ rs: [1,2,3,4].map(i => EX['frs' + i].n), sm: [1,2,3,4].map(i => EX['fsm' + i].n), il: [1,2,3,4].map(i => EX['fil' + i].n) })`)) as Record<string, string[]>;
+    expect(n.rs[0]).toBe("Bird dog con codo a rodilla");
+    expect(n.rs[3]).toBe("Plancha alta con rodilla al codo");
+    expect(n.sm[0]).toBe("Apertura de brazo de lado");
+    expect(n.sm[3]).toBe("Brazos contra la pared");
+    expect(n.il[1]).toBe("Rotación de tronco arrodillado");
+    expect(n.il[3]).toBe("Estocada arrodillada con despegue");
+    expect(errores).toEqual([]);
+  });
+
   test("la prueba gratis son 3 entrenamientos terminados, en Prep y en el entrenamiento", async ({ page }) => {
     const errores = vigilarErrores(page);
     const acceso = { rol: "cliente", activo: false, terminosV: "2026-11", venta: { activo: false } };
@@ -559,7 +590,7 @@ test.describe("Sakros Go", () => {
     await page.goto("/go");
     await expect(page.getByText(/Tienes 3 entrenamientos gratis \(te queda 1\)/)).toBeVisible();
     await expect(page.getByRole("heading", { name: "¿Qué vas a entrenar hoy?" })).toBeVisible();
-    await expect(page.getByText(/Unos 12 minutos antes de entrenar/)).toBeVisible();
+    await expect(page.getByText(/Unos 25 minutos de movilidad y preparación/)).toBeVisible();
     await montarGo(page, { docs: [atleta("u1", { programa: "prep" }), ...ses(["p1PI", "p2PS", "p3PC"])], acceso });
     await page.goto("/go");
     await expect(page.getByText("Terminaste tus 3 entrenamientos de prueba")).toBeVisible();
@@ -660,7 +691,9 @@ test.describe("Sakros Go", () => {
     expect(p.a5).toContain("bulgaram");
     expect(p.a6).toContain("cargada");
     for (const s of [p.a4, p.a8]) { expect(s).toContain("cargada"); expect(s).toContain("ksplit"); }
-    expect(p.b5).toEqual(expect.arrayContaining(["pushjerk", "trapbar"]));
+    // La trap bar es más simple que el peso muerto: solo va en la semana 2; en las semanas fuertes queda el convencional.
+    expect(p.b5).toEqual(expect.arrayContaining(["pushjerk", "muerto"]));
+    expect(p.b5).not.toContain("trapbar");
     expect(p.c3).not.toContain("jumpshrug");
     expect(p.c5).toEqual(expect.arrayContaining(["jumpshrug", "rdlbarra"]));
     expect(p.c5.indexOf("jumpshrug")).toBeLessThan(p.c5.indexOf("puenteexp"));

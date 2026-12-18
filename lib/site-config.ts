@@ -130,6 +130,8 @@ export type Service = {
   description: string;
   // Versión corta para Google (≤ 200 caracteres) cuando description es larga.
   metaDescription?: string;
+  // Título para Google cuando conviene otro distinto de "<nombre> en Viña del Mar".
+  metaTitle?: string;
   bullets: string[];
   // Contenido SEO por servicio: a quién va dirigido y preguntas frecuentes
   // (también se publican como FAQPage en JSON-LD).
@@ -143,6 +145,9 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "osteopatia",
+    metaTitle: "Osteópata y osteopatía en Viña del Mar",
+    metaDescription:
+      "Osteópata en Viña del Mar: evaluación y terapia manual para dolor de espalda, cuello y articulaciones, integrada con kinesiología. Reserva tu hora online en Sakros.",
     image: "/images/servicios/osteopatia.png",
     name: "Osteopatía",
     shortName: "Osteopatía",
@@ -179,6 +184,9 @@ export const services: Service[] = [
   },
   {
     slug: "kinesiologia",
+    metaTitle: "Kinesiólogo y kinesiología en Viña del Mar",
+    metaDescription:
+      "Kinesiólogo en Viña del Mar: rehabilitación de lesiones, dolor lumbar, rodilla, hombro y kinesiología deportiva con ejercicio progresivo. Reserva tu hora online en Sakros.",
     image: "/images/servicios/kinesiologia.png",
     name: "Kinesiología",
     shortName: "Kinesiología",
@@ -295,6 +303,8 @@ export const services: Service[] = [
   },
   {
     slug: "actividad-fisica-dirigida",
+    metaDescription:
+      "Actividad física dirigida en Viña del Mar: sesiones guiadas por un profesional para pasar de la rehabilitación a entrenar de nuevo, también para adultos mayores.",
     image: "/images/servicios/actividad-fisica-dirigida.png",
     name: "Actividad Física Dirigida",
     shortName: "Actividad Física Dirigida",
@@ -330,6 +340,8 @@ export const services: Service[] = [
   },
   {
     slug: "estudio-biomecanico-pie",
+    metaDescription:
+      "Estudio biomecánico del pie en Viña del Mar: análisis de pisada con plataforma de presiones para detectar sobrecargas y diseñar plantillas a medida si las necesitas.",
     image: "/images/servicios/estudio-biomecanico-pie.png",
     name: "Estudio Biomecánico del Pie",
     shortName: "Estudio Biomecánico del Pie",

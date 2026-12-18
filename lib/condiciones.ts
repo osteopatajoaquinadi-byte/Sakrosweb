@@ -251,6 +251,233 @@ export const conditions: Condition[] = [
       },
     ],
   },
+  {
+    slug: "cuello",
+    service: "kinesiologia",
+    shortName: "Dolor de cuello y tortícolis",
+    cardText: "Cuello rígido, tortícolis o dolor que sube a la cabeza o baja al brazo.",
+    metaTitle: "Tortícolis y dolor de cuello en Viña del Mar",
+    description:
+      "Kinesiología para el dolor de cuello y la tortícolis en Viña del Mar: evaluamos por qué aparece y trabajamos con ejercicio y terapia manual para que vuelvas a moverte sin miedo.",
+    h1: "Kinesiología para dolor de cuello y tortícolis en Viña del Mar",
+    intro: [
+      "El dolor de cuello es muy frecuente y casi siempre tiene buen pronóstico. Puede aparecer de un día para otro, como en la tortícolis, o instalarse de a poco por posturas mantenidas, estrés, mal descanso o falta de movimiento.",
+      "En Sakros evaluamos el cuello junto con la columna dorsal y los hombros, porque muchas veces el problema se mantiene por cómo se reparte la carga entre ellos.",
+    ],
+    whenToConsult: [
+      "Despertaste con el cuello trabado y no puedes girar la cabeza.",
+      "El dolor dura más de una semana o vuelve cada cierto tiempo.",
+      "Tienes dolor de cabeza que parte desde la nuca.",
+      "Sientes hormigueo o dolor que baja hacia el brazo o la mano.",
+      "Tuviste un golpe de latigazo, por ejemplo en un choque.",
+    ],
+    evaluation: [
+      "Conversación sobre cómo empezó, tu trabajo, tu descanso y tu actividad física.",
+      "Evaluación del movimiento del cuello, la columna dorsal y los hombros.",
+      "Pruebas neurológicas para descartar compromiso de nervio.",
+      "Búsqueda de señales de alerta que requieran derivación médica.",
+    ],
+    treatment: [
+      "Ejercicio terapéutico de movilidad y fuerza para el cuello y la escápula, que es lo que más respaldo tiene.",
+      "Terapia manual cuando ayuda a recuperar movimiento con menos dolor.",
+      "Pautas simples para tu puesto de trabajo y para dormir mejor.",
+      "Un plan para que sepas qué hacer si la molestia vuelve.",
+    ],
+    redFlags: [
+      "Dolor de cuello después de un golpe fuerte o una caída, sobre todo con adormecimiento.",
+      "Debilidad progresiva en brazos o piernas, o torpeza al caminar.",
+      "Dolor de cabeza intenso y repentino, distinto a los habituales.",
+      "Fiebre con rigidez de cuello.",
+      "Mareos, visión doble o dificultad para hablar o tragar.",
+    ],
+    faqs: [
+      {
+        q: "¿Qué hago con una tortícolis mientras llego a la consulta?",
+        a: "Mantener el cuello en movimiento suave dentro de lo tolerable suele ayudar más que inmovilizarlo. El calor local puede aliviar. Si el dolor es muy intenso o aparece alguna señal de alerta, consulta a un médico.",
+      },
+      {
+        q: "¿Sirve el collarín?",
+        a: "Para el dolor de cuello común no se recomienda usarlo por períodos largos, porque tiende a aumentar la rigidez. Se usa solo en casos específicos que indica un médico.",
+      },
+      {
+        q: "¿El dolor de cuello puede dar dolor de cabeza?",
+        a: "Sí. Algunos dolores de cabeza parten desde la nuca y se relacionan con el cuello. En la evaluación vemos si es tu caso o si conviene que te vea un médico.",
+      },
+      {
+        q: "¿Cuántas sesiones necesito?",
+        a: "Una tortícolis aguda suele mejorar en pocas sesiones. Si el dolor lleva meses, el plan es más largo y pone más peso en el ejercicio. Te lo explicamos después de la evaluación.",
+      },
+    ],
+  },
+  {
+    slug: "tobillo",
+    service: "kinesiologia",
+    shortName: "Esguince de tobillo",
+    cardText: "Esguinces que se repiten, tobillo inestable o dolor al volver a correr o saltar.",
+    metaTitle: "Esguince de tobillo: kinesiología en Viña del Mar",
+    description:
+      "Kinesiología para el esguince de tobillo en Viña del Mar: recuperamos movilidad, fuerza y equilibrio para que vuelvas a caminar, correr y saltar sin que el tobillo se vuelva a doblar.",
+    h1: "Kinesiología para esguince de tobillo en Viña del Mar",
+    intro: [
+      "El esguince de tobillo es una de las lesiones más comunes del deporte y del día a día. Aunque muchas veces se mejora solo en pocas semanas, una parte importante de las personas vuelve a lesionarse si no recupera bien la fuerza y el equilibrio.",
+      "La rehabilitación busca justamente eso: que el tobillo vuelva a responder bien y que no te quede la sensación de que se dobla con facilidad.",
+    ],
+    whenToConsult: [
+      "Te doblaste el tobillo y sigue hinchado o duele al apoyar después de unos días.",
+      "Ya te has esguinzado varias veces el mismo tobillo.",
+      "Sientes el tobillo inestable en terreno irregular o al cambiar de dirección.",
+      "Quieres volver a correr, saltar o jugar y no sabes si estás listo.",
+    ],
+    evaluation: [
+      "Historia de la lesión y de esguinces anteriores.",
+      "Pruebas de movilidad, estabilidad de ligamentos y fuerza.",
+      "Pruebas de equilibrio y de salto según la etapa de recuperación.",
+      "Revisión de radiografías u otros exámenes si ya te los hicieron.",
+    ],
+    treatment: [
+      "Manejo de la inflamación y carga progresiva desde los primeros días.",
+      "Ejercicios de movilidad, fuerza y equilibrio, que son la base para prevenir nuevos esguinces.",
+      "Trabajo de salto, carrera y cambios de dirección antes de volver al deporte.",
+      "Criterios objetivos para decidir el alta deportiva.",
+    ],
+    redFlags: [
+      "No puedes dar cuatro pasos apoyando el pie justo después de la lesión.",
+      "Dolor intenso al presionar el hueso de los tobillos o del borde del pie.",
+      "Deformidad visible del tobillo.",
+      "Adormecimiento, pie frío o cambio de color.",
+    ],
+    faqs: [
+      {
+        q: "¿Necesito una radiografía?",
+        a: "No siempre. Se pide cuando hay sospecha de fractura, por ejemplo si no puedes apoyar el pie o duele mucho al presionar ciertos puntos del hueso. Si tienes dudas, consulta primero en un servicio de urgencia.",
+      },
+      {
+        q: "¿Debo inmovilizar el tobillo?",
+        a: "En la mayoría de los esguinces se recomienda moverlo y cargarlo de forma progresiva en vez de inmovilizarlo por semanas. La inmovilización queda para casos específicos que indica el médico.",
+      },
+      {
+        q: "¿Por qué me vuelvo a esguinzar el mismo tobillo?",
+        a: "Después de un esguince el tobillo puede perder fuerza, equilibrio y la capacidad de reaccionar rápido. Si eso no se entrena, el riesgo de una nueva lesión aumenta. Por eso la rehabilitación no termina cuando deja de doler.",
+      },
+      {
+        q: "¿Cuándo puedo volver a jugar?",
+        a: "Depende de la gravedad del esguince y de cómo respondas. Usamos pruebas de fuerza, equilibrio y salto para decidirlo, en vez de guiarnos solo por el calendario.",
+      },
+    ],
+  },
+  {
+    slug: "ciatica",
+    service: "kinesiologia",
+    shortName: "Ciática",
+    cardText: "Dolor que baja desde la espalda o el glúteo hacia la pierna.",
+    metaTitle: "Kinesiología para ciática en Viña del Mar",
+    description:
+      "Kinesiología para la ciática en Viña del Mar: evaluamos el dolor que baja por la pierna, descartamos señales de alerta y armamos un plan de ejercicio para que vuelvas a moverte.",
+    h1: "Kinesiología para ciática en Viña del Mar",
+    intro: [
+      "Se habla de ciática cuando el dolor baja desde la zona lumbar o el glúteo hacia la pierna, a veces con hormigueo o adormecimiento. Suele deberse a la irritación de una raíz nerviosa, por ejemplo por una hernia del disco.",
+      "Aunque puede ser muy molesta, en la mayoría de los casos mejora con el tiempo y con un tratamiento activo. El objetivo es aliviar el dolor, mantenerte en movimiento y recuperar tu actividad.",
+    ],
+    whenToConsult: [
+      "El dolor baja por el glúteo o la pierna, a veces hasta el pie.",
+      "Sientes hormigueo, adormecimiento o calambres en la pierna.",
+      "Te cuesta estar sentado, agacharte o caminar distancias largas.",
+      "Te diagnosticaron una hernia lumbar y quieres saber qué puedes hacer.",
+    ],
+    evaluation: [
+      "Conversación sobre cómo empezó y qué posiciones o movimientos lo empeoran.",
+      "Pruebas neurológicas de fuerza, sensibilidad y reflejos.",
+      "Pruebas de movilidad del nervio y de la columna.",
+      "Búsqueda de señales de alerta y revisión de tus exámenes, si los tienes.",
+    ],
+    treatment: [
+      "Ejercicios y posiciones que alivian el dolor de la pierna, adaptados a tu caso.",
+      "Ejercicio progresivo para recuperar fuerza y tolerancia a estar sentado, caminar y cargar.",
+      "Terapia manual cuando ayuda a moverte con menos dolor.",
+      "Educación para que sepas qué es seguro hacer mientras te recuperas.",
+    ],
+    redFlags: [
+      "Pérdida de control de la orina o de las deposiciones.",
+      "Adormecimiento en la zona genital o entre las piernas.",
+      "Debilidad que aumenta, como no poder levantar la punta del pie.",
+      "Ciática en ambas piernas al mismo tiempo.",
+      "Fiebre, baja de peso sin explicación o antecedente de cáncer.",
+    ],
+    faqs: [
+      {
+        q: "¿La ciática siempre necesita cirugía?",
+        a: "No. La mayoría de las personas mejora sin cirugía. La operación se considera cuando hay pérdida de fuerza importante, señales de alerta o un dolor que no responde después de un tiempo de tratamiento, y la decide un médico.",
+      },
+      {
+        q: "¿Necesito una resonancia?",
+        a: "No siempre. Se pide cuando hay señales de alerta, pérdida de fuerza o si el dolor no mejora con el tratamiento. Si ya tienes una, tráela a la evaluación.",
+      },
+      {
+        q: "¿Puedo hacer ejercicio con ciática?",
+        a: "Sí, y suele ayudar, siempre que sea el ejercicio adecuado para tu etapa. En la evaluación te indicamos qué mantener y qué modificar.",
+      },
+      {
+        q: "¿Cuánto tarda en mejorar?",
+        a: "Varía mucho entre personas. Muchas mejoran de forma importante en semanas; otras necesitan más tiempo. Ajustamos el plan según cómo respondes.",
+      },
+    ],
+  },
+  {
+    slug: "fascitis-plantar",
+    service: "kinesiologia",
+    shortName: "Fascitis plantar",
+    cardText: "Dolor en el talón al dar los primeros pasos de la mañana o al correr.",
+    metaTitle: "Fascitis plantar: kinesiología en Viña del Mar",
+    description:
+      "Kinesiología para la fascitis plantar en Viña del Mar: dolor en el talón al levantarte o al correr. Trabajamos carga, fuerza y calzado, y si hace falta estudiamos tu pisada.",
+    h1: "Kinesiología para fascitis plantar en Viña del Mar",
+    intro: [
+      "La fascitis plantar produce dolor en la planta del pie, cerca del talón. Es típico que duela mucho en los primeros pasos de la mañana o después de estar un rato sentado, y que moleste al correr o caminar largo.",
+      "Suele aparecer cuando la carga sobre el pie aumenta más rápido de lo que el tejido tolera. Por eso el tratamiento se basa en ajustar esa carga y fortalecer el pie y la pantorrilla.",
+    ],
+    whenToConsult: [
+      "Te duele el talón en los primeros pasos al levantarte.",
+      "El dolor aparece al correr, caminar mucho o estar de pie largo rato.",
+      "Lleva semanas o meses y no mejora con reposo.",
+      "Aumentaste el entrenamiento o cambiaste de calzado hace poco.",
+    ],
+    evaluation: [
+      "Historia de tu actividad, calzado y cambios recientes de carga.",
+      "Evaluación del pie, el tobillo y la pantorrilla.",
+      "Observación de la marcha y, si corres, de tu carrera.",
+      "Si lo vemos necesario, un estudio biomecánico de la pisada.",
+    ],
+    treatment: [
+      "Ajuste de la carga para que puedas mantenerte activo con menos dolor.",
+      "Fortalecimiento progresivo del pie y la pantorrilla, que es la base del tratamiento.",
+      "Estiramientos y terapia manual como complemento.",
+      "Orientación sobre calzado y, cuando hace falta, plantillas a medida.",
+    ],
+    redFlags: [
+      "Dolor en el talón después de una caída o salto desde altura.",
+      "Hinchazón, enrojecimiento y calor en el pie, especialmente con fiebre.",
+      "Adormecimiento u hormigueo persistente en la planta del pie.",
+      "Dolor intenso en reposo o de noche que no cede.",
+    ],
+    faqs: [
+      {
+        q: "¿El espolón calcáneo es lo mismo que la fascitis plantar?",
+        a: "No exactamente. El espolón es un crecimiento óseo que se ve en la radiografía y que muchas personas tienen sin dolor. El dolor del talón suele venir de la fascia y de cómo se carga el pie, no del espolón en sí.",
+      },
+      {
+        q: "¿Tengo que dejar de correr?",
+        a: "No siempre. Muchas veces basta con bajar el volumen o la intensidad por un tiempo mientras fortaleces el pie. En la evaluación vemos cuánto puedes mantener.",
+      },
+      {
+        q: "¿Sirven las plantillas?",
+        a: "Pueden ayudar en algunos casos, sobre todo al principio, pero no reemplazan el trabajo de fuerza. Si lo vemos útil, te proponemos un estudio biomecánico del pie para diseñarlas.",
+      },
+      {
+        q: "¿Cuánto tarda en mejorar?",
+        a: "La fascitis plantar suele mejorar de forma gradual en semanas o meses. Ser constante con los ejercicios es lo que más influye.",
+      },
+    ],
+  },
 ];
 
 export function conditionsFor(serviceSlug: string): Condition[] {
