@@ -1,7 +1,7 @@
 // Correos al paciente según cómo pagó o va a pagar su hora. Todos usan la
 // plantilla de Sakros (lib/email-template.ts).
 import { changePolicy, phoneLabel, renderBrandedEmail, sessionTips } from "@/lib/email-template";
-import { siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
+import { avisoPagoPrevio, siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
 
 export type BookingInfo = {
   firstName: string;
@@ -113,6 +113,28 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
 
   if (plan.method === "transfer") {
     const cuenta = plan.cuenta === undefined ? transferAccount : plan.cuenta;
+    if (plan.soloTransferencia) {
+      // Pago previo con bono Fonasa o transferencia, 48 horas antes.
+      const r = renderBrandedEmail({
+        preheader: `Tu hora del ${b.dateLabel} está reservada. Envía la foto del bono o el comprobante 48 horas antes.`,
+        badge: { text: "Pendiente de pago", tone: "pending" },
+        title: "Reservamos tu hora",
+        greeting: hello,
+        paragraphs: [
+          `¡Gracias por reservar en Sakros! Tu hora quedó reservada. Para confirmarla, envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al ${phoneLabel}, al menos 48 horas antes de tu hora.`,
+        ],
+        details: details(b),
+        box: {
+          tone: "info",
+          title: "Pago antes de la consulta",
+          lines: [avisoPagoPrevio, "Datos para transferir:", ...datosCuenta(cuenta), `Monto: ${amountOf(b)}`],
+        },
+        cta: { label: "Enviar bono o comprobante", href: receiptWa("pago (bono o transferencia)") },
+        boxFirst: true,
+        closing: ["Nuestra secretaria revisará tu pago y te confirmará la reserva.", ...signOff()],
+      });
+      return { subject: `Reservamos tu hora — envía tu bono o transferencia 48 h antes (${serviceOf(b)}, ${b.dateLabel})`, ...r };
+    }
     const r = renderBrandedEmail({
       preheader: `Tu hora del ${b.dateLabel} está reservada. Transfiere y envía el comprobante a nuestra secretaria.`,
       badge: { text: "Pendiente de pago", tone: "pending" },
@@ -128,7 +150,6 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
         lines: [
           ...datosCuenta(cuenta),
           `Monto: ${amountOf(b)}`,
-          ...(plan.soloTransferencia ? ["Esta consulta se paga solo por transferencia, antes de la atención: no se recibe pago online ni en la clínica."] : []),
         ],
       },
       cta: { label: "Enviar comprobante a la secretaria", href: receiptWa("transferencia") },
@@ -209,13 +230,15 @@ export function panelBookingEmail(
       ? {
           box: {
             tone: "info" as const,
-            title: "Pago por transferencia, antes de la consulta",
+            title: "Pago antes de la consulta",
             lines: [
-              `Esta consulta (${st.monto}${isProgram ? " por sesión" : ""}) se paga solo por transferencia, antes de la atención; no se recibe pago online ni en la clínica.`,
+              `Valor: ${st.monto}${isProgram ? " por sesión" : ""}.`,
+              avisoPagoPrevio,
+              "Datos para transferir:",
               ...(st.cuenta
                 ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`, ...(st.cuenta.email ? [`Correo: ${st.cuenta.email}`] : [])]
                 : ["Nuestra secretaria te enviará los datos para transferir por WhatsApp."]),
-              `Envía el comprobante a nuestra secretaria por WhatsApp al ${phoneLabel}.`,
+              `WhatsApp de la secretaria: ${phoneLabel}.`,
             ],
           },
         }

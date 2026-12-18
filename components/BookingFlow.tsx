@@ -1,6 +1,6 @@
 "use client";
 
-import { bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
+import { avisoPagoPrevio, bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
@@ -282,7 +282,16 @@ export default function BookingFlow() {
             Pedir link de pago a precio de miembro por WhatsApp
           </a>
         )}
-        {(paymentMethod === "online_transfer" ||
+        {soloTransferencia && (
+          <p className="text-sm text-emerald-700 mb-4">
+            Envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al{" "}
+            <a href="https://wa.me/56945399692" className="underline">
+              +56 9 4539 9692
+            </a>{" "}
+            al menos 48 horas antes de tu hora. Ella te confirmará la reserva.
+          </p>
+        )}
+        {!soloTransferencia && (paymentMethod === "online_transfer" ||
           (paymentMethod === "online_webpay" && (isProgram || (!paymentUrl && precioMiembro === null)))) && (
           <p className="text-sm text-emerald-700 mb-4">
             {paymentMethod === "online_transfer" && !cuenta
@@ -619,7 +628,7 @@ export default function BookingFlow() {
               </label>
               {soloTransferencia && (
                 <p className="mb-2 text-xs text-slate-500">
-                  Esta consulta se paga solo por transferencia, antes de la atención: no se recibe pago online ni en la clínica.
+                  {avisoPagoPrevio}
                 </p>
               )}
               {!soloTransferencia && (

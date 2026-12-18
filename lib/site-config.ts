@@ -70,6 +70,10 @@ const cuentasPorServicio: Record<string, TransferAccount | null> = {
   },
 };
 
+// Aviso de pago de los servicios con pago previo (bono Fonasa o transferencia).
+export const avisoPagoPrevio =
+  "Paga con bono Fonasa o por transferencia y envía la foto del bono o el comprobante de transferencia a nuestra secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.";
+
 export function cuentaTransferencia(slug: string): TransferAccount | null {
   return slug in cuentasPorServicio ? cuentasPorServicio[slug] : transferAccount;
 }
@@ -271,7 +275,7 @@ export const services: Service[] = [
       },
       {
         q: "¿Cómo se paga la consulta?",
-        a: "La consulta de traumatología tiene un valor de $45.000 y se paga solo por transferencia, antes de la atención. Al reservar recibes los datos para transferir; envía el comprobante a la secretaria por WhatsApp. No se recibe pago online ni en la clínica.",
+        a: "La consulta de traumatología tiene un valor de $45.000 y se paga antes de la atención, con bono Fonasa o por transferencia. Envía la foto del bono o el comprobante de transferencia a la secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.",
       },
       {
         q: "¿Puedo hacer la kinesiología en Sakros después de la consulta?",
