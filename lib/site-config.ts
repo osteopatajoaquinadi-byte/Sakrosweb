@@ -28,7 +28,7 @@ export const siteConfig = {
 };
 
 // Datos para pagar por transferencia (pantalla de reserva y correos).
-export type TransferAccount = { holder: string; rut: string; bank: string; number: string };
+export type TransferAccount = { holder: string; rut: string; bank: string; number: string; email?: string };
 
 export const transferAccount: TransferAccount = {
   holder: "Anikken Arentsen",
@@ -61,7 +61,13 @@ export const pagoSoloTransferencia: ReadonlySet<string> = new Set(["traumatologi
 // Cuenta propia de un servicio. null: aún no está; la secretaria envía los
 // datos por WhatsApp. Sin entrada: se usa la cuenta de Sakros.
 const cuentasPorServicio: Record<string, TransferAccount | null> = {
-  traumatologia: null, // TODO: datos de la cuenta del Dr. González Jofre
+  traumatologia: {
+    holder: "Christian Alejandro González Jofre",
+    rut: "13.992.117-8",
+    bank: "Chequera Electrónica, Banco Santander",
+    number: "0 017 00 11754 1",
+    email: "cgonzalezdoc@yahoo.es",
+  },
 };
 
 export function cuentaTransferencia(slug: string): TransferAccount | null {

@@ -79,6 +79,7 @@ test("traumatología se paga solo por transferencia, sin pago online ni en clín
   await expect(page.getByRole("button", { name: /Pago online/ })).toHaveCount(0);
   await expect(page.getByText(/se paga solo por transferencia/)).toBeVisible();
   await expect(page.getByText(`Monto: ${sessionPrices.traumatologia}`)).toBeVisible();
+  await expect(page.getByText("Christian Alejandro González Jofre")).toBeVisible();
   await page.getByLabel("Nombre completo *").fill("Paciente Trauma");
   await page.getByLabel("Email *").fill("trauma@example.com");
   await page.getByRole("button", { name: "Confirmar reserva" }).click();

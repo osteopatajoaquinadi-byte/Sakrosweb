@@ -108,7 +108,7 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
   // Datos de transferencia de la reserva, o aviso de que llegan por WhatsApp.
   const datosCuenta = (cuenta: TransferAccount | null) =>
     cuenta
-      ? [cuenta.holder, `RUT: ${cuenta.rut}`, cuenta.bank, `N° de cuenta: ${cuenta.number}`]
+      ? [cuenta.holder, `RUT: ${cuenta.rut}`, cuenta.bank, `N° de cuenta: ${cuenta.number}`, ...(cuenta.email ? [`Correo: ${cuenta.email}`] : [])]
       : [`Nuestra secretaria te enviará los datos para transferir por WhatsApp al número que dejaste, o escríbele al ${phoneLabel}.`];
 
   if (plan.method === "transfer") {
@@ -213,7 +213,7 @@ export function panelBookingEmail(
             lines: [
               `Esta consulta (${st.monto}${isProgram ? " por sesión" : ""}) se paga solo por transferencia, antes de la atención; no se recibe pago online ni en la clínica.`,
               ...(st.cuenta
-                ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`]
+                ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`, ...(st.cuenta.email ? [`Correo: ${st.cuenta.email}`] : [])]
                 : ["Nuestra secretaria te enviará los datos para transferir por WhatsApp."]),
               `Envía el comprobante a nuestra secretaria por WhatsApp al ${phoneLabel}.`,
             ],

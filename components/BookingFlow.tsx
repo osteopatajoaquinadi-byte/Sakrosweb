@@ -678,6 +678,7 @@ export default function BookingFlow() {
                       <p>RUT: {cuenta.rut}</p>
                       <p>{cuenta.bank}</p>
                       <p>N° cuenta: {cuenta.number}</p>
+                      {cuenta.email && <p>Correo: {cuenta.email}</p>}
                     </>
                   ) : (
                     <p>Nuestra secretaria te enviará los datos para transferir por WhatsApp.</p>
