@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 /** Barra superior: corta y sin «Reserva» (ya tiene su propio botón). */
 const headerLinks = [
-  { href: "/servicios", label: "Servicios" },
+  { href: "/servicios", label: "Áreas de trabajo" },
   { href: "/evidencia-metodologia", label: "Evidencia" },
   { href: "/quienes-somos", label: "Quiénes Somos" },
   { href: "/blog", label: "Blog" },
@@ -54,7 +54,7 @@ const headerLinks = [
 ];
 
 const navLinks = [
-  { href: "/servicios", label: "Servicios" },
+  { href: "/servicios", label: "Áreas de trabajo" },
   { href: "/reserva", label: "Reserva" },
   { href: "/evidencia-metodologia", label: "Evidencia y Metodología" },
   { href: "/quienes-somos", label: "Quiénes Somos" },

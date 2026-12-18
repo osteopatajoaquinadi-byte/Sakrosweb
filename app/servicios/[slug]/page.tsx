@@ -84,7 +84,7 @@ export default async function ServicePage({
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Inicio", path: "/" },
-    { name: "Servicios", path: "/servicios" },
+    { name: "Áreas de trabajo", path: "/servicios" },
     { name: service.name, path: `/servicios/${service.slug}` },
   ]);
 
@@ -265,7 +265,7 @@ export default async function ServicePage({
           href="/servicios"
           className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-700"
         >
-          Ver todos los servicios
+          Ver todas las áreas de trabajo
         </Link>
       </div>
     </div>

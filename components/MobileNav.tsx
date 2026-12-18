@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
-  { href: "/servicios", label: "Servicios" },
+  { href: "/servicios", label: "Áreas de trabajo" },
   { href: "/reserva", label: "Reserva" },
   { href: "/evidencia-metodologia", label: "Evidencia" },
   { href: "/quienes-somos", label: "Quiénes Somos" },
