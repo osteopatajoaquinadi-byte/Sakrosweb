@@ -77,7 +77,7 @@ export const avisoPagoPrevio =
 // Traumatología: el médico vende bonos en dos direcciones, pero solo la de
 // 13 Norte sirve para emitir el bono de la consulta en Sakros.
 export const avisoBono13Norte =
-  "Si pagas con bono Fonasa, cómpralo con el RUT del médico, Dr. Christian González Jofre (13.992.117-8), y elige la dirección de 13 Norte: es la única válida para emitir el bono de esta consulta. Un bono emitido en otra dirección no sirve.";
+  "Si pagas con bono Fonasa, el bono se compra con el RUT del médico (13.992.117-8) y debe emitirse en la dirección de 13 Norte. Es la única válida.";
 
 export function cuentaTransferencia(slug: string): TransferAccount | null {
   return slug in cuentasPorServicio ? cuentasPorServicio[slug] : transferAccount;
