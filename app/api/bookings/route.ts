@@ -2,7 +2,7 @@ import { calendarNotificationsEnabled, emailFrom } from "@/lib/email";
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabase";
 import { Resend } from "resend";
-import { pagoSoloPrevio, paymentLinks, paymentProvider, programaRehab, siteConfig } from "@/lib/site-config";
+import { cuentaTransferencia, pagoSoloTransferencia, paymentLinks, paymentProvider, programaRehab, siteConfig } from "@/lib/site-config";
 import { bookingCreatedEmail, type BookingInfo, type PaymentPlan } from "@/lib/patient-emails";
 import { PAYMENT_HOLD_MINUTES, createCheckout, mercadoPagoEnabled } from "@/lib/mercadopago";
 import { releaseExpiredHolds } from "@/lib/payment-holds";
@@ -57,14 +57,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Algunos servicios (ej. traumatología) no se pagan en la clínica.
-    const soloPagoPrevio = pagoSoloPrevio.has(service.slug);
-    if (soloPagoPrevio && payment_method !== "online_webpay" && payment_method !== "online_transfer") {
-      return NextResponse.json(
-        { error: "Esta consulta se paga antes de la atención: elige pago online o transferencia." },
-        { status: 400 }
-      );
-    }
+    // Algunos servicios (ej. traumatología) se pagan solo por transferencia,
+    // antes de la consulta: la secretaria lo marca como pagado en el panel.
+    const soloTransferencia = pagoSoloTransferencia.has(service.slug);
+    const metodoPago: string = soloTransferencia ? "online_transfer" : payment_method || "in_clinic";
 
     // Calcular end_time
     const [h, m] = start_time.split(":").map(Number);
@@ -122,7 +118,7 @@ export async function POST(request: NextRequest) {
         client_name,
         client_email,
         client_phone: client_phone || null,
-        payment_method: payment_method || "in_clinic",
+        payment_method: metodoPago,
         payment_status: "pending",
         notes: notes || null,
         precio_clp: pr.precio,
@@ -146,9 +142,9 @@ export async function POST(request: NextRequest) {
     // Con precio de miembro, el link fijo cobraría el precio normal: siempre cobro propio.
     const fixedLink = pr.comunidad ? undefined : paymentLinks[service.slug];
     if (
-      payment_method === "online_webpay" &&
+      metodoPago === "online_webpay" &&
       !isProgram &&
-      (pr.comunidad || soloPagoPrevio || (fixedLink && paymentProvider(fixedLink) === "Mercado Pago")) &&
+      (pr.comunidad || (fixedLink && paymentProvider(fixedLink) === "Mercado Pago")) &&
       mercadoPagoEnabled()
     ) {
       try {
@@ -196,15 +192,15 @@ export async function POST(request: NextRequest) {
       const fixedUrl = program ? program.cardUrl : fixedLink;
       const payUrl = paymentUrl ?? fixedUrl;
       const plan: PaymentPlan =
-        payment_method === "online_webpay"
+        metodoPago === "online_webpay"
           ? {
               method: "online",
               provider: payUrl ? paymentProvider(payUrl) : "tarjeta",
               payUrl,
               holdHours: paymentUrl ? PAYMENT_HOLD_MINUTES / 60 : undefined,
             }
-          : payment_method === "online_transfer"
-          ? { method: "transfer" }
+          : metodoPago === "online_transfer"
+          ? { method: "transfer", cuenta: cuentaTransferencia(service.slug), soloTransferencia }
           : { method: "clinic" };
       const mail = bookingCreatedEmail(info, plan);
 
@@ -233,7 +229,7 @@ export async function POST(request: NextRequest) {
           `Fecha: ${dateFormatted}`,
           `Hora: ${start_time} - ${end_time}`,
           `Precio: ${"$" + pr.precio.toLocaleString("es-CL")}${pr.comunidad ? " (precio de miembro, Comunidad Sakros)" : ""}`,
-          `Pago: ${payment_method === "online_webpay" ? "Online con tarjeta (verificar pago)" : payment_method === "online_transfer" ? "Transferencia (pendiente comprobante)" : "En clínica"}`,
+          `Pago: ${metodoPago === "online_webpay" ? "Online con tarjeta (verificar pago)" : metodoPago === "online_transfer" ? "Transferencia (pendiente comprobante)" : "En clínica"}`,
           notes ? `Notas: ${notes}` : "",
         ].join("\n"),
       });

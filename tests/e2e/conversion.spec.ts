@@ -72,6 +72,20 @@ test("kinesiología ofrece pago online con Tuu", async ({ page }) => {
   await expect(page.getByText(/envía el comprobante a nuestra secretaria/)).toBeVisible();
 });
 
+test("traumatología se paga solo por transferencia, sin pago online ni en clínica", async ({ page }) => {
+  const posted = await mockBookingApis(page);
+  await bookUntilDetails(page, "traumatologia");
+  await expect(page.getByRole("button", { name: /Pago en clínica/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Pago online/ })).toHaveCount(0);
+  await expect(page.getByText(/se paga solo por transferencia/)).toBeVisible();
+  await expect(page.getByText(`Monto: ${sessionPrices.traumatologia}`)).toBeVisible();
+  await page.getByLabel("Nombre completo *").fill("Paciente Trauma");
+  await page.getByLabel("Email *").fill("trauma@example.com");
+  await page.getByRole("button", { name: "Confirmar reserva" }).click();
+  await expect(page.getByText("Hora reservada")).toBeVisible();
+  expect(posted[0]).toMatchObject({ payment_method: "online_transfer" });
+});
+
 test("programa de rehabilitación: agenda primero y elige FONASA/ISAPRE al final", async ({ page }) => {
   const posted = await mockBookingApis(page);
   await page.goto("/reserva");

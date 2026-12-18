@@ -28,7 +28,9 @@ export const siteConfig = {
 };
 
 // Datos para pagar por transferencia (pantalla de reserva y correos).
-export const transferAccount = {
+export type TransferAccount = { holder: string; rut: string; bank: string; number: string };
+
+export const transferAccount: TransferAccount = {
   holder: "Anikken Arentsen",
   rut: "17.751.987-1",
   bank: "Cuenta RUT BancoEstado",
@@ -51,9 +53,20 @@ export const paymentLinks: Record<string, string> = {
   "actividad-fisica-dirigida": "https://www.tuu.cl/actividadfisica", // 1 sesión
 };
 
-// Servicios que no se pagan en la clínica: solo antes de la consulta, al
-// reservar (online o transferencia) o al confirmar la hora.
-export const pagoSoloPrevio: ReadonlySet<string> = new Set(["traumatologia"]);
+// Servicios que se pagan solo por transferencia, antes de la consulta: sin
+// pago online ni en la clínica. La secretaria o el profesional marcan la hora
+// como pagada en el panel al recibir el comprobante.
+export const pagoSoloTransferencia: ReadonlySet<string> = new Set(["traumatologia"]);
+
+// Cuenta propia de un servicio. null: aún no está; la secretaria envía los
+// datos por WhatsApp. Sin entrada: se usa la cuenta de Sakros.
+const cuentasPorServicio: Record<string, TransferAccount | null> = {
+  traumatologia: null, // TODO: datos de la cuenta del Dr. González Jofre
+};
+
+export function cuentaTransferencia(slug: string): TransferAccount | null {
+  return slug in cuentasPorServicio ? cuentasPorServicio[slug] : transferAccount;
+}
 
 // Nombre de la plataforma de pago según el link, para los botones.
 export function paymentProvider(url: string): string {
@@ -79,7 +92,7 @@ export const sessionPrices: Record<string, string> = {
   posturologia: "$30.000",
   "estudio-biomecanico": "$40.000",
   "actividad-fisica-dirigida": "$12.000",
-  traumatologia: "$PRECIO",
+  traumatologia: "$45.000",
 };
 
 // Páginas de servicio cuyo nombre en el calendario de reservas es distinto.
@@ -382,7 +395,7 @@ export const services: Service[] = [
     shortName: "Traumatología",
     tagline: "Consulta médica de huesos, articulaciones y lesiones",
     metaDescription:
-      "Consulta de traumatología en Viña del Mar con el Dr. Christian González Jofre: diagnóstico de lesiones de huesos, articulaciones, músculos y tendones, exámenes y derivación coordinada con kinesiología.",
+      "Traumatología en Viña del Mar con el Dr. Christian González Jofre: diagnóstico de lesiones de huesos, articulaciones, músculos y tendones, exámenes y kinesiología coordinada.",
     description:
       "Consulta médica con el Dr. Christian González Jofre, traumatólogo, para diagnosticar lesiones y dolores de huesos, articulaciones, músculos y tendones. Si necesitas rehabilitación, la coordinamos con el equipo de kinesiología y osteopatía de Sakros.",
     bullets: [
@@ -404,7 +417,7 @@ export const services: Service[] = [
       },
       {
         q: "¿Cómo se paga la consulta?",
-        a: "La consulta de traumatología se paga antes de la atención: al reservar, con pago online o transferencia, o al confirmar tu hora. No se recibe el pago en la clínica el día de la consulta.",
+        a: "La consulta de traumatología tiene un valor de $45.000 y se paga solo por transferencia, antes de la atención. Al reservar recibes los datos para transferir; envía el comprobante a la secretaria por WhatsApp. No se recibe pago online ni en la clínica.",
       },
       {
         q: "¿Puedo hacer la kinesiología en Sakros después de la consulta?",

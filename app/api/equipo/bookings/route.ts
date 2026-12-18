@@ -3,7 +3,7 @@ import { getServiceClient } from "@/lib/supabase";
 import { requireStaff } from "@/lib/equipo-auth";
 import { Resend } from "resend";
 import { calendarNotificationsEnabled, emailFrom } from "@/lib/email";
-import { pagoSoloPrevio, paymentLinks, paymentProvider, siteConfig } from "@/lib/site-config";
+import { cuentaTransferencia, pagoSoloTransferencia, siteConfig } from "@/lib/site-config";
 import { sendProfessionalInvites } from "@/lib/calendar-invite";
 import { firstNameOf, sendBookingNotice, sendPaymentReceivedEmail } from "@/lib/booking-emails";
 import { panelBookingEmail } from "@/lib/patient-emails";
@@ -150,8 +150,8 @@ export async function POST(request: NextRequest) {
     client_phone: client_phone || null,
     status: "confirmed",
     payment_status: "pending",
-    // Sin pago en clínica: el paciente paga por link o transferencia.
-    ...(pagoSoloPrevio.has(service.slug) ? { payment_method: "online_transfer", precio_clp: service.price_clp } : {}),
+    // Solo transferencia: queda pendiente hasta que el equipo lo marque pagado.
+    ...(pagoSoloTransferencia.has(service.slug) ? { payment_method: "online_transfer", precio_clp: service.price_clp } : {}),
     notes: [isProgram ? `Programa: sesión ${i + 1} de ${count}` : null, ...baseNote]
       .filter(Boolean)
       .join(" · "),
@@ -196,11 +196,10 @@ export async function POST(request: NextRequest) {
         start: start_time,
         end: end_time,
         dates: dates.map(fmt),
-        pagoPrevio: pagoSoloPrevio.has(service.slug)
+        soloTransferencia: pagoSoloTransferencia.has(service.slug)
           ? {
               monto: `$${Number(service.price_clp).toLocaleString("es-CL")}`,
-              payUrl: paymentLinks[service.slug],
-              provider: paymentLinks[service.slug] ? paymentProvider(paymentLinks[service.slug]) : undefined,
+              cuenta: cuentaTransferencia(service.slug),
             }
           : undefined,
       });

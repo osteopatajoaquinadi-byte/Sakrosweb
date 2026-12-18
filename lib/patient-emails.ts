@@ -1,7 +1,7 @@
 // Correos al paciente según cómo pagó o va a pagar su hora. Todos usan la
 // plantilla de Sakros (lib/email-template.ts).
 import { changePolicy, phoneLabel, renderBrandedEmail, sessionTips } from "@/lib/email-template";
-import { siteConfig, transferAccount } from "@/lib/site-config";
+import { siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
 
 export type BookingInfo = {
   firstName: string;
@@ -17,7 +17,8 @@ export type BookingInfo = {
 
 export type PaymentPlan =
   | { method: "online"; provider: string; payUrl?: string; holdHours?: number }
-  | { method: "transfer" }
+  // cuenta: undefined = la de Sakros; null = aún no hay datos (van por WhatsApp).
+  | { method: "transfer"; cuenta?: TransferAccount | null; soloTransferencia?: boolean }
   | { method: "clinic" };
 
 type Mail = { subject: string; html: string; text: string };
@@ -104,7 +105,14 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
     return { subject: `Reservamos tu hora — paga y envía tu comprobante (${serviceOf(b)}, ${b.dateLabel})`, ...r };
   }
 
+  // Datos de transferencia de la reserva, o aviso de que llegan por WhatsApp.
+  const datosCuenta = (cuenta: TransferAccount | null) =>
+    cuenta
+      ? [cuenta.holder, `RUT: ${cuenta.rut}`, cuenta.bank, `N° de cuenta: ${cuenta.number}`]
+      : [`Nuestra secretaria te enviará los datos para transferir por WhatsApp al número que dejaste, o escríbele al ${phoneLabel}.`];
+
   if (plan.method === "transfer") {
+    const cuenta = plan.cuenta === undefined ? transferAccount : plan.cuenta;
     const r = renderBrandedEmail({
       preheader: `Tu hora del ${b.dateLabel} está reservada. Transfiere y envía el comprobante a nuestra secretaria.`,
       badge: { text: "Pendiente de pago", tone: "pending" },
@@ -118,11 +126,9 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
         tone: "info",
         title: "Datos para transferir",
         lines: [
-          transferAccount.holder,
-          `RUT: ${transferAccount.rut}`,
-          transferAccount.bank,
-          `N° de cuenta: ${transferAccount.number}`,
+          ...datosCuenta(cuenta),
           `Monto: ${amountOf(b)}`,
+          ...(plan.soloTransferencia ? ["Esta consulta se paga solo por transferencia, antes de la atención: no se recibe pago online ni en la clínica."] : []),
         ],
       },
       cta: { label: "Enviar comprobante a la secretaria", href: receiptWa("transferencia") },
@@ -174,18 +180,17 @@ export function paymentReceivedEmail(
 export function panelBookingEmail(
   b: Omit<BookingInfo, "dateLabel" | "priceClp"> & {
     dates: string[];
-    // Servicios que no se pagan en la clínica (ej. traumatología): el correo
-    // pide el pago antes de la consulta, por link o transferencia.
-    pagoPrevio?: { monto: string; payUrl?: string; provider?: string };
+    // Servicios que se pagan solo por transferencia (ej. traumatología).
+    soloTransferencia?: { monto: string; cuenta: TransferAccount | null };
   }
 ): Mail {
   const isProgram = b.dates.length > 1;
-  const pp = b.pagoPrevio;
+  const st = b.soloTransferencia;
   const r = renderBrandedEmail({
     preheader: isProgram
       ? `Agendamos tus ${b.dates.length} sesiones en Sakros.`
       : `Tu hora del ${b.dates[0]} a las ${b.start} está agendada.`,
-    badge: pp ? { text: "Pendiente de pago", tone: "pending" } : { text: "Reserva confirmada", tone: "confirmed" },
+    badge: st ? { text: "Pendiente de pago", tone: "pending" } : { text: "Reserva confirmada", tone: "confirmed" },
     title: isProgram ? `Agendamos tu programa de ${b.dates.length} sesiones` : "Tu hora está agendada",
     greeting: `Hola ${b.firstName},`,
     paragraphs: [
@@ -200,22 +205,19 @@ export function panelBookingEmail(
       ...(isProgram ? [] : ([["Fecha", b.dates[0]]] as [string, string][])),
     ],
     list: isProgram ? { title: "Fechas", items: b.dates } : undefined,
-    ...(pp
+    ...(st
       ? {
           box: {
             tone: "info" as const,
-            title: "Pago antes de la consulta",
+            title: "Pago por transferencia, antes de la consulta",
             lines: [
-              `Esta consulta se paga antes de la atención (${pp.monto}${isProgram ? " por sesión" : ""}); no se recibe el pago en la clínica.`,
-              ...(pp.payUrl ? [`Puedes pagar online con ${pp.provider ?? "tarjeta"} o por transferencia:`] : ["Puedes pagar por transferencia:"]),
-              transferAccount.holder,
-              `RUT: ${transferAccount.rut}`,
-              transferAccount.bank,
-              `N° de cuenta: ${transferAccount.number}`,
+              `Esta consulta (${st.monto}${isProgram ? " por sesión" : ""}) se paga solo por transferencia, antes de la atención; no se recibe pago online ni en la clínica.`,
+              ...(st.cuenta
+                ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`]
+                : ["Nuestra secretaria te enviará los datos para transferir por WhatsApp."]),
               `Envía el comprobante a nuestra secretaria por WhatsApp al ${phoneLabel}.`,
             ],
           },
-          cta: pp.payUrl ? { label: `Pagar ${pp.monto} con ${pp.provider ?? "tarjeta"}`, href: pp.payUrl } : undefined,
         }
       : {}),
     tips: sessionTips,

@@ -1,6 +1,6 @@
 "use client";
 
-import { bookingSlug, pagoSoloPrevio, sessionPrices, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
+import { bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
@@ -76,7 +76,7 @@ export default function BookingFlow() {
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   const [paymentMethod, setPaymentMethod] = useState(
-    pagoSoloPrevio.has(preselectedService) ? "online_webpay" : "in_clinic"
+    pagoSoloTransferencia.has(preselectedService) ? "online_transfer" : "in_clinic"
   );
   const [notes, setNotes] = useState("");
   // Cobro propio de la reserva (Mercado Pago); si no hay, se usa el link fijo.
@@ -105,8 +105,9 @@ export default function BookingFlow() {
     [weekAvailability]
   );
 
-  // Servicios que no se pagan en la clínica (ej. traumatología).
-  const soloPagoPrevio = !isProgram && pagoSoloPrevio.has(selectedService);
+  // Servicios que se pagan solo por transferencia (ej. traumatología).
+  const soloTransferencia = !isProgram && pagoSoloTransferencia.has(selectedService);
+  const cuenta = cuentaTransferencia(isProgram ? "" : selectedService);
 
   const serviceName = isProgram
     ? "Programa de Rehabilitación Kinésica"
@@ -271,16 +272,6 @@ export default function BookingFlow() {
             Pagar ahora con {paymentProvider(paymentLinks[selectedService])}
           </a>
         )}
-        {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro === null && !paymentLinks[selectedService] && (
-          <a
-            href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé ${serviceName} y quiero pagar online. ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mb-4 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800"
-          >
-            Pedir link de pago por WhatsApp
-          </a>
-        )}
         {paymentMethod === "online_webpay" && !isProgram && !paymentUrl && precioMiembro !== null && (
           <a
             href={`https://wa.me/56945399692?text=${encodeURIComponent(`Hola, reservé con precio de miembro Comunidad Sakros ($${precioMiembro.toLocaleString("es-CL")}). ¿Me envían el link de pago? Mi correo: ${clientEmail}`)}`}
@@ -294,7 +285,9 @@ export default function BookingFlow() {
         {(paymentMethod === "online_transfer" ||
           (paymentMethod === "online_webpay" && (isProgram || (!paymentUrl && precioMiembro === null)))) && (
           <p className="text-sm text-emerald-700 mb-4">
-            {paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
+            {paymentMethod === "online_transfer" && !cuenta
+              ? "Nuestra secretaria te enviará los datos para transferir por WhatsApp. Haz la transferencia y envía"
+              : paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
             comprobante a nuestra secretaria por WhatsApp al{" "}
             <a href="https://wa.me/56945399692" className="underline">
               +56 9 4539 9692
@@ -360,7 +353,7 @@ export default function BookingFlow() {
                   setSelectedService(program ? "kinesiologia" : s.slug);
                   setIsProgram(program);
                   setProgramaPrevision("");
-                  setPaymentMethod(pagoSoloPrevio.has(s.slug) ? "online_webpay" : "in_clinic");
+                  setPaymentMethod(pagoSoloTransferencia.has(s.slug) ? "online_transfer" : "in_clinic");
                   setStep("date");
                 }}
                 className="text-left rounded-xl border border-slate-200 p-4 hover:border-teal-700 hover:shadow-sm transition"
@@ -624,13 +617,14 @@ export default function BookingFlow() {
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 Modalidad de pago
               </label>
-              {soloPagoPrevio && (
+              {soloTransferencia && (
                 <p className="mb-2 text-xs text-slate-500">
-                  Esta consulta se paga antes de la atención: no se recibe el pago en la clínica.
+                  Esta consulta se paga solo por transferencia, antes de la atención: no se recibe pago online ni en la clínica.
                 </p>
               )}
-              <div className={`grid gap-2 ${(isProgram || paymentLinks[selectedService]) && !soloPagoPrevio ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                {(isProgram || paymentLinks[selectedService] || soloPagoPrevio) && (
+              {!soloTransferencia && (
+              <div className={`grid gap-2 ${isProgram || paymentLinks[selectedService] ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {(isProgram || paymentLinks[selectedService]) && (
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("online_webpay")}
@@ -641,11 +635,10 @@ export default function BookingFlow() {
                     }`}
                   >
                     <p className="font-semibold">{isProgram ? "Pago con tarjeta" : "Pago online"}</p>
-                    <p className="text-xs text-slate-500">{isProgram ? "Online, al confirmar la reserva" : `Tarjeta con ${paymentProvider(paymentLinks[selectedService] ?? "")}`}</p>
+                    <p className="text-xs text-slate-500">{isProgram ? "Online, al confirmar la reserva" : `Tarjeta con ${paymentProvider(paymentLinks[selectedService])}`}</p>
                     {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                   </button>
                 )}
-                {!soloPagoPrevio && (
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("in_clinic")}
@@ -659,7 +652,6 @@ export default function BookingFlow() {
                   <p className="text-xs text-slate-500">Presencial el día de tu hora</p>
                   {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                 </button>
-                )}
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("online_transfer")}
@@ -676,14 +668,22 @@ export default function BookingFlow() {
                   {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                 </button>
               </div>
+              )}
               {paymentMethod === "online_transfer" && (
                 <div className="mt-3 rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm text-slate-700">
                   <p className="font-semibold text-slate-900 mb-1">Datos para transferencia</p>
-                  <p>{transferAccount.holder}</p>
-                  <p>RUT: {transferAccount.rut}</p>
-                  <p>{transferAccount.bank}</p>
-                  <p>N° cuenta: {transferAccount.number}</p>
+                  {cuenta ? (
+                    <>
+                      <p>{cuenta.holder}</p>
+                      <p>RUT: {cuenta.rut}</p>
+                      <p>{cuenta.bank}</p>
+                      <p>N° cuenta: {cuenta.number}</p>
+                    </>
+                  ) : (
+                    <p>Nuestra secretaria te enviará los datos para transferir por WhatsApp.</p>
+                  )}
                   {programa && <p className="mt-1 font-semibold text-teal-700">Monto: {programa.price}</p>}
+                  {soloTransferencia && <p className="mt-1 font-semibold text-teal-700">Monto: {sessionPrices[selectedService]}</p>}
                   <p className="mt-2 text-xs text-slate-500">
                     Envía el comprobante al{" "}
                     <a href="https://wa.me/56945399692" className="text-teal-700 underline">+56 9 4539 9692</a>
