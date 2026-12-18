@@ -1,6 +1,6 @@
 "use client";
 
-import { avisoPagoPrevio, bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
+import { avisoBono13Norte, avisoPagoPrevio, bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
@@ -289,6 +289,11 @@ export default function BookingFlow() {
               +56 9 4539 9692
             </a>{" "}
             al menos 48 horas antes de tu hora. Ella te confirmará la reserva.
+          </p>
+        )}
+        {soloTransferencia && (
+          <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+            Importante: {avisoBono13Norte}
           </p>
         )}
         {!soloTransferencia && (paymentMethod === "online_transfer" ||
@@ -629,6 +634,11 @@ export default function BookingFlow() {
               {soloTransferencia && (
                 <p className="mb-2 text-xs text-slate-500">
                   {avisoPagoPrevio}
+                </p>
+              )}
+              {soloTransferencia && (
+                <p className="mb-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+                  Importante: {avisoBono13Norte}
                 </p>
               )}
               {!soloTransferencia && (

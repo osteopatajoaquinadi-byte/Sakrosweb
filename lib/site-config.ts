@@ -74,6 +74,11 @@ const cuentasPorServicio: Record<string, TransferAccount | null> = {
 export const avisoPagoPrevio =
   "Paga con bono Fonasa o por transferencia y envía la foto del bono o el comprobante de transferencia a nuestra secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.";
 
+// Traumatología: el médico vende bonos en dos direcciones, pero solo la de
+// 13 Norte sirve para emitir el bono de la consulta en Sakros.
+export const avisoBono13Norte =
+  "Si pagas con bono Fonasa, cómpralo con el RUT del médico, Dr. Christian González Jofre (13.992.117-8), y elige la dirección de 13 Norte: es la única válida para emitir el bono de esta consulta. Un bono emitido en otra dirección no sirve.";
+
 export function cuentaTransferencia(slug: string): TransferAccount | null {
   return slug in cuentasPorServicio ? cuentasPorServicio[slug] : transferAccount;
 }
@@ -275,7 +280,7 @@ export const services: Service[] = [
       },
       {
         q: "¿Cómo se paga la consulta?",
-        a: "La consulta de traumatología tiene un valor de $45.000 y se paga antes de la atención, con bono Fonasa o por transferencia. Envía la foto del bono o el comprobante de transferencia a la secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.",
+        a: "La consulta de traumatología tiene un valor de $45.000 y se paga antes de la atención, con bono Fonasa o por transferencia. Si pagas con bono Fonasa, cómpralo con el RUT del médico (13.992.117-8) y elige la dirección de 13 Norte: es la única válida para emitir el bono. Envía la foto del bono o el comprobante de transferencia a la secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.",
       },
       {
         q: "¿Puedo hacer la kinesiología en Sakros después de la consulta?",

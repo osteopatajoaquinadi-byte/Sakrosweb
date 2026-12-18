@@ -85,6 +85,7 @@ test("traumatología se paga solo por transferencia, sin pago online ni en clín
   await page.getByRole("button", { name: "Confirmar reserva" }).click();
   await expect(page.getByText("Hora reservada")).toBeVisible();
   await expect(page.getByText(/al menos 48 horas antes de tu hora/)).toBeVisible();
+  await expect(page.getByText(/RUT del médico.*dirección de 13 Norte: es la única válida/)).toBeVisible();
   expect(posted[0]).toMatchObject({ payment_method: "online_transfer" });
 });
 

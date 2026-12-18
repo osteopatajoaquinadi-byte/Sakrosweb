@@ -1,7 +1,7 @@
 // Correos al paciente según cómo pagó o va a pagar su hora. Todos usan la
 // plantilla de Sakros (lib/email-template.ts).
 import { changePolicy, phoneLabel, renderBrandedEmail, sessionTips } from "@/lib/email-template";
-import { avisoPagoPrevio, siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
+import { avisoBono13Norte, avisoPagoPrevio, siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
 
 export type BookingInfo = {
   firstName: string;
@@ -122,12 +122,13 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
         greeting: hello,
         paragraphs: [
           `¡Gracias por reservar en Sakros! Tu hora quedó reservada. Para confirmarla, envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al ${phoneLabel}, al menos 48 horas antes de tu hora.`,
+          "Importante: si pagas con bono Fonasa, el bono se compra con el RUT del médico (13.992.117-8) y debe emitirse en la dirección de 13 Norte. Es la única válida.",
         ],
         details: details(b),
         box: {
-          tone: "info",
-          title: "Pago antes de la consulta",
-          lines: [avisoPagoPrevio, "Datos para transferir:", ...datosCuenta(cuenta), `Monto: ${amountOf(b)}`],
+          tone: "pending",
+          title: "Importante: el bono Fonasa se emite solo en 13 Norte",
+          lines: [avisoBono13Norte, avisoPagoPrevio, "Si pagas por transferencia:", ...datosCuenta(cuenta), `Monto: ${amountOf(b)}`],
         },
         cta: { label: "Enviar bono o comprobante", href: receiptWa("pago (bono o transferencia)") },
         boxFirst: true,
@@ -229,12 +230,13 @@ export function panelBookingEmail(
     ...(st
       ? {
           box: {
-            tone: "info" as const,
-            title: "Pago antes de la consulta",
+            tone: "pending" as const,
+            title: "Importante: el bono Fonasa se emite solo en 13 Norte",
             lines: [
               `Valor: ${st.monto}${isProgram ? " por sesión" : ""}.`,
+              avisoBono13Norte,
               avisoPagoPrevio,
-              "Datos para transferir:",
+              "Si pagas por transferencia:",
               ...(st.cuenta
                 ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`, ...(st.cuenta.email ? [`Correo: ${st.cuenta.email}`] : [])]
                 : ["Nuestra secretaria te enviará los datos para transferir por WhatsApp."]),
