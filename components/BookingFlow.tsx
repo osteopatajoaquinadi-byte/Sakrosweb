@@ -30,12 +30,12 @@ const PROGRAMA_REHAB_SLUG = "programa-rehabilitacion-kinesica";
 // previsión (FONASA o ISAPRE) y cómo pagar.
 const SERVICES_LIST = [
   { slug: "osteopatia", label: "Osteopatía", price: "$40.000" },
+  { slug: "posturologia", label: "Posturología Clínica", price: "$30.000" },
+  { slug: "traumatologia", label: "Traumatología", price: sessionPrices.traumatologia },
   { slug: "kinesiologia", label: "Kinesiología", price: "$25.000" },
   { slug: PROGRAMA_REHAB_SLUG, label: "Programa de Rehabilitación Kinésica", price: "10 sesiones" },
-  { slug: "posturologia", label: "Posturología Clínica", price: "$30.000" },
   { slug: "estudio-biomecanico", label: "Estudio Biomecánico", price: "$40.000" },
   { slug: "actividad-fisica-dirigida", label: "Actividad Física Dirigida", price: "$12.000" },
-  { slug: "traumatologia", label: "Traumatología", price: sessionPrices.traumatologia },
 ];
 
 const PROGRAMA = programaRehab;
