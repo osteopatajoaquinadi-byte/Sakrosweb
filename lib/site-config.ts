@@ -238,10 +238,10 @@ export const services: Service[] = [
   },
   {
     slug: "traumatologia",
-    image: "/images/servicios/traumatologia.png",
+    image: "/images/servicios/traumatologia-medico.png",
     name: "Traumatología",
     shortName: "Traumatología",
-    tagline: "Consulta médica de huesos, articulaciones y lesiones",
+    tagline: "Traumatólogo especialista en artroscopia en Viña del Mar. Lesiones deportivas y del día a día.",
     metaDescription:
       "Traumatología en Viña del Mar con el Dr. Christian González Jofre: diagnóstico de lesiones de huesos, articulaciones, músculos y tendones, exámenes y kinesiología coordinada.",
     description:
