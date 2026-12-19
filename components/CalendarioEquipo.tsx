@@ -54,6 +54,7 @@ const SERVICE_COLORS: Record<string, { bg: string; text: string; dot: string }> 
   posturologia: { bg: "bg-purple-100", text: "text-purple-800", dot: "bg-purple-500" },
   "estudio-biomecanico": { bg: "bg-amber-100", text: "text-amber-800", dot: "bg-amber-500" },
   "actividad-fisica-dirigida": { bg: "bg-rose-100", text: "text-rose-800", dot: "bg-rose-500" },
+  traumatologia: { bg: "bg-slate-200", text: "text-slate-800", dot: "bg-slate-600" },
 };
 
 const MONTH_NAMES = [

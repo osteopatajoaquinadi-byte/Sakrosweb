@@ -1,6 +1,6 @@
 "use client";
 
-import { bookingSlug, paymentLinks, paymentProvider, programaRehab, transferAccount } from "@/lib/site-config";
+import { avisoBono13Norte, avisoPagoPrevio, bookingSlug, cuentaTransferencia, pagoSoloTransferencia, sessionPrices, paymentLinks, paymentProvider, programaRehab } from "@/lib/site-config";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { tokenSesionSakros } from "@/lib/sesion-sakros";
 
@@ -30,9 +30,10 @@ const PROGRAMA_REHAB_SLUG = "programa-rehabilitacion-kinesica";
 // previsión (FONASA o ISAPRE) y cómo pagar.
 const SERVICES_LIST = [
   { slug: "osteopatia", label: "Osteopatía", price: "$40.000" },
+  { slug: "posturologia", label: "Posturología Clínica", price: "$30.000" },
+  { slug: "traumatologia", label: "Traumatología", price: sessionPrices.traumatologia },
   { slug: "kinesiologia", label: "Kinesiología", price: "$25.000" },
   { slug: PROGRAMA_REHAB_SLUG, label: "Programa de Rehabilitación Kinésica", price: "10 sesiones" },
-  { slug: "posturologia", label: "Posturología Clínica", price: "$30.000" },
   { slug: "estudio-biomecanico", label: "Estudio Biomecánico", price: "$40.000" },
   { slug: "actividad-fisica-dirigida", label: "Actividad Física Dirigida", price: "$12.000" },
 ];
@@ -74,7 +75,9 @@ export default function BookingFlow() {
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("in_clinic");
+  const [paymentMethod, setPaymentMethod] = useState(
+    pagoSoloTransferencia.has(preselectedService) ? "online_transfer" : "in_clinic"
+  );
   const [notes, setNotes] = useState("");
   // Cobro propio de la reserva (Mercado Pago); si no hay, se usa el link fijo.
   const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
@@ -101,6 +104,10 @@ export default function BookingFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [weekAvailability]
   );
+
+  // Servicios que se pagan solo por transferencia (ej. traumatología).
+  const soloTransferencia = !isProgram && pagoSoloTransferencia.has(selectedService);
+  const cuenta = cuentaTransferencia(isProgram ? "" : selectedService);
 
   const serviceName = isProgram
     ? "Programa de Rehabilitación Kinésica"
@@ -275,10 +282,26 @@ export default function BookingFlow() {
             Pedir link de pago a precio de miembro por WhatsApp
           </a>
         )}
-        {(paymentMethod === "online_transfer" ||
+        {soloTransferencia && (
+          <p className="text-sm text-emerald-700 mb-4">
+            Envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al{" "}
+            <a href="https://wa.me/56945399692" className="underline">
+              +56 9 4539 9692
+            </a>{" "}
+            al menos 48 horas antes de tu hora. Ella te confirmará la reserva.
+          </p>
+        )}
+        {soloTransferencia && (
+          <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+            Importante: {avisoBono13Norte}
+          </p>
+        )}
+        {!soloTransferencia && (paymentMethod === "online_transfer" ||
           (paymentMethod === "online_webpay" && (isProgram || (!paymentUrl && precioMiembro === null)))) && (
           <p className="text-sm text-emerald-700 mb-4">
-            {paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
+            {paymentMethod === "online_transfer" && !cuenta
+              ? "Nuestra secretaria te enviará los datos para transferir por WhatsApp. Haz la transferencia y envía"
+              : paymentMethod === "online_transfer" ? "Haz la transferencia y envía" : "Una vez pagado, envía"} el
             comprobante a nuestra secretaria por WhatsApp al{" "}
             <a href="https://wa.me/56945399692" className="underline">
               +56 9 4539 9692
@@ -344,7 +367,7 @@ export default function BookingFlow() {
                   setSelectedService(program ? "kinesiologia" : s.slug);
                   setIsProgram(program);
                   setProgramaPrevision("");
-                  setPaymentMethod("in_clinic");
+                  setPaymentMethod(pagoSoloTransferencia.has(s.slug) ? "online_transfer" : "in_clinic");
                   setStep("date");
                 }}
                 className="text-left rounded-xl border border-slate-200 p-4 hover:border-teal-700 hover:shadow-sm transition"
@@ -608,6 +631,17 @@ export default function BookingFlow() {
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 Modalidad de pago
               </label>
+              {soloTransferencia && (
+                <p className="mb-2 text-xs text-slate-500">
+                  {avisoPagoPrevio}
+                </p>
+              )}
+              {soloTransferencia && (
+                <p className="mb-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+                  Importante: {avisoBono13Norte}
+                </p>
+              )}
+              {!soloTransferencia && (
               <div className={`grid gap-2 ${isProgram || paymentLinks[selectedService] ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                 {(isProgram || paymentLinks[selectedService]) && (
                   <button
@@ -653,14 +687,23 @@ export default function BookingFlow() {
                   {programa && <p className="text-xs font-semibold text-teal-700 mt-1">{programa.price}</p>}
                 </button>
               </div>
+              )}
               {paymentMethod === "online_transfer" && (
                 <div className="mt-3 rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm text-slate-700">
                   <p className="font-semibold text-slate-900 mb-1">Datos para transferencia</p>
-                  <p>{transferAccount.holder}</p>
-                  <p>RUT: {transferAccount.rut}</p>
-                  <p>{transferAccount.bank}</p>
-                  <p>N° cuenta: {transferAccount.number}</p>
+                  {cuenta ? (
+                    <>
+                      <p>{cuenta.holder}</p>
+                      <p>RUT: {cuenta.rut}</p>
+                      <p>{cuenta.bank}</p>
+                      <p>N° cuenta: {cuenta.number}</p>
+                      {cuenta.email && <p>Correo: {cuenta.email}</p>}
+                    </>
+                  ) : (
+                    <p>Nuestra secretaria te enviará los datos para transferir por WhatsApp.</p>
+                  )}
                   {programa && <p className="mt-1 font-semibold text-teal-700">Monto: {programa.price}</p>}
+                  {soloTransferencia && <p className="mt-1 font-semibold text-teal-700">Monto: {sessionPrices[selectedService]}</p>}
                   <p className="mt-2 text-xs text-slate-500">
                     Envía el comprobante al{" "}
                     <a href="https://wa.me/56945399692" className="text-teal-700 underline">+56 9 4539 9692</a>

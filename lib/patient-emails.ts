@@ -1,7 +1,7 @@
 // Correos al paciente según cómo pagó o va a pagar su hora. Todos usan la
 // plantilla de Sakros (lib/email-template.ts).
 import { changePolicy, phoneLabel, renderBrandedEmail, sessionTips } from "@/lib/email-template";
-import { siteConfig, transferAccount } from "@/lib/site-config";
+import { avisoBono13Norte, siteConfig, transferAccount, type TransferAccount } from "@/lib/site-config";
 
 export type BookingInfo = {
   firstName: string;
@@ -17,7 +17,8 @@ export type BookingInfo = {
 
 export type PaymentPlan =
   | { method: "online"; provider: string; payUrl?: string; holdHours?: number }
-  | { method: "transfer" }
+  // cuenta: undefined = la de Sakros; null = aún no hay datos (van por WhatsApp).
+  | { method: "transfer"; cuenta?: TransferAccount | null; soloTransferencia?: boolean }
   | { method: "clinic" };
 
 type Mail = { subject: string; html: string; text: string };
@@ -104,7 +105,36 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
     return { subject: `Reservamos tu hora — paga y envía tu comprobante (${serviceOf(b)}, ${b.dateLabel})`, ...r };
   }
 
+  // Datos de transferencia de la reserva, o aviso de que llegan por WhatsApp.
+  const datosCuenta = (cuenta: TransferAccount | null) =>
+    cuenta
+      ? [cuenta.holder, `RUT: ${cuenta.rut}`, cuenta.bank, `N° de cuenta: ${cuenta.number}`, ...(cuenta.email ? [`Correo: ${cuenta.email}`] : [])]
+      : [`Nuestra secretaria te enviará los datos para transferir por WhatsApp al número que dejaste, o escríbele al ${phoneLabel}.`];
+
   if (plan.method === "transfer") {
+    const cuenta = plan.cuenta === undefined ? transferAccount : plan.cuenta;
+    if (plan.soloTransferencia) {
+      // Pago previo con bono Fonasa o transferencia, 48 horas antes.
+      const r = renderBrandedEmail({
+        preheader: `Tu hora del ${b.dateLabel} está reservada. Envía la foto del bono o el comprobante 48 horas antes.`,
+        badge: { text: "Pendiente de pago", tone: "pending" },
+        title: "Reservamos tu hora",
+        greeting: hello,
+        paragraphs: [
+          `¡Gracias por reservar en Sakros! Tu hora quedó reservada. Para confirmarla, envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al ${phoneLabel}, al menos 48 horas antes de tu hora.`,
+        ],
+        details: details(b),
+        box: {
+          tone: "pending",
+          title: "Importante",
+          lines: [avisoBono13Norte, "Datos para transferir:", ...datosCuenta(cuenta), `Monto: ${amountOf(b)}`],
+        },
+        cta: { label: "Enviar bono o comprobante", href: receiptWa("pago (bono o transferencia)") },
+        boxFirst: true,
+        closing: ["Nuestra secretaria revisará tu pago y te confirmará la reserva.", ...signOff()],
+      });
+      return { subject: `Reservamos tu hora — envía tu bono o transferencia 48 h antes (${serviceOf(b)}, ${b.dateLabel})`, ...r };
+    }
     const r = renderBrandedEmail({
       preheader: `Tu hora del ${b.dateLabel} está reservada. Transfiere y envía el comprobante a nuestra secretaria.`,
       badge: { text: "Pendiente de pago", tone: "pending" },
@@ -118,10 +148,7 @@ export function bookingCreatedEmail(b: BookingInfo, plan: PaymentPlan): Mail {
         tone: "info",
         title: "Datos para transferir",
         lines: [
-          transferAccount.holder,
-          `RUT: ${transferAccount.rut}`,
-          transferAccount.bank,
-          `N° de cuenta: ${transferAccount.number}`,
+          ...datosCuenta(cuenta),
           `Monto: ${amountOf(b)}`,
         ],
       },
@@ -172,20 +199,30 @@ export function paymentReceivedEmail(
 
 // Reserva agendada por el equipo desde el panel (una hora o un programa).
 export function panelBookingEmail(
-  b: Omit<BookingInfo, "dateLabel" | "priceClp"> & { dates: string[] }
+  b: Omit<BookingInfo, "dateLabel" | "priceClp"> & {
+    dates: string[];
+    // Servicios que se pagan solo por transferencia (ej. traumatología).
+    soloTransferencia?: { monto: string; cuenta: TransferAccount | null };
+  }
 ): Mail {
   const isProgram = b.dates.length > 1;
+  const st = b.soloTransferencia;
   const r = renderBrandedEmail({
     preheader: isProgram
       ? `Agendamos tus ${b.dates.length} sesiones en Sakros.`
       : `Tu hora del ${b.dates[0]} a las ${b.start} está agendada.`,
-    badge: { text: "Reserva confirmada", tone: "confirmed" },
+    badge: st ? { text: "Pendiente de pago", tone: "pending" } : { text: "Reserva confirmada", tone: "confirmed" },
     title: isProgram ? `Agendamos tu programa de ${b.dates.length} sesiones` : "Tu hora está agendada",
     greeting: `Hola ${b.firstName},`,
     paragraphs: [
       isProgram
         ? "Estas son las fechas de tus sesiones en Sakros:"
+        : st
+        ? "Agendamos tu hora en Sakros."
         : "Agendamos tu hora en Sakros. Estos son los datos:",
+      ...(st
+        ? [`Para confirmarla, envía la foto de tu bono Fonasa o el comprobante de transferencia a nuestra secretaria por WhatsApp al ${phoneLabel}, al menos 48 horas antes de tu hora.`]
+        : []),
     ],
     details: [
       ["Servicio", b.service],
@@ -194,6 +231,22 @@ export function panelBookingEmail(
       ...(isProgram ? [] : ([["Fecha", b.dates[0]]] as [string, string][])),
     ],
     list: isProgram ? { title: "Fechas", items: b.dates } : undefined,
+    ...(st
+      ? {
+          box: {
+            tone: "pending" as const,
+            title: "Importante",
+            lines: [
+              avisoBono13Norte,
+              "Datos para transferir:",
+              ...(st.cuenta
+                ? [st.cuenta.holder, `RUT: ${st.cuenta.rut}`, st.cuenta.bank, `N° de cuenta: ${st.cuenta.number}`, ...(st.cuenta.email ? [`Correo: ${st.cuenta.email}`] : [])]
+                : ["Nuestra secretaria te enviará los datos para transferir por WhatsApp."]),
+              `Monto: ${st.monto}${isProgram ? " por sesión" : ""}`,
+            ],
+          },
+        }
+      : {}),
     tips: sessionTips,
     closing: signOff(true),
   });

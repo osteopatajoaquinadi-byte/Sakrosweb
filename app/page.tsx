@@ -291,7 +291,7 @@ export default function HomePage() {
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-teal-700">
-              Servicios
+              Áreas de trabajo
             </p>
             <h2 className="mb-3 text-2xl font-bold text-slate-900 md:text-3xl">
               Nuestras áreas de tratamiento
@@ -305,7 +305,7 @@ export default function HomePage() {
             href="/servicios"
             className="shrink-0 text-sm font-semibold text-teal-700 hover:text-teal-800"
           >
-            Ver todos los servicios →
+            Ver todas las áreas de trabajo →
           </Link>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

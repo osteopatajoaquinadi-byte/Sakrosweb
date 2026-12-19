@@ -56,7 +56,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
     },
     breadcrumbJsonLd([
       { name: "Inicio", path: "/" },
-      { name: "Servicios", path: "/servicios" },
+      { name: "Áreas de trabajo", path: "/servicios" },
       { name: service.name, path: `/servicios/${service.slug}` },
       { name: c.shortName, path },
     ]),
@@ -76,7 +76,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav aria-label="Ruta" className="text-sm text-slate-500 mb-6">
-        <Link href="/servicios" className="hover:text-teal-700">Servicios</Link>
+        <Link href="/servicios" className="hover:text-teal-700">Áreas de trabajo</Link>
         {" / "}
         <Link href={`/servicios/${service.slug}`} className="hover:text-teal-700">{service.name}</Link>
         {" / "}

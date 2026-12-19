@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import FichaPaciente from "./FichaPaciente";
 import type { Permission } from "@/lib/equipo-auth";
+import { mensajePagoPrevio, numeroWhatsApp } from "@/lib/whatsapp-pago";
 
 export type CalendarBooking = {
   id: string;
@@ -81,6 +82,7 @@ export default function DetalleCita({
   const puedeVerPagos = permissions.includes("pagos");
   const fichaId = booking.fichas_patient_id ?? null;
 
+  const [copiado, setCopiado] = useState(false);
   const [verFicha, setVerFicha] = useState(false);
   const [balance, setBalance] = useState<Balance>(null);
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -216,6 +218,16 @@ export default function DetalleCita({
     month: "long",
   });
 
+  // Servicios con pago previo (ej. traumatología): mensaje listo para WhatsApp.
+  const mensajePago = mensajePagoPrevio({
+    nombre: booking.client_name,
+    servicio: booking.services?.name ?? "",
+    servicioSlug: booking.services?.slug ?? "",
+    profesional: booking.professionals?.name ?? "",
+    fecha,
+    hora: booking.start_time.slice(0, 5),
+  });
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/20" onClick={onClose}>
       <aside
@@ -310,6 +322,32 @@ export default function DetalleCita({
                     </>
                   )}
                   {booking.client_email && <span className="text-slate-600">{booking.client_email}</span>}
+                </div>
+              )}
+              {mensajePago && paymentStatus !== "paid" && (
+                <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+                  <p className="mb-2 font-semibold text-amber-900">Datos de pago para el paciente</p>
+                  <div className="flex flex-wrap gap-2">
+                    {booking.client_phone && (
+                      <a
+                        href={`https://wa.me/${numeroWhatsApp(booking.client_phone)}?text=${encodeURIComponent(mensajePago)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-teal-700 px-3 py-1.5 font-semibold text-white hover:bg-teal-800"
+                      >
+                        Enviar por WhatsApp
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(mensajePago).then(() => setCopiado(true));
+                      }}
+                      className="rounded-full border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-700"
+                    >
+                      {copiado ? "Mensaje copiado" : "Copiar mensaje"}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

@@ -5,16 +5,16 @@ import { pageMetadata } from "@/lib/seo";
 import { services } from "@/lib/site-config";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Servicios de osteopatía, kinesiología y posturología en Viña del Mar",
+  title: "Áreas de trabajo: osteopatía, kinesiología y más en Viña del Mar",
   description:
-    "Osteopatía, kinesiología, posturología, plantillas ortopédicas y actividad física dirigida en Viña del Mar.",
+    "Áreas de trabajo de Sakros en Viña del Mar: osteopatía, kinesiología, posturología, traumatología, plantillas ortopédicas y actividad física dirigida.",
   path: "/servicios",
 });
 
 export default function ServiciosPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-slate-900 mb-4">Servicios</h1>
+      <h1 className="text-3xl font-bold text-slate-900 mb-4">Áreas de trabajo</h1>
       <p className="text-slate-600 max-w-2xl mb-10">
         Trabajamos de forma individualizada. Estas son las áreas que combinamos según
         lo que tu evaluación muestre que necesitas.

@@ -93,6 +93,7 @@ const PROFESSIONALS = [
   "Anikken Arentsen",
   "Camilo Zamora",
   "Edison",
+  "Christian González Jofre",
 ];
 
 const SERVICE_TYPES = [
@@ -101,6 +102,7 @@ const SERVICE_TYPES = [
   "Posturología Clínica",
   "Estudio Biomecánico",
   "Actividad Física Dirigida",
+  "Traumatología",
 ];
 
 /* Métodos y tipos de pago con valores que coinciden con los CHECK constraints de la BD */

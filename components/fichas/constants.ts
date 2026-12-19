@@ -423,6 +423,7 @@ export const SERVICE_TYPES = [
   "Posturología Clínica",
   "Estudio Biomecánico",
   "Actividad Física Dirigida",
+  "Traumatología",
 ] as const;
 
 export const PROFESSIONALS = [
@@ -430,6 +431,7 @@ export const PROFESSIONALS = [
   "Anikken Arentsen",
   "Camilo Zamora",
   "Edison",
+  "Christian González Jofre",
 ] as const;
 
 // ── Blank data templates ──

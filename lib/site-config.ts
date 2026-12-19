@@ -28,7 +28,9 @@ export const siteConfig = {
 };
 
 // Datos para pagar por transferencia (pantalla de reserva y correos).
-export const transferAccount = {
+export type TransferAccount = { holder: string; rut: string; bank: string; number: string; email?: string };
+
+export const transferAccount: TransferAccount = {
   holder: "Anikken Arentsen",
   rut: "17.751.987-1",
   bank: "Cuenta RUT BancoEstado",
@@ -50,6 +52,36 @@ export const paymentLinks: Record<string, string> = {
   kinesiologia: "https://www.tuu.cl/sesionkinesiologia", // sesión unitaria de kinesiología
   "actividad-fisica-dirigida": "https://www.tuu.cl/actividadfisica", // 1 sesión
 };
+
+// Servicios que se pagan solo por transferencia, antes de la consulta: sin
+// pago online ni en la clínica. La secretaria o el profesional marcan la hora
+// como pagada en el panel al recibir el comprobante.
+export const pagoSoloTransferencia: ReadonlySet<string> = new Set(["traumatologia"]);
+
+// Cuenta propia de un servicio. null: aún no está; la secretaria envía los
+// datos por WhatsApp. Sin entrada: se usa la cuenta de Sakros.
+const cuentasPorServicio: Record<string, TransferAccount | null> = {
+  traumatologia: {
+    holder: "Christian Alejandro González Jofre",
+    rut: "13.992.117-8",
+    bank: "Chequera Electrónica, Banco Santander",
+    number: "0 017 00 11754 1",
+    email: "cgonzalezdoc@yahoo.es",
+  },
+};
+
+// Aviso de pago de los servicios con pago previo (bono Fonasa o transferencia).
+export const avisoPagoPrevio =
+  "Paga con bono Fonasa o por transferencia y envía la foto del bono o el comprobante de transferencia a nuestra secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.";
+
+// Traumatología: el médico vende bonos en dos direcciones, pero solo la de
+// 13 Norte sirve para emitir el bono de la consulta en Sakros.
+export const avisoBono13Norte =
+  "Si pagas con bono Fonasa, el bono se compra con el RUT del médico (13.992.117-8) y debe emitirse en la dirección de 13 Norte. Es la única válida.";
+
+export function cuentaTransferencia(slug: string): TransferAccount | null {
+  return slug in cuentasPorServicio ? cuentasPorServicio[slug] : transferAccount;
+}
 
 // Nombre de la plataforma de pago según el link, para los botones.
 export function paymentProvider(url: string): string {
@@ -75,6 +107,7 @@ export const sessionPrices: Record<string, string> = {
   posturologia: "$30.000",
   "estudio-biomecanico": "$40.000",
   "actividad-fisica-dirigida": "$12.000",
+  traumatologia: "$45.000",
 };
 
 // Páginas de servicio cuyo nombre en el calendario de reservas es distinto.
@@ -178,6 +211,85 @@ export const services: Service[] = [
     legacyPaths: ["/service-page/osteopat%C3%ADa", "/service-page/osteopatía"],
   },
   {
+    slug: "posturologia",
+    image: "/images/servicios/posturologia.png",
+    name: "Posturología",
+    shortName: "Posturología",
+    tagline: "Evaluación clínica del sistema nervioso central y sus influencias",
+    metaDescription:
+      "Posturología clínica en Viña del Mar: evaluamos cómo el sistema nervioso integra pies, visión y músculos, y su efecto en la postura, el desarrollo motor y el rendimiento deportivo.",
+    description:
+      "Evaluación clínica del sistema nervioso central y sus influencias en: postura, desempeño escolar, desarrollo en general del sistema motor y deportivo. Tomando en cuenta para lo anterior la información recibida por captor ocular, los pies, sistema músculo esquelético y la respuesta a estos del sistema nervioso central.",
+    bullets: [
+      "Cambios visibles en alteraciones sensoriales y posturales",
+      "Mejoría en síntomas de TDAH, espectro autista y retraso del desarrollo psicomotor",
+      "Implementación de planes individualizados para el rendimiento deportivo (coordinación ojo-mano, reclutamiento muscular, eficiencia en gasto energético)",
+      "Análisis específico caso a caso de acuerdo a la evaluación del paciente y sus necesidades",
+    ],
+    forWho: [
+      "Tienes un dolor recurrente que no ha respondido bien al tratamiento habitual.",
+      "Notas asimetrías en tu postura o apoyo y quieres saber si influyen en tu dolor.",
+      "Tienes molestias que parecen relacionadas con la pisada, la mandíbula o la visión.",
+      "Eres deportista y buscas afinar el equilibrio y la estabilidad.",
+    ],
+    faqs: [
+      {
+        q: "¿Qué evalúa la posturología clínica?",
+        a: "Evalúa cómo tu sistema nervioso organiza la postura a partir de distintas entradas: el apoyo del pie, la visión, la oclusión dental y la propiocepción. El objetivo es identificar si alguna de ellas está contribuyendo a tu dolor o a un desequilibrio.",
+      },
+      {
+        q: "¿Una mala postura siempre causa dolor?",
+        a: "No. No toda asimetría postural causa dolor, y no todo dolor tiene una causa postural. Por eso en Sakros evaluamos la postura como una variable más dentro del cuadro completo, no como la explicación automática de cada síntoma.",
+      },
+      {
+        q: "¿Puede que me deriven a otro profesional?",
+        a: "Sí. Si la evaluación sugiere que una entrada como la oclusión o la visión requiere estudio específico, te recomendaremos consultar con el especialista que corresponda y coordinaremos el enfoque.",
+      },
+    ],
+    legacyPaths: [
+      "/service-page/posturolog%C3%ADa-cl%C3%ADnica-1",
+      "/service-page/posturología-clínica-1",
+    ],
+  },
+  {
+    slug: "traumatologia",
+    image: "/images/servicios/traumatologia-medico.png",
+    name: "Traumatología",
+    shortName: "Traumatología",
+    tagline: "Traumatólogo especialista en artroscopia en Viña del Mar. Lesiones deportivas y del día a día.",
+    metaDescription:
+      "Traumatología en Viña del Mar con el Dr. Christian González Jofre: diagnóstico de lesiones de huesos, articulaciones, músculos y tendones, exámenes y kinesiología coordinada.",
+    description:
+      "Consulta médica con el Dr. Christian González Jofre, traumatólogo, para diagnosticar lesiones y dolores de huesos, articulaciones, músculos y tendones. Si necesitas rehabilitación, la coordinamos con el equipo de kinesiología y osteopatía de Sakros.",
+    bullets: [
+      "Diagnóstico médico de lesiones deportivas, traumáticas y por sobreuso",
+      "Solicitud e interpretación de exámenes (radiografía, ecografía, resonancia)",
+      "Indicación de tratamiento, licencias y órdenes de kinesiología cuando corresponde",
+      "Trabajo coordinado con kinesiología y osteopatía en el mismo centro",
+    ],
+    forWho: [
+      "Tuviste un golpe, una torcedura o una caída y quieres saber qué tan seria es la lesión.",
+      "Tienes dolor de rodilla, hombro, tobillo, cadera o columna que no mejora con el tiempo.",
+      "Necesitas una evaluación médica, exámenes o una orden para empezar kinesiología.",
+      "Eres deportista y quieres un diagnóstico claro antes de volver a entrenar.",
+    ],
+    faqs: [
+      {
+        q: "¿Cuánto dura la consulta?",
+        a: "La consulta de traumatología dura 20 minutos. Trae tus exámenes previos (radiografías, ecografías, resonancias e informes), porque ayudan a llegar antes al diagnóstico.",
+      },
+      {
+        q: "¿Cómo se paga la consulta?",
+        a: "La consulta de traumatología tiene un valor de $45.000 y se paga antes de la atención, con bono Fonasa o por transferencia. Si pagas con bono Fonasa, cómpralo con el RUT del médico (13.992.117-8) y elige la dirección de 13 Norte: es la única válida para emitir el bono. Envía la foto del bono o el comprobante de transferencia a la secretaria por WhatsApp al menos 48 horas antes de tu hora. No se recibe pago online ni en la clínica.",
+      },
+      {
+        q: "¿Puedo hacer la kinesiología en Sakros después de la consulta?",
+        a: "Sí. Si el traumatólogo indica rehabilitación, puedes hacerla con nuestro equipo de kinesiología y osteopatía, que trabaja con la información de tu consulta.",
+      },
+    ],
+    legacyPaths: [],
+  },
+  {
     slug: "kinesiologia",
     metaTitle: "Kinesiólogo y kinesiología en Viña del Mar",
     metaDescription:
@@ -220,47 +332,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "posturologia",
-    image: "/images/servicios/posturologia.png",
-    name: "Posturología",
-    shortName: "Posturología",
-    tagline: "Evaluación clínica del sistema nervioso central y sus influencias",
-    metaDescription:
-      "Posturología clínica en Viña del Mar: evaluamos cómo el sistema nervioso integra pies, visión y músculos, y su efecto en la postura, el desarrollo motor y el rendimiento deportivo.",
-    description:
-      "Evaluación clínica del sistema nervioso central y sus influencias en: postura, desempeño escolar, desarrollo en general del sistema motor y deportivo. Tomando en cuenta para lo anterior la información recibida por captor ocular, los pies, sistema músculo esquelético y la respuesta a estos del sistema nervioso central.",
-    bullets: [
-      "Cambios visibles en alteraciones sensoriales y posturales",
-      "Mejoría en síntomas de TDAH, espectro autista y retraso del desarrollo psicomotor",
-      "Implementación de planes individualizados para el rendimiento deportivo (coordinación ojo-mano, reclutamiento muscular, eficiencia en gasto energético)",
-      "Análisis específico caso a caso de acuerdo a la evaluación del paciente y sus necesidades",
-    ],
-    forWho: [
-      "Tienes un dolor recurrente que no ha respondido bien al tratamiento habitual.",
-      "Notas asimetrías en tu postura o apoyo y quieres saber si influyen en tu dolor.",
-      "Tienes molestias que parecen relacionadas con la pisada, la mandíbula o la visión.",
-      "Eres deportista y buscas afinar el equilibrio y la estabilidad.",
-    ],
-    faqs: [
-      {
-        q: "¿Qué evalúa la posturología clínica?",
-        a: "Evalúa cómo tu sistema nervioso organiza la postura a partir de distintas entradas: el apoyo del pie, la visión, la oclusión dental y la propiocepción. El objetivo es identificar si alguna de ellas está contribuyendo a tu dolor o a un desequilibrio.",
-      },
-      {
-        q: "¿Una mala postura siempre causa dolor?",
-        a: "No. No toda asimetría postural causa dolor, y no todo dolor tiene una causa postural. Por eso en Sakros evaluamos la postura como una variable más dentro del cuadro completo, no como la explicación automática de cada síntoma.",
-      },
-      {
-        q: "¿Puede que me deriven a otro profesional?",
-        a: "Sí. Si la evaluación sugiere que una entrada como la oclusión o la visión requiere estudio específico, te recomendaremos consultar con el especialista que corresponda y coordinaremos el enfoque.",
-      },
-    ],
-    legacyPaths: [
-      "/service-page/posturolog%C3%ADa-cl%C3%ADnica-1",
-      "/service-page/posturología-clínica-1",
-    ],
-  },
-  {
     slug: "plantillas-ortopedicas",
     image: "/images/servicios/plantillas-ortopedicas.png",
     name: "Plantillas Ortopédicas Personalizadas",
@@ -295,43 +366,6 @@ export const services: Service[] = [
       },
     ],
     legacyPaths: ["/service-page/motion-balance", "/laboratorio-plantillas"],
-  },
-  {
-    slug: "actividad-fisica-dirigida",
-    metaDescription:
-      "Actividad física dirigida en Viña del Mar: sesiones guiadas por un profesional para pasar de la rehabilitación a entrenar de nuevo, también para adultos mayores.",
-    image: "/images/servicios/actividad-fisica-dirigida.png",
-    name: "Actividad Física Dirigida",
-    shortName: "Actividad Física Dirigida",
-    tagline: "Movimiento terapéutico guiado",
-    description:
-      "Sesiones de movimiento guiado para la etapa entre 'ya no me duele' y 'ya puedo entrenar como antes' — el puente que la rehabilitación tradicional suele dejar sin cubrir.",
-    bullets: [
-      "Puente entre rehabilitación y vuelta al deporte",
-      "Progresión de carga y exigencia supervisada",
-      "Trabajo individual o en grupos pequeños",
-    ],
-    forWho: [
-      "Ya terminaste la rehabilitación pero aún no te sientes seguro para entrenar solo.",
-      "Quieres retomar la actividad física después de un tiempo largo sin moverte.",
-      "Eres adulto mayor y buscas mantener fuerza, equilibrio y autonomía.",
-      "Prefieres entrenar con supervisión profesional y una progresión planificada.",
-    ],
-    faqs: [
-      {
-        q: "¿En qué se diferencia de ir al gimnasio?",
-        a: "Las sesiones las guía un profesional que conoce tu historia clínica y ajusta la carga según cómo respondes. El objetivo no es solo entrenar, sino hacer el puente entre la rehabilitación y tu actividad habitual con una progresión controlada.",
-      },
-      {
-        q: "¿Las sesiones son individuales o grupales?",
-        a: "Trabajamos de forma individual o en grupos pequeños, según tu objetivo y tu etapa de recuperación.",
-      },
-      {
-        q: "¿Sirve para adultos mayores?",
-        a: "Sí. Tenemos sesiones orientadas a adultos mayores, enfocadas en fuerza, equilibrio y movilidad para mantener la autonomía en el día a día.",
-      },
-    ],
-    legacyPaths: ["/booking-calendar/actividad-f%C3%ADsica-dirigida"],
   },
   {
     slug: "estudio-biomecanico-pie",
@@ -369,5 +403,42 @@ export const services: Service[] = [
       },
     ],
     legacyPaths: [],
+  },
+  {
+    slug: "actividad-fisica-dirigida",
+    metaDescription:
+      "Actividad física dirigida en Viña del Mar: sesiones guiadas por un profesional para pasar de la rehabilitación a entrenar de nuevo, también para adultos mayores.",
+    image: "/images/servicios/actividad-fisica-dirigida.png",
+    name: "Actividad Física Dirigida",
+    shortName: "Actividad Física Dirigida",
+    tagline: "Movimiento terapéutico guiado",
+    description:
+      "Sesiones de movimiento guiado para la etapa entre 'ya no me duele' y 'ya puedo entrenar como antes' — el puente que la rehabilitación tradicional suele dejar sin cubrir.",
+    bullets: [
+      "Puente entre rehabilitación y vuelta al deporte",
+      "Progresión de carga y exigencia supervisada",
+      "Trabajo individual o en grupos pequeños",
+    ],
+    forWho: [
+      "Ya terminaste la rehabilitación pero aún no te sientes seguro para entrenar solo.",
+      "Quieres retomar la actividad física después de un tiempo largo sin moverte.",
+      "Eres adulto mayor y buscas mantener fuerza, equilibrio y autonomía.",
+      "Prefieres entrenar con supervisión profesional y una progresión planificada.",
+    ],
+    faqs: [
+      {
+        q: "¿En qué se diferencia de ir al gimnasio?",
+        a: "Las sesiones las guía un profesional que conoce tu historia clínica y ajusta la carga según cómo respondes. El objetivo no es solo entrenar, sino hacer el puente entre la rehabilitación y tu actividad habitual con una progresión controlada.",
+      },
+      {
+        q: "¿Las sesiones son individuales o grupales?",
+        a: "Trabajamos de forma individual o en grupos pequeños, según tu objetivo y tu etapa de recuperación.",
+      },
+      {
+        q: "¿Sirve para adultos mayores?",
+        a: "Sí. Tenemos sesiones orientadas a adultos mayores, enfocadas en fuerza, equilibrio y movilidad para mantener la autonomía en el día a día.",
+      },
+    ],
+    legacyPaths: ["/booking-calendar/actividad-f%C3%ADsica-dirigida"],
   },
 ];

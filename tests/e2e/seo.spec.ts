@@ -7,7 +7,7 @@ import { conditions } from "../../lib/condiciones";
 
 const pages: { path: string; title: RegExp }[] = [
   { path: "/", title: /Vuelve a tu deporte sin dolor en Viña del Mar \| Sakros/ },
-  { path: "/servicios", title: /Servicios de osteopatía, kinesiología y posturología en Viña del Mar/ },
+  { path: "/servicios", title: /Áreas de trabajo: osteopatía, kinesiología y más en Viña del Mar/ },
   ...services.map((s) => ({
     path: `/servicios/${s.slug}`,
     title: new RegExp(`${s.metaTitle ?? `${s.name} en Viña del Mar`} \\| Sakros`),
