@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient as getSupabase } from "@/lib/supabase";
+import { vigenteEn } from "@/lib/vigencia";
 import { releaseExpiredHolds } from "@/lib/payment-holds";
 
 export async function GET(request: NextRequest) {
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
 
   const { data: allWindows } = await getSupabase()
     .from("schedule_windows")
-    .select("day_of_week, professional_id, start_time, end_time, last_booking_time")
+    .select("day_of_week, professional_id, start_time, end_time, last_booking_time, valid_from, valid_until")
     .eq("service_id", service.id);
 
   if (!allWindows || allWindows.length === 0) return NextResponse.json({ available: {} });
@@ -63,7 +64,7 @@ export async function GET(request: NextRequest) {
     if (d <= today) { available[dateStr] = 0; continue; }
     const jsDay = d.getUTCDay();
     const isoDay = jsDay === 0 ? 7 : jsDay;
-    const dayWindows = windowsByDay.get(isoDay);
+    const dayWindows = windowsByDay.get(isoDay)?.filter((w) => vigenteEn(w, dateStr));
     if (!dayWindows || dayWindows.length === 0) { available[dateStr] = 0; continue; }
 
     const dayBookings = (weekBookings ?? []).filter(b => b.booking_date === dateStr);
