@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient as getSupabase } from "@/lib/supabase";
+import { vigenteEn } from "@/lib/vigencia";
 import { releaseExpiredHolds } from "@/lib/payment-holds";
 
 type Slot = {
@@ -50,7 +51,7 @@ export async function GET(request: NextRequest) {
   }
 
   // 2. Obtener ventanas de horario para ese servicio y día de la semana
-  const { data: windows } = await getSupabase()
+  const { data: allDayWindows } = await getSupabase()
     .from("schedule_windows")
     .select(`
       id,
@@ -58,12 +59,15 @@ export async function GET(request: NextRequest) {
       start_time,
       end_time,
       last_booking_time,
+      valid_from,
+      valid_until,
       professionals!inner ( id, name, slug )
     `)
     .eq("service_id", service.id)
     .eq("day_of_week", isoDay);
+  const windows = (allDayWindows ?? []).filter((w) => vigenteEn(w, dateStr));
 
-  if (!windows || windows.length === 0) {
+  if (windows.length === 0) {
     return NextResponse.json({ service, slots: [] });
   }
 

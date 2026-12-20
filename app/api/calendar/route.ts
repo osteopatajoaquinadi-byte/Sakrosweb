@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient as getSupabase } from "@/lib/supabase";
+import { vigenteEn } from "@/lib/vigencia";
 import { requireStaff } from "@/lib/equipo-auth";
 
 export async function GET(request: NextRequest) {
@@ -65,6 +66,8 @@ export async function GET(request: NextRequest) {
       start_time,
       end_time,
       last_booking_time,
+      valid_from,
+      valid_until,
       service_id,
       services ( duration_minutes, slot_interval_minutes )
     `);
@@ -79,6 +82,7 @@ export async function GET(request: NextRequest) {
 
       for (const w of windows) {
         if (w.day_of_week !== isoDay) continue;
+        if (!vigenteEn(w, d.toISOString().slice(0, 10))) continue;
         const svc = w.services as unknown as {
           duration_minutes: number;
           slot_interval_minutes: number | null;
