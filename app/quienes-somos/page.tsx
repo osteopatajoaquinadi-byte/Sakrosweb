@@ -165,6 +165,40 @@ export default function QuienesSomosPage() {
         </div>
       </section>
 
+      {/* Christian */}
+      <section className="mb-12">
+        <div className="grid gap-8 md:grid-cols-[280px_1fr] items-start">
+          <div>
+            <Image
+              src="/images/christian-gonzalez.jpg"
+              alt="Dr. Christian González Jofre — Traumatólogo de Sakros"
+              width={480}
+              height={600}
+              className="rounded-2xl object-cover w-full"
+            />
+            <h2 className="text-xl font-bold text-slate-900 mt-4">
+              Dr. Christian González Jofre
+            </h2>
+            <p className="text-sm text-teal-700 font-medium">Traumatólogo</p>
+            <p className="text-xs text-slate-500 mt-1">
+              Especialista en artroscopia
+            </p>
+          </div>
+          <div className="text-slate-600 space-y-3">
+            <p>
+              Soy traumatólogo especialista en artroscopia. En Sakros atiendo
+              lesiones deportivas y del día a día: rodilla, hombro, tobillo,
+              columna y todo lo que te impide moverte o entrenar con normalidad.
+            </p>
+            <p>
+              Trabajo junto al equipo de osteopatía, kinesiología y posturología,
+              para que el diagnóstico y el tratamiento médico vayan de la mano con
+              tu recuperación.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Para quién */}
       <section>
         <h2 className="text-xl font-semibold text-slate-900 mb-3">
