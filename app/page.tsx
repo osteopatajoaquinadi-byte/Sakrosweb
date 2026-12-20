@@ -55,7 +55,7 @@ export default function HomePage() {
           <div className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-12">
             <div>
               <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal-700 ring-1 ring-teal-100 md:mb-5 md:text-sm">
-                Osteopatía · Kinesiología · Posturología
+                Osteopatía · Kinesiología · Posturología · Traumatología
               </p>
               <h1 className="mb-4 text-[2rem] font-bold leading-[1.1] tracking-tight text-slate-900 md:mb-5 md:text-[3.25rem]">
                 Vuelve a moverte y a entrenar{" "}
