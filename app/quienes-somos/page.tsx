@@ -171,30 +171,33 @@ export default function QuienesSomosPage() {
           <div>
             <Image
               src="/images/christian-gonzalez.jpg"
-              alt="Dr. Christian González Jofre — Traumatólogo de Sakros"
+              alt="Dr. Christian González J. — Traumatólogo de Sakros"
               width={480}
               height={600}
               className="rounded-2xl object-cover w-full"
             />
             <h2 className="text-xl font-bold text-slate-900 mt-4">
-              Dr. Christian González Jofre
+              Christian González J.
             </h2>
             <p className="text-sm text-teal-700 font-medium">Traumatólogo</p>
             <p className="text-xs text-slate-500 mt-1">
-              Especialista en artroscopia
+              Universidad de Valparaíso · Fellow en cirugía artroscópica y de hombro (Valencia)
             </p>
           </div>
           <div className="text-slate-600 space-y-3">
-            <p>
-              Soy traumatólogo especialista en artroscopia. En Sakros atiendo
-              lesiones deportivas y del día a día: rodilla, hombro, tobillo,
-              columna y todo lo que te impide moverte o entrenar con normalidad.
-            </p>
-            <p>
-              Trabajo junto al equipo de osteopatía, kinesiología y posturología,
-              para que el diagnóstico y el tratamiento médico vayan de la mano con
-              tu recuperación.
-            </p>
+            <ul className="space-y-1.5 list-disc pl-5">
+              <li>Traumatólogo, Universidad de Valparaíso</li>
+              <li>Profesor de la Universidad de Valparaíso</li>
+              <li>Fellow en cirugía artroscópica y cirugía de hombro, Valencia</li>
+              <li>Cirujano del equipo de cirugía articular del Hospital Naval</li>
+              <li>Traumatólogo de la Mutual de Seguridad, V Región</li>
+              <li>Diplomado en Salud Ocupacional</li>
+              <li>Diplomado en Atención Integral del Adulto Mayor</li>
+              <li>Médico de Everton (2013–2019)</li>
+              <li>Médico del Hospital Carlos Van Buren (2009–2018)</li>
+              <li>Socio de la SCHOT y de la AEA</li>
+              <li>Director de Educación e Investigación de la Fundación Prótesis 3D</li>
+            </ul>
           </div>
         </div>
       </section>
