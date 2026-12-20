@@ -122,6 +122,12 @@ function hoyLocal() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+// Profesionales cuya ficha es solo de traumatología: ven Sesiones, Documentos
+// y Pagos (sin plan kinésico ni cuestionarios) y registran con la ficha de
+// traumatología.
+const SOLO_TRAUMATOLOGIA = new Set(["christian"]);
+const TRAUMATOLOGO = "Christian González Jofre";
+
 export type SessionDefaults = {
   professional?: string; // nombre como viene de la agenda
   service_type?: string; // nombre del servicio como viene de la agenda
@@ -129,7 +135,7 @@ export type SessionDefaults = {
 };
 
 // Ajusta los datos de una cita a las opciones del formulario de sesión
-function sesionInicial(defaults?: SessionDefaults) {
+function sesionInicial(defaults?: SessionDefaults, trauma = false) {
   const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const servicio =
     SERVICE_TYPES.find((s) => defaults?.service_type && norm(s).startsWith(norm(defaults.service_type).split(" ")[0])) ??
@@ -137,8 +143,8 @@ function sesionInicial(defaults?: SessionDefaults) {
   const primerNombre = defaults?.professional ? norm(defaults.professional).split(" ")[0] : "";
   const profesional = PROFESSIONALS.find((p) => primerNombre && norm(p).startsWith(primerNombre)) ?? PROFESSIONALS[0];
   return {
-    professional: profesional,
-    service_type: servicio,
+    professional: trauma ? TRAUMATOLOGO : profesional,
+    service_type: trauma ? "Traumatología" : servicio,
     session_date: defaults?.session_date ?? hoyLocal(),
     eva_score: "",
     notes: "",
@@ -230,6 +236,24 @@ export default function FichaPaciente({
   const [error, setError] = useState("");
   const [showCorreo, setShowCorreo] = useState(false);
 
+  // Modo traumatología según quién tiene la sesión abierta
+  const [trauma, setTrauma] = useState(false);
+  useEffect(() => {
+    let vigente = true;
+    fetch("/api/equipo/me")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!vigente || !SOLO_TRAUMATOLOGIA.has(d?.user?.professional_slug)) return;
+        setTrauma(true);
+        setSessionForm((f) => ({ ...f, professional: TRAUMATOLOGO, service_type: "Traumatología" }));
+        setActiveSection((a) => (a === "kine" || a === "cuestionarios" ? "sesiones" : a));
+      })
+      .catch(() => {});
+    return () => {
+      vigente = false;
+    };
+  }, []);
+
   const fetchData = useCallback(() => {
     setLoading(true);
     fetch(`/api/fichas/patients/${patientId}`)
@@ -301,7 +325,7 @@ export default function FichaPaciente({
         setShowEvaNotas(false);
         setOsteoCompleta(false);
         setClinicalData({});
-        setSessionForm(sesionInicial(sessionDefaults));
+        setSessionForm(sesionInicial(sessionDefaults, trauma));
         fetchData();
       }
     } catch {
@@ -646,7 +670,7 @@ export default function FichaPaciente({
           Sesiones ({sessions.length})
         </button>
         )}
-        {clinico && (
+        {clinico && !trauma && (
         <button
           onClick={() => setActiveSection("kine")}
           className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
@@ -658,7 +682,7 @@ export default function FichaPaciente({
           Plan kinésico
         </button>
         )}
-        {clinico && (
+        {clinico && !trauma && (
         <button
           onClick={() => setActiveSection("cuestionarios")}
           className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
@@ -865,7 +889,7 @@ export default function FichaPaciente({
       {clinico && activeSection === "documentos" && patient && (
         <AdjuntosPaciente patientId={patientId} />
       )}
-      {clinico && activeSection === "documentos" && patient && (
+      {clinico && !trauma && activeSection === "documentos" && patient && (
         <DocumentosKine
           patientId={patientId}
           servicioInicial="Osteopatía"
@@ -887,12 +911,12 @@ export default function FichaPaciente({
       )}
 
       {/* === CUESTIONARIOS === */}
-      {clinico && activeSection === "cuestionarios" && patient && (
+      {clinico && !trauma && activeSection === "cuestionarios" && patient && (
         <CuestionariosPaciente patientId={patientId} email={patient.email} />
       )}
 
       {/* === PLAN KINÉSICO === */}
-      {clinico && activeSection === "kine" && patient && (
+      {clinico && !trauma && activeSection === "kine" && patient && (
         <KinesiologyTab
           plan={patient.clinical_plans?.kinePlan ?? blankKine()}
           onChange={handleKineChange}
