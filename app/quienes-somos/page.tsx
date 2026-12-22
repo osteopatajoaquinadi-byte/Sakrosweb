@@ -122,7 +122,7 @@ const pasos = [
   },
   {
     n: "2",
-    titulo: "Un plan, varias manos",
+    titulo: "Tu objetivo, un equipo profesional disponible para ti",
     texto:
       "Osteopatía, posturología, kinesiología y traumatología se coordinan para que tu objetivo se cumpla, según la etapa en que estés.",
   },
