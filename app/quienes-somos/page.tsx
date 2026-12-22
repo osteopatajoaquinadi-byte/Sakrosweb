@@ -124,7 +124,7 @@ const pasos = [
     n: "2",
     titulo: "Un plan, varias manos",
     texto:
-      "Osteopatía, posturología, kinesiología y traumatología se coordinan en un mismo plan, según la etapa en que estés.",
+      "Osteopatía, posturología, kinesiología y traumatología se coordinan para que tu objetivo se cumpla, según la etapa en que estés.",
   },
   {
     n: "3",
