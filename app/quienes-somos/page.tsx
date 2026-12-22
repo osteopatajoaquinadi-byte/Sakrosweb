@@ -165,7 +165,7 @@ export default function QuienesSomosPage() {
             Quiénes somos
           </p>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
-            Distintas especialidades, <span className="text-teal-700">un mismo plan</span>.
+            Distintas especialidades, <span className="text-teal-700">un mismo objetivo</span>.
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-slate-600">
             Somos un centro de bienestar corporal integral en Viña del Mar. Un
