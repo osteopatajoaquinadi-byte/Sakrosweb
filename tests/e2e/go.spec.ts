@@ -706,6 +706,39 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("Rendimiento: las 4 familias de potencia rotan por semana sin sumar ejercicios, y sin hombro apto no hay arranque ni split jerk", async ({ page }) => {
+    const errores = vigilarErrores(page);
+    const ver = async (fms?: Record<string, unknown>) => {
+      await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3 }), ...(fms ? [{ path: "a/u1/tests", id: "fms", data: fms }] : [])] });
+      await page.goto("/go");
+      await expect(page.getByText(/Hoy toca/).first()).toBeVisible();
+      if (fms) await expect.poll(() => page.evaluate("!!(S.fms && S.fms.clear)")).toBe(true);
+      return (await page.evaluate(`(() => { const ids = (d, s) => rows(d, s).map((i) => i.id);
+        const it = rows('A', 2).find((i) => i.id === 'powerskip');
+        return { a1: ids('A',1), a2: ids('A',2), a3: ids('A',3), a4: ids('A',4), a6: ids('A',6), a7: ids('A',7), a8: ids('A',8), b2: ids('B',2), b3: ids('B',3), b6: ids('B',6),
+          c3: ids('C',3), ps2: it ? pres(2, 'A', it) : null } })()`)) as Record<string, any>;
+    };
+    const p = await ver();
+    expect(p.a2).toEqual(expect.arrayContaining(["powerskip", "stepupkd"]));
+    expect(p.a3).toEqual(expect.arrayContaining(["saltorodillas", "stepuprap", "stepupbarra", "salidapelota"]));
+    expect(p.a6).toEqual(expect.arrayContaining(["vallas", "sentadobanco", "estocadarodilla", "salidadecision"]));
+    expect(p.a7).toEqual(expect.arrayContaining(["cajonacajon", "arranque1p"]));
+    expect(p.b2).toContain("salidabanda");
+    expect(p.b3).toContain("discorodilla");
+    expect(p.b6).toContain("splitjerk");
+    expect(p.c3).toContain("saltolatbanco");
+    // Mismo número de ejercicios que la semana sin variantes; descarga y tests no cambian.
+    expect(p.a2.length).toBe(p.a1.length);
+    for (const s of [p.a4, p.a8]) { expect(s).toContain("cajon"); expect(s).toContain("puenteexp"); }
+    expect(p.ps2).toContain("3×20 m");
+    const h = await ver({ r: {}, clear: { ext: "no", flex: "no", hombro_d: "si", hombro_i: "no" }, t: 1 });
+    expect(h.a7).not.toContain("arranque1p");
+    expect(h.a7).toContain("puenteexp");
+    expect(h.b6).not.toContain("splitjerk");
+    expect(h.b6).toContain("pushpress");
+    expect(errores).toEqual([]);
+  });
+
   test("plan personal: un extra con ini va al comienzo, después de los tejidos, y los de la biblioteca nueva aparecen", async ({ page }) => {
     const errores = vigilarErrores(page);
     const p = Array(8).fill("Derecha 5×45 s");

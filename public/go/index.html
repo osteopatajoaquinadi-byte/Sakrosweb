@@ -385,6 +385,22 @@ const QH={
  zona2:'Cardio suave y continuo, a un ritmo en el que puedes hablar en frases cortas.',
  mdpcorte:'Inclinado de lado contra la pared, aguantas la posición y luego despegas y apoyas rápido el pie de afuera.',
  mdpcruce:'Inclinado de lado contra la pared, aguantas con una rodilla arriba y luego cambias de pierna rápido.',
+stepupbarra:'Con una barra en la espalda, subes a un cajón con una pierna y bajas lento.',
+stepupkd:'Subes explosivo a un cajón con una pierna y llevas la otra rodilla arriba, como en una salida.',
+stepuprap:'Con un pie en un cajón bajo, cambias de pie en el aire lo más rápido que puedas.',
+sentadobanco:'Desde sentado en un banco, te paras explosivo y saltas a otro banco o cajón.',
+powerskip:'Skips con un impulso fuerte: rodilla arriba, buscando altura y distancia.',
+saltorodillas:'De rodillas, lanzas los brazos y la cadera y saltas para caer de pie en sentadilla.',
+saltolatbanco:'Saltas de lado por encima de un banco bajo, ida y vuelta, con contactos rápidos.',
+vallas:'Saltas vallas bajas una tras otra, sin pausa entre ellas.',
+cajonacajon:'Saltas de un cajón a otro, cayendo suave en cada uno.',
+discorodilla:'Empujas un disco arriba de la cabeza mientras subes una rodilla, y aguantas en una pierna.',
+estocadarodilla:'Das un paso atrás a estocada y subes explosivo hasta quedar en una pierna con la rodilla arriba.',
+arranque1p:'Llevas una barra liviana de los muslos a arriba de la cabeza y recibes en una pierna.',
+splitjerk:'Empujas la barra desde los hombros arriba de la cabeza y la recibes con las piernas en tijera.',
+salidabanda:'Sales corriendo atado a una banda 5 m y sigues 5 m más sin ella.',
+salidapelota:'Un compañero rueda una pelota a un lado y sales a buscarla lo más rápido que puedas.',
+salidadecision:'Un compañero amaga y elige un lado a último momento; sales hacia ese lado.',
  mdcut:'Te desplazas de lado rápido y, al final, frenas y cambias de dirección.',
  mdcross:'Cruzas una pierna por delante para desplazarte de lado y frenas en una posición baja y estable.',
  // Core
@@ -945,6 +961,100 @@ EX.mdcross={n:'Velocidad multidireccional: paso cruzado',video:'pared-cruce',img
   clave:'Los hombros miran al frente y el giro sale de la cadera. Cae en la base sin ruido.'};
 // La pared va como ejercicio aparte, antes del trabajo dinámico: primero la posición quieta y unos switches,
 // después las series del desplazamiento. Así la persona hace una cosa a la vez.
+// Potencia: 4 familias que rotan en Rendimiento con los ejercicios de potencia (no suman volumen).
+// Step-ups explosivos, saltos y rebotes, potencia con carga a una pierna y aceleración.
+EX.stepupbarra={n:'Step-up con barra (fuerza)',img:[],pasos:[
+  'Barra en la espalda, como en la sentadilla. Cajón o banco a la altura de tu rodilla.',
+  'Apoya el pie completo arriba del cajón y sube empujando con esa pierna, sin impulsarte con la de abajo.',
+  'Arriba, quedas de pie sobre el cajón con la cadera estirada. Baja controlado en 2 s con la misma pierna.',
+  'Haz todas las repeticiones de un lado y cambia. Carga para un RPE 7: te quedan unas 3 repeticiones en reserva.'],
+  clave:'La rodilla sigue la línea del pie y el tronco queda firme: no te inclines hacia adelante para subir.'};
+EX.stepupkd={n:'Step-up con impulso de rodilla',img:[],pasos:[
+  'Un pie arriba de un cajón a la altura de la rodilla y el otro en el suelo.',
+  'Empuja el cajón con el pie de arriba y sube explosivo, llevando la rodilla contraria a la altura de la cadera y el brazo contrario arriba, como en una salida.',
+  'Congela 1 s arriba, en una pierna. Baja controlado y repite.',
+  'Haz todas las repeticiones de un lado y cambia. Máxima intención en cada una y descanso completo entre series.'],
+  clave:'La pierna del cajón termina estirada, desde el tobillo hasta la cadera. La de abajo no empuja.'};
+EX.stepuprap={n:'Step-up rápido (pies rápidos)',img:[],pasos:[
+  'Frente a un cajón bajo o un escalón, con la punta de un pie arriba.',
+  'Cambia de pie en el aire lo más rápido que puedas: el de arriba baja y el de abajo sube, con los brazos como al correr.',
+  'Cuenta los contactos del pie de arriba. Para cuando baje la velocidad.'],
+  clave:'Contactos cortos y silenciosos, con el tronco alto. Es velocidad de pies, no fuerza.'};
+EX.sentadobanco={n:'Desde sentado al banco (explosivo)',img:[],pasos:[
+  'Sentado en el borde de un banco, con los pies apoyados y los brazos atrás.',
+  'Lanza los brazos adelante y párate explosivo. Sin pausa, sube a otro banco o cajón con un salto a dos pies.',
+  'Aterriza suave arriba, quédate quieto 1 s y baja caminando.'],
+  clave:'El impulso sale de la cadera y las piernas, no de balancear el tronco hacia atrás.'};
+EX.powerskip={n:'Power skips (skips de potencia)',img:[],pasos:[
+  'Haz un skip, pero con un impulso fuerte del pie de apoyo: la rodilla contraria sube a la cadera y el brazo contrario sube arriba.',
+  'Primero busca altura. Cuando salga con ritmo, busca altura y distancia.',
+  'Recorre la distancia indicada y vuelve caminando. Descanso completo entre series.'],
+  clave:'El pie de apoyo empuja el suelo hacia abajo y atrás, como en la carrera.'};
+EX.saltorodillas={n:'Salto desde rodillas',img:[],pasos:[
+  'De rodillas en una colchoneta, con el tronco alto y los brazos arriba.',
+  'Lleva los brazos atrás y la cadera hacia los talones, y lánzalos explosivo hacia adelante para despegar.',
+  'Aterriza a dos pies en sentadilla, con las rodillas sobre los pies. Quédate quieto 1 s.',
+  'Cuando salga limpio, salta a un cajón bajo en vez de al suelo.'],
+  clave:'El impulso sale de la cadera: aprieta los glúteos y lanza la cadera adelante.'};
+EX.saltolatbanco={n:'Saltos laterales sobre banco',img:[],pasos:[
+  'De pie al lado de un banco bajo (o de una línea en el suelo), con los pies juntos.',
+  'Salta de lado por encima del banco y vuelve, sin pausa, con los dos pies juntos.',
+  'Cuenta cada pasada. Para cuando el contacto deje de ser rápido.'],
+  clave:'Contacto corto, en la parte delantera del pie, y las rodillas alineadas con los pies: nunca hacia dentro.'};
+EX.vallas={n:'Saltos de valla continuos',img:[],pasos:[
+  'Pon 4 vallas bajas (30–50 cm) en línea, separadas aproximadamente un paso.',
+  'Salta las vallas una tras otra a dos pies, sin pausa entre ellas. Los brazos ayudan a subir.',
+  'Al final, aterriza estable y vuelve caminando. Descanso completo entre series.'],
+  clave:'Rápido del suelo: el pie apenas toca entre valla y valla. Si los contactos se alargan, baja la altura.'};
+EX.cajonacajon={n:'Saltos de cajón a cajón',img:[],pasos:[
+  'Pon 2 o 3 cajones en línea, separados un paso largo.',
+  'Salta al primer cajón y aterriza suave. Baja con un salto suave o caminando y salta al siguiente.',
+  'Cuenta un salto por cajón. Descanso completo entre series.'],
+  clave:'Cada aterrizaje es silencioso, con la cadera atrás y las rodillas sobre los pies.'};
+EX.discorodilla={n:'Disco arriba con rodilla al pecho',img:[],pasos:[
+  'De pie, con un disco de 5–10 kg sostenido con las dos manos a la altura del pecho.',
+  'Empuja el disco explosivo arriba de la cabeza y, al mismo tiempo, sube una rodilla a la altura de la cadera.',
+  'Congela 1 s en una pierna, con los brazos estirados. Baja el disco y el pie, y repite.',
+  'Haz todas las repeticiones de un lado y cambia.'],
+  clave:'El brazo y la rodilla llegan arriba al mismo tiempo, y la pierna de apoyo queda estirada.'};
+EX.estocadarodilla={n:'Estocada atrás a rodilla arriba',img:[],pasos:[
+  'De pie, con un disco al pecho o una barra liviana en la espalda.',
+  'Da un paso atrás a estocada hasta que la rodilla de atrás casi toque el suelo.',
+  'Desde abajo, empuja con el pie de adelante y sube explosivo, llevando la rodilla de atrás arriba, a la altura de la cadera. Termina en una pierna.',
+  'Haz todas las repeticiones de un lado y cambia.'],
+  clave:'El empuje sale del pie de adelante y terminas estable: sin un paso extra para equilibrarte.'};
+EX.arranque1p={n:'Arranque desde colgado a una pierna',img:[],pasos:[
+  'Requisito: cargada con técnica limpia y sin dolor de hombro. Si no, haz el disco arriba con rodilla al pecho.',
+  'Barra liviana, agarre ancho, de pie con la barra a la altura de los muslos.',
+  'Extensión explosiva de tobillos, rodillas y cadera (triple extensión), y lleva la barra arriba de la cabeza pegada al cuerpo.',
+  'Recibe la barra con los brazos estirados y una rodilla arriba, apoyado en una pierna. Congela 1 s y baja la barra a los muslos.',
+  'Alterna la pierna de apoyo en cada repetición.'],
+  clave:'La barra sube pegada al cuerpo y los brazos solo la guían: la fuerza sale de las piernas y la cadera.'};
+EX.splitjerk={n:'Split jerk (envión en tijera)',img:[],pasos:[
+  'Requisito: cargada con técnica limpia y sin dolor de hombro. Si no, haz el push press.',
+  'Barra en el rack frontal, apoyada en los hombros, con los codos un poco adelante.',
+  'Flexión corta de rodillas y empuje explosivo con las piernas.',
+  'Mientras la barra sube, abre las piernas en tijera y recibe con los brazos estirados. Junta los pies, primero el de adelante, y baja la barra.',
+  'Alterna la pierna de adelante en cada serie.'],
+  clave:'El pie de adelante cae plano y el de atrás en la punta, con la barra sobre la nuca.'};
+EX.salidabanda={n:'Salida con banda de resistencia',img:[],pasos:[
+  'Ancla una banda gruesa al rack, a la altura de la cadera, y pásatela por la cintura.',
+  'Inclínate adelante hasta que la banda se tense. Sal con pasos cortos y potentes durante 5 m.',
+  'Un compañero suelta la banda o te la sacas, y sigues corriendo 5 m más a máxima velocidad.',
+  'Camina de vuelta: descanso completo entre repeticiones.'],
+  clave:'Tronco inclinado, en línea recta desde la cabeza hasta el pie de atrás. Empuja el suelo hacia atrás, sin dar zancadas largas.'};
+EX.salidapelota={n:'Salida reactiva a la pelota',img:[],pasos:[
+  'En base atlética, mirando a un compañero que está a 3–5 m con una pelota.',
+  'El compañero rueda la pelota hacia un lado. Lee su línea y sal a buscarla lo más rápido que puedas.',
+  'Tómala o tócala y vuelve caminando a la base. Alterna los lados al azar.',
+  'En vóley, usa un balón lanzado.'],
+  clave:'El primer paso va hacia el lado de la pelota, sin pasos de más ni saltitos antes de salir.'};
+EX.salidadecision={n:'Salida reactiva con decisión',img:[],pasos:[
+  'En base atlética, frente a un compañero con una pelota.',
+  'El compañero amaga y, a último momento, apunta o lanza a la izquierda o a la derecha.',
+  'Espera la decisión sin adivinar y sal hacia ese lado 3–5 m a máxima velocidad.',
+  'Vuelve caminando. Descanso completo entre repeticiones.'],
+  clave:'Reacciona a lo que pasa, no a lo que crees que va a pasar: primer paso corto y hacia el lado correcto.'};
 const PARED_DE={mdcut:'mdpcorte',mdcross:'mdpcruce'};
 const PARED_P=[0,1,2,3,4,5,6,7].map(i=>i===3||i===7?'1×10 s/lado + 3 switches por lado':'1×10 s/lado + 5 switches por lado');
 function conPared(r){
@@ -2481,10 +2591,10 @@ const BRACEO={fuerza:' · abdomen firme 70 %',volumen:' · abdomen firme 50 %',p
 // Plantillas: [b, tipo, banco de ejercicios]
 const BLK={
  rend:{
-  A:[['1a','prep',['tejidoA']],['1b','prep',['movA']],['1c','prep',['pilarA']],['1d','prep',['actA']],['2','pot',['cajon','skater','caida1']],['3','pot',['cargada','puenteexp']],['4A','pri',['sentadilla','frontal']],['4B','core',['kpallofsr','kchop']],['5','cardio',['mdcut','mdcross']],['6','prep',['regen']]],
-  B:[['1a','prep',['tejidoB']],['1b','prep',['movB']],['1c','prep',['pilarB']],['1d','prep',['actB']],['2','pot',['cajon','skater']],['3A','pri',['pushpress']],['3B','acc',['dominadas']],['4','pri',['muerto','hipthrust']],['4B','core',['klanzfront','kchop']],['5','cardio',['mdcross','mdcut']],['6','prep',['regen']]],
-  C:[['1a','prep',['tejidoB']],['1b','prep',['movB']],['1c','prep',['pilarA']],['1d','prep',['actB']],['2','pot',['skater','cajon']],['3A','pri',['hipthrust','muerto']],['3B','acc',['dominadas']],['4A','pri',['frontal','sentadilla']],['4B','core',['kpallofsr','kchop']],['5','cardio',['mdcut','mdcross']],['6','prep',['regen']]],
-  U:[['1a','prep',['tejidoA']],['1b','prep',['movA']],['1c','prep',['pilarA']],['1d','prep',['actA']],['2','pot',['cajon','puenteexp']],['3','pot',['cargada','puenteexp']],['4A','pri',['sentadilla','frontal']],['4B','core',['kpallofsr','kchop']],['5A','pri',['muerto','hipthrust']],['5B','acc',['dominadas']],['6','cardio',['mdcut','mdcross']],['7','prep',['regen']]]},
+  A:[['1a','prep',['tejidoA']],['1b','prep',['movA']],['1c','prep',['pilarA']],['1d','prep',['actA']],['2','pot',['cajon','skater','caida1','vallas']],['3','pot',['cargada','puenteexp','stepupkd']],['4A','pri',['sentadilla','frontal']],['4B','core',['kpallofsr','kchop']],['5','cardio',['mdcut','mdcross','salidapelota']],['6','prep',['regen']]],
+  B:[['1a','prep',['tejidoB']],['1b','prep',['movB']],['1c','prep',['pilarB']],['1d','prep',['actB']],['2','pot',['cajon','skater','saltolatbanco']],['3A','pri',['pushpress']],['3B','acc',['dominadas']],['4','pri',['muerto','hipthrust']],['4B','core',['klanzfront','kchop']],['5','cardio',['mdcross','mdcut','salidabanda']],['6','prep',['regen']]],
+  C:[['1a','prep',['tejidoB']],['1b','prep',['movB']],['1c','prep',['pilarA']],['1d','prep',['actB']],['2','pot',['skater','cajon','cajonacajon']],['3A','pri',['hipthrust','muerto']],['3B','acc',['dominadas']],['4A','pri',['frontal','sentadilla']],['4B','core',['kpallofsr','kchop']],['5','cardio',['mdcut','mdcross']],['6','prep',['regen']]],
+  U:[['1a','prep',['tejidoA']],['1b','prep',['movA']],['1c','prep',['pilarA']],['1d','prep',['actA']],['2','pot',['cajon','puenteexp','saltorodillas']],['3','pot',['cargada','puenteexp','discorodilla']],['4A','pri',['sentadilla','frontal']],['4B','core',['kpallofsr','kchop']],['5A','pri',['muerto','hipthrust']],['5B','acc',['dominadas']],['6','cardio',['mdcut','mdcross']],['7','prep',['regen']]]},
  core:{
   A:[['1','prep',['kprep']],['2A','core',['kdeadbugc','krollout']],['2B','pot',['klanzpecho','klanzover','klanzatras']],['3A','pri',['ksentbarra','kgoblet']],['3B','pri',['kmuertobarra','krdl']],['3C','acc',['khipthrust','khipthrustp','kpuentex']],['4','acc',['kremobarra','kremomanc']],['5','carry',['kgranjero','kmaleta']],['6','prep',['kcalma']]],
   B:[['1','prep',['kprep']],['2A','core',['klateral','klateralabd']],['2B','pot',['klanzrot','klanzrotp']],['2C','core',['kbirddogc','kpallofsr']],['3A','pri',['ksplit','kstepup','estdisco','cossack']],['3B','acc',['klandmine']],['3C','pot',['kswing','kjammer','kpuentex']],['4','acc',['kjalon','kremoband']],['5','carry',['kcarrera','kmaleta']],['6','prep',['kcalma']]]},
@@ -2724,16 +2834,26 @@ Object.assign(EX,{
 const VAR_REND={
  cargada:{2:['jumpshrug',0.9],5:['powerclean',1],7:['powerclean',1.02]},
  kremomanc:{2:['kremobarra'],5:['kremobarra'],7:['kremobarra']},
- ksplit:{2:['bulgaram',null,'/lado'],5:['bulgaram',null,'/lado'],7:['bulgaram',null,'/lado']},
  gflex:{2:['bancamanc'],5:['bancamanc'],7:['bancamanc']},
  pushpress:{2:['klandmine',null,'/lado'],5:['pushjerk',1.05],7:['pushjerk',1.05]},
  muerto:{2:['trapbar',1.05]},
  klanzfront:{2:['klanzover'],5:['klanzover'],7:['klanzover']},
  hipthrust:{2:['rdlbarra',0.7],5:['rdlbarra',0.7],7:['rdlbarra',0.7]},
- kpallofsr:{2:['kchop',null,'/lado'],5:['kchop',null,'/lado'],7:['kchop',null,'/lado']}
+ kpallofsr:{2:['kchop',null,'/lado'],5:['kchop',null,'/lado'],7:['kchop',null,'/lado']},
+ // Familias de potencia: la dosis va como texto (no usan kilos del ejercicio original).
+ cajon:{2:['powerskip','3×20 m'],3:['saltorodillas','3×3'],6:['vallas','3×4 vallas'],7:['cajonacajon','3×3']},
+ puenteexp:{2:['stepupkd','3×4/lado'],3:['stepuprap','3×6 contactos/lado'],6:['sentadobanco','3×4']},
+ skater:{3:['saltolatbanco','3×6']},
+ ksplit:{2:['bulgaram',null,'/lado'],3:['stepupbarra','3×5/lado · RPE 7'],5:['bulgaram',null,'/lado'],6:['estocadarodilla','3×4/lado'],7:['bulgaram',null,'/lado']},
+ mdcut:{3:['salidapelota','3×3/lado'],6:['salidadecision','3×4']},
+ mdcross:{2:['salidabanda','4×1 · 5 m con banda + 5 m libre'],7:['salidadecision','3×4']}
 };
+// Arranque a una pierna y split jerk: semanas 5–7, si la evaluación no marca dolor de hombro.
+const hombroOk=()=>{const c=FF().clear||{};return c.hombro_d!=='si'&&c.hombro_i!=='si'};
+VAR_REND.puenteexp[7]=['arranque1p','4×2/lado · barra liviana'];
+VAR_REND.pushpress[3]=['discorodilla','3×4/lado'];VAR_REND.pushpress[6]=['splitjerk',1.05];
 // Ejercicios con barra olímpica. Con una sola barra (lo normal), una superserie no lleva dos de estos.
-const BARRA=new Set(['sentadilla','frontal','muerto','cargada','pushpress','hipthrust','kremobarra','trapbar','rdlbarra','powerclean','jumpshrug','pushjerk','klandmine','ksentbarra','kmuertobarra','krdl','kpuentex','kjammer','khipthrustp']);
+const BARRA=new Set(['arranque1p','splitjerk','stepupbarra','sentadilla','frontal','muerto','cargada','pushpress','hipthrust','kremobarra','trapbar','rdlbarra','powerclean','jumpshrug','pushjerk','klandmine','ksentbarra','kmuertobarra','krdl','kpuentex','kjammer','khipthrustp']);
 const equipo=()=>atl().equipo||{};
 const unaBarra=()=>(parseInt(equipo().barras,10)||1)<2;
 function variar(r,d,s){
@@ -2742,10 +2862,11 @@ function variar(r,d,s){
   const idVar=it=>{const v=(VAR_REND[it.id]||{})[s];return v&&!fija(it.id)?v[0]:it.id};
   const pareja=it=>{const m=/^(\d+)([AB])$/.exec(String(it.b));return m?r.find(x=>String(x.b)===m[1]+(m[2]==='A'?'B':'A')):null};
   return r.map(it=>{const v=(VAR_REND[it.id]||{})[s];if(!v||fija(it.id))return it;
-    const [id,f,suf]=v;
+    const [id,f0,suf]=v,txt=typeof f0==='string',f=txt?null:f0;
+    if((id==='arranque1p'||id==='splitjerk')&&!hombroOk())return it;
     // Superserie con una sola barra: si la variante pide barra y la pareja ya la usa, se queda el ejercicio original.
     if(unaBarra()&&BARRA.has(id)&&!BARRA.has(it.id)){const q=pareja(it);if(q&&BARRA.has(idVar(q)))return it}if(!EX[id]&&typeof ALT!=='undefined'&&ALT[id])EX[id]={...ALT[id]};if(!EX[id])return it;
-    const p=[...PP(it)];if(f==null){const sr=String(p[s-1]).split(' · ')[0].replace(/\/lado$/,'');p[s-1]=sr+(suf||'')}
+    const p=[...PP(it)];if(txt)p[s-1]=f0;else if(f==null){const sr=String(p[s-1]).split(' · ')[0].replace(/\/lado$/,'');p[s-1]=sr+(suf||'')}
     return {...it,id,p,pM:undefined,rpe:f==null?undefined:it.rpe,kgId:f==null?undefined:it.id,kgF:f==null?undefined:f,varDe:it.id}}).flatMap(it=>{
     // semanas 5–7: el día C suma un tirón de halterofilia al inicio del bloque de fuerza (la potencia va primero)
     if(d!=='C'||s<5||s>7||it.id!=='puenteexp')return [it];
@@ -3656,7 +3777,7 @@ const ALIASC={kmuertobarra:'muerto',ksentbarra:'frontal',kpuentex:'puenteexp',ks
 const ALIASG={gcalor:'prep',gsilla:'sentadilla',gbisagra:'muerto',gpuente:'pilar',gcorea:'pilar',gcoreb:'pallof',gpress:'pushpress',gflex:'pushpress',gremob:'dominadas',gremom:'dominadas',gcaminata:'zona2',ginterv:'intervalos'};
 const ALIASX={xprep:'prep',xbisagra:'muerto',xrdl1:'muerto',xbis1:'muerto',xlevantar:'muerto',xsent:'frontal',xsent1:'frontal',xdeadbug:'pallof',xbirddog:'pallof',xplancha:'pilar',xpallof:'pallof',xempuje:'pushpress',xtiron:'dominadas',xmat:'cajon',xreact:'skater'};
 const aliasOf=id=>(String(id).startsWith('k')?ALIASC[id]:String(id).startsWith('g')?ALIASG[id]:String(id).startsWith('x')?ALIASX[id]:ALIAS[id])||id;
-const ALIAS={mdcut:'skater',mdcross:'salidas',actA:'act',actB:'act',prepA:'prep',prepB:'prep',movA:'prep',movB:'prep',tejidoA:'tejido',tejidoB:'tejido',pilarA:'pilar',pilarB:'pilar'};
+const ALIAS={powerskip:'cajon',saltorodillas:'cajon',vallas:'cajon',cajonacajon:'cajon',sentadobanco:'cajon',saltolatbanco:'skater',stepupkd:'puenteexp',stepuprap:'puenteexp',arranque1p:'cargada',splitjerk:'pushpress',discorodilla:'pushpress',salidabanda:'salidas',salidapelota:'skater',salidadecision:'skater',mdcut:'skater',mdcross:'salidas',actA:'act',actB:'act',prepA:'prep',prepB:'prep',movA:'prep',movB:'prep',tejidoA:'tejido',tejidoB:'tejido',pilarA:'pilar',pilarB:'pilar'};
 const DX={
  lca:{n:'LCA (ligamento cruzado anterior)',corto:'LCA',lado:true,
   fases:[['rehab','Reconstrucción < 9 meses o sin alta deportiva'],['alta','Alta deportiva o > 9 meses']],
