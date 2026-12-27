@@ -13,6 +13,7 @@ export type CalendarBooking = {
   client_name: string;
   client_phone: string | null;
   client_email?: string | null;
+  client_rut?: string | null;
   fichas_patient_id?: string | null;
   payment_status: string;
   payment_method?: string | null;
@@ -80,7 +81,32 @@ export default function DetalleCita({
   const puedeAgendar = permissions.includes("agendar");
   const puedeVerFicha = permissions.includes("pacientes");
   const puedeVerPagos = permissions.includes("pagos");
-  const fichaId = booking.fichas_patient_id ?? null;
+  const [fichaId, setFichaId] = useState<string | null>(booking.fichas_patient_id ?? null);
+  const [creandoFicha, setCreandoFicha] = useState(false);
+
+  async function crearFicha() {
+    setCreandoFicha(true);
+    setError("");
+    try {
+      const res = await fetch("/api/fichas/desde-reserva", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ booking_id: booking.id }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.patient_id) {
+        setError(d.error || "No se pudo crear la ficha.");
+        return;
+      }
+      setFichaId(d.patient_id);
+      setVerFicha(true);
+      onChanged();
+    } catch {
+      setError("Error de conexión.");
+    } finally {
+      setCreandoFicha(false);
+    }
+  }
 
   const [copiado, setCopiado] = useState(false);
   const [verFicha, setVerFicha] = useState(false);
@@ -261,6 +287,11 @@ export default function DetalleCita({
                 professional: booking.professionals?.name,
                 session_date: booking.booking_date,
               }}
+              prefill={{
+                rut: booking.client_rut,
+                phone: booking.client_phone,
+                email: booking.client_email,
+              }}
             />
           </div>
         ) : (
@@ -376,9 +407,16 @@ export default function DetalleCita({
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-500">
-                    Esta cita no está vinculada a una ficha. Búscala en la pestaña Pacientes.
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-sm text-slate-500">Esta cita todavía no tiene ficha.</p>
+                    <button
+                      onClick={crearFicha}
+                      disabled={creandoFicha}
+                      className="rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                    >
+                      {creandoFicha ? "Creando..." : "Crear ficha"}
+                    </button>
+                  </div>
                 )}
               </div>
             )}
