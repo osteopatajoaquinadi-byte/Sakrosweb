@@ -12,6 +12,8 @@ import AdjuntosPaciente from "./fichas/AdjuntosPaciente";
 import SeguimientoOsteo, { SEGUIMIENTO_OSTEO_ID, type SesionOsteo } from "./SeguimientoOsteo";
 import { OSTEO_FORM_ID } from "./EvalOsteopatia";
 import RegistroSesionKine from "./fichas/RegistroSesionKine";
+import CompletarDatos, { type Prefill } from "./fichas/CompletarDatos";
+import { edadDesde, fechaAIso, formatearRut, isoAFecha, mascaraFecha, rutValido } from "@/lib/rut-fecha";
 import { blankKine, type KinePlan } from "./fichas/constants";
 import type { Permission } from "@/lib/equipo-auth";
 
@@ -176,10 +178,13 @@ export default function FichaPaciente({
   patientId,
   permissions,
   sessionDefaults,
+  prefill,
 }: {
   patientId: string;
   permissions: Permission[];
   sessionDefaults?: SessionDefaults;
+  // Datos que el paciente dejó al reservar, para completar la ficha.
+  prefill?: Prefill;
 }) {
   const clinico = permissions.includes("clinico");
   const puedePagos = permissions.includes("pagos");
@@ -272,7 +277,7 @@ export default function FichaPaciente({
             rut: d.patient.rut || "",
             phone: d.patient.phone || "",
             email: d.patient.email || "",
-            date_of_birth: d.patient.date_of_birth || "",
+            date_of_birth: isoAFecha(d.patient.date_of_birth),
             occupation: d.patient.occupation || "",
             sport: d.patient.sport || "",
             reason: d.patient.reason || "",
@@ -475,13 +480,22 @@ export default function FichaPaciente({
 
   async function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
+    if (editForm.rut && editForm.rut !== (patient?.rut ?? "") && !rutValido(editForm.rut)) {
+      setError("Revisa el RUT: el dígito verificador no calza.");
+      return;
+    }
+    const fechaIso = editForm.date_of_birth ? fechaAIso(editForm.date_of_birth) : "";
+    if (fechaIso === null) {
+      setError("Escribe la fecha de nacimiento como dd/mm/aaaa.");
+      return;
+    }
     setSavingEdit(true);
     setError("");
     try {
       const res = await fetch(`/api/fichas/patients/${patientId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editForm),
+        body: JSON.stringify({ ...editForm, date_of_birth: fechaIso }),
       });
       if (!res.ok) {
         const d = await res.json();
@@ -505,12 +519,7 @@ export default function FichaPaciente({
     return <p className="text-red-600 text-center py-8">Paciente no encontrado.</p>;
   }
 
-  const age = patient.date_of_birth
-    ? Math.floor(
-        (Date.now() - new Date(patient.date_of_birth).getTime()) /
-          (365.25 * 24 * 60 * 60 * 1000)
-      )
-    : null;
+  const age = edadDesde(patient.date_of_birth);
 
   return (
     <div>
@@ -584,6 +593,17 @@ export default function FichaPaciente({
         </div>
       </div>
 
+      {!editing && (
+        <CompletarDatos
+          key={patient.id}
+          patientId={patientId}
+          datos={patient}
+          prefill={prefill}
+          clinico={clinico}
+          onSaved={fetchData}
+        />
+      )}
+
       {showCorreo && (
         <CorreoPaciente
           patientId={patientId}
@@ -605,7 +625,7 @@ export default function FichaPaciente({
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">RUT</label>
-              <input type="text" value={editForm.rut} onChange={(e) => setEditForm({ ...editForm, rut: e.target.value })}
+              <input type="text" value={editForm.rut} placeholder="12.345.678-9" onChange={(e) => setEditForm({ ...editForm, rut: formatearRut(e.target.value) })}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-teal-700 focus:outline-none" />
             </div>
             <div>
@@ -620,7 +640,7 @@ export default function FichaPaciente({
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Fecha de nacimiento</label>
-              <input type="date" value={editForm.date_of_birth} onChange={(e) => setEditForm({ ...editForm, date_of_birth: e.target.value })}
+              <input type="text" inputMode="numeric" placeholder="dd/mm/aaaa" value={editForm.date_of_birth} onChange={(e) => setEditForm({ ...editForm, date_of_birth: mascaraFecha(e.target.value) })}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-teal-700 focus:outline-none" />
             </div>
             {clinico && (<>

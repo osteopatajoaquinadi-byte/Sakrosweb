@@ -38,6 +38,7 @@ export async function GET(request: NextRequest) {
       client_name,
       client_phone,
       client_email,
+      client_rut,
       fichas_patient_id,
       payment_status,
       payment_method,
