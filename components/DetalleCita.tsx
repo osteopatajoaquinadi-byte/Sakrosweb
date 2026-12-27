@@ -32,28 +32,6 @@ type Options = {
   links: { professional_id: string; service_id: string }[];
 };
 
-type Payment = {
-  id: string;
-  amount: number;
-  method: string;
-  pack_name: string | null;
-  sessions_purchased: number;
-  service_type: string | null;
-  created_at: string;
-};
-
-const METHOD_LABELS: Record<string, string> = {
-  efectivo: "Efectivo",
-  transferencia: "Transferencia",
-  webpay: "Webpay",
-  otro: "Otro",
-};
-
-type Balance = {
-  total_remaining: number;
-  balance_detail: { service_type: string; remaining: number }[] | null;
-} | null;
-
 const PAYMENT_METHOD_LABELS: Record<string, string> = {
   online_webpay: "eligió pago online",
   online_transfer: "eligió transferencia",
@@ -80,39 +58,11 @@ export default function DetalleCita({
 }) {
   const puedeAgendar = permissions.includes("agendar");
   const puedeVerFicha = permissions.includes("pacientes");
-  const puedeVerPagos = permissions.includes("pagos");
   const [fichaId, setFichaId] = useState<string | null>(booking.fichas_patient_id ?? null);
-  const [creandoFicha, setCreandoFicha] = useState(false);
-
-  async function crearFicha() {
-    setCreandoFicha(true);
-    setError("");
-    try {
-      const res = await fetch("/api/fichas/desde-reserva", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ booking_id: booking.id }),
-      });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok || !d.patient_id) {
-        setError(d.error || "No se pudo crear la ficha.");
-        return;
-      }
-      setFichaId(d.patient_id);
-      setVerFicha(true);
-      onChanged();
-    } catch {
-      setError("Error de conexión.");
-    } finally {
-      setCreandoFicha(false);
-    }
-  }
-
+  const [creandoFicha, setCreandoFicha] = useState(
+    !booking.fichas_patient_id && puedeVerFicha && booking.status !== "cancelled"
+  );
   const [copiado, setCopiado] = useState(false);
-  const [verFicha, setVerFicha] = useState(false);
-  const [balance, setBalance] = useState<Balance>(null);
-  const [payments, setPayments] = useState<Payment[]>([]);
-  const [loadingBalance, setLoadingBalance] = useState(!!fichaId && puedeVerFicha);
 
   const [editando, setEditando] = useState(false);
   const [options, setOptions] = useState<Options | null>(null);
@@ -128,18 +78,34 @@ export default function DetalleCita({
   const [error, setError] = useState("");
   const [paymentStatus, setPaymentStatus] = useState(booking.payment_status);
 
-  // Sesiones restantes del paciente
+  // Si la cita no tiene ficha, se crea (o se encuentra la que ya existe con
+  // el mismo RUT, correo o teléfono) apenas se abre, para mostrarla abajo.
   useEffect(() => {
-    if (!fichaId || !puedeVerFicha) return;
-    fetch(`/api/fichas/patients/${fichaId}`)
-      .then((r) => (r.ok ? r.json() : null))
+    if (!creandoFicha) return;
+    let vigente = true;
+    fetch("/api/fichas/desde-reserva", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ booking_id: booking.id }),
+    })
+      .then((r) => r.json().catch(() => ({})))
       .then((d) => {
-        setBalance(d?.balance ?? null);
-        setPayments(d?.payments ?? []);
+        if (!vigente) return;
+        if (d.patient_id) {
+          setFichaId(d.patient_id);
+          onChanged();
+        } else {
+          setError(d.error || "No se pudo abrir la ficha.");
+        }
       })
-      .catch(() => {})
-      .finally(() => setLoadingBalance(false));
-  }, [fichaId, puedeVerFicha]);
+      .catch(() => vigente && setError("Error de conexión al abrir la ficha."))
+      .finally(() => vigente && setCreandoFicha(false));
+    return () => {
+      vigente = false;
+    };
+    // Solo al abrir la cita.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Cerrar con Escape
   useEffect(() => {
@@ -261,40 +227,17 @@ export default function DetalleCita({
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
         className={`h-full w-full bg-white shadow-2xl overflow-y-auto border-l border-slate-200 animate-[slideIn_.2s_ease-out] ${
-          verFicha ? "sm:max-w-3xl" : "sm:max-w-md"
+          puedeVerFicha ? "sm:max-w-3xl" : "sm:max-w-md"
         }`}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
-          {verFicha ? (
-            <button onClick={() => setVerFicha(false)} className="text-sm text-slate-500 hover:text-teal-700">
-              ← Volver a la cita
-            </button>
-          ) : (
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cita</p>
-          )}
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Cita y ficha</p>
           <button onClick={onClose} aria-label="Cerrar" className="text-2xl leading-none text-slate-400 hover:text-slate-700">
             ×
           </button>
         </div>
 
-        {verFicha && fichaId ? (
-          <div className="p-5">
-            <FichaPaciente
-              patientId={fichaId}
-              permissions={permissions}
-              sessionDefaults={{
-                service_type: booking.services?.name,
-                professional: booking.professionals?.name,
-                session_date: booking.booking_date,
-              }}
-              prefill={{
-                rut: booking.client_rut,
-                phone: booking.client_phone,
-                email: booking.client_email,
-              }}
-            />
-          </div>
-        ) : (
+        <div>
           <div className="p-5 space-y-5">
             {/* Encabezado */}
             <div>
@@ -382,80 +325,6 @@ export default function DetalleCita({
                 </div>
               )}
             </div>
-
-            {/* Sesiones y ficha */}
-            {puedeVerFicha && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                {fichaId ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs text-slate-500">Sesiones restantes</p>
-                      <p className="text-2xl font-bold text-slate-900">
-                        {loadingBalance ? "–" : balance?.total_remaining ?? 0}
-                      </p>
-                      {balance?.balance_detail && balance.balance_detail.length > 0 && (
-                        <p className="text-xs text-slate-500">
-                          {balance.balance_detail.map((b) => `${b.service_type}: ${b.remaining}`).join(" · ")}
-                        </p>
-                      )}
-                    </div>
-                    <button
-                      onClick={() => setVerFicha(true)}
-                      className="rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-                    >
-                      Abrir ficha
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-sm text-slate-500">Esta cita todavía no tiene ficha.</p>
-                    <button
-                      onClick={crearFicha}
-                      disabled={creandoFicha}
-                      className="rounded-full bg-teal-700 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
-                    >
-                      {creandoFicha ? "Creando..." : "Crear ficha"}
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Pagos */}
-            {puedeVerFicha && puedeVerPagos && fichaId && !loadingBalance && (
-              <div>
-                <p className="text-xs font-semibold text-slate-500 mb-2">Pagos</p>
-                {payments.length === 0 ? (
-                  <p className="text-sm text-slate-400">Sin pagos registrados.</p>
-                ) : (
-                  <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
-                    {payments.slice(0, 4).map((p) => (
-                      <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-                        <div className="min-w-0">
-                          <p className="font-medium text-slate-900 truncate">
-                            {p.pack_name || p.service_type || "Pago"}
-                            {p.sessions_purchased > 1 && !p.pack_name?.includes(String(p.sessions_purchased)) && ` · ${p.sessions_purchased} sesiones`}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {new Date(p.created_at).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" })}
-                            {" · "}
-                            {METHOD_LABELS[p.method] ?? p.method}
-                          </p>
-                        </div>
-                        <span className="shrink-0 font-semibold text-slate-900">
-                          ${Number(p.amount).toLocaleString("es-CL")}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {payments.length > 4 && (
-                  <button onClick={() => setVerFicha(true)} className="mt-2 text-xs font-semibold text-teal-700 hover:underline">
-                    Ver los {payments.length} pagos en la ficha
-                  </button>
-                )}
-              </div>
-            )}
 
             {booking.notes && !editando && (
               <div>
@@ -614,7 +483,34 @@ export default function DetalleCita({
 
             {error && <p className="text-sm text-red-600">{error}</p>}
           </div>
-        )}
+
+          {/* Ficha del paciente, desplegada debajo de la cita */}
+          {puedeVerFicha && (
+            <div className="border-t border-slate-200 bg-slate-50/60 p-5">
+              {fichaId ? (
+                <FichaPaciente
+                  patientId={fichaId}
+                  permissions={permissions}
+                  enCita
+                  sessionDefaults={{
+                    service_type: booking.services?.name,
+                    professional: booking.professionals?.name,
+                    session_date: booking.booking_date,
+                  }}
+                  prefill={{
+                    rut: booking.client_rut,
+                    phone: booking.client_phone,
+                    email: booking.client_email,
+                  }}
+                />
+              ) : creandoFicha ? (
+                <p className="py-6 text-center text-sm text-slate-500">Abriendo la ficha...</p>
+              ) : (
+                <p className="text-sm text-slate-500">Esta cita no tiene ficha.</p>
+              )}
+            </div>
+          )}
+        </div>
       </aside>
     </div>
   );

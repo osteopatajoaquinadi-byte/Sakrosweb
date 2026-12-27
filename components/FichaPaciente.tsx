@@ -179,12 +179,16 @@ export default function FichaPaciente({
   permissions,
   sessionDefaults,
   prefill,
+  enCita = false,
 }: {
   patientId: string;
   permissions: Permission[];
   sessionDefaults?: SessionDefaults;
   // Datos que el paciente dejó al reservar, para completar la ficha.
   prefill?: Prefill;
+  // Abierta dentro de una cita: los datos que faltan van primero y el nombre
+  // no se repite (ya está arriba, en la cita).
+  enCita?: boolean;
 }) {
   const clinico = permissions.includes("clinico");
   const puedePagos = permissions.includes("pagos");
@@ -523,11 +527,26 @@ export default function FichaPaciente({
 
   return (
     <div>
+      {enCita && !editing && (
+        <CompletarDatos
+          key={patient.id}
+          patientId={patientId}
+          datos={patient}
+          prefill={prefill}
+          clinico={clinico}
+          onSaved={fetchData}
+        />
+      )}
+
       {/* Encabezado del paciente */}
       <div className="rounded-xl border border-slate-200 bg-white p-6 mb-6">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">{patient.name}</h2>
+            {enCita ? (
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ficha del paciente</p>
+            ) : (
+              <h2 className="text-xl font-bold text-slate-900">{patient.name}</h2>
+            )}
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-slate-500">
               {patient.rut && <span>RUT: {patient.rut}</span>}
               {age !== null && <span>{age} años</span>}
@@ -593,7 +612,8 @@ export default function FichaPaciente({
         </div>
       </div>
 
-      {!editing && (
+
+      {!enCita && !editing && (
         <CompletarDatos
           key={patient.id}
           patientId={patientId}
