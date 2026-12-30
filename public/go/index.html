@@ -309,7 +309,7 @@ function reportarError(tipo,mensaje,detalle){
 window.addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportarError('error',e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.code==='cancelled'||r.name==='AbortError'))return;reportarError('promesa',(r&&r.message)||(r&&r.code)||String(r),r&&r.stack)});
 const VIDEOS_B64={};
-const VIDEOS={'md-corte':'x','md-cruce':'x','prep-core-2':'x','remo-banda-pie':'x','monster-walk-2':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion-2':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa-2':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','puente-abrazo':'x','abdomen-b-rodillas':'x','abdomen-b-completa':'x','bisagra-palo-2':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared-2':'x','flex-banco':'x','flex-suelo':'x','sentadilla-goblet':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda-2':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna-2':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior-2':'x','sentadilla-silla-2':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
+const VIDEOS={'stepupkd':'x','saltorodillas':'x','stepuprap':'x','discorodilla':'x','stepupbarra':'x','estocadarodilla':'x','splitjerk':'x','peso-muerto-cajon':'x','md-corte':'x','md-cruce':'x','prep-core-2':'x','remo-banda-pie':'x','monster-walk-2':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion-2':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa-2':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','puente-abrazo':'x','abdomen-b-rodillas':'x','abdomen-b-completa':'x','bisagra-palo-2':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared-2':'x','flex-banco':'x','flex-suelo':'x','sentadilla-goblet':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda-2':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna-2':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior-2':'x','sentadilla-silla-2':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
 function videoURL(k){return '/go/media/'+k+'.mp4'}
 /* Dosis en palabras: «3×8/lado · 3 s» → «3 series de 8 repeticiones por lado · aguanta 3 s en cada repetición». Solo para mostrar. */
 function presTxt(t){t=String(t||'');
@@ -963,19 +963,19 @@ EX.mdcross={n:'Velocidad multidireccional: paso cruzado',video:'pared-cruce',img
 // después las series del desplazamiento. Así la persona hace una cosa a la vez.
 // Potencia: 4 familias que rotan en Rendimiento con los ejercicios de potencia (no suman volumen).
 // Step-ups explosivos, saltos y rebotes, potencia con carga a una pierna y aceleración.
-EX.stepupbarra={n:'Step-up con barra (fuerza)',img:[],pasos:[
+EX.stepupbarra={n:'Step-up con barra (fuerza)',video:'stepupbarra',img:[],pasos:[
   'Barra en la espalda, como en la sentadilla. Cajón o banco a la altura de tu rodilla.',
   'Apoya el pie completo arriba del cajón y sube empujando con esa pierna, sin impulsarte con la de abajo.',
   'Arriba, quedas de pie sobre el cajón con la cadera estirada. Baja controlado en 2 s con la misma pierna.',
   'Haz todas las repeticiones de un lado y cambia. Carga para un RPE 7: te quedan unas 3 repeticiones en reserva.'],
   clave:'La rodilla sigue la línea del pie y el tronco queda firme: no te inclines hacia adelante para subir.'};
-EX.stepupkd={n:'Step-up con impulso de rodilla',img:[],pasos:[
+EX.stepupkd={n:'Step-up con impulso de rodilla',video:'stepupkd',img:[],pasos:[
   'Un pie arriba de un cajón a la altura de la rodilla y el otro en el suelo.',
   'Empuja el cajón con el pie de arriba y sube explosivo, llevando la rodilla contraria a la altura de la cadera y el brazo contrario arriba, como en una salida.',
   'Congela 1 s arriba, en una pierna. Baja controlado y repite.',
   'Haz todas las repeticiones de un lado y cambia. Máxima intención en cada una y descanso completo entre series.'],
   clave:'La pierna del cajón termina estirada, desde el tobillo hasta la cadera. La de abajo no empuja.'};
-EX.stepuprap={n:'Step-up rápido (pies rápidos)',img:[],pasos:[
+EX.stepuprap={n:'Step-up rápido (pies rápidos)',video:'stepuprap',img:[],pasos:[
   'Frente a un cajón bajo o un escalón, con la punta de un pie arriba.',
   'Cambia de pie en el aire lo más rápido que puedas: el de arriba baja y el de abajo sube, con los brazos como al correr.',
   'Cuenta los contactos del pie de arriba. Para cuando baje la velocidad.'],
@@ -990,7 +990,7 @@ EX.powerskip={n:'Power skips (skips de potencia)',img:[],pasos:[
   'Primero busca altura. Cuando salga con ritmo, busca altura y distancia.',
   'Recorre la distancia indicada y vuelve caminando. Descanso completo entre series.'],
   clave:'El pie de apoyo empuja el suelo hacia abajo y atrás, como en la carrera.'};
-EX.saltorodillas={n:'Salto desde rodillas',img:[],pasos:[
+EX.saltorodillas={n:'Salto desde rodillas',video:'saltorodillas',img:[],pasos:[
   'De rodillas en una colchoneta, con el tronco alto y los brazos arriba.',
   'Lleva los brazos atrás y la cadera hacia los talones, y lánzalos explosivo hacia adelante para despegar.',
   'Aterriza a dos pies en sentadilla, con las rodillas sobre los pies. Quédate quieto 1 s.',
@@ -1011,13 +1011,13 @@ EX.cajonacajon={n:'Saltos de cajón a cajón',img:[],pasos:[
   'Salta al primer cajón y aterriza suave. Baja con un salto suave o caminando y salta al siguiente.',
   'Cuenta un salto por cajón. Descanso completo entre series.'],
   clave:'Cada aterrizaje es silencioso, con la cadera atrás y las rodillas sobre los pies.'};
-EX.discorodilla={n:'Disco arriba con rodilla al pecho',img:[],pasos:[
+EX.discorodilla={n:'Disco arriba con rodilla al pecho',video:'discorodilla',img:[],pasos:[
   'De pie, con un disco de 5–10 kg sostenido con las dos manos a la altura del pecho.',
   'Empuja el disco explosivo arriba de la cabeza y, al mismo tiempo, sube una rodilla a la altura de la cadera.',
   'Congela 1 s en una pierna, con los brazos estirados. Baja el disco y el pie, y repite.',
   'Haz todas las repeticiones de un lado y cambia.'],
   clave:'El brazo y la rodilla llegan arriba al mismo tiempo, y la pierna de apoyo queda estirada.'};
-EX.estocadarodilla={n:'Estocada atrás a rodilla arriba',img:[],pasos:[
+EX.estocadarodilla={n:'Estocada atrás a rodilla arriba',video:'estocadarodilla',img:[],pasos:[
   'De pie, con un disco al pecho o una barra liviana en la espalda.',
   'Da un paso atrás a estocada hasta que la rodilla de atrás casi toque el suelo.',
   'Desde abajo, empuja con el pie de adelante y sube explosivo, llevando la rodilla de atrás arriba, a la altura de la cadera. Termina en una pierna.',
@@ -1030,7 +1030,7 @@ EX.arranque1p={n:'Arranque desde colgado a una pierna',img:[],pasos:[
   'Recibe la barra con los brazos estirados y una rodilla arriba, apoyado en una pierna. Congela 1 s y baja la barra a los muslos.',
   'Alterna la pierna de apoyo en cada repetición.'],
   clave:'La barra sube pegada al cuerpo y los brazos solo la guían: la fuerza sale de las piernas y la cadera.'};
-EX.splitjerk={n:'Split jerk (envión en tijera)',img:[],pasos:[
+EX.splitjerk={n:'Split jerk (envión en tijera)',video:'splitjerk',img:[],pasos:[
   'Requisito: cargada con técnica limpia y sin dolor de hombro. Si no, haz el push press.',
   'Barra en el rack frontal, apoyada en los hombros, con los codos un poco adelante.',
   'Flexión corta de rodillas y empuje explosivo con las piernas.',
@@ -1238,7 +1238,7 @@ const EXC={
   'Abdomen firme al 70 %, activa el suelo pélvico y exhala en cada repetición.',
   'Pausa de 1 s arriba sin hiperextender la zona lumbar.'],
   clave:BR},
- ktrapbar:{n:'Peso muerto con trap bar o kettlebell desde cajón',img:[['trapbar-0','Inicio: cadera atrás, espalda neutra'],['trapbar-1','Bloqueo: de pie']],pasos:[
+ ktrapbar:{n:'Peso muerto con trap bar o kettlebell desde cajón',video:'peso-muerto-cajon',img:[['trapbar-0','Inicio: cadera atrás, espalda neutra'],['trapbar-1','Bloqueo: de pie']],pasos:[
   'Dentro de la trap bar o con la kettlebell sobre un cajón, pies a la anchura de la cadera.',
   'Inhala y activa el abdomen al 70 %. Activa el suelo pélvico y empuja el suelo hasta ponerte de pie, exhalando en el esfuerzo.',
   'Baja con la cadera atrás y la columna neutra.'],
