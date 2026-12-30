@@ -706,7 +706,7 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
-  test("Rendimiento: las 4 familias de potencia rotan por semana sin sumar ejercicios, y sin hombro apto no hay arranque ni split jerk", async ({ page }) => {
+  test("Rendimiento: las 4 familias de potencia rotan por semana sin sumar ejercicios, y sin hombro apto no hay split jerk", async ({ page }) => {
     const errores = vigilarErrores(page);
     const ver = async (fms?: Record<string, unknown>) => {
       await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3 }), ...(fms ? [{ path: "a/u1/tests", id: "fms", data: fms }] : [])] });
@@ -722,7 +722,9 @@ test.describe("Sakros Go", () => {
     expect(p.a2).toEqual(expect.arrayContaining(["powerskip", "stepupkd"]));
     expect(p.a3).toEqual(expect.arrayContaining(["saltorodillas", "stepuprap", "stepupbarra", "salidapelota"]));
     expect(p.a6).toEqual(expect.arrayContaining(["vallas", "sentadobanco", "estocadarodilla", "salidadecision"]));
-    expect(p.a7).toEqual(expect.arrayContaining(["cajonacajon", "arranque1p"]));
+    expect(p.a7).toContain("cajonacajon");
+    expect(p.a7).toContain("puenteexp");
+    expect(p.a7).not.toContain("arranque1p");
     expect(p.b2).toContain("salidabanda");
     expect(p.b3).toContain("discorodilla");
     expect(p.b6).toContain("splitjerk");
@@ -732,8 +734,6 @@ test.describe("Sakros Go", () => {
     for (const s of [p.a4, p.a8]) { expect(s).toContain("cajon"); expect(s).toContain("puenteexp"); }
     expect(p.ps2).toContain("3×20 m");
     const h = await ver({ r: {}, clear: { ext: "no", flex: "no", hombro_d: "si", hombro_i: "no" }, t: 1 });
-    expect(h.a7).not.toContain("arranque1p");
-    expect(h.a7).toContain("puenteexp");
     expect(h.b6).not.toContain("splitjerk");
     expect(h.b6).toContain("pushpress");
     expect(errores).toEqual([]);
