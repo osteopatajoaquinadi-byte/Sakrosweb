@@ -5189,7 +5189,7 @@ async function cardCharlas(){
   ta.value=lista.map(c=>[c.fecha||'',c.titulo||'',c.url||''].join(' | ')).join('\n');
   const st=h('p',{class:'note',role:'status'});
   return h('section',{class:'card'},h('h2',{text:'Videos de la Comunidad Sakros'}),
-    h('p',{class:'note',text:'Un video por línea: fecha | título | link del video (de al menos 30 minutos). Deja el link vacío hasta tenerlo grabado. Solo los miembros los ven, en sakros.cl/comunidad.'}),
+    h('p',{class:'note',text:'Un video por línea: fecha | título | link del video (charla de 15 a 30 minutos o video explicativo). Deja el link vacío hasta tenerlo grabado. Solo los miembros los ven, en sakros.cl/comunidad.'}),
     h('label',{class:'f',for:'v-charlas'},'Videos',ta),
     h('div',{class:'row'},h('button',{class:'btn primary',onclick:async()=>{
       const l=ta.value.split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(x=>x[1]).map(([fecha,titulo,url])=>({fecha:fecha||'',titulo,url:/^https:\/\//.test(url||'')?url:''}));
