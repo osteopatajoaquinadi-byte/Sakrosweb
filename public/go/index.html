@@ -328,7 +328,7 @@ const RES={
   actA:['Mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
   actB:['Snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
   xmsuelo:['Activa el suelo pélvico antes de cada esfuerzo','exhala al empujar','progresa de acostado a de pie'],
-  vhombro:['Rotación externa con banda ×10/lado','Y-T-W ×6 cada letra','flexión de escápula ×10']};
+  vhombro:['Rotación externa con banda ×10/lado','Y-T-W ×6 cada letra','flexión de escápula ×10','kettlebell boca arriba 20 s + 5 talones/brazo']};
 RES.movB=RES.movA;
 const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suelo (bicho muerto): el tronco no se mueve.',
   puenteexp:'extensión de cadera explosiva y bajada controlada.',kpuentex:'extensión de cadera explosiva y bajada controlada.',
@@ -541,7 +541,7 @@ salidadecision:'Un compañero amaga y elige un lado a último momento; sales hac
  factPC:'Movilidad de tobillo y espalda, respiraciones y, al final, sentadilla, flexión, remo y bird dog.',
  factPR:'Movilidad de tobillo, respiraciones y saltitos, cayendo suave.',
  // Vóley y otros
- vhombro:'Ejercicios con banda para el hombro: giros hacia afuera y brazos en forma de Y, T y W.',
+ vhombro:'Ejercicios con banda para el hombro (giros hacia afuera y brazos en forma de Y, T y W) y, boca arriba, sostienes una kettlebell con el brazo estirado.',
  vsalto:'Das 3 pasos de carrera y saltas con los dos pies como para rematar.',
  vbloqueo:'Te desplazas de lado y saltas con los brazos arriba, como para bloquear.',
  vrally:'Repeticiones cortas que imitan un punto: te desplazas, te tiras al suelo, te levantas y saltas.',
@@ -2662,6 +2662,7 @@ Object.assign(EX,{
   'Rotación externa con banda a 90° (codo a la altura del hombro): 10 por lado, bajada lenta en 3 s.',
   'Y-T-W en bisagra de cadera: 6 de cada letra, pulgares hacia arriba y escápulas atrás y abajo.',
   'Flexión de escápula (push-up plus) en plancha alta: 10, empujando el suelo al final.',
+  'Estabilidad con kettlebell boca arriba: sube la kettlebell con las dos manos y déjala con un brazo estirado hacia el techo, la muñeca recta. Aguanta 20 s y luego, sin que el brazo se mueva, sube las piernas a 90° y baja un talón por vez 5 veces. Cambia de brazo.',
   'Puntos de control: el cuello relajado y el movimiento sale de la escápula, no de la zona lumbar.'],
   clave:'El hombro del atacante recibe cientos de remates por semana: este bloque prepara el manguito rotador y la escápula para frenar el brazo.'},
  vsalto:{n:'Salto de ataque (aproximación de 3 pasos)',video:'salto-ataque',img:[],pasos:[
@@ -2689,7 +2690,7 @@ const VOLEY_SUST={salidas:'vsalto',sprint:'vbloqueo',t3030:'vrally'};
 const VOLEY_P={vsalto:['3×4 · pausa 5–10 s','4×4 · pausa 5–10 s','4×5 · pausa 5–10 s','2×3 · descarga','4×3 · pausa 5–10 s','4×4 · pausa 5–10 s','5×3 · pausa 5–10 s','Test: alcance en salto de ataque'],
   vbloqueo:['3×3/lado · calle y diagonal','3×4/lado · calle y diagonal','4×4/lado · calle y diagonal','2×3/lado · descarga','4×3/lado · calle y diagonal','4×3/lado · calle y diagonal','4×4/lado · calle y diagonal','2×3/lado'],
   vrally:['2×6','2×8','3×8','1×6 · descarga','3×6','3×8','3×8','Test: 10 rallies'],vhombro:Array(8).fill('1 vuelta')};
-const VOLEY_TM={vsalto:6,vbloqueo:6,vrally:12,vhombro:3};
+const VOLEY_TM={vsalto:6,vbloqueo:6,vrally:12,vhombro:4};
 function voley(r,d){
   if(!esVoley())return r;
   const out=r.map(it=>{const id=VOLEY_SUST[it.id];if(!id)return it;return {...it,id,p:bk()>1&&id!=='vrally'?it.p:VOLEY_P[id],tm:VOLEY_TM[id]}});
