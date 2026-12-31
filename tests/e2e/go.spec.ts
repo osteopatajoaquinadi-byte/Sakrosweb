@@ -1168,13 +1168,14 @@ test.describe("Sakros Go", () => {
     expect(r.B5).not.toContain("mdpcruce");
     expect(r.B5).not.toContain("pilarB");
     expect(r.B5).toContain("pilarA");
-    // El oso reemplaza a la plancha frontal desde la semana 3; el cuarto ejercicio pasa del suelo a de pie.
+    // El oso reemplaza a la plancha frontal desde la semana 3; el Pallof se queda y desde la 5 pasa a de pie.
     expect(r.pasos1).toContain("Plancha frontal");
-    expect(r.pasos1).toContain("90/90");
+    expect(r.pasos1).toContain("Pallof press");
+    expect(r.pasos3).toContain("Pallof press");
     expect(r.pasos3).not.toContain("Plancha frontal");
     expect(r.pasos3).toContain("Oso");
     expect(r.pasos5).toContain("Pallof con un pie en el cajón");
-    expect(r.pasos7).toContain("Banda sobre la cabeza");
+    expect(r.pasos7).toContain("Pallof con la banda sobre la cabeza");
     expect([r.vid1, r.vid3, r.vid5, r.vid7]).toEqual(["pilar-r1", "pilar-r2", "pilar-r3", "pilar-r4"]);
     expect(errores).toEqual([]);
   });

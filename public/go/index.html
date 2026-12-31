@@ -322,11 +322,11 @@ function presTxt(t){t=String(t||'');
 const RES={
   tejidoA:['Rodillo en gemelos','isquiotibiales','cuádriceps','pelotita en glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
   tejidoB:['Rack en trapecio','dorsal ancho','rotadores del hombro','pelotita en gemelos y glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
-  movA:['Aductores en cuatro apoyos','psoas en caballero','rotación','extensión de piernas','rotación de tronco en caballero','isquiotibiales sentado con rotación · 3 por lado'],
+  movA:['Aductores en cuatro apoyos','psoas en caballero','rotación','extensión de piernas','rotación de tronco en caballero','isquiotibiales sentado con rotación','90/90 de cadera · 3 por lado'],
   pilarA:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado · sin pausa'],
   pilarB:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado','pared: marching y switches'],
-  actA:['Mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
-  actB:['Snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
+  actA:['Glúteo sobre cajón','mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
+  actB:['Glúteo sobre cajón','snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
   xmsuelo:['Activa el suelo pélvico antes de cada esfuerzo','exhala al empujar','progresa de acostado a de pie'],
   vhombro:['Rotación externa con banda ×10/lado','Y-T-W ×6 cada letra','flexión de escápula ×10','kettlebell boca arriba 20 s + 5 talones/brazo']};
 RES.movB=RES.movA;
@@ -362,8 +362,8 @@ const QH={
  movB:'Movimientos suaves para soltar la cadera y la espalda: 3 repeticiones de cada uno por lado.',
  pilarA:'Un circuito de abdomen sin pausa: plancha de frente, plancha de lado, puente de glúteo y Pallof con banda.',
  pilarB:'El mismo circuito de abdomen y, al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
- actA:'Pasos de lado con una banda en las piernas y saltitos; después practicas caer de un salto suave y quieto.',
- actB:'Practicas caer de un salto: primero con los dos pies y después con uno, quedándote quieto 2 s.',
+ actA:'Con el pecho sobre un cajón subes las piernas; pasos de lado con una banda en las piernas y saltitos; después practicas caer de un salto suave y quieto.',
+ actB:'Con el pecho sobre un cajón subes las piernas y practicas caer de un salto: primero con los dos pies y después con uno, quedándote quieto 2 s.',
  prepA:'Rodillo, movilidad y activación para llegar listo al entrenamiento.',
  prepB:'Rodillo y, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
  // Rendimiento: potencia y fuerza
@@ -578,7 +578,7 @@ salidadecision:'Un compañero amaga y elige un lado a último momento; sales hac
 };
 function resumenEj(id,V){
   const pasos=V.pasos||[];
-  if(/^pilar[AB]$/.test(id)&&prog()==='rend'&&EX[id].n===V.n)return {qh:'Un circuito de abdomen y glúteo sin pausa que cambia cada 2 semanas: empieza en el suelo y termina de pie sobre una pierna.'+(id==='pilarB'&&pilarEtapa(UI.sem)<=2?' Al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.':'')};
+  if(/^pilar[AB]$/.test(id)&&prog()==='rend'&&EX[id].n===V.n)return {qh:'Un circuito de abdomen sin pausa que cambia cada 2 semanas: planchas (o el oso), puente de glúteo y Pallof con banda, que termina de pie con un pie en el cajón.'+(id==='pilarB'&&pilarEtapa(UI.sem)<=2?' Al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.':'')};
   if(QH[id]&&(EX[id]?EX[id].n:V.n)===V.n)return {qh:QH[id]};
   if(RES[id]&&V.n===EX[id].n)return {lista:RES[id]};
   if(RESC[id]&&V.n===EX[id].n)return {clave:RESC[id]};
@@ -667,6 +667,7 @@ const EX={
   'Extensión de piernas: con las manos en el suelo, sube la pelvis buscando estirar la pierna de adelante y la de atrás. 5 repeticiones. Después cambia de pierna y repite los pasos 2 a 4.',
   'Rotación de tronco en caballero: rodilla de atrás en el suelo con los dedos del pie extendidos (mecanismo de Windlass), glúteo activo, espalda recta y todo a 90°. Las dos manos adelante; una se abre hacia atrás rotando el tronco al máximo mientras la otra se mantiene activa adelante. 5 por lado.',
   'Isquiotibiales sentado con rotación: sentado, una pierna estirada y la otra doblada. Lleva el pecho hacia la pierna estirada y después abre los brazos rotando el tronco hacia atrás. 5 por lado.',
+  '90/90 de cadera con banda: sentado con las dos rodillas dobladas a 90°, una adelante y la otra al lado. Con la espalda recta y la banda fija tomada con las manos, lleva el pecho sobre la pierna de adelante hasta sentir el glúteo y vuelve. 5 por lado.',
   'Variantes para los mismos patrones (cambia una por sesión): 90/90 de cadera con cambio de lado ×5/lado; estocada «Spiderman» con alcance hacia arriba ×5/lado; libro abierto de costado ×5/lado; tobillo en la pared ×10/lado; gato-camello segmentario ×6.'],
   clave:'Contención abdominal y columna neutra en todo el bloque. Es movilidad activa: si se pierde el glúteo o la posición, acorta el rango.'},
  pilarA:{n:'Preparación del pilar',video:'pilar',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos, tronco quieto']],pasosW:[[1,4,
@@ -704,17 +705,19 @@ const EX={
    'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
    'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.'],clave:'La pared enseña la inclinación de las salidas: cadera adelantada, sin quebrarse.'},
  actA:{n:'Activación: aterrizajes y frenadas',video:'activacion-a',img:[['sakcajon-1','Snap-down, inicio: de puntillas y brazos arriba (triple extensión)'],['sakcajon-2','Snap-down: baja de golpe a la posición de aterrizaje y congela 2 s'],['drop-1','Aterrizaje a dos pies: rodillas sobre los pies'],['caida-1','Aterrizaje a una pierna: frena 2 s']],pasos:[
+  'Glúteo en cuatro apoyos sobre cajón: el pecho apoyado en un cajón o banco y las rodillas en el suelo. Sube las dos piernas estiradas hasta la línea del cuerpo apretando los glúteos, sin arquear la zona lumbar: 6 veces. Después, 4 por pierna.',
   'Mini band lateral ×10 pasos por lado y skips A 2×15 m.',
   'Snap-down: de puntillas con los brazos arriba, baja de golpe a la posición de aterrizaje (cadera atrás, rodillas sobre los pies, brazos atrás) y congela 2 s. ×5.',
   'Aterrizaje a dos pies: pequeño salto vertical y caída silenciosa, aguantando 2 s. ×3.',
   'Aterrizaje a una pierna: salto corto hacia delante y caída a una pierna, aguanta 2 s sin que la rodilla se vaya hacia dentro. ×3 por lado.',
-  'Series: hombres 1 de cada ejercicio, mujeres 2, con foco extra en la rodilla alineada con el pie. Tiempo: 2 min por serie.'],
+  'Series: hombres 1 de cada ejercicio, mujeres 2, con foco extra en la rodilla alineada con el pie. Tiempo: 2–3 min por serie.'],
   clave:'Es preparación, no fatiga: cada caída limpia, silenciosa y con la rodilla sobre el pie. Así llegas listo a la pliometría.'},
  actB:{n:'Activación: frenadas y aterrizajes',video:'aterrizar',img:[['sakcajon-1','Snap-down, inicio: de puntillas y brazos arriba (triple extensión)'],['sakcajon-2','Snap-down: baja de golpe a la posición de aterrizaje y congela 2 s'],['salida-1','Aceleración corta antes de frenar'],['caida-1','Aterrizaje lateral a una pierna']],pasos:[
+  'Glúteo en cuatro apoyos sobre cajón: el pecho apoyado en un cajón o banco y las rodillas en el suelo. Sube las dos piernas estiradas hasta la línea del cuerpo apretando los glúteos, sin arquear la zona lumbar: 6 veces. Después, 4 por pierna.',
   'Snap-down ×5: de puntillas con los brazos arriba, baja de golpe a la posición de aterrizaje y congela 2 s.',
   'Snap-down a una pierna ×3 por lado: de puntillas con los brazos arriba, baja de golpe a una pierna a la posición de aterrizaje y congela 2 s, con la rodilla sobre el pie y la pelvis nivelada.',
   'Aterrizaje lateral a una pierna: salto lateral corto y caída estable 2 s. ×3 por lado.',
-  'Series: hombres 1 de cada ejercicio, mujeres 2. Tiempo: 2 min por serie.'],
+  'Series: hombres 1 de cada ejercicio, mujeres 2. Tiempo: 2–3 min por serie.'],
   clave:'Frenar bien protege la rodilla y prepara las salidas y los sprints del día.'},
  prepA:{n:'Preparación de movimiento',img:[['sakrodillo-1','Rodillo en cuádriceps: apoyo en antebrazos'],['sakrodillo-2','Rodillo en isquiotibiales: una pierna'],['sakrodillo-3','Rodillo en isquiotibiales: dos piernas'],['wgs-0','World\'s Greatest Stretch: zancada larga'],['wgs-1','Codo hacia el empeine'],['puente-1','Glute bridge: cadera arriba'],['tobillo-0','Tobillo en la pared'],['skip-1','Skips A: rodilla a la cadera']],pasos:[
   'Rodillo 1 min antes de empezar: cuádriceps boca abajo apoyado en antebrazos e isquiotibiales sentado, rodando lento de la rodilla a la cadera.',
@@ -2782,7 +2785,7 @@ function personal(r,d){
   return out;
 }
 // Rendimiento: pilar progresivo por etapas (semanas 1–2, 3–4, 5–6 y 7–8; en el bloque 2, las dos últimas).
-// Desde la semana 3 el oso reemplaza a la plancha frontal y el cuarto ejercicio progresa del suelo a de pie,
+// Desde la semana 3 el oso reemplaza a la plancha frontal y desde la 5 el Pallof pasa a de pie con un pie en el cajón,
 // así el circuito sigue durando lo mismo.
 function pilarEtapa(s){s=+s||1;if(bk()>1)return s<=4?3:4;return s<=2?1:s<=4?2:s<=6?3:4}
 {
@@ -2792,18 +2795,18 @@ function pilarEtapa(s){s=+s||1;if(bk()>1)return s<=4?3:4;return s<=2?1:s<=4?2:s<
   PB='Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
   PU='Puente de glúteo a una pierna ×6 por lado: empuja con el talón hasta alinear rodilla, cadera y hombro; la pelvis no cae hacia el lado libre. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
   PARED='Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.',
+  PAL='Pallof press ×8 por lado: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.',
+  CAJ='Variante, una sesión por semana: cambia el puente por cuatro apoyos sobre cajón (va en la activación).',
   E=[
-   ['plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → 90/90 de cadera 5 por lado',
-    [FR,LAT,PB,'90/90 de cadera: sentado con las dos rodillas dobladas a 90°, una adelante y la otra al lado. Con la espalda recta, lleva el pecho sobre la pierna de adelante hasta sentir el glúteo y vuelve. Si tienes una banda fija, tómala con las manos para ayudarte. 5 por lado.'],
-    'Etapa 1 · semanas 1–2: los rotadores de la cadera se sueltan antes de cargarlos. Calidad antes que tiempo: si se pierde la posición, corta la serie.'],
-   ['oso → plancha lateral 20 s por lado → puente de glúteo → cuatro apoyos sobre cajón',
-    [OSO,LAT,PB,'Cuatro apoyos sobre cajón: el pecho apoyado en un cajón o banco y las rodillas en el suelo. Sube las dos piernas estiradas hasta la línea del cuerpo apretando los glúteos, sin arquear la zona lumbar: 6 veces. Después, 4 por pierna.'],
-    'Etapa 2 · semanas 3–4: el oso reemplaza a la plancha frontal. La zona lumbar no se mueve cuando suben las piernas.'],
+   ['plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado',[FR,LAT,PB,PAL,CAJ],
+    'Etapa 1 · semanas 1–2. Calidad antes que tiempo: si se pierde la posición, corta la serie.'],
+   ['oso → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado',[OSO,LAT,PB,PAL,CAJ],
+    'Etapa 2 · semanas 3–4: el oso reemplaza a la plancha frontal. La cadera no se mueve cuando sube el pie.'],
    ['oso → plancha lateral 20 s por lado → puente a una pierna → Pallof con un pie en el cajón',
-    [OSO,LAT,PU,'Pallof con un pie en el cajón: de lado a la banda, un pie arriba del cajón con la rodilla alta y el otro en el suelo. Con la banda a la altura del pecho, extiende los brazos y aguanta 2 s sin que el tronco gire. 8 por lado.'],
-    'Etapa 3 · semanas 5–6: de pie y sobre una pierna, como en la cancha. El tronco no gira hacia la banda.'],
-   ['oso → plancha lateral 20 s por lado → puente a una pierna → banda sobre la cabeza con un pie en el cajón',
-    [OSO,LAT,PU,'Banda sobre la cabeza con un pie en el cajón: la misma posición, ahora lleva la banda arriba de la cabeza con los codos altos y aguanta 2 s sin que el tronco gire ni la espalda se arquee. 8 por lado.'],
+    [OSO,LAT,PU,'Pallof con un pie en el cajón: de lado a la banda, un pie arriba del cajón con la rodilla alta y el otro en el suelo. Con la banda a la altura del pecho, extiende los brazos y aguanta 2 s sin que el tronco gire. 8 por lado.',CAJ],
+    'Etapa 3 · semanas 5–6: el Pallof pasa a de pie, como en la cancha. El tronco no gira hacia la banda.'],
+   ['oso → plancha lateral 20 s por lado → puente a una pierna → Pallof con la banda sobre la cabeza y un pie en el cajón',
+    [OSO,LAT,PU,'Pallof con la banda sobre la cabeza: la misma posición con un pie en el cajón; lleva la banda arriba de la cabeza con los codos altos y aguanta 2 s sin que el tronco gire ni la espalda se arquee. 8 por lado.',CAJ],
     'Etapa 4 · semanas 7–8: la palanca más larga. Si la espalda se arquea, baja los brazos a la altura de la cara.']];
  const mk=pared=>E.map(([c,L,k],i)=>{const pp=pared&&i<2;
    return [['Tiempo: 3 min por vuelta'+(pp?', con la pared incluida.':'.'),'Circuito sin pausa entre ejercicios: '+c+(pp?' → pared':'')+'. Haz las vueltas que indica tu sesión.',...L,...(pp?[PARED]:[])],k]});
