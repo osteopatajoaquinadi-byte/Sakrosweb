@@ -6,18 +6,24 @@ export type BlogPost = {
   // Marca de borrador: contenido estructural de ejemplo, pendiente de
   // revisión clínica de Juaco antes de publicar (lenguaje YMYL).
   draft: boolean;
-  // Párrafos. "## Título" es un subtítulo y "[[video]]" marca dónde va el video.
+  // Párrafos. "## Título" es un subtítulo, "[[video]]" marca dónde va el video y
+  // "[[img:/ruta.png|texto alternativo]]" inserta una imagen (gráfico de 1200x900).
   body: string[];
   video?: { src: string; poster?: string; nombre: string; detalle: string };
   referencias?: { texto: string; doi: string }[];
   // Artículo del tema del mes de la Comunidad Sakros: cierra invitando a la Comunidad.
   serie?: "comunidad";
+  portada?: { src: string; alt: string };
 };
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "fuerza-despues-de-los-40",
     serie: "comunidad",
+    portada: {
+      src: "/images/blog/fuerza-40/portada.jpg",
+      alt: "Bolsas del supermercado con verduras y pan en los peldaños de una escalera, iluminadas por el sol (ilustración generada con IA)",
+    },
     title: "Fuerza después de los 40: por qué es importante entrenarla",
     excerpt:
       "Con los años, la fuerza se pierde más rápido que el músculo, y pesa en tu salud más de lo que parece. Qué dicen los estudios sobre el músculo, el hueso, el ánimo y el sueño, y cómo empezar con seguridad.",
@@ -29,15 +35,19 @@ export const blogPosts: BlogPost[] = [
       "## La fuerza se va antes que el músculo",
       "La sarcopenia es la pérdida de músculo y de fuerza que llega con los años. El consenso europeo de sarcopenia la define hoy como una enfermedad del músculo que se va gestando a lo largo de la vida, y pone la baja fuerza como su rasgo principal. No es algo exclusivo de la vejez: puede empezar antes (Cruz-Jentoft y colaboradores, 2019).",
       "Una revisión que reunió los estudios que siguieron a las mismas personas durante años mostró algo llamativo: a los 75 años, la masa muscular baja cerca de un 1 % por año, pero la fuerza cae entre un 2,5 y un 4 % por año. La fuerza se va entre dos y cinco veces más rápido que el músculo (Mitchell y colaboradores, 2012). Esa pérdida no aparece de golpe: se va sumando desde la adultez media. Por eso los 40 son un muy buen momento para empezar.",
+      "[[img:/images/blog/fuerza-40/fuerza-vs-musculo.png|Gráfico: a los 75 años, la masa muscular baja entre 0,6 y 1 % por año y la fuerza entre 2,5 y 4 % por año (Mitchell y colaboradores, 2012).]]",
       "## Tu fuerza dice mucho de tu salud",
       "El estudio PURE midió la fuerza de agarre (con qué fuerza aprietas la mano) a casi 140.000 personas de 35 a 70 años, en 17 países, entre ellos Chile. Por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa subió un 16 %. La fuerza de agarre predijo la mortalidad mejor que la presión arterial (Leong y colaboradores, 2015).",
       "Un metaanálisis de 16 estudios encontró que las personas que hacen ejercicios de fuerza tienen entre un 10 y un 17 % menos de riesgo de morir por cualquier causa, de enfermedad cardiovascular, de cáncer y de diabetes. El mayor beneficio apareció con 30 a 60 minutos de fuerza a la semana (Momma y colaboradores, 2022).",
+      "[[img:/images/blog/fuerza-40/fuerza-y-salud.png|Dos datos: 30 a 60 minutos de fuerza a la semana se asociaron con 10 a 20 % menos riesgo de morir; por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa sube 16 %.]]",
       "Ojo con cómo se leen estos datos: son estudios que observan a las personas, no ensayos. Muestran que la fuerza va de la mano con la salud, no prueban por sí solos que entrenar cambie ese riesgo. Lo que sí está probado en ensayos es que entrenar aumenta la fuerza a cualquier edad, y eso lo vemos más abajo.",
       "## El hueso también responde a la carga",
       "Después de la menopausia, muchas mujeres pierden densidad ósea y aparecen la osteopenia y la osteoporosis. Durante años se pensó que las cargas altas eran peligrosas para ellas. El ensayo LIFTMOR lo puso a prueba: 101 mujeres posmenopáusicas con baja masa ósea entrenaron 8 meses, dos veces por semana, en sesiones de 30 minutos. Un grupo hizo fuerza intensa con ejercicios de impacto, siempre supervisado; el otro, un programa suave en casa.",
       "El grupo de fuerza aumentó la densidad ósea de la columna lumbar en casi un 3 % y mejoró en todas las pruebas físicas, mientras el grupo suave siguió perdiendo hueso. En 8 meses hubo un solo efecto adverso menor: una contractura lumbar (Watson y colaboradores, 2018). El hueso responde a la carga: si le pides más, se hace más fuerte.",
+      "[[img:/images/blog/fuerza-40/liftmor-hueso.png|Gráfico del ensayo LIFTMOR: la densidad ósea lumbar subió 2,9 % con fuerza intensa supervisada y bajó 1,2 % con el programa suave en casa.]]",
       "## Nunca es tarde, pero la carga importa",
       "Un metaanálisis de 47 estudios, con más de mil personas mayores de 50 años, encontró que con entrenamiento de fuerza las personas ganaron entre un 24 y un 33 % de fuerza según el ejercicio. Y quienes entrenaron con más intensidad mejoraron más (Peterson y colaboradores, 2010). Moverse ayuda, pero para ganar fuerza la carga tiene que ser suficiente.",
+      "[[img:/images/blog/fuerza-40/ganancia-fuerza.png|Gráfico: aumento de fuerza en mayores de 50 años con entrenamiento: extensión de rodilla 33 %, prensa de piernas 29 %, jalón al pecho 25 % y press de pecho 24 % (Peterson y colaboradores, 2010).]]",
       "## Más que músculo: ánimo y sueño",
       "Entrenar fuerza también se nota en la cabeza. Un metaanálisis de 33 ensayos clínicos con casi 1.900 personas mostró que el entrenamiento de fuerza reduce los síntomas depresivos, con un efecto moderado (Gordon y colaboradores, 2018).",
       "Y en el sueño: una revisión de ensayos clínicos concluyó que entrenar fuerza de forma regular mejora el sueño, sobre todo su calidad (Kovacevic y colaboradores, 2018). Esto importa porque dormir mal predice la aparición y el empeoramiento del dolor persistente (Finan y colaboradores, 2013).",
