@@ -365,7 +365,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
             <li><span>Estudio biomecánico</span><span><s>$40.000</s><b>$35.000</b></span></li>
           </ul></div>
         <div class="card rv"><span class="chip">Incluido</span><h3>Método REST para dormir mejor</h3><p>Mi programa de sueño: ebook, plan de 21 días, respiraciones guiadas y seguimiento. Dormir mal hace que el dolor se recupere peor. Lo tienes desde el primer pago y queda tuyo al tercer mes.</p></div>
-        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Un video nuevo al mes, de al menos 30 minutos, sobre lo que más vemos en consulta. Lo ves cuando quieras desde tu cuenta.</p></div>
+        <div class="card rv"><span class="chip">Cada mes</span><h3>Videos con Joaquín o Anikken</h3><p>Cada mes, una charla de 15 a 30 minutos y un video explicativo de unos 5 minutos que resume la evidencia del tema. Lo ves cuando quieras desde tu cuenta.</p></div>
       </div>
       <div class="card go rv" style="margin-top:18px"><span class="chip">Prep incluido · Entrenamiento a precio de miembro</span><h3>Sakros Go: tu entrenamiento en el teléfono</h3><p>Evaluación de movimiento por video revisada por un kinesiólogo y un plan con video en cada ejercicio. <b>Prep viene incluido</b>: tus 12 minutos de preparación según tu evaluación de movimiento. Los programas que se planifican (Entrenamiento) son aparte: como miembro pagas $12.500 al mes en vez de $25.000. Puedes probarlo gratis antes de decidir.</p></div>
     </div>
@@ -406,11 +406,11 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
     <div class="wrap">
       <div class="head center">
         <span class="eyebrow">Videos</span>
-        <h2>Un video nuevo al mes, <span class="hl">de al menos 30 minutos</span></h2>
-        <p class="lead">Temas que aparecen todos los días en consulta. Son sugeridos: los ajustamos según lo que más les interese a los miembros.</p>
+        <h2>Una charla al mes, <span class="hl">más un video con la evidencia</span></h2>
+        <p class="lead">Una charla de 15 a 30 minutos con Joaquín o Anikken y un video explicativo de unos 5 minutos que resume lo que dicen los estudios. Temas que aparecen todos los días en consulta. Son sugeridos: los ajustamos según lo que más les interese a los miembros.</p>
       </div>
       <ul class="pruebas">
-        <li>Sueño y dolor</li><li>Dolor lumbar</li><li>Escritorio y cuello</li><li>Pies y plantillas</li><li>Volver a correr</li><li>Respiración y estrés</li><li>Dolor de cabeza y mandíbula</li><li>Fuerza después de los 50</li><li>Suelo pélvico</li><li>Embarazo y posparto</li><li>Volver al deporte después de una lesión</li><li>Hombro</li>
+        <li>Sueño y dolor</li><li>Dolor lumbar</li><li>Escritorio y cuello</li><li>Pies y plantillas</li><li>Volver a correr</li><li>Respiración y estrés</li><li>Dolor de cabeza y mandíbula</li><li>Fuerza después de los 40</li><li>Suelo pélvico</li><li>Embarazo y posparto</li><li>Volver al deporte después de una lesión</li><li>Hombro</li>
       </ul>
     </div>
   </section>
@@ -610,7 +610,7 @@ button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:default
       ch.length?h('ul',{class:'charlas'},ch.map(function(c){var url=typeof c.url==='string'&&/^https:\/\//.test(c.url)?c.url:'';
         return h('li',{},h('div',{},h('b',{text:String(c.titulo||'Charla')}),c.fecha?h('span',{class:'fine',text:new Date(c.fecha+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})}):null),
           url?h('a',{class:'btn sec small',href:url,target:'_blank',rel:'noopener'},'Ver'):h('span',{class:'fine',text:'Próximamente'}))})):
-      h('p',{text:'Cada mes sube una charla nueva de al menos 30 minutos con Joaquín o Anikken. Te avisamos por correo cuando esté la primera.'}));
+      h('p',{text:'Cada mes sube una charla nueva de 15 a 30 minutos con Joaquín o Anikken, más un video explicativo de unos 5 minutos. Te avisamos por correo cuando esté la primera.'}));
   }
 
   function cardDescuentos(e){
