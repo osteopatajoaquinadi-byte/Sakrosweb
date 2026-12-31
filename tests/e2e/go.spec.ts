@@ -1140,6 +1140,45 @@ test.describe("Sakros Go", () => {
     expect(errores).toEqual([]);
   });
 
+  test("Rendimiento: pilar progresivo cada 2 semanas y pared 1 vez por semana desde la semana 5", async ({ page }) => {
+    const errores: string[] = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 2 })] });
+    await page.goto("/go");
+    await expect(page.locator("#sync")).toHaveText("Sincronizado");
+    const r = await page.evaluate(() => {
+      const w = window as unknown as { rows: (d: string, s: number) => { id: string; p: string[] }[]; UI: { sem: number } };
+      const pasosEj = (0, eval)("pasosEj") as (id: string, s: number) => string[];
+      const vidNivel = (0, eval)("vidNivel") as (id: string) => string | null;
+      const out: Record<string, unknown> = {};
+      for (const s of [1, 3, 5, 7]) {
+        (0, eval)("UI").sem = s;
+        out["A" + s] = w.rows("A", s).map((x) => x.id);
+        out["B" + s] = w.rows("B", s).map((x) => x.id);
+        out["pasos" + s] = pasosEj("pilarA", s).join(" ");
+        out["vid" + s] = vidNivel("pilarA");
+      }
+      return out;
+    });
+    // Semanas 1–4: pared en los dos días; desde la 5, solo el primero.
+    expect(r.A1).toContain("mdpcorte");
+    expect(r.B1).toContain("mdpcruce");
+    expect(r.B1).toContain("pilarB");
+    expect(r.A5).toContain("mdpcorte");
+    expect(r.B5).not.toContain("mdpcruce");
+    expect(r.B5).not.toContain("pilarB");
+    expect(r.B5).toContain("pilarA");
+    // El oso reemplaza a la plancha frontal desde la semana 3; el cuarto ejercicio pasa del suelo a de pie.
+    expect(r.pasos1).toContain("Plancha frontal");
+    expect(r.pasos1).toContain("90/90");
+    expect(r.pasos3).not.toContain("Plancha frontal");
+    expect(r.pasos3).toContain("Oso");
+    expect(r.pasos5).toContain("Pallof con un pie en el cajón");
+    expect(r.pasos7).toContain("Banda sobre la cabeza");
+    expect([r.vid1, r.vid3, r.vid5, r.vid7]).toEqual(["pilar-r1", "pilar-r2", "pilar-r3", "pilar-r4"]);
+    expect(errores).toEqual([]);
+  });
+
   test("sesión: los kilos y el RPE se guardan al escribir, aunque toque otro botón", async ({ page }) => {
     const errores = vigilarErrores(page);
     const fake = await montarGo(page, { docs: [atleta("u1", { programa: "rend", frecuencia: 3 })] });
