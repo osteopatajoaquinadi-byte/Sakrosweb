@@ -25,6 +25,11 @@ export default function BlogIndexPage() {
                 {post.title}
               </h2>
             </Link>
+            {post.serie === "comunidad" && (
+              <p className="text-xs font-semibold text-teal-800 mb-1">
+                Tema del mes · Comunidad Sakros
+              </p>
+            )}
             <p className="text-sm text-slate-500 mb-3">
               {new Date(post.date).toLocaleDateString("es-CL", {
                 year: "numeric",
