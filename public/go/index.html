@@ -309,7 +309,7 @@ function reportarError(tipo,mensaje,detalle){
 window.addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportarError('error',e.message,(e.error&&e.error.stack)||((e.filename||'')+':'+e.lineno+':'+e.colno))});
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.code==='cancelled'||r.name==='AbortError'))return;reportarError('promesa',(r&&r.message)||(r&&r.code)||String(r),r&&r.stack)});
 const VIDEOS_B64={};
-const VIDEOS={'stepupkd':'x','saltorodillas':'x','stepuprap':'x','discorodilla':'x','stepupbarra':'x','estocadarodilla':'x','splitjerk':'x','peso-muerto-cajon':'x','md-corte':'x','md-cruce':'x','prep-core-2':'x','remo-banda-pie':'x','monster-walk-2':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion-2':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa-2':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','puente-abrazo':'x','abdomen-b-rodillas':'x','abdomen-b-completa':'x','bisagra-palo-2':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared-2':'x','flex-banco':'x','flex-suelo':'x','sentadilla-goblet':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda-2':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna-2':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior-2':'x','sentadilla-silla-2':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
+const VIDEOS={'pilar-r1':'x','pilar-r2':'x','pilar-r3':'x','pilar-r4':'x','stepupkd':'x','saltorodillas':'x','stepuprap':'x','discorodilla':'x','stepupbarra':'x','estocadarodilla':'x','splitjerk':'x','peso-muerto-cajon':'x','md-corte':'x','md-cruce':'x','prep-core-2':'x','remo-banda-pie':'x','monster-walk-2':'x','caida-lateral':'x','act-carrera':'x','bajada-flexion':'x','bulgara-mancuernas':'x','caida-una-pierna':'x','calentamiento-activo':'x','cosaca':'x','estocada-disco':'x','estocada-iso-banda':'x','goblet-cajon':'x','jump-shrug':'x','lanz-vertical':'x','levantar-mesa':'x','marcha':'x','push-jerk':'x','rally':'x','rdl-barra':'x','rdl-una-pierna':'x','rollout':'x','sent-banda':'x','abdomen-b':'x','elev-rotacion-2':'x','bajada-core':'x','banca-mancuernas':'x','birddog-codo':'x','brazos-frente':'x','chop':'x','clamshell':'x','elev-pausa-2':'x','sent-una-pierna':'x','equilibrio':'x','hip-thrust':'x','lanz-over':'x','lanz-rot-pie':'x','rodillo-completo':'x','rot-cadera-cajon':'x','rot-tronco-arrod':'x','sent-apoyo':'x','wallsit':'x','remo-banda':'x','pared-corte':'x','pared-cruce':'x','pilar-pared':'x','act-piernas':'x','act-tren-sup':'x','act-completa':'x','plancha':'x','remo-mancuerna':'x','plancha-rodilla-codo':'x','estocada-despegue':'x','toque-sentadilla':'x','gateo-suspendido':'x','step-up':'x','lanz-frontal':'x','flexion-cajon':'x','tejido-b':'x','prep-core':'x','rodillo-pies':'x','power-clean':'x','remo-barra':'x','equilibrio-suelo':'x','birddog-banda':'x','faslr2':'x','faslr3':'x','activacion-a':'x','apertura-lado':'x','aterrizaje-2':'x','aterrizar':'x','bajada-escalon':'x','birddog':'x','birddog-rodillas':'x','puente-abrazo':'x','abdomen-b-rodillas':'x','abdomen-b-completa':'x','bisagra-palo-2':'x','circulo-hombro':'x','clean':'x','copenhague':'x','deadbug':'x','deadbug-disco':'x','dominadas':'x','drop-jump':'x','equilibrio-rodilla':'x','faslr1':'x','fds1':'x','fil2':'x','flex-pared-2':'x','flex-banco':'x','flex-suelo':'x','sentadilla-goblet':'x','flexiones':'x','flexor-cadera':'x','fsm1':'x','fsm2':'x','ftspu2':'x','goblet-profunda-2':'x','granjero':'x','hombro-atacante':'x','jalon-banda':'x','landmine-jammer':'x','landmine-press':'x','lanz-atras':'x','lanz-rotacional':'x','lanz-supino':'x','lateral-abduccion':'x','lateral-completa':'x','lateral-rodillas':'x','mini-band':'x','movilidad-cadera':'x','pallof-pie':'x','pallof-semirrodillas':'x','pase-pecho':'x','paseo-maleta':'x','peso-muerto':'x','pilar':'x','plancha-lateral':'x','pm-una-pierna-2':'x','pmr-mancuernas':'x','press-sentado':'x','puente':'x','puente-bilateral':'x','puente-una-pierna':'x','push-press':'x','remo-bisagra':'x','respiracion-diafragmatica':'x','salto-ataque':'x','salto-bloqueo':'x','sent-frontal':'x','sentadilla-cajon':'x','sentadilla-posterior-2':'x','sentadilla-silla-2':'x','skater':'x','snap-down':'x','split-squat':'x','swing':'x','tejido-a':'x','toque-hombro':'x','zancada-estatica':'x','zancada-lateral':'x','zancada-rodilla':'x'};const _vurl={};
 function videoURL(k){return '/go/media/'+k+'.mp4'}
 /* Dosis en palabras: «3×8/lado · 3 s» → «3 series de 8 repeticiones por lado · aguanta 3 s en cada repetición». Solo para mostrar. */
 function presTxt(t){t=String(t||'');
@@ -322,13 +322,13 @@ function presTxt(t){t=String(t||'');
 const RES={
   tejidoA:['Rodillo en gemelos','isquiotibiales','cuádriceps','pelotita en glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
   tejidoB:['Rack en trapecio','dorsal ancho','rotadores del hombro','pelotita en gemelos y glúteo','kettlebell en psoas · elige 2–3 grupos, 45–90 s cada uno'],
-  movA:['Aductores en cuatro apoyos','psoas en caballero','rotación','extensión de piernas','rotación de tronco en caballero · 3 por lado'],
+  movA:['Aductores en cuatro apoyos','psoas en caballero','rotación','extensión de piernas','rotación de tronco en caballero','isquiotibiales sentado con rotación','90/90 de cadera · 3 por lado'],
   pilarA:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado · sin pausa'],
   pilarB:['Plancha frontal 30 s','plancha lateral 20 s/lado','puente de glúteo','Pallof ×8/lado','pared: marching y switches'],
-  actA:['Mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
-  actB:['Snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
+  actA:['Glúteo sobre cajón','mini band lateral y skips A','snap-down ×5','aterrizaje a dos pies ×3','aterrizaje a una pierna ×3/lado'],
+  actB:['Glúteo sobre cajón','snap-down ×5','snap-down a una pierna ×3/lado','aterrizaje lateral a una pierna ×3/lado'],
   xmsuelo:['Activa el suelo pélvico antes de cada esfuerzo','exhala al empujar','progresa de acostado a de pie'],
-  vhombro:['Rotación externa con banda ×10/lado','Y-T-W ×6 cada letra','flexión de escápula ×10']};
+  vhombro:['Rotación externa con banda ×10/lado','Y-T-W ×6 cada letra','flexión de escápula ×10','kettlebell boca arriba 20 s + 5 talones/brazo']};
 RES.movB=RES.movA;
 const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suelo (bicho muerto): el tronco no se mueve.',
   puenteexp:'extensión de cadera explosiva y bajada controlada.',kpuentex:'extensión de cadera explosiva y bajada controlada.',
@@ -339,8 +339,10 @@ const RESC={pallof:'cadera arriba (plancha lateral) o zona lumbar pegada al suel
 const RES_NO=/^(Tiempo|Vueltas|Series|Circuito|Puntos de control|Test|Semanas|Desde la semana|Intensidad|Si tienes|Variante|Ritmo|Pregúntate|Progresión|Orden|Trabajo|Cada repetición|Mantén|Reacciona|Lanzado|Con trineo|Extiende|Arriba|Palo apoyado|Maleta|Knack|La misma vuelta)/i;
 /* «Cómo se hace» por etapa: si el ejercicio trae pasosW ([desde, hasta, pasos, clave?] por tramo de semanas),
    se muestra solo el tramo de la semana s (y su clave, si la trae); si no, los pasos y la clave de siempre. */
-function etapaEj(id,s){const x=EX[id];if(!x||!x.pasosW||(x.etapasEn&&!x.etapasEn.includes(prog())))return null;s=+s||1;
-  return x.pasosW.find(e=>s>=e[0]&&s<=e[1])||(s<x.pasosW[0][0]?x.pasosW[0]:x.pasosW[x.pasosW.length-1])}
+function etapaEj(id,s){const x=EX[id];if(!x)return null;const R=prog()==='rend'&&x.pasosR,W=R||x.pasosW;
+  if(!W||(!R&&x.etapasEn&&!x.etapasEn.includes(prog())))return null;s=+s||1;
+  if(R){const e=R[pilarEtapa(s)-1];return [s,s,e[0],e[1]]}
+  return W.find(e=>s>=e[0]&&s<=e[1])||(s<W[0][0]?W[0]:W[W.length-1])}
 // Texto según el sexo del perfil: muestra solo lo que corresponde a esa persona (Prefiero no decirlo sigue la dosis de mujeres,
 // como PP). Sin sexo en el perfil, queda el texto completo.
 const sxTxt=()=>{const x=atl().sexo;return x==='H'?'H':(x==='M'||x==='N')?'M':''};
@@ -360,8 +362,8 @@ const QH={
  movB:'Movimientos suaves para soltar la cadera y la espalda: 3 repeticiones de cada uno por lado.',
  pilarA:'Un circuito de abdomen sin pausa: plancha de frente, plancha de lado, puente de glúteo y Pallof con banda.',
  pilarB:'El mismo circuito de abdomen y, al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
- actA:'Pasos de lado con una banda en las piernas y saltitos; después practicas caer de un salto suave y quieto.',
- actB:'Practicas caer de un salto: primero con los dos pies y después con uno, quedándote quieto 2 s.',
+ actA:'Con el pecho sobre un cajón subes las piernas; pasos de lado con una banda en las piernas y saltitos; después practicas caer de un salto suave y quieto.',
+ actB:'Con el pecho sobre un cajón subes las piernas y practicas caer de un salto: primero con los dos pies y después con uno, quedándote quieto 2 s.',
  prepA:'Rodillo, movilidad y activación para llegar listo al entrenamiento.',
  prepB:'Rodillo y, apoyado en la pared, subes las rodillas y cambias de pierna rápido.',
  // Rendimiento: potencia y fuerza
@@ -541,7 +543,7 @@ salidadecision:'Un compañero amaga y elige un lado a último momento; sales hac
  factPC:'Movilidad de tobillo y espalda, respiraciones y, al final, sentadilla, flexión, remo y bird dog.',
  factPR:'Movilidad de tobillo, respiraciones y saltitos, cayendo suave.',
  // Vóley y otros
- vhombro:'Ejercicios con banda para el hombro: giros hacia afuera y brazos en forma de Y, T y W.',
+ vhombro:'Ejercicios con banda para el hombro (giros hacia afuera y brazos en forma de Y, T y W) y, boca arriba, sostienes una kettlebell con el brazo estirado.',
  vsalto:'Das 3 pasos de carrera y saltas con los dos pies como para rematar.',
  vbloqueo:'Te desplazas de lado y saltas con los brazos arriba, como para bloquear.',
  vrally:'Repeticiones cortas que imitan un punto: te desplazas, te tiras al suelo, te levantas y saltas.',
@@ -576,6 +578,7 @@ salidadecision:'Un compañero amaga y elige un lado a último momento; sales hac
 };
 function resumenEj(id,V){
   const pasos=V.pasos||[];
+  if(/^pilar[AB]$/.test(id)&&prog()==='rend'&&EX[id].n===V.n)return {qh:'Un circuito de abdomen sin pausa que cambia cada 2 semanas: planchas (o el oso), puente de glúteo y Pallof con banda, que termina de pie con un pie en el cajón.'+(id==='pilarB'&&pilarEtapa(UI.sem)<=2?' Al final, apoyado en la pared, subes las rodillas y cambias de pierna rápido.':'')};
   if(QH[id]&&(EX[id]?EX[id].n:V.n)===V.n)return {qh:QH[id]};
   if(RES[id]&&V.n===EX[id].n)return {lista:RES[id]};
   if(RESC[id]&&V.n===EX[id].n)return {clave:RESC[id]};
@@ -628,7 +631,7 @@ function mediaAnim(a,alt,cls){
 const VID_REND={gflex:'flexiones',mdcut:'md-corte',mdcross:'md-cruce'};
 // Fundamentos: la flexión de los niveles 1 y 2 es en la pared; el nivel 3, en el suelo.
 // Skater: en las semanas 5–7 el plan pide la caída lateral, que tiene su propio video.
-const vidNivel=id=>id==='xempuje'&&nivelDe(id)<=2?'flex-pared-2':id==='skater'&&UI.sem>=5&&UI.sem<=7?'caida-lateral'
+const vidNivel=id=>/^pilar[AB]$/.test(id)&&prog()==='rend'?'pilar-r'+pilarEtapa(UI.sem):id==='xempuje'&&nivelDe(id)<=2?'flex-pared-2':id==='skater'&&UI.sem>=5&&UI.sem<=7?'caida-lateral'
   :id==='xplancha'&&UI.sem>=5?(UI.sem<=6?'plancha-lateral':'toque-hombro'):id==='pallof'?(UI.sem<=4?'plancha-lateral':'deadbug'):id==='gcoreb'&&UI.sem>=7?'abdomen-b-completa':id==='gflex'&&prog()==='global'?(UI.sem<=2?'flex-pared-2':UI.sem<=6?'flex-banco':'flex-suelo'):id==='gsilla'&&UI.sem>=5?'sentadilla-goblet':null;
 const vidDe=(id,V)=>{const k=EX[id]&&(vidNivel(id)||(esRend()&&VID_REND[id])||EX[id].video);return k&&VIDEOS[k]&&V.n===EX[id].n?k:null};
 const IMGS={"boxsquat-0":"/go/img/boxsquat-0.jpg","boxsquat-1":"/go/img/boxsquat-1.jpg","bulgara-0":"/go/img/bulgara-0.jpg","bulgara-1":"/go/img/bulgara-1.jpg","caida-0":"/go/img/caida-0.jpg","caida-1":"/go/img/caida-1.jpg","chop-0":"/go/img/chop-0.jpg","chop-1":"/go/img/chop-1.jpg","cinta-0":"/go/img/cinta-0.jpg","cinta-1":"/go/img/cinta-1.jpg","curl-0":"/go/img/curl-0.jpg","curl-1":"/go/img/curl-1.jpg","deadbug-0":"/go/img/deadbug-0.jpg","deadbug-1":"/go/img/deadbug-1.jpg","dominadas-0":"/go/img/dominadas-0.jpg","dominadas-1":"/go/img/dominadas-1.jpg","drop-0":"/go/img/drop-0.jpg","drop-1":"/go/img/drop-1.jpg","extension-0":"/go/img/extension-0.jpg","facepull-0":"/go/img/facepull-0.jpg","facepull-1":"/go/img/facepull-1.jpg","flexinc-0":"/go/img/flexinc-0.jpg","flexinc-1":"/go/img/flexinc-1.jpg","flexor-0":"/go/img/flexor-0.jpg","flexor-1":"/go/img/flexor-1.jpg","flexsuelo-0":"/go/img/flexsuelo-0.jpg","flexsuelo-1":"/go/img/flexsuelo-1.jpg","gato-0":"/go/img/gato-0.jpg","gato-1":"/go/img/gato-1.jpg","goblet-0":"/go/img/goblet-0.jpg","goblet-1":"/go/img/goblet-1.jpg","granjero-1":"/go/img/granjero-1.jpg","hipthrust-0":"/go/img/hipthrust-0.jpg","hipthrust-1":"/go/img/hipthrust-1.jpg","jalon-0":"/go/img/jalon-0.jpg","jalon-1":"/go/img/jalon-1.jpg","jammer-0":"/go/img/jammer-0.jpg","jammer-1":"/go/img/jammer-1.jpg","landmine-0":"/go/img/landmine-0.jpg","landmine-1":"/go/img/landmine-1.jpg","lanzatras-0":"/go/img/lanzatras-0.jpg","lanzatras-1":"/go/img/lanzatras-1.jpg","lanzover-0":"/go/img/lanzover-0.jpg","lanzover-1":"/go/img/lanzover-1.jpg","lanzpecho-0":"/go/img/lanzpecho-0.jpg","lanzpecho-1":"/go/img/lanzpecho-1.jpg","lanzscoop-0":"/go/img/lanzscoop-0.jpg","lanzscoop-1":"/go/img/lanzscoop-1.jpg","lanzsup-0":"/go/img/lanzsup-0.jpg","lanzsup-1":"/go/img/lanzsup-1.jpg","martillo-0":"/go/img/martillo-0.jpg","martillo-1":"/go/img/martillo-1.jpg","monster-0":"/go/img/monster-0.jpg","monster-1":"/go/img/monster-1.jpg","muerto-1":"/go/img/muerto-1.jpg","nordic-0":"/go/img/nordic-0.jpg","nordic-1":"/go/img/nordic-1.jpg","pallof-0":"/go/img/pallof-0.jpg","pallof-1":"/go/img/pallof-1.jpg","pared-0":"/go/img/pared-0.jpg","pared-1":"/go/img/pared-1.jpg","patada-0":"/go/img/patada-0.jpg","patada-1":"/go/img/patada-1.jpg","plancha-0":"/go/img/plancha-0.jpg","plancha-1":"/go/img/plancha-1.jpg","pressh-0":"/go/img/pressh-0.jpg","pressh-1":"/go/img/pressh-1.jpg","puente-0":"/go/img/puente-0.jpg","puente-1":"/go/img/puente-1.jpg","puentepierna-0":"/go/img/puentepierna-0.jpg","puentepierna-1":"/go/img/puentepierna-1.jpg","pushpress-0":"/go/img/pushpress-0.jpg","pushpress-1":"/go/img/pushpress-1.jpg","rdl-0":"/go/img/rdl-0.jpg","remo-0":"/go/img/remo-0.jpg","remo-1":"/go/img/remo-1.jpg","remobarra-0":"/go/img/remobarra-0.jpg","remobarra-1":"/go/img/remobarra-1.jpg","remobis-1":"/go/img/remobis-1.jpg","remoinv-0":"/go/img/remoinv-0.jpg","remoinv-1":"/go/img/remoinv-1.jpg","remomanc-0":"/go/img/remomanc-0.jpg","remomanc-1":"/go/img/remomanc-1.jpg","rollout-0":"/go/img/rollout-0.jpg","rollout-1":"/go/img/rollout-1.jpg","sakbisagra-1":"/go/img/sakbisagra-1.jpg","sakbisagra-2":"/go/img/sakbisagra-2.jpg","sakbisagra-3":"/go/img/sakbisagra-3.jpg","sakcajon-1":"/go/img/sakcajon-1.jpg","sakcajon-2":"/go/img/sakcajon-2.jpg","sakcajon-3":"/go/img/sakcajon-3.jpg","sakcolgado-1":"/go/img/sakcolgado-1.jpg","sakcolgado-2":"/go/img/sakcolgado-2.jpg","sakfrontal-1":"/go/img/sakfrontal-1.jpg","sakfrontal-2":"/go/img/sakfrontal-2.jpg","sakfrontal-3":"/go/img/sakfrontal-3.jpg","sakfrontal-4":"/go/img/sakfrontal-4.jpg","sakmuerto-1":"/go/img/sakmuerto-1.jpg","sakmuerto-2":"/go/img/sakmuerto-2.jpg","sakplancha-1":"/go/img/sakplancha-1.jpg","sakplancha-2":"/go/img/sakplancha-2.jpg","sakpuentex-1":"/go/img/sakpuentex-1.jpg","sakpuentex-2":"/go/img/sakpuentex-2.jpg","sakrodillo-1":"/go/img/sakrodillo-1.jpg","sakrodillo-2":"/go/img/sakrodillo-2.jpg","sakrodillo-3":"/go/img/sakrodillo-3.jpg","saksentadilla-1":"/go/img/saksentadilla-1.jpg","saksentadilla-2":"/go/img/saksentadilla-2.jpg","saktiron-1":"/go/img/saktiron-1.jpg","salida-0":"/go/img/salida-0.jpg","salida-1":"/go/img/salida-1.jpg","salto-0":"/go/img/salto-0.jpg","salto-1":"/go/img/salto-1.jpg","shrug-0":"/go/img/shrug-0.jpg","shrug-1":"/go/img/shrug-1.jpg","sidebridge-0":"/go/img/sidebridge-0.jpg","sidebridge-1":"/go/img/sidebridge-1.jpg","skater-0":"/go/img/skater-0.jpg","skater-1":"/go/img/skater-1.jpg","skip-0":"/go/img/skip-0.jpg","skip-1":"/go/img/skip-1.jpg","sledpush-0":"/go/img/sledpush-0.jpg","sledpush-1":"/go/img/sledpush-1.jpg","split-0":"/go/img/split-0.jpg","split-1":"/go/img/split-1.jpg","stepup-0":"/go/img/stepup-0.jpg","stepup-1":"/go/img/stepup-1.jpg","swing-0":"/go/img/swing-0.jpg","swing-1":"/go/img/swing-1.jpg","talones-0":"/go/img/talones-0.jpg","talones-1":"/go/img/talones-1.jpg","tobillo-0":"/go/img/tobillo-0.jpg","trapbar-0":"/go/img/trapbar-0.jpg","trapbar-1":"/go/img/trapbar-1.jpg","tricep-0":"/go/img/tricep-0.jpg","tricep-1":"/go/img/tricep-1.jpg","trineo-0":"/go/img/trineo-0.jpg","trineo-1":"/go/img/trineo-1.jpg","trote-0":"/go/img/trote-0.jpg","wgs-0":"/go/img/wgs-0.jpg","wgs-1":"/go/img/wgs-1.jpg"};
@@ -663,6 +666,8 @@ const EX={
   'Rotación: en la misma posición, apoya las manos en el suelo, una por dentro de la pierna adelantada y la otra a la misma altura. Rota el tronco abriendo un brazo hacia el techo. 5 rotaciones de un lado y 5 del otro.',
   'Extensión de piernas: con las manos en el suelo, sube la pelvis buscando estirar la pierna de adelante y la de atrás. 5 repeticiones. Después cambia de pierna y repite los pasos 2 a 4.',
   'Rotación de tronco en caballero: rodilla de atrás en el suelo con los dedos del pie extendidos (mecanismo de Windlass), glúteo activo, espalda recta y todo a 90°. Las dos manos adelante; una se abre hacia atrás rotando el tronco al máximo mientras la otra se mantiene activa adelante. 5 por lado.',
+  'Isquiotibiales sentado con rotación: sentado, una pierna estirada y la otra doblada. Lleva el pecho hacia la pierna estirada y después abre los brazos rotando el tronco hacia atrás. 5 por lado.',
+  '90/90 de cadera con banda: sentado con las dos rodillas dobladas a 90°, una adelante y la otra al lado. Con la espalda recta y la banda fija tomada con las manos, lleva el pecho sobre la pierna de adelante hasta sentir el glúteo y vuelve. 5 por lado.',
   'Variantes para los mismos patrones (cambia una por sesión): 90/90 de cadera con cambio de lado ×5/lado; estocada «Spiderman» con alcance hacia arriba ×5/lado; libro abierto de costado ×5/lado; tobillo en la pared ×10/lado; gato-camello segmentario ×6.'],
   clave:'Contención abdominal y columna neutra en todo el bloque. Es movilidad activa: si se pierde el glúteo o la posición, acorta el rango.'},
  pilarA:{n:'Preparación del pilar',video:'pilar',img:[['plancha-0','Plancha frontal: antebrazos, cuerpo alineado'],['sakplancha-2','Plancha lateral: cadera arriba'],['puente-1','Puente glúteo: cadera arriba'],['pallof-1','Pallof: brazos extendidos, tronco quieto']],pasosW:[[1,4,
@@ -700,17 +705,19 @@ const EX={
    'Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
    'Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.'],clave:'La pared enseña la inclinación de las salidas: cadera adelantada, sin quebrarse.'},
  actA:{n:'Activación: aterrizajes y frenadas',video:'activacion-a',img:[['sakcajon-1','Snap-down, inicio: de puntillas y brazos arriba (triple extensión)'],['sakcajon-2','Snap-down: baja de golpe a la posición de aterrizaje y congela 2 s'],['drop-1','Aterrizaje a dos pies: rodillas sobre los pies'],['caida-1','Aterrizaje a una pierna: frena 2 s']],pasos:[
+  'Glúteo en cuatro apoyos sobre cajón: el pecho apoyado en un cajón o banco y las rodillas en el suelo. Sube las dos piernas estiradas hasta la línea del cuerpo apretando los glúteos, sin arquear la zona lumbar: 6 veces. Después, 4 por pierna.',
   'Mini band lateral ×10 pasos por lado y skips A 2×15 m.',
   'Snap-down: de puntillas con los brazos arriba, baja de golpe a la posición de aterrizaje (cadera atrás, rodillas sobre los pies, brazos atrás) y congela 2 s. ×5.',
   'Aterrizaje a dos pies: pequeño salto vertical y caída silenciosa, aguantando 2 s. ×3.',
   'Aterrizaje a una pierna: salto corto hacia delante y caída a una pierna, aguanta 2 s sin que la rodilla se vaya hacia dentro. ×3 por lado.',
-  'Series: hombres 1 de cada ejercicio, mujeres 2, con foco extra en la rodilla alineada con el pie. Tiempo: 2 min por serie.'],
+  'Series: hombres 1 de cada ejercicio, mujeres 2, con foco extra en la rodilla alineada con el pie. Tiempo: 2–3 min por serie.'],
   clave:'Es preparación, no fatiga: cada caída limpia, silenciosa y con la rodilla sobre el pie. Así llegas listo a la pliometría.'},
  actB:{n:'Activación: frenadas y aterrizajes',video:'aterrizar',img:[['sakcajon-1','Snap-down, inicio: de puntillas y brazos arriba (triple extensión)'],['sakcajon-2','Snap-down: baja de golpe a la posición de aterrizaje y congela 2 s'],['salida-1','Aceleración corta antes de frenar'],['caida-1','Aterrizaje lateral a una pierna']],pasos:[
+  'Glúteo en cuatro apoyos sobre cajón: el pecho apoyado en un cajón o banco y las rodillas en el suelo. Sube las dos piernas estiradas hasta la línea del cuerpo apretando los glúteos, sin arquear la zona lumbar: 6 veces. Después, 4 por pierna.',
   'Snap-down ×5: de puntillas con los brazos arriba, baja de golpe a la posición de aterrizaje y congela 2 s.',
   'Snap-down a una pierna ×3 por lado: de puntillas con los brazos arriba, baja de golpe a una pierna a la posición de aterrizaje y congela 2 s, con la rodilla sobre el pie y la pelvis nivelada.',
   'Aterrizaje lateral a una pierna: salto lateral corto y caída estable 2 s. ×3 por lado.',
-  'Series: hombres 1 de cada ejercicio, mujeres 2. Tiempo: 2 min por serie.'],
+  'Series: hombres 1 de cada ejercicio, mujeres 2. Tiempo: 2–3 min por serie.'],
   clave:'Frenar bien protege la rodilla y prepara las salidas y los sprints del día.'},
  prepA:{n:'Preparación de movimiento',img:[['sakrodillo-1','Rodillo en cuádriceps: apoyo en antebrazos'],['sakrodillo-2','Rodillo en isquiotibiales: una pierna'],['sakrodillo-3','Rodillo en isquiotibiales: dos piernas'],['wgs-0','World\'s Greatest Stretch: zancada larga'],['wgs-1','Codo hacia el empeine'],['puente-1','Glute bridge: cadera arriba'],['tobillo-0','Tobillo en la pared'],['skip-1','Skips A: rodilla a la cadera']],pasos:[
   'Rodillo 1 min antes de empezar: cuádriceps boca abajo apoyado en antebrazos e isquiotibiales sentado, rodando lento de la rodilla a la cadera.',
@@ -1049,10 +1056,16 @@ EX.salidadecision={n:'Salida reactiva con decisión',img:[],pasos:[
   clave:'Reacciona a lo que pasa, no a lo que crees que va a pasar: primer paso corto y hacia el lado correcto.'};
 const PARED_DE={mdcut:'mdpcorte',mdcross:'mdpcruce'};
 const PARED_P=[0,1,2,3,4,5,6,7].map(i=>i===3||i===7?'1×10 s/lado + 3 switches por lado':'1×10 s/lado + 5 switches por lado');
-function conPared(r){
+// Desde la semana 5 (y en el bloque 2) la pared va 1 vez por semana, el primer día; el resto de los días el ejercicio
+// parte directo con el desplazamiento, sin la pared.
+const paredHoy=(d,s)=>!((+s||1)>=5||bk()>1)||d===DIAS()[0];
+const sinPared=p=>(p||[]).map(x=>String(x).replace(/pared 1×10 s\/lado \+ /,''));
+function conPared(r,d,s){
   if(!esRend())return r;
-  const out=[];
+  const out=[],hoy=d==null||paredHoy(d,s);
   r.forEach(it=>{const pid=PARED_DE[it.id];
+    if(pid&&!hoy){out.push({...it,p:sinPared(it.p)});return}
+    if(it.id==='pilarB'&&pilarEtapa(s)>2){out.push({...it,id:'pilarA'});return}// sin pared desde la semana 5
     if(pid&&!r.some(x=>x.id===pid)){out.push({id:pid,b:it.b,blq:it.blq,p:PARED_P,tm:3});out.push({...it,p:(it.p||[]).map(x=>String(x).replace(/pared 1×10 s\/lado \+ /,'')),tm:9})}
     else out.push(it)});
   return out;
@@ -2662,6 +2675,7 @@ Object.assign(EX,{
   'Rotación externa con banda a 90° (codo a la altura del hombro): 10 por lado, bajada lenta en 3 s.',
   'Y-T-W en bisagra de cadera: 6 de cada letra, pulgares hacia arriba y escápulas atrás y abajo.',
   'Flexión de escápula (push-up plus) en plancha alta: 10, empujando el suelo al final.',
+  'Estabilidad con kettlebell boca arriba: sube la kettlebell con las dos manos y déjala con un brazo estirado hacia el techo, la muñeca recta. Aguanta 20 s y luego, sin que el brazo se mueva, sube las piernas a 90° y baja un talón por vez 5 veces. Cambia de brazo.',
   'Puntos de control: el cuello relajado y el movimiento sale de la escápula, no de la zona lumbar.'],
   clave:'El hombro del atacante recibe cientos de remates por semana: este bloque prepara el manguito rotador y la escápula para frenar el brazo.'},
  vsalto:{n:'Salto de ataque (aproximación de 3 pasos)',video:'salto-ataque',img:[],pasos:[
@@ -2689,7 +2703,7 @@ const VOLEY_SUST={salidas:'vsalto',sprint:'vbloqueo',t3030:'vrally'};
 const VOLEY_P={vsalto:['3×4 · pausa 5–10 s','4×4 · pausa 5–10 s','4×5 · pausa 5–10 s','2×3 · descarga','4×3 · pausa 5–10 s','4×4 · pausa 5–10 s','5×3 · pausa 5–10 s','Test: alcance en salto de ataque'],
   vbloqueo:['3×3/lado · calle y diagonal','3×4/lado · calle y diagonal','4×4/lado · calle y diagonal','2×3/lado · descarga','4×3/lado · calle y diagonal','4×3/lado · calle y diagonal','4×4/lado · calle y diagonal','2×3/lado'],
   vrally:['2×6','2×8','3×8','1×6 · descarga','3×6','3×8','3×8','Test: 10 rallies'],vhombro:Array(8).fill('1 vuelta')};
-const VOLEY_TM={vsalto:6,vbloqueo:6,vrally:12,vhombro:3};
+const VOLEY_TM={vsalto:6,vbloqueo:6,vrally:12,vhombro:4};
 function voley(r,d){
   if(!esVoley())return r;
   const out=r.map(it=>{const id=VOLEY_SUST[it.id];if(!id)return it;return {...it,id,p:bk()>1&&id!=='vrally'?it.p:VOLEY_P[id],tm:VOLEY_TM[id]}});
@@ -2770,13 +2784,41 @@ function personal(r,d){
   if(ini.length){const iT=out.findIndex(x=>/^tejido/.test(x.id));out.splice(iT+1,0,...ini.map(mk))}
   return out;
 }
+// Rendimiento: pilar progresivo por etapas (semanas 1–2, 3–4, 5–6 y 7–8; en el bloque 2, las dos últimas).
+// Desde la semana 3 el oso reemplaza a la plancha frontal y desde la 5 el Pallof pasa a de pie con un pie en el cajón,
+// así el circuito sigue durando lo mismo.
+function pilarEtapa(s){s=+s||1;if(bk()>1)return s<=4?3:4;return s<=2?1:s<=4?2:s<=6?3:4}
+{
+ const FR='Plancha frontal 30 s: antebrazos bajo los hombros, glúteos y abdomen apretados, sin hundir la zona lumbar.',
+  OSO='Oso en cuatro apoyos (reemplaza a la plancha frontal): manos bajo los hombros y rodillas bajo la cadera, despegadas 2–3 cm del suelo, espalda neutra. Aguanta y levanta un pie por vez sin que la cadera se mueva: 5 por lado.',
+  LAT='Plancha lateral 20 s por lado: antebrazo bajo el hombro. Hazla con las rodillas apoyadas si cuesta mantener la cadera alta.',
+  PB='Puente de glúteo bilateral ×10: empuja con los talones hasta alinear rodilla, cadera y hombro, con las costillas abajo, y aguanta 2 s arriba. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+  PU='Puente de glúteo a una pierna ×6 por lado: empuja con el talón hasta alinear rodilla, cadera y hombro; la pelvis no cae hacia el lado libre. Si tu sesión ya trae el correctivo «Puente de glúteo con pierna elevada», aquí no hagas puente.',
+  PARED='Pared: inclínate unos 45° con las manos en la pared. Marching 2×5 por pierna (2 s arriba) y switches 3×3 explosivos.',
+  PAL='Pallof press ×8 por lado: banda a la altura del pecho; extiende los brazos y aguanta 2 s sin que el tronco gire.',
+  CAJ='Variante, una sesión por semana: cambia el puente por cuatro apoyos sobre cajón (va en la activación).',
+  E=[
+   ['plancha frontal 30 s → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado',[FR,LAT,PB,PAL,CAJ],
+    'Etapa 1 · semanas 1–2. Calidad antes que tiempo: si se pierde la posición, corta la serie.'],
+   ['oso → plancha lateral 20 s por lado → puente de glúteo → Pallof press ×8 por lado',[OSO,LAT,PB,PAL,CAJ],
+    'Etapa 2 · semanas 3–4: el oso reemplaza a la plancha frontal. La cadera no se mueve cuando sube el pie.'],
+   ['oso → plancha lateral 20 s por lado → puente a una pierna → Pallof con un pie en el cajón',
+    [OSO,LAT,PU,'Pallof con un pie en el cajón: de lado a la banda, un pie arriba del cajón con la rodilla alta y el otro en el suelo. Con la banda a la altura del pecho, extiende los brazos y aguanta 2 s sin que el tronco gire. 8 por lado.',CAJ],
+    'Etapa 3 · semanas 5–6: el Pallof pasa a de pie, como en la cancha. El tronco no gira hacia la banda.'],
+   ['oso → plancha lateral 20 s por lado → puente a una pierna → Pallof con la banda sobre la cabeza y un pie en el cajón',
+    [OSO,LAT,PU,'Pallof con la banda sobre la cabeza: la misma posición con un pie en el cajón; lleva la banda arriba de la cabeza con los codos altos y aguanta 2 s sin que el tronco gire ni la espalda se arquee. 8 por lado.',CAJ],
+    'Etapa 4 · semanas 7–8: la palanca más larga. Si la espalda se arquea, baja los brazos a la altura de la cara.']];
+ const mk=pared=>E.map(([c,L,k],i)=>{const pp=pared&&i<2;
+   return [['Tiempo: 3 min por vuelta'+(pp?', con la pared incluida.':'.'),'Circuito sin pausa entre ejercicios: '+c+(pp?' → pared':'')+'. Haz las vueltas que indica tu sesión.',...L,...(pp?[PARED]:[])],k]});
+ EX.pilarA.pasosR=mk(false);EX.pilarB.pasosR=mk(true);
+}
 // Rendimiento: la preparación dura 10–12 min (tejido 3 + correctivos 4 + pilar 3 + activación 2).
 function prepRend(r){
   if(!esRend())return r;
   // Pilar: 2 vueltas (1 en descarga) y un solo puente de glúteo que progresa: bilateral en las semanas 1–4 y a una
   // pierna en las 5–8. Si el correctivo de la evaluación ya es un puente, el pilar va sin puente (nunca dos a la vez).
-  const corrPuente=r.some(x=>x.id==='fhs2'),pared=id=>id==='pilarB'?' + pared':'';
-  const pilarP=id=>[0,1,2,3,4,5,6,7].map(i=>(i===3||i===7?'1 vuelta':'2 vueltas')+pared(id)+(corrPuente?' · sin puente (ya va en el correctivo)':i<4?' · puente bilateral':' · puente a una pierna'));
+  const corrPuente=r.some(x=>x.id==='fhs2'),pared=(id,i)=>id==='pilarB'&&i<4&&bk()===1?' + pared':'';
+  const pilarP=id=>[0,1,2,3,4,5,6,7].map(i=>(i===3||i===7?'1 vuelta':'2 vueltas')+pared(id,i)+(corrPuente?' · sin puente (ya va en el correctivo)':i<4?' · puente bilateral':' · puente a una pierna'));
   return r.map(it=>/^tejido[AB]$/.test(it.id)?{...it,p:Array(8).fill('2–3 min · 2 grupos, 45–90 s cada uno'),tm:3}:/^pilar[AB]$/.test(it.id)?{...it,p:pilarP(it.id),pM:undefined,tm:3}:/^act[AB]$/.test(it.id)?{...it,pM:undefined,tm:2}:it);
 }
 // Evaluación de movimiento de 12 o menos de 21: más tejido blando (3 grupos, 45–90 s cada uno) en todos los programas.
@@ -2901,7 +2943,7 @@ function prepDoce(r,d,s){
   const z=pg==='global'?'PC':zonaDia(d,s);let i=-1;r.forEach((it,j)=>{if(String(it.b).startsWith('1'))i=j});
   const out=r.slice();out.splice(i+1,0,{id:'fact'+z,b:'1z',tm:2,p:prepFill(s,'1 vuelta · 2 min')});return out;
 }
-function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conPared(conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(prepDoce(rows0(d,s),d,s)),d,s),d),d),d,s),s),d,s))))}
+function rows(d,s){if(esComp(d))return compRows(d);if(esPrep())return prepRows(d,s);return conPared(conEquipo(blq4(afinar(menosRend(variar(personal(voley(tejidoLargo(prepRend(prepDoce(rows0(d,s),d,s)),d,s),d),d),d,s),s),d,s))),d,s)}
 // Sin polea: el chop se hace con elástico.
 EX.kchopband={n:'Chop o lift con elástico (diagonal)',video:'chop',img:[['chop-0','Inicio: arriba y al lado'],['chop-1','Final: diagonal abajo']],pasos:[
   'Ancla el elástico arriba, por ejemplo en lo alto del rack (chop), o abajo, cerca del suelo (lift).',
