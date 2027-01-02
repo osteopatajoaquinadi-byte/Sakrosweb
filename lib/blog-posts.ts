@@ -14,6 +14,18 @@ export type BlogPost = {
   // Artículo del tema del mes de la Comunidad Sakros: cierra invitando a la Comunidad.
   serie?: "comunidad";
   portada?: { src: string; alt: string };
+  // «Lo esencial»: 2 a 4 puntos al inicio, para quien solo lee lo primero.
+  resumen?: string[];
+  // Tarjeta de producto que aparece donde el cuerpo dice "[[cta]]".
+  cta?: {
+    kicker: string;
+    titulo: string;
+    texto: string;
+    puntos: string[];
+    href: string;
+    boton: string;
+    nota?: string;
+  };
 };
 
 export const blogPosts: BlogPost[] = [
@@ -26,26 +38,38 @@ export const blogPosts: BlogPost[] = [
     },
     title: "La importancia del sueño y 2 estrategias para dormir mejor",
     excerpt:
-      "Dormir mal no es solo cansancio: se asocia con más dolor, más riesgo metabólico y peor salud en general. Qué dicen los estudios y dos estrategias con evidencia para empezar a dormir mejor esta semana.",
+      "Una noche mala hace que te duela más al día siguiente. Por qué pasa, dos estrategias con evidencia para dormir mejor y un plan simple para los próximos 7 días.",
     date: "2027-01-02",
     draft: false,
+    resumen: [
+      "Una noche mala hace que te duela más al día siguiente.",
+      "Dormir con horarios regulares predice mejor tu salud que las horas que duermes.",
+      "Si no te duermes en unos 20 minutos, levántate y vuelve a la cama cuando tengas sueño.",
+    ],
+    cta: {
+      kicker: "Método R.E.S.T.",
+      titulo: "Duerme mejor en 21 días",
+      texto: "Las dos estrategias de este artículo, convertidas en un plan paso a paso con los 4 pilares del método.",
+      puntos: [
+        "Un plan de 21 días con una checklist simple para cada día",
+        "Respiraciones y relajaciones guiadas para bajar la alerta antes de dormir",
+        "Qué cenar y qué evitar para no sabotear tu sueño",
+        "Herramientas para medir tu sueño y ver cómo mejora semana a semana",
+        "Un solo pago de $39.990, acceso de por vida y 7 días de garantía",
+      ],
+      href: "https://www.metodorest.cl",
+      boton: "Conoce el Método R.E.S.T.",
+      nota: "También viene incluido en la Comunidad Sakros, por $14.990 al mes y sin permanencia.",
+    },
     body: [
       "Te acuestas cansado y no te duermes. O te duermes y a las 3 de la mañana estás mirando el techo. O duermes tus horas y despiertas igual de cansado. Después de los 40 es de lo que más escuchamos en consulta, y casi siempre va de la mano con otra cosa: dolor de espalda, dolores de cabeza, menos energía para entrenar.",
-      "Este es el segundo tema de la Comunidad Sakros. Primero vemos por qué el sueño importa tanto y después dos estrategias con evidencia que puedes empezar hoy.",
-      "## Cuánto hay que dormir",
-      "La Academia Estadounidense de Medicina del Sueño y la Sociedad de Investigación del Sueño revisaron la evidencia y concluyeron que un adulto necesita dormir 7 horas o más por noche, de forma regular, para cuidar su salud (Watson y colaboradores, 2015).",
-      "Un metaanálisis de 16 estudios que siguieron a casi 1,4 millones de personas encontró que dormir poco se asoció con un 12 % más de riesgo de morir por cualquier causa. Dormir mucho también se asoció con más riesgo, aunque en ese caso puede ser señal de otra enfermedad y no su causa (Cappuccio y colaboradores, 2010).",
-      "## Dormir mal también pesa en el metabolismo",
-      "Otro metaanálisis del mismo grupo, con más de 100.000 personas seguidas por años, encontró que dormir 5 a 6 horas o menos se asoció con un 28 % más de riesgo de diabetes tipo 2. Y la calidad pesó todavía más: costar quedarse dormido se asoció con un 57 % más de riesgo, y despertarse en la noche sin poder volver a dormir, con un 84 % más (Cappuccio y colaboradores, 2010).",
-      "[[img:/images/blog/sueno/sueno-diabetes.png|Gráfico: dormir 5 a 6 horas o menos se asoció con 28 % más riesgo de diabetes tipo 2; costar quedarse dormido con 57 % más, y despertarse en la noche sin poder volver a dormir con 84 % más (Cappuccio y colaboradores, 2010).]]",
-      "Son estudios que observan a las personas: muestran que dormir mal va de la mano con más riesgo, no prueban por sí solos que sea la causa. Pero el patrón se repite en muchos estudios y en millones de personas.",
-      "## Dormir mal hace que duela más",
+      "En 5 minutos: por qué dormir mal hace que te duela más y dos estrategias con evidencia que puedes empezar esta noche. Al final te dejo un plan para los próximos 7 días.",
+      "## Una noche mala hace que duela más",
       "En un experimento, una noche sin dormir bajó el umbral de dolor: estímulos que antes no dolían empezaron a doler, y el cerebro amplificó la señal en la zona que procesa el dolor. Y fuera del laboratorio, en personas comunes, una noche peor que la anterior predijo más dolor al día siguiente (Krause y colaboradores, 2019).",
       "Una revisión sobre sueño y dolor concluyó que dormir mal predice la aparición y el empeoramiento del dolor crónico, y que esa relación es más fuerte en ese sentido que al revés (Finan y colaboradores, 2013). Por eso en Sakros preguntamos por el sueño cuando alguien llega con dolor.",
       "## Estrategia 1: el mismo horario y luz por la mañana",
-      "Tu reloj interno decide cuándo te da sueño y cuándo despiertas. Se ordena con dos señales: la hora a la que te levantas y la luz que recibes en la mañana.",
-      "Un estudio que midió el sueño con un acelerómetro a casi 61.000 personas encontró que quienes tenían horarios de sueño más regulares tenían entre un 20 y un 48 % menos riesgo de morir en los años siguientes que el 20 % más irregular. La regularidad predijo mejor que las horas dormidas (Windred y colaboradores, 2024).",
-      "Y un metaanálisis de 53 estudios encontró que la exposición a luz intensa mejora los problemas de sueño, con un efecto de pequeño a moderado y algo mayor en el insomnio (van Maanen y colaboradores, 2016).",
+      "Lo sorprendente: la regularidad pesa más que las horas. Un estudio que midió el sueño con un acelerómetro a casi 61.000 personas encontró que quienes tenían horarios de sueño más regulares tenían entre un 20 y un 48 % menos riesgo de morir en los años siguientes que el 20 % más irregular. La regularidad predijo mejor que las horas dormidas (Windred y colaboradores, 2024).",
+      "Tu reloj interno decide cuándo te da sueño y cuándo despiertas. Se ordena con dos señales: la hora a la que te levantas y la luz que recibes en la mañana. Al reunir 53 estudios, la exposición a luz intensa mejoró los problemas de sueño, con un efecto de pequeño a moderado y algo mayor en el insomnio (van Maanen y colaboradores, 2016).",
       "[[img:/images/blog/sueno/regularidad-luz.png|Dos datos: horarios de sueño más regulares se asociaron con 20 a 48 % menos riesgo de morir (Windred y colaboradores, 2024, 60.977 personas); la terapia de luz mejoró los problemas de sueño (van Maanen y colaboradores, 2016, 53 estudios).]]",
       "Cómo hacerlo:",
       "1. Elige una hora para levantarte y respétala todos los días, también el fin de semana. Si una noche dormiste mal, levántate a la misma hora igual.",
@@ -53,16 +77,28 @@ export const blogPosts: BlogPost[] = [
       "3. En la noche haz lo contrario: luz baja y cálida en la casa la última hora antes de acostarte.",
       "## Estrategia 2: que la cama vuelva a ser para dormir",
       "Cuando pasas mucho rato despierto en la cama dando vueltas, mirando el celular o preocupándote, el cuerpo aprende que la cama es un lugar de alerta. La terapia cognitivo-conductual para el insomnio trabaja justamente eso, y es el tratamiento que el Colegio Estadounidense de Médicos recomienda como primera opción para el insomnio crónico, antes que los medicamentos (Qaseem y colaboradores, 2016).",
-      "Un metaanálisis de 20 ensayos clínicos, con personas de 56 años en promedio, mostró que con esta terapia se quedaron dormidas 19 minutos antes y pasaron 26 minutos menos despiertas durante la noche, y que la mejora se mantuvo en el tiempo, sin efectos adversos (Trauer y colaboradores, 2015).",
+      "Al reunir 20 ensayos clínicos, con personas de 56 años en promedio, esta terapia hizo que se quedaran dormidas 19 minutos antes y pasaran 26 minutos menos despiertas durante la noche, y la mejora se mantuvo en el tiempo, sin efectos adversos (Trauer y colaboradores, 2015).",
       "[[img:/images/blog/sueno/tcc-insomnio.png|Gráfico: con terapia cognitivo-conductual para el insomnio, las personas se durmieron 19 minutos antes y pasaron 26 minutos menos despiertas en la noche (Trauer y colaboradores, 2015).]]",
       "Cuatro de sus herramientas las puedes empezar a usar hoy:",
       "1. Acuéstate solo cuando tengas sueño, no solo cansancio. Sueño es cuando se te cierran los ojos.",
       "2. Si pasan unos 20 minutos y no te duermes, o despiertas y no vuelves a dormirte, levántate. Ve a otro lugar con luz baja, haz algo tranquilo, como leer en papel o respirar lento, y vuelve a la cama cuando te vuelva el sueño.",
       "3. Usa la cama para dormir y para la intimidad. No para el celular, el correo ni las series.",
       "4. Date media hora antes de acostarte para bajar el ritmo: sin pantallas, sin trabajo y sin conversaciones difíciles.",
-      "Los primeros días puedes dormir un poco menos: es normal y es parte del proceso. Con constancia, el cuerpo vuelve a asociar la cama con dormir.",
+      "## Tu plan para los próximos 7 días",
+      "1. Todos los días, también el fin de semana: levántate a la misma hora.",
+      "2. Cada mañana: 15 a 30 minutos de luz natural en la primera hora después de despertar.",
+      "3. Cada noche: la última hora con luz baja y la última media hora sin pantallas.",
+      "4. Si no te duermes en unos 20 minutos: levántate y vuelve a la cama cuando tengas sueño.",
+      "Los primeros días puedes dormir un poco menos: es normal y es parte del proceso. Al final de la semana, compara cómo te sientes al despertar y cuánto te duele.",
+      "## Por qué vale la pena",
+      "Tres datos para dimensionarlo:",
+      "1. Un adulto necesita dormir 7 horas o más por noche, de forma regular, según el consenso de las sociedades de medicina del sueño de Estados Unidos (Watson y colaboradores, 2015).",
+      "2. En casi 1,4 millones de personas, dormir poco se asoció con un 12 % más de riesgo de morir por cualquier causa (Cappuccio y colaboradores, 2010).",
+      "3. Dormir 5 a 6 horas o menos se asoció con un 28 % más de riesgo de diabetes tipo 2, y despertarse en la noche sin poder volver a dormir, con un 84 % más (Cappuccio y colaboradores, 2010).",
+      "Son estudios que observan a las personas: muestran que dormir mal va de la mano con más riesgo, no prueban por sí solos que sea la causa. Pero el patrón se repite en muchos estudios y en millones de personas.",
       "## Dónde encaja el Método R.E.S.T.",
-      "Estas dos estrategias son la base del Método R.E.S.T., nuestro programa de 21 días para dormir mejor: el ritmo de tu reloj interno, el eje intestino-cerebro, el sistema nervioso y el momento en que haces cada cosa del día. Viene incluido en la Comunidad Sakros.",
+      "Estas dos estrategias son la base del Método R.E.S.T., nuestro programa de 21 días para dormir mejor. Cada letra es un pilar: R de ritmo, tu reloj interno; E del eje intestino-cerebro, qué y cuándo comes; S del sistema nervioso, cómo bajas la alerta antes de dormir; y T de timing, a qué hora comes, entrenas y te expones a la luz.",
+      "[[cta]]",
       "## Cuándo consultar con tu médico",
       "Consulta si roncas fuerte o alguien te ha visto dejar de respirar mientras duermes, si te quedas dormido sin querer durante el día, si sientes las piernas inquietas en la noche o si el insomnio dura más de tres meses o viene con ánimo bajo o angustia. Son señales de problemas que tienen tratamiento específico, como la apnea del sueño.",
     ],
@@ -90,16 +126,22 @@ export const blogPosts: BlogPost[] = [
       "Con los años, la fuerza se pierde más rápido que el músculo, y pesa en tu salud más de lo que parece. Qué dicen los estudios sobre el músculo, el hueso, el ánimo y el sueño, y cómo empezar con seguridad.",
     date: "2026-12-31",
     draft: false,
+    resumen: [
+      "Con los años, la fuerza se pierde entre 2 y 5 veces más rápido que el músculo.",
+      "El hueso responde a la carga: en mujeres con baja masa ósea, la fuerza supervisada aumentó la densidad ósea de la columna.",
+      "Nunca es tarde: después de los 50, entrenar fuerza la aumentó entre un 24 y un 33 %.",
+      "Para empezar: evalúa cómo te mueves, prepara el cuerpo y entrena fuerza 2 a 3 veces por semana.",
+    ],
     body: [
       "Subir la escalera con las bolsas del supermercado. Levantarte del suelo después de jugar con tus nietos. Subir la maleta al auto. Son gestos de todos los días y todos dependen de la fuerza. Con los años la vamos perdiendo de a poco, y casi siempre lo notamos tarde.",
-      "Este es el primer artículo de los temas de la Comunidad Sakros: cada mes tomamos un tema que aparece todos los días en consulta y lo explicamos con la evidencia actual.",
+      "Este es el primer artículo de los temas de la Comunidad Sakros: cada mes tomamos un tema que aparece todos los días en consulta y lo explicamos con la evidencia actual. Al final te dejo 4 pasos para empezar.",
       "## La fuerza se va antes que el músculo",
       "La sarcopenia es la pérdida de músculo y de fuerza que llega con los años. El consenso europeo de sarcopenia la define hoy como una enfermedad del músculo que se va gestando a lo largo de la vida, y pone la baja fuerza como su rasgo principal. No es algo exclusivo de la vejez: puede empezar antes (Cruz-Jentoft y colaboradores, 2019).",
       "Una revisión que reunió los estudios que siguieron a las mismas personas durante años mostró algo llamativo: a los 75 años, la masa muscular baja cerca de un 1 % por año, pero la fuerza cae entre un 2,5 y un 4 % por año. La fuerza se va entre dos y cinco veces más rápido que el músculo (Mitchell y colaboradores, 2012). Esa pérdida no aparece de golpe: se va sumando desde la adultez media. Por eso los 40 son un muy buen momento para empezar.",
       "[[img:/images/blog/fuerza-40/fuerza-vs-musculo.png|Gráfico: a los 75 años, la masa muscular baja entre 0,6 y 1 % por año y la fuerza entre 2,5 y 4 % por año (Mitchell y colaboradores, 2012).]]",
       "## Tu fuerza dice mucho de tu salud",
       "El estudio PURE midió la fuerza de agarre (con qué fuerza aprietas la mano) a casi 140.000 personas de 35 a 70 años, en 17 países, entre ellos Chile. Por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa subió un 16 %. La fuerza de agarre predijo la mortalidad mejor que la presión arterial (Leong y colaboradores, 2015).",
-      "Un metaanálisis de 16 estudios encontró que las personas que hacen ejercicios de fuerza tienen entre un 10 y un 17 % menos de riesgo de morir por cualquier causa, de enfermedad cardiovascular, de cáncer y de diabetes. El mayor beneficio apareció con 30 a 60 minutos de fuerza a la semana (Momma y colaboradores, 2022).",
+      "Al reunir 16 estudios, las personas que hacen ejercicios de fuerza tuvieron entre un 10 y un 17 % menos de riesgo de morir por cualquier causa, de enfermedad cardiovascular, de cáncer y de diabetes. El mayor beneficio apareció con 30 a 60 minutos de fuerza a la semana (Momma y colaboradores, 2022).",
       "[[img:/images/blog/fuerza-40/fuerza-y-salud.png|Dos datos: 30 a 60 minutos de fuerza a la semana se asociaron con 10 a 20 % menos riesgo de morir; por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa sube 16 %.]]",
       "Ojo con cómo se leen estos datos: son estudios que observan a las personas, no ensayos. Muestran que la fuerza va de la mano con la salud, no prueban por sí solos que entrenar cambie ese riesgo. Lo que sí está probado en ensayos es que entrenar aumenta la fuerza a cualquier edad, y eso lo vemos más abajo.",
       "## El hueso también responde a la carga",
@@ -107,10 +149,10 @@ export const blogPosts: BlogPost[] = [
       "El grupo de fuerza aumentó la densidad ósea de la columna lumbar en casi un 3 % y mejoró en todas las pruebas físicas, mientras el grupo suave siguió perdiendo hueso. En 8 meses hubo un solo efecto adverso menor: una contractura lumbar (Watson y colaboradores, 2018). El hueso responde a la carga: si le pides más, se hace más fuerte.",
       "[[img:/images/blog/fuerza-40/liftmor-hueso.png|Gráfico del ensayo LIFTMOR: la densidad ósea lumbar subió 2,9 % con fuerza intensa supervisada y bajó 1,2 % con el programa suave en casa.]]",
       "## Nunca es tarde, pero la carga importa",
-      "Un metaanálisis de 47 estudios, con más de mil personas mayores de 50 años, encontró que con entrenamiento de fuerza las personas ganaron entre un 24 y un 33 % de fuerza según el ejercicio. Y quienes entrenaron con más intensidad mejoraron más (Peterson y colaboradores, 2010). Moverse ayuda, pero para ganar fuerza la carga tiene que ser suficiente.",
+      "Al reunir 47 estudios, con más de mil personas mayores de 50 años, se vio que con entrenamiento de fuerza las personas ganaron entre un 24 y un 33 % de fuerza según el ejercicio. Y quienes entrenaron con más intensidad mejoraron más (Peterson y colaboradores, 2010). Moverse ayuda, pero para ganar fuerza la carga tiene que ser suficiente.",
       "[[img:/images/blog/fuerza-40/ganancia-fuerza.png|Gráfico: aumento de fuerza en mayores de 50 años con entrenamiento: extensión de rodilla 33 %, prensa de piernas 29 %, jalón al pecho 25 % y press de pecho 24 % (Peterson y colaboradores, 2010).]]",
       "## Más que músculo: ánimo y sueño",
-      "Entrenar fuerza también se nota en la cabeza. Un metaanálisis de 33 ensayos clínicos con casi 1.900 personas mostró que el entrenamiento de fuerza reduce los síntomas depresivos, con un efecto moderado (Gordon y colaboradores, 2018).",
+      "Entrenar fuerza también se nota en la cabeza. Al reunir 33 ensayos clínicos con casi 1.900 personas, se vio que el entrenamiento de fuerza reduce los síntomas depresivos, con un efecto moderado (Gordon y colaboradores, 2018).",
       "Y en el sueño: una revisión de ensayos clínicos concluyó que entrenar fuerza de forma regular mejora el sueño, sobre todo su calidad (Kovacevic y colaboradores, 2018). Esto importa porque dormir mal predice la aparición y el empeoramiento del dolor persistente (Finan y colaboradores, 2013).",
       "## Cuánto entrenar",
       "La Organización Mundial de la Salud recomienda a los adultos ejercicios de fuerza de intensidad moderada o mayor, que trabajen los grandes grupos musculares, al menos dos días por semana. A partir de los 65 años suma ejercicios de equilibrio y fuerza tres o más días por semana (Bull y colaboradores, 2020).",

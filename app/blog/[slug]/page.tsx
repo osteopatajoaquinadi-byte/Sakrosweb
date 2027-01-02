@@ -89,7 +89,14 @@ export default async function BlogPostPage({
           day: "numeric",
         })}
       </p>
-      <h1 className="text-3xl font-bold text-slate-900 mb-8">{post.title}</h1>
+      <h1 className="text-3xl font-bold text-slate-900 mb-3">{post.title}</h1>
+      <p className="text-sm text-slate-600 mb-8">
+        Por{" "}
+        <Link href="/quienes-somos" className="font-semibold text-slate-900 hover:underline">
+          Joaquín Adi
+        </Link>
+        , kinesiólogo y osteópata · Sakros
+      </p>
       {post.portada && (
         <figure className="mb-10">
           <Image
@@ -104,8 +111,47 @@ export default async function BlogPostPage({
           <figcaption className="mt-2 text-xs text-slate-500">Ilustración generada con IA.</figcaption>
         </figure>
       )}
+      {post.resumen && post.resumen.length > 0 && (
+        <section className="mb-10 rounded-2xl border border-teal-200 bg-teal-50 p-6">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-teal-800">
+            Lo esencial
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-slate-800">
+            {post.resumen.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="space-y-4 text-slate-700">
         {post.body.map((paragraph, i) => {
+          if (paragraph === "[[cta]]") {
+            if (!post.cta) return null;
+            const c = post.cta;
+            return (
+              <aside key={i} className="my-8 rounded-2xl bg-slate-900 p-6 text-white">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-teal-300">
+                  {c.kicker}
+                </p>
+                <h2 className="mb-2 text-xl font-semibold">{c.titulo}</h2>
+                <p className="mb-4 text-slate-300">{c.texto}</p>
+                <ul className="mb-5 list-disc space-y-1 pl-5 text-sm text-slate-200">
+                  {c.puntos.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-full bg-teal-500 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-teal-400"
+                >
+                  {c.boton}
+                </a>
+                {c.nota && <p className="mt-3 text-xs text-slate-400">{c.nota}</p>}
+              </aside>
+            );
+          }
           if (paragraph.startsWith("## ")) {
             return (
               <h2 key={i} className="text-xl font-semibold text-slate-900 pt-6">
