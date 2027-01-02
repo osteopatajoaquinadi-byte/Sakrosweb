@@ -6,13 +6,76 @@ export type BlogPost = {
   // Marca de borrador: contenido estructural de ejemplo, pendiente de
   // revisión clínica de Juaco antes de publicar (lenguaje YMYL).
   draft: boolean;
-  // Párrafos. "## Título" es un subtítulo y "[[video]]" marca dónde va el video.
+  // Párrafos. "## Título" es un subtítulo, "[[video]]" marca dónde va el video y
+  // "[[img:/ruta.png|texto alternativo]]" inserta una imagen (gráfico de 1200x900).
   body: string[];
   video?: { src: string; poster?: string; nombre: string; detalle: string };
   referencias?: { texto: string; doi: string }[];
+  // Artículo del tema del mes de la Comunidad Sakros: cierra invitando a la Comunidad.
+  serie?: "comunidad";
+  portada?: { src: string; alt: string };
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "fuerza-despues-de-los-40",
+    serie: "comunidad",
+    portada: {
+      src: "/images/blog/fuerza-40/portada.jpg",
+      alt: "Bolsas del supermercado con verduras y pan en los peldaños de una escalera, iluminadas por el sol (ilustración generada con IA)",
+    },
+    title: "Fuerza después de los 40: por qué es importante entrenarla",
+    excerpt:
+      "Con los años, la fuerza se pierde más rápido que el músculo, y pesa en tu salud más de lo que parece. Qué dicen los estudios sobre el músculo, el hueso, el ánimo y el sueño, y cómo empezar con seguridad.",
+    date: "2026-12-31",
+    draft: false,
+    body: [
+      "Subir la escalera con las bolsas del supermercado. Levantarte del suelo después de jugar con tus nietos. Subir la maleta al auto. Son gestos de todos los días y todos dependen de la fuerza. Con los años la vamos perdiendo de a poco, y casi siempre lo notamos tarde.",
+      "Este es el primer artículo de los temas de la Comunidad Sakros: cada mes tomamos un tema que aparece todos los días en consulta y lo explicamos con la evidencia actual.",
+      "## La fuerza se va antes que el músculo",
+      "La sarcopenia es la pérdida de músculo y de fuerza que llega con los años. El consenso europeo de sarcopenia la define hoy como una enfermedad del músculo que se va gestando a lo largo de la vida, y pone la baja fuerza como su rasgo principal. No es algo exclusivo de la vejez: puede empezar antes (Cruz-Jentoft y colaboradores, 2019).",
+      "Una revisión que reunió los estudios que siguieron a las mismas personas durante años mostró algo llamativo: a los 75 años, la masa muscular baja cerca de un 1 % por año, pero la fuerza cae entre un 2,5 y un 4 % por año. La fuerza se va entre dos y cinco veces más rápido que el músculo (Mitchell y colaboradores, 2012). Esa pérdida no aparece de golpe: se va sumando desde la adultez media. Por eso los 40 son un muy buen momento para empezar.",
+      "[[img:/images/blog/fuerza-40/fuerza-vs-musculo.png|Gráfico: a los 75 años, la masa muscular baja entre 0,6 y 1 % por año y la fuerza entre 2,5 y 4 % por año (Mitchell y colaboradores, 2012).]]",
+      "## Tu fuerza dice mucho de tu salud",
+      "El estudio PURE midió la fuerza de agarre (con qué fuerza aprietas la mano) a casi 140.000 personas de 35 a 70 años, en 17 países, entre ellos Chile. Por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa subió un 16 %. La fuerza de agarre predijo la mortalidad mejor que la presión arterial (Leong y colaboradores, 2015).",
+      "Un metaanálisis de 16 estudios encontró que las personas que hacen ejercicios de fuerza tienen entre un 10 y un 17 % menos de riesgo de morir por cualquier causa, de enfermedad cardiovascular, de cáncer y de diabetes. El mayor beneficio apareció con 30 a 60 minutos de fuerza a la semana (Momma y colaboradores, 2022).",
+      "[[img:/images/blog/fuerza-40/fuerza-y-salud.png|Dos datos: 30 a 60 minutos de fuerza a la semana se asociaron con 10 a 20 % menos riesgo de morir; por cada 5 kilos menos de fuerza de agarre, el riesgo de morir por cualquier causa sube 16 %.]]",
+      "Ojo con cómo se leen estos datos: son estudios que observan a las personas, no ensayos. Muestran que la fuerza va de la mano con la salud, no prueban por sí solos que entrenar cambie ese riesgo. Lo que sí está probado en ensayos es que entrenar aumenta la fuerza a cualquier edad, y eso lo vemos más abajo.",
+      "## El hueso también responde a la carga",
+      "Después de la menopausia, muchas mujeres pierden densidad ósea y aparecen la osteopenia y la osteoporosis. Durante años se pensó que las cargas altas eran peligrosas para ellas. El ensayo LIFTMOR lo puso a prueba: 101 mujeres posmenopáusicas con baja masa ósea entrenaron 8 meses, dos veces por semana, en sesiones de 30 minutos. Un grupo hizo fuerza intensa con ejercicios de impacto, siempre supervisado; el otro, un programa suave en casa.",
+      "El grupo de fuerza aumentó la densidad ósea de la columna lumbar en casi un 3 % y mejoró en todas las pruebas físicas, mientras el grupo suave siguió perdiendo hueso. En 8 meses hubo un solo efecto adverso menor: una contractura lumbar (Watson y colaboradores, 2018). El hueso responde a la carga: si le pides más, se hace más fuerte.",
+      "[[img:/images/blog/fuerza-40/liftmor-hueso.png|Gráfico del ensayo LIFTMOR: la densidad ósea lumbar subió 2,9 % con fuerza intensa supervisada y bajó 1,2 % con el programa suave en casa.]]",
+      "## Nunca es tarde, pero la carga importa",
+      "Un metaanálisis de 47 estudios, con más de mil personas mayores de 50 años, encontró que con entrenamiento de fuerza las personas ganaron entre un 24 y un 33 % de fuerza según el ejercicio. Y quienes entrenaron con más intensidad mejoraron más (Peterson y colaboradores, 2010). Moverse ayuda, pero para ganar fuerza la carga tiene que ser suficiente.",
+      "[[img:/images/blog/fuerza-40/ganancia-fuerza.png|Gráfico: aumento de fuerza en mayores de 50 años con entrenamiento: extensión de rodilla 33 %, prensa de piernas 29 %, jalón al pecho 25 % y press de pecho 24 % (Peterson y colaboradores, 2010).]]",
+      "## Más que músculo: ánimo y sueño",
+      "Entrenar fuerza también se nota en la cabeza. Un metaanálisis de 33 ensayos clínicos con casi 1.900 personas mostró que el entrenamiento de fuerza reduce los síntomas depresivos, con un efecto moderado (Gordon y colaboradores, 2018).",
+      "Y en el sueño: una revisión de ensayos clínicos concluyó que entrenar fuerza de forma regular mejora el sueño, sobre todo su calidad (Kovacevic y colaboradores, 2018). Esto importa porque dormir mal predice la aparición y el empeoramiento del dolor persistente (Finan y colaboradores, 2013).",
+      "## Cuánto entrenar",
+      "La Organización Mundial de la Salud recomienda a los adultos ejercicios de fuerza de intensidad moderada o mayor, que trabajen los grandes grupos musculares, al menos dos días por semana. A partir de los 65 años suma ejercicios de equilibrio y fuerza tres o más días por semana (Bull y colaboradores, 2020).",
+      "La Asociación Nacional de Fuerza y Acondicionamiento de Estados Unidos (NSCA) recomienda para adultos mayores dos a tres sesiones de fuerza por semana, cargas que se sientan exigentes, una progresión gradual, ejercicios de potencia (mover cargas moderadas con intención de velocidad) y un programa adaptado a cada persona (Fragala y colaboradores, 2019).",
+      "## Cómo empezar",
+      "1. Evalúa cómo te mueves. Una evaluación de movimiento muestra qué necesitas mejorar antes de cargar: movilidad, control o estabilidad.",
+      "2. Prepara el cuerpo. Movilidad, control y activación antes de la fuerza. Es lo que hace Sakros Go Prep, que viene incluido en la Comunidad Sakros.",
+      "3. Entrena fuerza dos a tres veces por semana. Ejercicios que usen las piernas, la cadera, la espalda y los brazos, y aumenta la carga de a poco a medida que el ejercicio se vuelve fácil.",
+      "4. Si tienes osteoporosis o alguna condición de salud, hazlo con un profesional que te supervise, igual que en los estudios.",
+      "## Cuándo consultar primero con tu médico",
+      "Antes de empezar, consulta con tu médico si tienes dolor en el pecho o falta de aire al hacer esfuerzo, una fractura o una cirugía reciente, presión arterial alta sin controlar o mareos. No son motivos para no entrenar, sino para hacerlo con indicaciones.",
+    ],
+    referencias: [
+      { texto: "Cruz-Jentoft AJ, et al. Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing. 2019;48(1):16-31.", doi: "10.1093/ageing/afy169" },
+      { texto: "Mitchell WK, et al. Sarcopenia, dynapenia, and the impact of advancing age on human skeletal muscle size and strength; a quantitative review. Front Physiol. 2012;3:260.", doi: "10.3389/fphys.2012.00260" },
+      { texto: "Leong DP, et al. Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. Lancet. 2015;386(9990):266-273.", doi: "10.1016/S0140-6736(14)62000-6" },
+      { texto: "Momma H, et al. Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases: a systematic review and meta-analysis of cohort studies. Br J Sports Med. 2022;56(13):755-763.", doi: "10.1136/bjsports-2021-105061" },
+      { texto: "Watson SL, et al. High-intensity resistance and impact training improves bone mineral density and physical function in postmenopausal women with osteopenia and osteoporosis: the LIFTMOR randomized controlled trial. J Bone Miner Res. 2018;33(2):211-220.", doi: "10.1002/jbmr.3284" },
+      { texto: "Peterson MD, et al. Resistance exercise for muscular strength in older adults: a meta-analysis. Ageing Res Rev. 2010;9(3):226-237.", doi: "10.1016/j.arr.2010.03.004" },
+      { texto: "Gordon BR, et al. Association of efficacy of resistance exercise training with depressive symptoms: meta-analysis and meta-regression analysis of randomized clinical trials. JAMA Psychiatry. 2018;75(6):566-576.", doi: "10.1001/jamapsychiatry.2018.0572" },
+      { texto: "Kovacevic A, et al. The effect of resistance exercise on sleep: a systematic review of randomized controlled trials. Sleep Med Rev. 2018;39:52-68.", doi: "10.1016/j.smrv.2017.07.002" },
+      { texto: "Finan PH, Goodin BR, Smith MT. The association of sleep and pain: an update and a path forward. J Pain. 2013;14(12):1539-1552.", doi: "10.1016/j.jpain.2013.08.007" },
+      { texto: "Bull FC, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. Br J Sports Med. 2020;54(24):1451-1462.", doi: "10.1136/bjsports-2020-102955" },
+      { texto: "Fragala MS, et al. Resistance training for older adults: position statement from the National Strength and Conditioning Association. J Strength Cond Res. 2019;33(8):2019-2052.", doi: "10.1519/JSC.0000000000003230" },
+    ],
+  },
   {
     slug: "dolor-persistente-y-dolor-pelvico-cronico",
     title: "Dolor persistente y dolor pélvico crónico: qué dice la evidencia sobre osteopatía, terapia manual y sistema nervioso autónomo",

@@ -5123,7 +5123,7 @@ function cardPaywall(){
     prepCom&&!esPrep()?h('div',{class:'row'},h('button',{class:'btn',onclick:async e=>{e.target.disabled=true;await saveAtleta(UI.atleta,{...atl(),programa:'prep'});UI.tab='hoy';render()}},'Usar Prep, incluido en mi Comunidad')):null,
     v.beta?h('p',{class:'dxline',text:BETA_TXT}):null,
     ...orden.map(plan),
-    miembro||yaPrep?null:h('p',{class:'note'},'¿Eres paciente de Sakros? En la ',h('a',{href:'/comunidad',target:'_blank',rel:'noopener'},'Comunidad Sakros'),' tienes Prep incluido, Entrenamiento a $12.500 al mes, el Método REST y precio de miembro en el centro.'),
+    miembro||yaPrep?null:h('p',{class:'note'},'En la ',h('a',{href:'/comunidad',target:'_blank',rel:'noopener'},'Comunidad Sakros'),' tienes Prep incluido, Entrenamiento a $12.500 al mes, el Método REST y precio de miembro en el centro.'),
     h('ul',{class:'medir'},['Entrena 1, 2 o 3 veces por semana, como te acomode.','El período corre igual aunque no completes los entrenamientos.','Cancela cuando quieras desde la app.'].map(x=>h('li',{text:x}))),
     h('details',{class:'limdet'},h('summary',{},'Límites de uso de cada plan'),h('ul',{class:'medir'},[
       'Entrenamiento: Coach Osteojuaco IA hasta 40 mensajes al día, 3 análisis de técnica por video a la semana y 1 consulta semanal con Joaquín en el grupo de WhatsApp.',
